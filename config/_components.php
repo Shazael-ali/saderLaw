@@ -24,5 +24,37 @@ return function (string $target) {
             'rules' => subconfig('rules'),
         ];
     }
+    if (tier()->target === 'web') {
+        $config['view'] = [
+            'renderers' => [
+                'twig' => [
+                    'class' => 'yii\twig\ViewRenderer',
+                    'cachePath' => '@runtime/Twig/cache',
+                    'options' => [
+                        'auto_reload' => true,
+                    ],
+                    'globals' => [
+                        'html' => ['class' => '\yii\helpers\Html'],
+                        'htmlPurifier' => ['class' => '\yii\helpers\HtmlPurifier'],
+                        'url' => ['class' => '\yii\helpers\Url'],
+                        'json' => ['class' => '\yii\helpers\Json'],
+                        'inflector' => ['class' => '\yii\helpers\Inflector'],
+                        'markdown' => ['class' => '\yii\helpers\Markdown'],
+                        'varDumper' => ['class' => '\yii\helpers\VarDumper'],
+                        'file' => ['class' => '\yii\helpers\FileHelper'],
+                        'string' => ['class' => '\yii\helpers\StringHelper'],
+                        'ip' => ['class' => '\yii\helpers\IpHelper'],
+                        'formatConverter' => ['class' => '\yii\helpers\FormatConverter'],
+                    ],
+                    // 'functions' => $funcs,
+                    // 'filters' => require_once __DIR__ . DIRECTORY_SEPARATOR . 'twig-filters.php',
+                    'uses' => ['yii\bootstrap'],
+                    // 'extensions' => [
+                    //     new IntlExtension(),
+                    // ],
+                ],
+            ],
+        ];
+    }
     return $config;
 };

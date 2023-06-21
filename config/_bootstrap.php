@@ -1,5 +1,11 @@
-<?php 
+<?php
 
-return function($app){
-    return [];
+use app\components\bootstrap;
+
+return function ($app) {
+    return [
+        [
+            'class' => bootstrap::class,
+        ],
+    ];
 };

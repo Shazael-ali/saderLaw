@@ -36,6 +36,10 @@ class Tier extends BaseObject
     {
         $config = $this->getConfig('main');
         $application = new \yii\web\Application($config);
+
+        // controller()->layout = '@resources/modules/' . $this->id . '/layouts/main.twig';
+        // controller()->viewPath = '@resources/modules/' . $this->id . '/';
+
         return $application->run();
     }
 
