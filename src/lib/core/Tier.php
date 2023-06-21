@@ -3,6 +3,7 @@
 namespace app\lib\core;
 
 use yii\base\BaseObject;
+use yii\helpers\ArrayHelper;
 
 class Tier extends BaseObject
 {
@@ -10,6 +11,7 @@ class Tier extends BaseObject
     public $id;
     public $path;
     public $target;
+    public $through;
     public $namespace;
     public $api = null;
     public $root;
@@ -27,18 +29,15 @@ class Tier extends BaseObject
 
     protected function runConsole(): int
     {
-        $config = $this->getConfig('console');
+        $config = ArrayHelper::merge($this->getConfig('console'), $this->getConfig("tiers/_".$this->id));
         $application = new \yii\console\Application($config);
         return $application->run();
     }
 
     protected function runWeb(): int
     {
-        $config = $this->getConfig('main');
+        $config = ArrayHelper::merge($this->getConfig('main'), $this->getConfig("tiers/_".$this->id));
         $application = new \yii\web\Application($config);
-
-        // controller()->layout = '@resources/modules/' . $this->id . '/layouts/main.twig';
-        // controller()->viewPath = '@resources/modules/' . $this->id . '/';
 
         return $application->run();
     }

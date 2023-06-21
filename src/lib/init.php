@@ -38,6 +38,7 @@ function createApp(string $dir)
             'id' => 'console',
             'path' => '',
             'target' => 'console',
+            'through' => 'console',
             'namespace' => 'app\\commands',
             'root' => $dir,
         ]);
@@ -53,6 +54,7 @@ function createApp(string $dir)
             $tierConfig = [
                 ...$data,
                 'path' => $id,
+                'through' => 'http',
                 'root' => $dir,
             ];
             break;
@@ -68,22 +70,18 @@ function createApp(string $dir)
 
 
 
-function env(string $name, $defaultValue = null)
+function env(string $name, $defaultValue = null): mixed
 {
     return $_ENV[$name] ?? getenv($name) ?? $defaultValue;
 }
 
-function envBool(string $name, bool $defaultValue = false)
+function envBool(string $name, bool $defaultValue = false): bool
 {
     $value = env($name, $defaultValue);
     return filter_var($value, FILTER_VALIDATE_BOOLEAN);
 }
 
-function subconfig($name)
+function subconfig(string $name): array
 {
-    return (require dirname(dirname(__DIR__)) . "/config/_$name.php")(defined("YII_TARGET") ? YII_TARGET : null);
-}
-
-function onlyon(...$names)
-{
+    return (require dirname(dirname(__DIR__)) . "/config/_$name.php")();
 }

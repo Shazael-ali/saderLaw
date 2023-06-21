@@ -1,11 +1,10 @@
 <?php
 
-return function (string $target) {
+return function () {
     return [
         '@root' => dirname(__DIR__),
         '@src' => '@root/src',
         '@app' => '@src',
-        '@target' => $target,
         '@config' => '@root/config',
         '@public' => '@root/public',
         '@resources' => '@root/resources',

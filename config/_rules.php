@@ -1,6 +1,6 @@
 <?php
 
-return function (string $target) {
+return function () {
 
     $name = tier()->id;
     $file = __DIR__."/rules/_$name.php";

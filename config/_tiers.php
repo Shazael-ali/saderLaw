@@ -1,6 +1,6 @@
 <?php
 
-return function ($target) {
+return function () {
     return [
         '/cnd-admin/api' => [
             'id' => 'admin_api',

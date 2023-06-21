@@ -1,10 +1,10 @@
 <?php
 
-return function (string $target) {
+return function () {
     return [
         'basePath' => dirname(__DIR__),
-        'id' => env('APP_ID', $target) . '_' . $target,
-        'name' => env('APP_NAME', $target),
+        'id' => env('APP_ID', tier()->id) . '_' . tier()->id,
+        'name' => env('APP_NAME', tier()->id),
         'version' => env('APP_VERSION'),
         'timeZone' => env('APP_TIMEZONE', 'Asia/Beirut'),
         'language' =>  env('APP_LANGUAGE', 'en'),

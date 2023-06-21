@@ -1,7 +1,7 @@
 <?php
 
-return function ($target) {
-    if ($target == "web") {
+return function () {
+    if (tier()->through == "http") {
         return [];
     }
     return [];

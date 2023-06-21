@@ -1,8 +1,8 @@
 <?php
 
-return function (string $target) {
+return function () {
     $config = [];
-    if ($target === "web") {
+    if (tier()->through === 'http') {
         $config['request'] = [
             'baseUrl' => tier()->path,
             'cookieValidationKey' => env('COOKIE_VALIDATION_KEY'),
