@@ -37,6 +37,7 @@ export default defineConfig(async ({ command, mode, ssrBuild }) => {
     },
     build: {
       cssCodeSplit: false,
+      cssMinify: true,
       rollupOptions: {
         output: {
           entryFileNames: (chunkInfo) => {
@@ -52,6 +53,9 @@ export default defineConfig(async ({ command, mode, ssrBuild }) => {
             return "[name].js";
           },
           assetFileNames: (assetInfo) => {
+            if (assetInfo.name === "style.css") {
+              return "app.css";
+            }
             return assetInfo.name.replace(
               regex,
               (phrase, tier, fileName, ext) => {
@@ -62,8 +66,16 @@ export default defineConfig(async ({ command, mode, ssrBuild }) => {
               }
             );
           },
-          chunkFileNames: "chunk/[name].js",
+          chunkFileNames: (dataInfo) => {
+            return `chunk/${dataInfo.name}.js`;
+          },
           manualChunks: (id) => {
+            // if (id.includes(".scss")) {
+            //   const tier = id.split("/").pop().split(".")[0];
+            //   if (tiers.includes(tier)) {
+            //     return `${tier}`;
+            //   }
+            // }
             if (id.includes("node_modules")) {
               const name = id.split("/node_modules/.pnpm/")[1].split("/")[0];
               return name;
@@ -81,6 +93,13 @@ export default defineConfig(async ({ command, mode, ssrBuild }) => {
     },
     css: {
       devSourcemap: true,
+      preprocessorOptions: {
+        scss: {
+          additionalData: `
+            
+          `,
+        },
+      },
     },
     plugins: [
       autoVuePlugin({

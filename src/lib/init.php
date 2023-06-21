@@ -6,8 +6,6 @@ use yii\base\Exception;
 
 function createApp(string $dir)
 {
-    require_once $dir . '/vendor/yiisoft/yii2/Yii.php';
-
     $dotenv = Dotenv::createImmutable($dir, '.env');
     $dotenv->safeLoad();
 
@@ -32,6 +30,8 @@ function createApp(string $dir)
         ini_set('display_startup_errors', 1);
         error_reporting(E_ALL);
     }
+
+    require_once $dir . '/vendor/yiisoft/yii2/Yii.php';
 
     if (php_sapi_name() === 'cli') {
         $tier = new Tier([
@@ -84,4 +84,14 @@ function envBool(string $name, bool $defaultValue = false): bool
 function subconfig(string $name): array
 {
     return (require dirname(dirname(__DIR__)) . "/config/_$name.php")();
+}
+
+function fileVersion(string $path)
+{
+    $filename = alias($path);
+    if (is_file($filename)) {
+        return filemtime($filename);
+    }
+
+    return null;
 }

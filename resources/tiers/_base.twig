@@ -1,7 +1,7 @@
 {{ void(this.beginPage()) }}
 {{ register_asset_bundle("app/components/AppAsset") }}
 <!doctype html>
-<html lang="{{ app.language }}" data-bs-theme="dark">
+<html lang="{{ app.language }}" data-tier="{{ tier().id }}" data-bs-theme="dark">
 	<head>
         <base href="{{ url.base(true) }}">
 		<meta charset="{{ app.charset }}"/>
