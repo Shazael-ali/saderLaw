@@ -1,4 +1,5 @@
 <?php
+use Twig\Extra\Intl\IntlExtension;
 
 return function () {
     $config = [];
@@ -25,6 +26,13 @@ return function () {
         ];
     }
     if (tier()->target === 'web') {
+        $functions = get_defined_functions(true)['user'];
+        $funcs = [];
+        foreach ($functions as $function) {
+            $f = new \ReflectionFunction($function);
+            $funcs[$f->name] = $f->getClosure();
+        }
+
         $config['view'] = [
             'renderers' => [
                 'twig' => [
@@ -46,12 +54,12 @@ return function () {
                         'ip' => ['class' => '\yii\helpers\IpHelper'],
                         'formatConverter' => ['class' => '\yii\helpers\FormatConverter'],
                     ],
-                    // 'functions' => $funcs,
+                    'functions' => $funcs,
                     // 'filters' => require_once __DIR__ . DIRECTORY_SEPARATOR . 'twig-filters.php',
                     'uses' => ['yii\bootstrap'],
-                    // 'extensions' => [
-                    //     new IntlExtension(),
-                    // ],
+                    'extensions' => [
+                        new IntlExtension(),
+                    ],
                 ],
             ],
         ];
