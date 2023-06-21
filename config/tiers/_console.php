@@ -1,3 +1,5 @@
 <?php
 
-return [];
+return [
+    'defaultRoute' => 'help/index',
+];
