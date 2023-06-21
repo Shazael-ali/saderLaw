@@ -7,3 +7,5 @@ public/index.php
 .env
 *.log
 *-lock.yaml
+manifest.json
+robots.txt
