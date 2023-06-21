@@ -1,0 +1,8 @@
+*.lock
+yii
+vendor
+node_modules
+public/index.php
+.htaccess
+.env
+*.log

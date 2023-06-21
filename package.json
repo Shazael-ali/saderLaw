@@ -1,0 +1,12 @@
+{
+  "name": "startup",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "serve": "php81 yii serve --docroot=@root/public --port=13600 --color=1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
