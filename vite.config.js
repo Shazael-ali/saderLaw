@@ -82,8 +82,8 @@ export default defineConfig(async ({ command, mode, ssrBuild }) => {
       target: "modules",
       manifest: true,
       minify: "esbuild",
-      outDir: `${resolve(__dirname, `./public/${mode}/js`)}`,
-      assetsDir: `${resolve(__dirname, `./public/${mode}/assets`)}`,
+      outDir: `${resolve(__dirname, `./public/${env.DEFAULT_TIER}/js`)}`,
+      assetsDir: `${resolve(__dirname, `./public/${env.DEFAULT_TIER}/assets`)}`,
       sourcemap: isProd ? true : "inline",
     },
     css: {
@@ -101,7 +101,7 @@ export default defineConfig(async ({ command, mode, ssrBuild }) => {
       }),
       vue(),
       VitePWA({
-        mode: mode === "development" ? "development" : "production",
+        mode,
         strategies: "generateSW",
         registerType: "prompt",
         devOptions: {
@@ -118,7 +118,7 @@ export default defineConfig(async ({ command, mode, ssrBuild }) => {
         manifest: require(resolve(__dirname, "./public/manifest.json")),
         manifestFilename: "manifest.json",
         outDir: "public",
-        filename: `sw-${mode}.js`,
+        filename: `sw-${env.DEFAULT_TIER}.js`,
         minify: isProd,
       }),
     ],

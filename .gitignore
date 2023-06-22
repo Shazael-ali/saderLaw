@@ -1,3 +1,7 @@
+# to removed
+public/dev
+public/prod
+# to used
 *.lock
 yii
 vendor
@@ -10,3 +14,4 @@ public/index.php
 manifest.json
 robots.txt
 .meta.json
+

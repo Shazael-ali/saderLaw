@@ -35,7 +35,7 @@ export const Scss = ({ rootPath, mode, tiers = [], env = {} }) => {
         }
       );
 
-      const outFile = `${rootPath}/public/${mode}/css/${tier}.css`;
+      const outFile = `${rootPath}/public/${env.DEFAULT_TIER}/css/${tier}.css`;
 
       const v = new Date().getTime();
 
