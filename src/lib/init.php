@@ -125,3 +125,13 @@ function initJavascriptData(Tier $tier)
         window.zxcvbnm = {$data};
     JS;
 }
+
+function debug($content)
+{
+    return '<pre class="pre-debug">' . print_r($content, true) . '</pre>';
+}
+
+function isConsole(): bool
+{
+    return 'cli' == php_sapi_name();
+}
