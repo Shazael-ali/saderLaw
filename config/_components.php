@@ -55,7 +55,7 @@ return function () {
                         'formatConverter' => ['class' => '\yii\helpers\FormatConverter'],
                     ],
                     'functions' => $funcs,
-                    // 'filters' => require_once __DIR__ . DIRECTORY_SEPARATOR . 'twig-filters.php',
+                    'filters' => require_once __DIR__ . DIRECTORY_SEPARATOR . 'twig/_filters.php',
                     'uses' => ['yii\bootstrap'],
                     'extensions' => [
                         new IntlExtension(),

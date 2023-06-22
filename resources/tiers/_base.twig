@@ -9,9 +9,8 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>{{ html.encode(this.title) }}</title>
         {{ html.csrfMetaTags | raw }}
+		<script>{{ initJavascriptData(tier()) }}</script>
 		{{ void(this.head) }}
-        {# <script>{{ initJavascriptData(tier()) }}</script> #}
-		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
 	</head>
 	{% block body %}
 		<body class="{{ isGuest() ? 'is-guest' : 'is-auth' }} route-{{ route() | replace({'/':'-'}) }} {{ this.blocks['bodyClass'] is defined ? this.blocks['bodyClass']: '' }} {{ this.blocks['layoutClass'] is defined ? this.blocks['layoutClass']: '' }}" {{ this.blocks['bodyData'] is defined ? this.blocks['bodyData']: '' }} style="{{ this.blocks['bodyStyle'] is defined ? this.blocks['bodyStyle']: '' }}">
@@ -21,7 +20,6 @@
 				{{ content | raw }}
 			{% endblock %}
 			{{ this.blocks['end'] is defined ? this.blocks['end'] | raw: '' }}
-			<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-geWF76RCwLtnZ8qwWowPQNguL3RmwHVBC9FhGdlKrxdiJJigb/j/68SIy3Te4Bkz" crossorigin="anonymous"></script>
 			{{ void(this.endBody()) }}
 		</body>
 	{% endblock %}

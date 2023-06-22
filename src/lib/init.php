@@ -3,6 +3,7 @@
 use app\lib\core\Tier;
 use Dotenv\Dotenv;
 use yii\base\Exception;
+use yii\helpers\Json;
 
 function createApp(string $dir)
 {
@@ -94,4 +95,33 @@ function fileVersion(string $path)
     }
 
     return null;
+}
+
+function appJsFile($name)
+{
+    $mode = envName();
+    $version = 0;
+    $filename = alias('@public/' . $mode . '/js/' . $name . '.js');
+    if (is_file($filename)) {
+        $version = filemtime($filename);
+        view()->registerJsFile('./' . $mode . '/js/' . $name . '.js?v=' . $version, [
+            'async' => true, 'defer' => true, 'type' => 'module',
+        ], $name);
+    }
+}
+
+function initJavascriptData(Tier $tier)
+{
+    response()->headers->set('Content-Type', 'application/javascript');
+    $fct = include alias('@config/_js.php');
+    $rand = rand(1000, 5000);
+    $values = str_split(base64_encode(Json::encode($fct($tier))));
+    $data = Json::encode(array_reduce($values, function ($list, $value) use ($rand) {
+        $list[] = $rand - ord($value);
+        return $list;
+    }, [$rand]));
+
+    return <<< JS
+        window.zxcvbnm = {$data};
+    JS;
 }

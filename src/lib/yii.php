@@ -242,7 +242,7 @@ function alias(string $name, bool $throwException = true): string
 
 function languages(): array
 {
-    return param('languages');
+    return param('languages', []);
 }
 
 function language(): string
