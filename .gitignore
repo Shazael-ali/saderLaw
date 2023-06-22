@@ -1,5 +1,8 @@
 # to removed
-
+public/dev
+public/prod
+public/sw*
+public/workbox*
 # to used
 *.lock
 yii
