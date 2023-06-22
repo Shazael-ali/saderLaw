@@ -13,3 +13,10 @@ export function writeFile(filename, content, callback) {
   });
   fs.writeFile(`${path.join("/")}/${name}`, content, callback);
 }
+
+export function readFile(filename, defaultValue = null) {
+  if (fs.existsSync(filename)) {
+    return fs.readFileSync(filename);
+  }
+  return defaultValue;
+}

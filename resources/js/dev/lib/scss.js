@@ -3,7 +3,7 @@ const sassGlobbing = require("sass-globber");
 const chokidar = require("chokidar");
 const chalk = require("chalk");
 import { box } from "./box";
-import { writeFile } from "./file";
+import { readFile, writeFile } from "./file";
 
 export const Scss = ({ rootPath, mode, tiers = [], env = {} }) => {
   function glob(tier) {
@@ -39,9 +39,10 @@ export const Scss = ({ rootPath, mode, tiers = [], env = {} }) => {
 
       const v = new Date().getTime();
 
+      const appCss = readFile(`${rootPath}/public/${env.YII_ENV}/css/app.css`);
+
       writeFile(outFile, `
-        ${result.css } 
-        @import "./app.css?v=${v}";
+        ${result.css}${appCss}
       `, function (error) {
         if (!error) {
           console.log(
@@ -145,7 +146,7 @@ export const Scss = ({ rootPath, mode, tiers = [], env = {} }) => {
   }
 
   return {
-    build,
+    compile,
     start,
   };
 };

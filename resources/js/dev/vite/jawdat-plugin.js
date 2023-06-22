@@ -73,6 +73,7 @@ export function jawdatPlugin({ rootPath, mode, tiers = [], env = {} }) {
                 )}`
             )
           );
+          scss.compile();
         }
       });
     },

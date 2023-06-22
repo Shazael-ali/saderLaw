@@ -1,5 +1,5 @@
 <template>
-  <div>Login...</div>
+  <div>Login X...</div>
 </template>
 <style scoped lang="scss">
 div {
