@@ -1,6 +1,5 @@
 # to removed
-public/dev
-public/prod
+
 # to used
 *.lock
 yii
