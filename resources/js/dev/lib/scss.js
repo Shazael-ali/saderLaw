@@ -41,7 +41,7 @@ export const Scss = ({ rootPath, mode, tiers = [], env = {} }) => {
 
       writeFile(outFile, `
         ${result.css } 
-        @import "/../js/app.css?v=${v}";
+        @import "./app.css?v=${v}";
       `, function (error) {
         if (!error) {
           console.log(

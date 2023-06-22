@@ -1,6 +1,9 @@
 import chalk from "chalk";
 import { scanAppComponents } from "../lib/pre-vue";
 import { Scss } from "../lib/scss";
+import { box } from "../lib/box";
+import { outdent } from "outdent";
+const mv = require("mv");
 
 export function jawdatPlugin({ rootPath, mode, tiers = [], env = {} }) {
   const scss = Scss({ rootPath, mode, tiers, env });
@@ -43,6 +46,35 @@ export function jawdatPlugin({ rootPath, mode, tiers = [], env = {} }) {
     load(id) {},
     transform(code, id) {},
     buildEnd(error) {},
-    closeBundle() {},
+    closeBundle() {
+      const oldPath = `${rootPath}/public/${env.YII_ENV}/js/app.css`;
+      const newPath = `${rootPath}/public/${env.YII_ENV}/css/app.css`;
+      mv(oldPath, newPath, function (err) {
+        if (err) {
+          console.log(
+            box(
+              chalk.bold.yellow(`
+            ${err.syscall} error : ${err.code} (${err.errno})
+            -------------------------------------------
+            in ${err.path}
+          `)
+            )
+          );
+        } else {
+          console.log(
+            box(
+              outdent`
+                ${chalk.bold.greenBright(
+                  outdent`Successfully Moved 
+                ${outdent`${chalk.blueBright(oldPath)}`} 
+                to 
+                ${outdent`${chalk.blueBright(newPath)}`}
+                `
+                )}`
+            )
+          );
+        }
+      });
+    },
   };
 }

@@ -17,15 +17,12 @@ class AppAsset extends AssetBundle
     {
         parent::init();
         $mainSuffix = tier()->id;
-        $mode = match (envName()) {
-            'dev' => 'development',
-            'prod' => 'production',
-        };
+        $mode = envName();
         $this->jsOptions = ['async' => true, 'defer' => true, 'type' => 'module',];
-        $this->js[] = $mode . '/' . $mainSuffix . '.js?v=' . fileVersion('@webroot/' . $mode . '/' . $mainSuffix . '.js');
+        $this->js[] = $mode . '/js/' . $mainSuffix . '.js?v=' . fileVersion('@webroot/' . $mode . '/js/' . $mainSuffix . '.js');
         view()->registerLinkTag([
             'rel' => 'preload',
-            'href' => './css/' . $mainSuffix . '/main.css?v=' . fileVersion('@webroot/css/' . $mainSuffix . '/main.css'),
+            'href' => './'.$mode.'/css/' . $mainSuffix . '.css?v=' . fileVersion('@webroot/'.$mode.'/css/' . $mainSuffix . '.css'),
             'as' => 'style',
             'onload' => "this.onload=null;this.rel='stylesheet';document.getElementById('coverage')?.remove()",
         ]);
