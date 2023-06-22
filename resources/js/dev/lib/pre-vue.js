@@ -80,8 +80,6 @@ class PreVue {
                  *
                  */
 
-                import "@scss/tiers/${tier}/${tier}.scss";
-
                 (() => {
 
                     function main()

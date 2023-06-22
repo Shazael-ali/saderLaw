@@ -1,9 +1,10 @@
 import { defineConfig, loadEnv } from "vite";
 import vue from "@vitejs/plugin-vue";
+import legacy from "@vitejs/plugin-legacy";
 import { VitePWA } from "vite-plugin-pwa";
 const { resolve } = require("path");
 
-const { autoVuePlugin } = require("./resources/js/dev/vite/auto-vue-plugin");
+const { jawdatPlugin } = require("./resources/js/dev/vite/jawdat-plugin");
 
 export default defineConfig(async ({ command, mode, ssrBuild }) => {
   const isDev = mode === "development";
@@ -70,12 +71,6 @@ export default defineConfig(async ({ command, mode, ssrBuild }) => {
             return `chunk/${dataInfo.name}.js`;
           },
           manualChunks: (id) => {
-            // if (id.includes(".scss")) {
-            //   const tier = id.split("/").pop().split(".")[0];
-            //   if (tiers.includes(tier)) {
-            //     return `${tier}`;
-            //   }
-            // }
             if (id.includes("node_modules")) {
               const name = id.split("/node_modules/.pnpm/")[1].split("/")[0];
               return name;
@@ -87,25 +82,22 @@ export default defineConfig(async ({ command, mode, ssrBuild }) => {
       target: "modules",
       manifest: true,
       minify: "esbuild",
-      outDir: `${resolve(__dirname, `./public/${mode}`)}`,
+      outDir: `${resolve(__dirname, `./public/${mode}/js`)}`,
       assetsDir: `${resolve(__dirname, `./public/${mode}/assets`)}`,
       sourcemap: isProd ? true : "inline",
     },
     css: {
       devSourcemap: true,
-      preprocessorOptions: {
-        scss: {
-          additionalData: `
-            
-          `,
-        },
-      },
     },
     plugins: [
-      autoVuePlugin({
+      jawdatPlugin({
         rootPath: __dirname,
+        mode,
         tiers: env.TIERS.split(","),
         env,
+      }),
+      legacy({
+        targets: ["defaults", "not IE 11"],
       }),
       vue(),
       VitePWA({

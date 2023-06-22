@@ -81,17 +81,8 @@ define(['./workbox-f215bcb2'], (function (workbox) { 'use strict';
    * See https://goo.gl/S9QRab
    */
   workbox.precacheAndRoute([{
-    "url": "development/admin.js",
-    "revision": "dd17995c1847441e4363395e54857384"
-  }, {
-    "url": "development/app.css",
-    "revision": "baf14d291a7a6666db5cda95c3610881"
-  }, {
-    "url": "development/registerSW.js",
-    "revision": "f4adf90386a8ea2ce10ee9acf4c54897"
-  }, {
-    "url": "development/website.js",
-    "revision": "80d442dc6601dd02f80b96e5ba1d5af6"
+    "url": "images/logo.png",
+    "revision": "4e2375a10d649281d792870993fb04c1"
   }, {
     "url": "manifest.json",
     "revision": "f8d8cf679e7e606cb01cbb23139230e8"

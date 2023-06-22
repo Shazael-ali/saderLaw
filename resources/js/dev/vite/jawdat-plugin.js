@@ -1,13 +1,17 @@
 import chalk from "chalk";
 import { scanAppComponents } from "../lib/pre-vue";
+import { Scss } from "../lib/scss";
 
-export function autoVuePlugin({ rootPath, tiers = [], env = {} }) {
+export function jawdatPlugin({ rootPath, mode, tiers = [], env = {} }) {
+  const scss = Scss({ rootPath, mode, tiers, env });
+  scss.start();
+
   return {
-    name: "autoVuePlugin",
+    name: "jawdatPlugin",
     config: async (config, { command }) => {
       const entries = await scanAppComponents(rootPath, tiers, env);
 
-      console.log("\n",chalk.greenBright.bold('Entries Files')," : \n");
+      console.log("\n", chalk.greenBright.bold("Entries Files"), " : \n");
       const keys = Object.keys(entries);
       let max = 0;
       keys.forEach((key) => {
@@ -20,7 +24,7 @@ export function autoVuePlugin({ rootPath, tiers = [], env = {} }) {
         console.log(
           chalk.blue(i + 1),
           " - ",
-          chalk.yellow.bold(key.padEnd(max," ")),
+          chalk.yellow.bold(key.padEnd(max, " ")),
           " : ",
           chalk.gray.italic(entries[key])
         );

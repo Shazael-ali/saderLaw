@@ -4,11 +4,9 @@
  * @project yii2
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Wednesday, June 21, 2023 at 04:08 PM GMT+3
+ * @since Thursday, June 22, 2023 at 09:15 AM GMT+3
  *
  */
-
-import "@scss/tiers/website/website.scss";
 
 (() => {
 
