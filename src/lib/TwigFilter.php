@@ -2,6 +2,8 @@
 
 namespace app\lib;
 
+use Twig\TwigFilter as BaseTwigFilter;
+
 abstract class TwigFilter
 {
 
@@ -13,11 +15,12 @@ abstract class TwigFilter
 
     public static function assign(string $filterClass)
     {
-        static::$_filters[$filterClass::name()] = fn (...$params) => (new $filterClass(...$params))->execute();
+        static::$_filters[] = new BaseTwigFilter($filterClass::name(), fn (...$params) => (new $filterClass(...$params))->execute());
     }
 
-    public static function filters(...$params)
+    public static function filters()
     {
         return static::$_filters;
+
     }
 }

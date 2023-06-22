@@ -1,4 +1,6 @@
 <?php
+
+use app\twig\Extension;
 use Twig\Extra\Intl\IntlExtension;
 
 return function () {
@@ -55,10 +57,10 @@ return function () {
                         'formatConverter' => ['class' => '\yii\helpers\FormatConverter'],
                     ],
                     'functions' => $funcs,
-                    'filters' => require_once __DIR__ . DIRECTORY_SEPARATOR . 'twig/_filters.php',
                     'uses' => ['yii\bootstrap'],
                     'extensions' => [
                         new IntlExtension(),
+                        new Extension(),
                     ],
                 ],
             ],
