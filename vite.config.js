@@ -99,9 +99,9 @@ export default defineConfig(async (args) => {
         tier,
         env,
       }),
-      legacy({
-        targets: ["defaults", "not IE 11"],
-      }),
+      // legacy({
+      //   targets: ["defaults", "not IE 11"],
+      // }),
       vue(),
       VitePWA({
         mode,
