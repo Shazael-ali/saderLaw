@@ -8,6 +8,7 @@ import (
 	"os/exec"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/joho/godotenv"
 )
@@ -48,6 +49,9 @@ func main() {
 }
 
 func output(text ...string) {
+	hours, minutes, _ := time.Now().Clock()
+	currUTCTimeInString := fmt.Sprintf("%02d:%02d | ", hours, minutes)
+	fmt.Print(p("gray", currUTCTimeInString))
 	for _, phrase := range text {
 		fmt.Print(phrase)
 	}
@@ -78,7 +82,7 @@ func execute(tier string, mode string, length int, color string) {
 		command = strings.Replace(command, " --watch", "", -1)
 	}
 
-	fmt.Println(command)
+	output(p(color, prefix), p("purple", command))
 
 	var arguments = strings.Split(command, " ")
 
