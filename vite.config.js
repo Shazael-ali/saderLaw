@@ -6,17 +6,20 @@ const { resolve } = require("path");
 
 const { jawdatPlugin } = require("./resources/js/dev/vite/jawdat-plugin");
 
-export default defineConfig(async ({ command, mode, ssrBuild }) => {
+export default defineConfig(async (args) => {
+  const [mode, tier] = args.mode.split(':');
+  console.log(' !!!!!!!!!!!!!!!!! ', tier)
   const isDev = mode === "development";
   const isProd = mode === "production";
-  const env = loadEnv(mode, process.cwd(), "");
+  const directoryName = isProd ? "prod" : "dev";
+  const env = loadEnv(mode, __dirname, "");
   const tiers = env.TIERS.split(",");
 
   const regex = /resources\/js\/tiers\/(.*)\/startup\/(.*)\.(.*)/gm;
 
   return {
     mode,
-    root: process.cwd(),
+    root: __dirname, 
     base: `./`,
     publicDir: false,
     cacheDir: `${resolve(__dirname, "./runtime/.vite")}`,
@@ -25,7 +28,7 @@ export default defineConfig(async ({ command, mode, ssrBuild }) => {
     clearScreen: isProd,
     resolve: {
       alias: {
-        "@nodeModules": `${resolve(__dirname, "./node_modules")}`,
+        "@node_modules": `${resolve(__dirname, "./node_modules")}`,
         "@apps": `${resolve(__dirname, "./resources/js/tiers")}`,
         "@scss": `${resolve(__dirname, "./resources/css")}`,
         "@": `${resolve(__dirname, "./resources/js")}`,
@@ -44,18 +47,18 @@ export default defineConfig(async ({ command, mode, ssrBuild }) => {
           entryFileNames: (chunkInfo) => {
             const names = chunkInfo.name.split("_");
             if (names.length > 1) {
-              const tier = names[0];
-              if (tiers.includes(tier)) {
+              const tierName = names[0];
+              if (tiers.includes(tierName)) {
                 names.splice(0, 1);
                 const name = names.join("_");
-                return `${tier}/${name}.js`;
+                return `apps/${name}.js`;
               }
             }
             return "[name].js";
           },
           assetFileNames: (assetInfo) => {
             if (assetInfo.name === "style.css") {
-              return "app.css";
+              return `main.css`;
             }
             return assetInfo.name.replace(
               regex,
@@ -82,8 +85,8 @@ export default defineConfig(async ({ command, mode, ssrBuild }) => {
       target: "modules",
       manifest: true,
       minify: "esbuild",
-      outDir: `${resolve(__dirname, `./public/${env.YII_ENV}/js`)}`,
-      assetsDir: `${resolve(__dirname, `./public/${env.YII_ENV}/assets`)}`,
+      outDir: `${resolve(__dirname, `./public/${directoryName}/${tier}`)}`,
+      assetsDir: `${resolve(__dirname, `./public/${directoryName}/assets`)}`,
       sourcemap: isProd ? true : "inline",
     },
     css: {
@@ -93,7 +96,7 @@ export default defineConfig(async ({ command, mode, ssrBuild }) => {
       jawdatPlugin({
         rootPath: __dirname,
         mode,
-        tiers: env.TIERS.split(","),
+        tier,
         env,
       }),
       legacy({
@@ -118,7 +121,7 @@ export default defineConfig(async ({ command, mode, ssrBuild }) => {
         manifest: require(resolve(__dirname, "./public/manifest.json")),
         manifestFilename: "manifest.json",
         outDir: "public",
-        filename: `sw-${env.YII_ENV}.js`,
+        filename: `sw-${directoryName}.js`,
         minify: isProd,
       }),
     ],

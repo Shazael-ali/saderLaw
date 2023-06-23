@@ -80,6 +80,8 @@ class PreVue {
                  *
                  */
 
+				import "@scss/tiers/${tier}/${tier}.scss";
+
                 (() => {
 
                     function main()
@@ -94,7 +96,7 @@ class PreVue {
                     })
 
                 })()
-            `
+            	`
 				writeFileSync(filePath, content, {
 					encoding: "utf8",
 				})
@@ -150,7 +152,7 @@ class PreVue {
             bootstrap(app)
             app.mount()
 
-        `
+        	`
 		writeFileSync(filePath, startupContent, {
 			encoding: "utf8",
 		})

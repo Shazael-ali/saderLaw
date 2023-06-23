@@ -34,7 +34,7 @@
     "noImplicitThis": false,
     "traceResolution": false,
     "paths": {
-      "@nodeModules/*": ["node_modules/*"],
+      "@node_modules/*": ["node_modules/*"],
       "@scss/*": ["resources/css/*"],
       "@apps/*": ["resources/js/tiers/*"],
       "@/*": ["resources/js/*"]

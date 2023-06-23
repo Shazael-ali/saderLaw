@@ -4,18 +4,20 @@
  * @project yii2
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Thursday, June 22, 2023 at 09:15 AM GMT+3
+ * @since Friday, June 23, 2023 at 08:24 AM GMT+3
  *
  */
+
+import "@scss/tiers/admin/admin.scss";
 
 (() => {
 
     function main()
     {
-        // TODO....
+        // TODO...
     }
 
-    document.addEventListener("readystatechange", async (event: any) => {
+    document.addEventListener("readystatechange", (event: any) => {
         if (event.target.readyState === 'complete') {
             main()
         }
