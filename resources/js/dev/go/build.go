@@ -9,6 +9,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/Delta456/box-cli-maker/v2"
 	"github.com/joho/godotenv"
 )
 
@@ -19,6 +20,8 @@ func main() {
 	if err != nil {
 		output(p("red", "Error loading .env file : "+err.Error()))
 	}
+
+	projectInfo(mode)
 
 	tiers := strings.Split(os.Getenv("TIERS"), ",")
 	tiersLength := len(tiers)
@@ -48,6 +51,20 @@ func main() {
 
 }
 
+func projectInfo(mode string) {
+
+	name := p("green", os.Getenv("APP_NAME")) + " Project"
+	version := p("cyan", "Version") + " : " + p("purple", os.Getenv("APP_VERSION"))
+	timezone := p("cyan", "Timezone") + " : " + p("purple", os.Getenv("APP_TIMEZONE"))
+	language := p("cyan", "Language") + " : " + p("purple", os.Getenv("APP_LANGUAGE"))
+	url := p("cyan", "URL") + " : " + p("purple", os.Getenv("APP_URL"))
+	developer := p("cyan", "Developer") + " : " + p("purple", os.Getenv("APP_DEVELOPER"))
+	buildMode := p("cyan", "Mode") + " : " + p("purple", mode)
+
+	panel(name, url+"\n"+version+"\n"+timezone+"\n"+language+"\n"+buildMode+"\n"+developer)
+	fmt.Print("\n\n")
+}
+
 func output(text ...string) {
 	hours, minutes, _ := time.Now().Clock()
 	currUTCTimeInString := fmt.Sprintf("%02d:%02d | ", hours, minutes)
@@ -70,6 +87,11 @@ func p(color string, phrase string) string {
 	m["white"] = "\033[97m"
 	reset := "\033[0m"
 	return fmt.Sprintf("%s%s%s", m[color], phrase, reset)
+}
+
+func panel(title string, text string) {
+	Box := box.New(box.Config{Px: 2, Py: 1, Type: "Bold", Color: "Yellow", TitlePos: "Top", TitleColor: "Yellow", AllowWrapping: true})
+	Box.Print(title, text)
 }
 
 func execute(tier string, mode string, length int, color string) {
