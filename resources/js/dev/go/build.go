@@ -15,8 +15,6 @@ import (
 func main() {
 	mode := os.Args[1:][0]
 
-	fmt.Println(mode)
-
 	err := godotenv.Load("../../../../.env")
 	if err != nil {
 		log.Fatal("Error loading .env file")
@@ -31,7 +29,6 @@ func main() {
 	for _, tier := range tiers {
 		go func(tier string, mode string) {
 			defer wg.Done()
-			fmt.Println(tier)
 			execute(tier, mode)
 		}(tier, mode)
 	}

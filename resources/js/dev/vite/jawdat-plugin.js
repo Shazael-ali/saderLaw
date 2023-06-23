@@ -1,7 +1,7 @@
 import chalk from "chalk";
 import { scanAppComponents } from "../lib/pre-vue";
 
-export function jawdatPlugin({ rootPath, mode, tier, env = {} }) {
+export function jawdatPlugin({ rootPath, tier, env = {} }) {
   return {
     name: "jawdatPlugin",
     config: async (config, { command }) => {

@@ -1,4 +1,4 @@
-module yii2/app
+module dev
 
 go 1.20
 

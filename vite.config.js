@@ -1,14 +1,12 @@
 import { defineConfig, loadEnv } from "vite";
 import vue from "@vitejs/plugin-vue";
-import legacy from "@vitejs/plugin-legacy";
 import { VitePWA } from "vite-plugin-pwa";
 const { resolve } = require("path");
 
 const { jawdatPlugin } = require("./resources/js/dev/vite/jawdat-plugin");
 
 export default defineConfig(async (args) => {
-  const [mode, tier] = args.mode.split(':');
-  console.log(' !!!!!!!!!!!!!!!!! ', tier)
+  const [mode, tier] = args.mode.split(":");
   const isDev = mode === "development";
   const isProd = mode === "production";
   const directoryName = isProd ? "prod" : "dev";
@@ -19,7 +17,7 @@ export default defineConfig(async (args) => {
 
   return {
     mode,
-    root: __dirname, 
+    root: __dirname,
     base: `./`,
     publicDir: false,
     cacheDir: `${resolve(__dirname, "./runtime/.vite")}`,
@@ -95,13 +93,9 @@ export default defineConfig(async (args) => {
     plugins: [
       jawdatPlugin({
         rootPath: __dirname,
-        mode,
         tier,
         env,
       }),
-      // legacy({
-      //   targets: ["defaults", "not IE 11"],
-      // }),
       vue(),
       VitePWA({
         mode,
