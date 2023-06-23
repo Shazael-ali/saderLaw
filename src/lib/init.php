@@ -101,10 +101,10 @@ function appJsFile($name)
 {
     $mode = envName();
     $version = 0;
-    $filename = alias('@public/' . $mode . '/js/' . $name . '.js');
+    $filename = alias('@public/' . $mode . '/' . tier()->id . '/apps/' . $name . '.js');
     if (is_file($filename)) {
         $version = filemtime($filename);
-        view()->registerJsFile('./' . $mode . '/js/' . $name . '.js?v=' . $version, [
+        view()->registerJsFile('./' . $mode . '/' . tier()->id . '/apps/' . $name . '.js?v=' . $version, [
             'async' => true, 'defer' => true, 'type' => 'module',
         ], $name);
     }

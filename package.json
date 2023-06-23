@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "cd ./resources/js/dev/go && go run ./build.go development",
     "prod": "cd ./resources/js/dev/go && go run ./build.go production",
-    "optimize": "vite optimize"
+    "optimize": "vite optimize",
+    "composer:update": "composer update --ignore-platform-reqs -W"
   },
   "keywords": [],
   "author": "",

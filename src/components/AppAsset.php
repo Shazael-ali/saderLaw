@@ -2,7 +2,6 @@
 
 namespace app\components;
 
-use yii\helpers\Url;
 use yii\web\AssetBundle;
 
 class AppAsset extends AssetBundle
@@ -19,10 +18,10 @@ class AppAsset extends AssetBundle
         $mainSuffix = tier()->id;
         $mode = envName();
         $this->jsOptions = ['async' => true, 'defer' => true, 'type' => 'module',];
-        $this->js[] = $mode . '/js/' . $mainSuffix . '.js?v=' . fileVersion('@webroot/' . $mode . '/js/' . $mainSuffix . '.js');
+        $this->js[] = $mode . '/' . $mainSuffix . '/' . $mainSuffix . '.js?v=' . fileVersion('@webroot/' . $mode . '/' . $mainSuffix . '/' . $mainSuffix . '.js');
         view()->registerLinkTag([
             'rel' => 'preload',
-            'href' => './'.$mode.'/css/' . $mainSuffix . '.css?v=' . fileVersion('@webroot/'.$mode.'/css/' . $mainSuffix . '.css'),
+            'href' => './' . $mode . '/' . $mainSuffix . '/main.css?v=' . fileVersion('@webroot/' . $mode . '/' . $mainSuffix . '/main.css'),
             'as' => 'style',
             'onload' => "this.onload=null;this.rel='stylesheet';document.getElementById('coverage')?.remove()",
         ]);

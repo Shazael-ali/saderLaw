@@ -52,8 +52,7 @@ class VueApp
     protected function createVue()
     {
         $id = $this->id ?? $this->name;
-        $tier = !$this->tier || $this->tier == env("DEFAULT_TIER") ? "" : "$this->tier/";
-        appJsFile($tier . strtolower(Inflector::id2camel($this->name, '-')));
+        appJsFile(strtolower(Inflector::id2camel($this->name, '-')));
 
         $loader = $this->loader;
         $loaderColor = 'white';
