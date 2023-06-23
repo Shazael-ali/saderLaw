@@ -3,7 +3,6 @@ package main
 import (
 	"bufio"
 	"fmt"
-	"log"
 	"os"
 	"os/exec"
 	"strings"
@@ -18,11 +17,13 @@ func main() {
 
 	err := godotenv.Load("../../../../.env")
 	if err != nil {
-		log.Fatal("Error loading .env file")
+		output(p("red", "Error loading .env file : "+err.Error()))
 	}
 
 	tiers := strings.Split(os.Getenv("TIERS"), ",")
 	tiersLength := len(tiers)
+
+	output(p("green", "Build "), p("red", strings.Join(tiers, ", ")), p("green", " as "+mode))
 
 	var wg sync.WaitGroup
 	wg.Add(tiersLength)
@@ -43,7 +44,6 @@ func main() {
 	}
 
 	wg.Wait()
-	fmt.Println("Build Finished")
 	output(p("green", "Build Finished"))
 
 }
@@ -75,7 +75,7 @@ func p(color string, phrase string) string {
 func execute(tier string, mode string, length int, color string) {
 
 	// format := "%" + length + "s"
-	prefix := fmt.Sprintf("%-*s", length+1, tier+" ")
+	prefix := fmt.Sprintf("%-*s", length, tier) + p("white", " | ")
 
 	var command string = fmt.Sprintf("vite build --config=../../../../vite.config.js --watch --force --mode %s:%s", mode, tier)
 	if mode == "production" {

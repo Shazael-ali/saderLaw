@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { VitePWA } from "vite-plugin-pwa";
+import { md5 } from 'md5js';
 const { resolve } = require("path");
 
 const { jawdatPlugin } = require("./resources/js/dev/vite/jawdat-plugin");
@@ -74,7 +75,7 @@ export default defineConfig(async (args) => {
           manualChunks: (id) => {
             if (id.includes("node_modules")) {
               const name = id.split("/node_modules/.pnpm/")[1].split("/")[0];
-              return name;
+              return `m${md5(name)}`;
             }
           },
           compact: isProd,
