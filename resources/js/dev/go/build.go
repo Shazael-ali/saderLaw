@@ -26,19 +26,52 @@ func main() {
 	var wg sync.WaitGroup
 	wg.Add(tiersLength)
 
+	max := 0
 	for _, tier := range tiers {
-		go func(tier string, mode string) {
+		if len(tier) > max {
+			max = len(tier)
+		}
+	}
+
+	colors := [5]string{"yellow", "blue", "green", "gray", "cyan"}
+	for i, tier := range tiers {
+		go func(tier string, mode string, index int) {
 			defer wg.Done()
-			execute(tier, mode)
-		}(tier, mode)
+			execute(tier, mode, max, colors[index])
+		}(tier, mode, i)
 	}
 
 	wg.Wait()
 	fmt.Println("Build Finished")
+	output(p("green", "Build Finished"))
 
 }
 
-func execute(tier string, mode string) {
+func output(text ...string) {
+	for _, phrase := range text {
+		fmt.Print(phrase)
+	}
+	fmt.Print("\n")
+}
+
+func p(color string, phrase string) string {
+	m := make(map[string]string)
+	m["red"] = "\033[31m"
+	m["green"] = "\033[32m"
+	m["yellow"] = "\033[33m"
+	m["blue"] = "\033[34m"
+	m["purple"] = "\033[35m"
+	m["cyan"] = "\033[36m"
+	m["gray"] = "\033[37m"
+	m["white"] = "\033[97m"
+	reset := "\033[0m"
+	return fmt.Sprintf("%s%s%s", m[color], phrase, reset)
+}
+
+func execute(tier string, mode string, length int, color string) {
+
+	// format := "%" + length + "s"
+	prefix := fmt.Sprintf("%-*s", length+1, tier+" ")
 
 	var command string = fmt.Sprintf("vite build --config=../../../../vite.config.js --watch --force --mode %s:%s", mode, tier)
 	if mode == "production" {
@@ -52,18 +85,21 @@ func execute(tier string, mode string) {
 	cmd := exec.Command("npx", arguments...)
 	cmdReader, err := cmd.StdoutPipe()
 	if err != nil {
-		log.Fatal(err)
+		output(p(color, prefix), p("red", err.Error()))
 	}
 	scanner := bufio.NewScanner(cmdReader)
 	go func() {
 		for scanner.Scan() {
-			fmt.Println(scanner.Text())
+			text := strings.TrimSpace(scanner.Text())
+			if len(text) > 0 {
+				output(p(color, prefix), p("white", text))
+			}
 		}
 	}()
 	if err := cmd.Start(); err != nil {
-		log.Fatal(err)
+		output(p(color, prefix), p("red", err.Error()))
 	}
 	if err := cmd.Wait(); err != nil {
-		log.Fatal(err)
+		output(p(color, prefix), p("red", err.Error()))
 	}
 }
