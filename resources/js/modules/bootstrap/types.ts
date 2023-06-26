@@ -15,3 +15,6 @@ export type ButtonGroupDirection = "horizontal" | "vertical"
 // badges
 export type BadgeColor = Color
 
+// alert
+export type AlertColor = Color
+

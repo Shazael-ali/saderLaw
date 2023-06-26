@@ -32,5 +32,5 @@ const classes = computed(() => {
 </template>
 <style lang="scss">
 @use "@scss/bootstrap/base" as *;
-@import "@node_modules/bootstrap/scss/badge";
+@import "bootstrap/scss/badge";
 </style>

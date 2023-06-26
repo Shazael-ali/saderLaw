@@ -1,0 +1,62 @@
+<script setup lang="ts">
+import { ref, onMounted, onUnmounted, nextTick } from "vue";
+import { AlertColor } from "./types";
+import { Alert } from "bootstrap/js/src/alert";
+
+type Props = {
+  color?: AlertColor;
+};
+
+const { color = "primary" } = defineProps<Props>();
+
+const alert = ref<any>(null);
+const alertRef = ref<any>(null);
+
+type Emits = {
+  close: [event: any];
+  closed: [event: any];
+};
+
+const emit = defineEmits<Emits>();
+
+const create = () => {
+  alert.value = new Alert(alertRef.value);
+};
+
+const onClose = (event: any) => {
+  emit("close", event);
+};
+const onClosed = (event: any) => {
+  emit("closed", event);
+};
+
+onMounted(() => {
+  create();
+  nextTick(() => {
+    alertRef.addEventListener("close.bs.alert", onClose);
+    alertRef.addEventListener("closed.bs.alert", onClosed);
+  });
+});
+
+onUnmounted(() => {
+  alert.value?.close();
+  setTimeout(() => {
+    alert.value?.dispose();
+    alertRef.removeEventListener("close.bs.alert", onClose);
+    alertRef.removeEventListener("closed.bs.alert", onClosed);
+  }, 300);
+});
+</script>
+<template>
+  <div
+    ref="alertRef"
+    :class="{ alert: true, [`alert-${color}`]: true }"
+    role="alert"
+  >
+    <slot></slot>
+  </div>
+</template>
+<style lang="scss">
+@use "@scss/bootstrap/base" as *;
+@import "@node_modules/bootstrap/scss/alert";
+</style>
