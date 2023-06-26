@@ -99,7 +99,12 @@ export default defineConfig(async (args) => {
         tier,
         env,
       }),
-      vue(),
+      vue({
+        script: {
+          propsDestructure: true,
+          defineModel: true,
+        }
+      }),
       VitePWA({
         mode,
         strategies: "generateSW",

@@ -1,13 +1,23 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
-import type { ButtonColor } from "./types";
+import { computed, ref, nextTick } from "vue";
+import type {
+  ButtonColor,
+  ButtonType,
+  ButtonSize,
+  SpinnerColor,
+  SpinnerType,
+} from "./types";
+import Spinner from "./Spinner.vue";
 
 type Props = {
   color?: ButtonColor;
   outline?: boolean;
-  size?: null | "sm" | "lg";
-  type?: "button" | "submit" | "reset";
+  size?: ButtonSize;
+  type?: ButtonType;
   disabled?: boolean;
+  spinnerColor?: SpinnerColor;
+  spinnerType?: SpinnerType;
+  spinnerSmall?: boolean;
 };
 
 const {
@@ -16,6 +26,9 @@ const {
   size = null,
   type = "button",
   disabled = false,
+  spinnerColor = "primary",
+  spinnerType = "border",
+  spinnerSmall = false,
 } = defineProps<Props>();
 
 const classes = computed(() => {
@@ -32,6 +45,7 @@ const classes = computed(() => {
 });
 
 const isDisabled = ref<boolean>(disabled);
+const loading = ref<boolean>(false);
 
 const enable = () => {
   isDisabled.value = false;
@@ -41,11 +55,34 @@ const disable = () => {
   isDisabled.value = true;
 };
 
-defineExpose({ enable, disable });
+const start = () => {
+  loading.value = true;
+  nextTick(() => {
+    disable();
+  });
+};
+
+const stop = () => {
+  loading.value = false;
+  nextTick(() => {
+    enable();
+  });
+};
+
+defineExpose({ enable, disable, start, stop, spinning: () => loading.value });
 </script>
 <template>
   <button :type="type" :class="classes" :disabled="isDisabled" v-bind="$attrs">
-    <slot></slot>
+    <template v-if="loading">
+      <Spinner
+        :color="spinnerColor"
+        :type="spinnerType"
+        :small="spinnerSmall"
+      />
+    </template>
+    <template v-else>
+      <slot></slot>
+    </template>
   </button>
 </template>
 <style lang="scss">

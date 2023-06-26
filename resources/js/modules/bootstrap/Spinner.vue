@@ -1,10 +1,30 @@
 <script setup lang="ts">
+import type { SpinnerColor, SpinnerType } from "./types";
 
+type Props = {
+  color?: SpinnerColor;
+  type?: SpinnerType;
+  small?: boolean;
+};
+
+const {
+  color = "primary",
+  type = "border",
+  small = false,
+} = defineProps<Props>();
 </script>
 <template>
-  <div class="spinner-border" role="status">
+  <span
+    :class="{
+      [`spinner-${type}`]: true,
+      [`text-${color}`]: true,
+      ...(small ? { [`spinner-${type}-sm`]: true } : {}),
+    }"
+    role="status"
+    v-bind="$attrs"
+  >
     <span class="visually-hidden">Loading...</span>
-  </div>
+  </span>
 </template>
 <style lang="scss">
 @use "@scss/bootstrap/base" as *;
