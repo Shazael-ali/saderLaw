@@ -51,12 +51,21 @@ export const useThemeStore = defineStore("theme", () => {
 
   const changeTheme = () => {
     themeInc.value++;
-    console.log(themeInc.value)
+    console.log(themeInc.value);
     nextTick(() => {
       setStoredTheme(theme.value);
       setTheme(theme.value);
     });
   };
 
-  return {theme, changeTheme}
+  return { theme, changeTheme };
 });
+
+window
+  .matchMedia("(prefers-color-scheme: dark)")
+  .addEventListener("change", () => {
+    const storedTheme = getStoredTheme();
+    if (storedTheme !== "light" && storedTheme !== "dark") {
+      setTheme(getPreferredTheme());
+    }
+  });

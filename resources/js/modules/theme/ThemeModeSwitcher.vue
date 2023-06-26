@@ -1,24 +1,12 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref } from "vue";
 import { mdiThemeLightDark, mdiWeatherNight, mdiWeatherSunny } from "@mdi/js";
 import Icon from "@/components/Icon.vue";
-import { getPreferredTheme, getStoredTheme, setStoredTheme, setTheme, useThemeStore } from './index';
+import { useThemeStore } from './index';
 import { storeToRefs } from "pinia";
 
 const themeStore = useThemeStore()
 
 const { theme } = storeToRefs<any>(themeStore)
-
-onMounted(() => {
-  window
-    .matchMedia("(prefers-color-scheme: dark)")
-    .addEventListener("change", () => {
-      const storedTheme = getStoredTheme();
-      if (storedTheme !== "light" && storedTheme !== "dark") {
-        setTheme(getPreferredTheme());
-      }
-    });
-});
 </script>
 <template>
   <div class="theme-switcher" :class="{ [theme]: true }" @click.prevent.stop="themeStore.changeTheme">
