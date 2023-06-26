@@ -9,7 +9,7 @@ import {
 declare var window: any;
 
 window.codendot = window.codendot ?? {};
-window.codendot.vueApps = window.codendot.vueApps ?? {};
+window.codendot.vueApps = window.codendot.vueApps ?? {}; 
 
 type Events = {
   init: EventDispatcher;

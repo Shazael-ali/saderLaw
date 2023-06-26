@@ -8,19 +8,18 @@
  *
  */
 
+import { initTheme } from "@/lib/theme";
 import "@scss/tiers/admin/admin.scss";
 
 (() => {
+  function main() {
+    // TODO...
+  }
 
-    function main()
-    {
-        // TODO...
+  document.addEventListener("readystatechange", (event: any) => {
+    if (event.target.readyState === "complete") {
+      initTheme();
+      main();
     }
-
-    document.addEventListener("readystatechange", (event: any) => {
-        if (event.target.readyState === 'complete') {
-            main()
-        }
-    })
-
-})()
+  });
+})();

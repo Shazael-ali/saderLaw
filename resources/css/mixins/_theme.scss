@@ -1,0 +1,6 @@
+@mixin theme($mode: light, $root: false) {
+    @include color-mode($mode, $root) {
+        color-scheme: $mode;
+        @content;
+    }
+}

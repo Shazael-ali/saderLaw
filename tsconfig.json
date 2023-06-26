@@ -41,6 +41,9 @@
     },
     "types": ["vite-plugin-pwa/client"]
   },
+  "vueCompilerOptions": {
+    "experimentalDisableTemplateSupport": true
+  },
   "include": [
     "resources/js/**/*.ts",
     "resources/js/**/*.d.ts",
