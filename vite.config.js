@@ -1,8 +1,9 @@
 import { defineConfig, loadEnv } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { VitePWA } from "vite-plugin-pwa";
-import { md5 } from 'md5js';
+import { md5 } from "md5js";
 const { resolve } = require("path");
+const fs = require('fs');
 
 const { jawdatPlugin } = require("./resources/js/dev/vite/jawdat-plugin");
 
@@ -25,6 +26,7 @@ export default defineConfig(async (args) => {
     appType: "custom",
     envPrefix: "CND_",
     clearScreen: isProd,
+    logLevel: 'info',
     resolve: {
       alias: {
         "@node_modules": `${resolve(__dirname, "./node_modules")}`,

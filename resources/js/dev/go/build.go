@@ -106,16 +106,24 @@ func execute(tier string, mode string, length int, color string) {
 	var arguments = strings.Split(command, " ")
 
 	cmd := exec.Command("npx", arguments...)
+
+	executeError(cmd, color, prefix)
+
 	cmdReader, err := cmd.StdoutPipe()
+
 	if err != nil {
 		output(p(color, prefix), p("red", err.Error()))
 	}
 	scanner := bufio.NewScanner(cmdReader)
 	go func() {
 		for scanner.Scan() {
-			text := strings.TrimSpace(scanner.Text())
-			if len(text) > 0 {
-				output(p(color, prefix), p("white", text))
+			if scanner.Err() != nil {
+				output(p(color, prefix), p("purple", scanner.Err().Error()))
+			} else {
+				text := strings.TrimSpace(scanner.Text())
+				if len(text) > 0 {
+					output(p(color, prefix), p("white", text))
+				}
 			}
 		}
 	}()
@@ -125,4 +133,25 @@ func execute(tier string, mode string, length int, color string) {
 	if err := cmd.Wait(); err != nil {
 		output(p(color, prefix), p("red", err.Error()))
 	}
+}
+
+func executeError(cmd *exec.Cmd, color string, prefix string) {
+	cmdReader, err := cmd.StderrPipe()
+
+	if err != nil {
+		output(p(color, prefix), p("red", err.Error()))
+	}
+	scanner := bufio.NewScanner(cmdReader)
+	go func() {
+		for scanner.Scan() {
+			if scanner.Err() != nil {
+				output(p(color, prefix), p("purple", scanner.Err().Error()))
+			} else {
+				text := strings.TrimSpace(scanner.Text())
+				if len(text) > 0 {
+					output(p(color, prefix), p("purple", text))
+				}
+			}
+		}
+	}()
 }
