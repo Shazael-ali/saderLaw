@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Badge from "@/modules/bootstrap/Badge.vue";
 import Button from "@/modules/bootstrap/Button.vue";
 import ButtonGroup from "@/modules/bootstrap/ButtonGroup.vue";
 import ButtonToolbar from "@/modules/bootstrap/ButtonToolbar.vue";
@@ -30,7 +31,7 @@ onMounted(() => {
       <Button color="primary">Button 1</Button>
       <Button color="secondary">Button 2</Button>
       <Button color="success">Button 3</Button>
-      <Button color="danger">Button 4</Button>
+      <Button color="danger" class="position-relative">Button 4<Badge bg-color="light" color="danger" class="position-absolute top-0 start-100 translate-middle">13</Badge></Button>
     </ButtonGroup>
   </ButtonToolbar>
 </template>

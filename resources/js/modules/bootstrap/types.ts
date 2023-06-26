@@ -11,3 +11,7 @@ export type ButtonType = "button" | "submit" | "reset"
 export type ButtonSize = null | "sm" | "lg"
 
 export type ButtonGroupDirection = "horizontal" | "vertical"
+
+// badges
+export type BadgeColor = Color
+
