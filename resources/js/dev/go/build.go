@@ -52,7 +52,6 @@ func main() {
 }
 
 func projectInfo(mode string) {
-
 	name := p("green", os.Getenv("APP_NAME")) + " Project"
 	version := p("cyan", "Version") + " : " + p("purple", os.Getenv("APP_VERSION"))
 	timezone := p("cyan", "Timezone") + " : " + p("purple", os.Getenv("APP_TIMEZONE"))
@@ -95,8 +94,6 @@ func panel(title string, text string) {
 }
 
 func execute(tier string, mode string, length int, color string) {
-
-	// format := "%" + length + "s"
 	prefix := fmt.Sprintf("%-*s", length, tier) + p("white", " | ")
 
 	var command string = fmt.Sprintf("vite build --config=../../../../vite.config.js --watch --force --mode %s:%s", mode, tier)
