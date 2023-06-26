@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Alert from "@/modules/bootstrap/Alert.vue";
 import Badge from "@/modules/bootstrap/Badge.vue";
 import Button from "@/modules/bootstrap/Button.vue";
 import ButtonGroup from "@/modules/bootstrap/ButtonGroup.vue";
@@ -34,6 +35,18 @@ onMounted(() => {
       <Button color="danger" class="position-relative">Button 4<Badge bg-color="light" color="danger" class="position-absolute top-0 start-100 translate-middle">13</Badge></Button>
     </ButtonGroup>
   </ButtonToolbar>
+  <Alert>
+    <h4 class="alert-heading">Title Here</h4>
+    Hello I am an <a href="#" class="alert-link" @click.prevent.stop>alert</a>
+  </Alert>
+  <Alert color="danger">
+    <h4 class="alert-heading">Title Here</h4>
+    Hello I am an <a href="#" class="alert-link" @click.prevent.stop>alert</a>
+  </Alert>
+  <Alert color="warning" dismiss>
+    <h4 class="alert-heading">Title Here</h4>
+    Hello I am an <a href="#" class="alert-link" @click.prevent.stop>alert</a>
+  </Alert>
 </template>
 <style scoped lang="scss">
 div {

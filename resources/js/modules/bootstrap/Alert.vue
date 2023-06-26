@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, nextTick } from "vue";
 import { AlertColor } from "./types";
-import { Alert } from "bootstrap/js/src/alert";
+import Alert from "bootstrap/js/src/alert";
+import CloseButton from "./CloseButton.vue";
 
 type Props = {
   color?: AlertColor;
+  dismiss?: boolean;
 };
 
-const { color = "primary" } = defineProps<Props>();
+const { color = "primary", dismiss = false } = defineProps<Props>();
 
 const alert = ref<any>(null);
 const alertRef = ref<any>(null);
@@ -30,6 +32,10 @@ const onClosed = (event: any) => {
   emit("closed", event);
 };
 
+const close = () => {
+  alert.value?.close();
+};
+
 onMounted(() => {
   create();
   nextTick(() => {
@@ -39,13 +45,15 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-  alert.value?.close();
+  close();
   setTimeout(() => {
     alert.value?.dispose();
     alertRef.removeEventListener("close.bs.alert", onClose);
     alertRef.removeEventListener("closed.bs.alert", onClosed);
   }, 300);
 });
+
+defineExpose({close})
 </script>
 <template>
   <div
@@ -54,6 +62,9 @@ onUnmounted(() => {
     role="alert"
   >
     <slot></slot>
+    <template v-if="dismiss">
+      <CloseButton @click="close" />
+    </template>
   </div>
 </template>
 <style lang="scss">
