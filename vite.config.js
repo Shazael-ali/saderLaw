@@ -88,10 +88,10 @@ export default defineConfig(async (args) => {
       minify: "esbuild",
       outDir: `${resolve(__dirname, `./public/${directoryName}/${tier}`)}`,
       assetsDir: `${resolve(__dirname, `./public/${directoryName}/assets`)}`,
-      sourcemap: isProd ? true : "inline",
+      sourcemap: isProd ? false : "inline",
     },
     css: {
-      devSourcemap: true,
+      devSourcemap: isDev,
     },
     plugins: [
       jawdatPlugin({

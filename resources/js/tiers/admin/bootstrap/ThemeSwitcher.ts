@@ -8,7 +8,12 @@
  *
  */
 import { App } from "@/lib/app"
+import { createPinia } from "pinia";
+
+const pinia = createPinia()
 
 export default function(app: App){
-    // TODO ...
+    app.events.mount.listen(({vue}) => {
+        vue.use(pinia);
+    })
 }

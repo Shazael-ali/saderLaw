@@ -1,39 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from "vue";
-import {
-  getPreferredTheme,
-  getStoredTheme,
-  setStoredTheme,
-  setTheme,
-} from "@/lib/theme";
-import Icon from "./Icon.vue";
 import { mdiThemeLightDark, mdiWeatherNight, mdiWeatherSunny } from "@mdi/js";
+import Icon from "@/components/Icon.vue";
+import { getPreferredTheme, getStoredTheme, setStoredTheme, setTheme, useThemeStore } from './index';
+import { storeToRefs } from "pinia";
 
-const THEME_LIGHT = 0;
-const THEME_DARK = 1;
-const THEME_AUTO = 2;
+const themeStore = useThemeStore()
 
-const themes = ["light", "dark", "auto"];
-
-const themeInc = ref<number>(
-  getPreferredTheme() === "dark"
-    ? THEME_DARK
-    : getPreferredTheme() === "light"
-    ? THEME_LIGHT
-    : THEME_AUTO
-);
-
-const changeTheme = () => {
-  themeInc.value++;
-  nextTick(() => {
-    setStoredTheme(theme.value);
-    setTheme(theme.value);
-  });
-};
-
-const theme = computed(() => {
-  return themes[themeInc.value % 3];
-});
+const { theme } = storeToRefs<any>(themeStore)
 
 onMounted(() => {
   window
@@ -47,7 +21,7 @@ onMounted(() => {
 });
 </script>
 <template>
-  <div class="theme-switcher" :class="{ [theme]: true }" @click="changeTheme">
+  <div class="theme-switcher" :class="{ [theme]: true }" @click.prevent.stop="themeStore.changeTheme">
     <div class="theme">
       <template v-if="theme === 'light'">
         <Icon :name="mdiWeatherSunny" />

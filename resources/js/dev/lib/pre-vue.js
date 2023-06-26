@@ -87,7 +87,6 @@ class PreVue {
 					 *
 					 */
 
-					import { initTheme } from "@/lib/theme";
 					import "@scss/tiers/${tier}/${tier}.scss";
 
 					(() => {
@@ -99,7 +98,7 @@ class PreVue {
 
 						document.addEventListener("readystatechange", async (event: any) => {
 							if (event.target.readyState === 'complete') {
-								initTheme()
+								(await import("@/modules/theme"))?.initTheme?.()
 								main()
 							}
 						})

@@ -1,0 +1,62 @@
+import { defineStore } from "pinia";
+import { computed, nextTick, ref } from "vue";
+
+export const THEME_LIGHT = 0;
+export const THEME_DARK = 1;
+export const THEME_AUTO = 2;
+
+export const themes = ["light", "dark", "auto"];
+
+export const getStoredTheme = () => localStorage.getItem("theme");
+export const setStoredTheme = (theme) => localStorage.setItem("theme", theme);
+
+export const getPreferredTheme = () => {
+  const storedTheme = getStoredTheme();
+  if (storedTheme) {
+    return storedTheme;
+  }
+
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+};
+
+export const setTheme = (theme) => {
+  if (
+    theme === "auto" &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+  ) {
+    document.documentElement.setAttribute("data-bs-theme", "dark");
+  } else {
+    document.documentElement.setAttribute("data-bs-theme", theme);
+  }
+};
+
+export const initTheme = () => {
+  setTheme(getPreferredTheme());
+};
+
+export const useThemeStore = defineStore("theme", () => {
+  const themeInc = ref<number>(
+    getPreferredTheme() === "dark"
+      ? THEME_DARK
+      : getPreferredTheme() === "light"
+      ? THEME_LIGHT
+      : THEME_AUTO
+  );
+
+  const theme = computed(() => {
+    return themes[themeInc.value % 3];
+  });
+
+  const changeTheme = () => {
+    themeInc.value++;
+    console.log(themeInc.value)
+    nextTick(() => {
+      setStoredTheme(theme.value);
+      setTheme(theme.value);
+    });
+  };
+
+  return {theme, changeTheme}
+});
