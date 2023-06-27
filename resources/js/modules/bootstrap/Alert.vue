@@ -39,8 +39,8 @@ const close = () => {
 onMounted(() => {
   create();
   nextTick(() => {
-    alertRef.addEventListener("close.bs.alert", onClose);
-    alertRef.addEventListener("closed.bs.alert", onClosed);
+    alertRef.value.addEventListener("close.bs.alert", onClose);
+    alertRef.value.addEventListener("closed.bs.alert", onClosed);
   });
 });
 
@@ -48,8 +48,8 @@ onUnmounted(() => {
   close();
   setTimeout(() => {
     alert.value?.dispose();
-    alertRef.removeEventListener("close.bs.alert", onClose);
-    alertRef.removeEventListener("closed.bs.alert", onClosed);
+    alertRef.value.removeEventListener("close.bs.alert", onClose);
+    alertRef.value.removeEventListener("closed.bs.alert", onClosed);
   }, 300);
 });
 

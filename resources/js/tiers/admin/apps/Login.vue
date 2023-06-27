@@ -4,6 +4,8 @@ import Badge from "@/modules/bootstrap/Badge.vue";
 import Button from "@/modules/bootstrap/Button.vue";
 import ButtonGroup from "@/modules/bootstrap/ButtonGroup.vue";
 import ButtonToolbar from "@/modules/bootstrap/ButtonToolbar.vue";
+import Modal from "@/modules/bootstrap/Modal.vue";
+import ModalButton from "@/modules/bootstrap/ModalButton.vue";
 import Spinner from "@/modules/bootstrap/Spinner.vue";
 import { onMounted, ref } from "vue";
 
@@ -50,6 +52,14 @@ onMounted(() => {
   <Alert color="info" dismiss>
     Hello I am an <a href="#" class="alert-link" @click.prevent.stop>alert</a>
   </Alert>
+  <ModalButton color="success">
+    <span>Click Me</span>
+    <template #modal="{element}">
+      <Modal title="Modal Title" center :ref="element">
+        <p>Modal Content...</p>
+      </Modal>
+    </template>
+  </ModalButton>
 </template>
 <style scoped lang="scss">
 div {
