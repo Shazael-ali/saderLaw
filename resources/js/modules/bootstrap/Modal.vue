@@ -155,7 +155,7 @@ onUnmounted(() => {
     </div>
   </Teleport>
 </template>
-<style scoped lang="scss">
+<style lang="scss">
 @use "@scss/bootstrap/base" as *;
 @import "@node_modules/bootstrap/scss/modal";
 </style>

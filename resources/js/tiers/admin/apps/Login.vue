@@ -9,16 +9,12 @@ import ToggleButton from "@/modules/bootstrap/ToggleButton.vue";
 import Offcanvas from "@/modules/bootstrap/Offcanvas.vue";
 import Spinner from "@/modules/bootstrap/Spinner.vue";
 import { onMounted, ref } from "vue";
+import Dropdown from "@/modules/bootstrap/Dropdown.vue";
+import DropdownItem from "@/modules/bootstrap/DropdownItem.vue";
+import DropdownDivider from "@/modules/bootstrap/DropdownDivider.vue";
+import DropdownHeader from "@/modules/bootstrap/DropdownHeader.vue";
 
 const btn = ref<any>(null);
-
-// setInterval(() => {
-//   if (btn.value?.spinning?.()) {
-//     btn.value?.stop?.();
-//   } else {
-//     btn.value?.start?.();
-//   }
-// }, 5000);
 
 onMounted(() => {
   btn.value?.start?.();
@@ -100,6 +96,23 @@ onMounted(() => {
       </Offcanvas>
     </template>
   </ToggleButton>
+  <div style="text-align:center;">
+    <Dropdown direction="end" alignment="end" div>
+      <template #button>
+        Menu
+      </template>
+      <DropdownHeader>
+        <h6>Application</h6>
+      </DropdownHeader>
+      <DropdownItem>Item 1</DropdownItem>
+      <DropdownItem>Item 2</DropdownItem>
+      <DropdownItem>Item 3</DropdownItem>
+      <DropdownItem>Item 4</DropdownItem>
+      <DropdownDivider />
+      <DropdownItem>Item 5</DropdownItem>
+      <DropdownItem>Item 6</DropdownItem>
+    </Dropdown>
+  </div>
 </template>
 <style scoped lang="scss">
 div {

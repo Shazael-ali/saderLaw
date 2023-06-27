@@ -27,3 +27,6 @@ export type ModalFullscreen = BreakPoint
 export type OffcanavsPlacement = "start" | "end" | "top" | "bottom"
 export type OffcanavsResponsive = BreakPoint
 
+// dropdown
+export type DropdownDirection = "start" | "end" | "up" | "down"
+export type DropdownAlignment = "start" | "end"
