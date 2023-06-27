@@ -14,11 +14,21 @@ import DropdownItem from "@/modules/bootstrap/DropdownItem.vue";
 import DropdownDivider from "@/modules/bootstrap/DropdownDivider.vue";
 import DropdownHeader from "@/modules/bootstrap/DropdownHeader.vue";
 import Progress from "@/modules/bootstrap/Progress.vue";
+import ProgressStacked from "@/modules/bootstrap/ProgressStacked.vue";
 
 const btn = ref<any>(null);
+const progress = ref<any>(null);
+const progressValue = ref<number>(0);
 
 onMounted(() => {
   btn.value?.start?.();
+  setInterval(() => {
+    if (progressValue.value + 1 > 100) {
+      progressValue.value = 0;
+    } else {
+      progressValue.value++;
+    }
+  }, 1000);
 });
 </script>
 <template>
@@ -97,11 +107,9 @@ onMounted(() => {
       </Offcanvas>
     </template>
   </ToggleButton>
-  <div style="text-align:center;">
+  <div style="text-align: center">
     <Dropdown direction="end" alignment="end" split div>
-      <template #button>
-        Menu
-      </template>
+      <template #button> Menu </template>
       <DropdownHeader>
         <h6>Application</h6>
       </DropdownHeader>
@@ -114,8 +122,55 @@ onMounted(() => {
       <DropdownItem>Item 6</DropdownItem>
     </Dropdown>
   </div>
-  <div style="padding: 25px;">
-    <Progress :value="36"></Progress>
+  <div style="padding: 25px">
+    <Progress
+      ref="progress"
+      :value="progressValue"
+      height="3rem"
+      color="danger"
+      striped
+      animated
+    >
+      <template #="{ progress }"> Population {{ progress }}% </template>
+    </Progress>
+    <ProgressStacked>
+      <Progress
+        ref="progress"
+        :value="15"
+        height="5rem"
+        color="primary"
+        stacked
+      >
+        <template #="{ progress }"> Population {{ progress }}% </template>
+      </Progress>
+      <Progress
+        ref="progress"
+        :value="15"
+        height="5rem"
+        color="success"
+        stacked
+      >
+        <template #="{ progress }"> Population {{ progress }}% </template>
+      </Progress>
+      <Progress
+        ref="progress"
+        :value="15"
+        height="5rem"
+        color="warning"
+        stacked
+      >
+        <template #="{ progress }"> Population {{ progress }}% </template>
+      </Progress>
+      <Progress ref="progress" :value="20" height="5rem" color="light" stacked>
+        <template #="{ progress }"> Population {{ progress }}% </template>
+      </Progress>
+      <Progress ref="progress" :value="15" height="5rem" color="info" stacked>
+        <template #="{ progress }"> Population {{ progress }}% </template>
+      </Progress>
+      <Progress ref="progress" :value="20" height="5rem" color="dark" stacked>
+        <template #="{ progress }"> Population {{ progress }}% </template>
+      </Progress>
+    </ProgressStacked>
   </div>
 </template>
 <style scoped lang="scss">
