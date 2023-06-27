@@ -8,22 +8,25 @@ defineOptions({
 
 type Slots = {
   default: any;
-  offcanvas(props: { element: (el: any) => void, closed: () => void }): any;
+  content(props: { element: (el: any) => void, closed: () => void }): any;
 };
-const slots = defineSlots<Slots>();
+defineSlots<Slots>();
 
-const offcanvasRef = ref<any>(null);
+const elementRef = ref<any>(null);
 const opened = ref<boolean>(false);
 
 const open = () => {
   opened.value = true;
   nextTick(() => {
-    offcanvasRef.value?.open?.();
+    elementRef.value?.open?.();
+    nextTick(() => {
+      elementRef.value?.update?.();
+    })
   });
 };
 
-const offcanvasRefHandler = (el: any) => {
-    offcanvasRef.value = el;
+const elementRefHandler = (el: any) => {
+  elementRef.value = el;
 };
 
 const closed = () => {
@@ -37,6 +40,6 @@ onMounted(() => {});
     <slot></slot>
   </Button>
   <template v-if="opened">
-    <slot name="offcanvas" :element="offcanvasRefHandler" :closed="closed"></slot>
+    <slot name="content" :element="elementRefHandler" :closed="closed"></slot>
   </template>
 </template>

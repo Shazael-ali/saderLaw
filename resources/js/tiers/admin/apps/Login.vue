@@ -5,8 +5,7 @@ import Button from "@/modules/bootstrap/Button.vue";
 import ButtonGroup from "@/modules/bootstrap/ButtonGroup.vue";
 import ButtonToolbar from "@/modules/bootstrap/ButtonToolbar.vue";
 import Modal from "@/modules/bootstrap/Modal.vue";
-import ModalButton from "@/modules/bootstrap/ModalButton.vue";
-import OffCanvasButton from "@/modules/bootstrap/OffCanvasButton.vue";
+import ToggleButton from "@/modules/bootstrap/ToggleButton.vue";
 import Offcanvas from "@/modules/bootstrap/Offcanvas.vue";
 import Spinner from "@/modules/bootstrap/Spinner.vue";
 import { onMounted, ref } from "vue";
@@ -36,7 +35,14 @@ onMounted(() => {
       <Button color="primary">Button 1</Button>
       <Button color="secondary">Button 2</Button>
       <Button color="success">Button 3</Button>
-      <Button color="danger" class="position-relative">Button 4<Badge bg-color="light" color="danger" class="position-absolute top-0 start-100 translate-middle">13</Badge></Button>
+      <Button color="danger" class="position-relative"
+        >Button 4<Badge
+          bg-color="light"
+          color="danger"
+          class="position-absolute top-0 start-100 translate-middle"
+          >13</Badge
+        ></Button
+      >
     </ButtonGroup>
   </ButtonToolbar>
   <Alert>
@@ -54,30 +60,46 @@ onMounted(() => {
   <Alert color="info" dismiss>
     Hello I am an <a href="#" class="alert-link" @click.prevent.stop>alert</a>
   </Alert>
-  <ModalButton color="success">
+  <ToggleButton color="success">
     <span>Click Me</span>
-    <template #modal="{element, closed}">
-      <Modal title="Modal Title" :ref="element" @closed="closed" fullscreen="lg" no-footer>
+    <template #content="{ element, closed }">
+      <Modal
+        title="Modal Title"
+        :ref="element"
+        @closed="closed"
+        fullscreen="lg"
+        no-footer
+      >
         <p>Modal Content...</p>
       </Modal>
     </template>
-  </ModalButton>
-  <OffCanvasButton color="warning" outline>
+  </ToggleButton>
+  <ToggleButton color="warning" outline>
     <span>Open Start</span>
-    <template #offcanvas="{element, closed}">
-      <Offcanvas title="Title Here..." :ref="element" @closed="closed" placement="start">
+    <template #content="{ element, closed }">
+      <Offcanvas
+        title="Title Here..."
+        :ref="element"
+        @closed="closed"
+        placement="start"
+      >
         <p>Offcanavs Content...</p>
       </Offcanvas>
     </template>
-  </OffCanvasButton>
-  <OffCanvasButton color="warning" outline>
+  </ToggleButton>
+  <ToggleButton color="warning" outline>
     <span>Open End</span>
-    <template #offcanvas="{element, closed}">
-      <Offcanvas title="Title Here..." :ref="element" @closed="closed" placement="end">
+    <template #content="{ element, closed }">
+      <Offcanvas
+        title="Title Here..."
+        :ref="element"
+        @closed="closed"
+        placement="end"
+      >
         <p>Offcanavs Content...</p>
       </Offcanvas>
     </template>
-  </OffCanvasButton>
+  </ToggleButton>
 </template>
 <style scoped lang="scss">
 div {
