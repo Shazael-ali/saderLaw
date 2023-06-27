@@ -8,7 +8,7 @@ export type SpinnerColor = Color
 // buttons
 export type ButtonColor = Color | "link" | string
 export type ButtonType = "button" | "submit" | "reset"
-export type ButtonSize = null | "sm" | "lg"
+export type ButtonSize = "sm" | "lg"
 
 export type ButtonGroupDirection = "horizontal" | "vertical"
 
@@ -19,6 +19,6 @@ export type BadgeColor = Color
 export type AlertColor = Color
 
 // modal
-export type ModalSize = null | "sm" | "lg" | "xl"
-export type ModalFullscreen = boolean | "sm" | "md" | "lg" | "xl" | "xxl"
+export type ModalSize = "sm" | "lg" | "xl"
+export type ModalFullscreen = "sm" | "md" | "lg" | "xl" | "xxl"
 

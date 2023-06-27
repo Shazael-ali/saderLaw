@@ -8,7 +8,7 @@ defineOptions({
 
 type Slots = {
   default: any;
-  modal(props: { element: (el: any) => void }): any;
+  modal(props: { element: (el: any) => void, closed: () => void }): any;
 };
 const slots = defineSlots<Slots>();
 
@@ -19,15 +19,16 @@ const open = () => {
   opened.value = true;
   nextTick(() => {
     modalRef.value?.open();
-    nextTick(() => {
-      console.log(modalRef.value);
-    });
   });
 };
 
 const modalRefHandler = (el: any) => {
   modalRef.value = el;
 };
+
+const closed = () => {
+    opened.value = false;
+}
 
 onMounted(() => {});
 </script>
@@ -36,6 +37,6 @@ onMounted(() => {});
     <slot></slot>
   </Button>
   <template v-if="opened">
-    <slot name="modal" :element="modalRefHandler"></slot>
+    <slot name="modal" :element="modalRefHandler" :closed="closed"></slot>
   </template>
 </template>

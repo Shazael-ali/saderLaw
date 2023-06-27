@@ -12,7 +12,7 @@ import Spinner from "./Spinner.vue";
 type Props = {
   color?: ButtonColor;
   outline?: boolean;
-  size?: ButtonSize;
+  size?: null | ButtonSize;
   type?: ButtonType;
   disabled?: boolean;
   spinnerColor?: SpinnerColor;

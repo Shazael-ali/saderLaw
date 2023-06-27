@@ -54,8 +54,8 @@ onMounted(() => {
   </Alert>
   <ModalButton color="success">
     <span>Click Me</span>
-    <template #modal="{element}">
-      <Modal title="Modal Title" center :ref="element">
+    <template #modal="{element, closed}">
+      <Modal title="Modal Title" :ref="element" @closed="closed" fullscreen="lg">
         <p>Modal Content...</p>
       </Modal>
     </template>

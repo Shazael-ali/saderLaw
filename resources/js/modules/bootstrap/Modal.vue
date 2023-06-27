@@ -19,8 +19,8 @@ type Props = {
   title?: null | string;
   center?: boolean;
   scrollable?: boolean;
-  size?: ModalSize;
-  fullscreen?: ModalFullscreen;
+  size?: null | ModalSize;
+  fullscreen?: boolean | ModalFullscreen;
   backdrop?: boolean | "static";
   focus?: boolean;
   keyboard?: boolean;
@@ -139,7 +139,7 @@ onUnmounted(() => {
             <slot name="header">
               <h5 class="modal-title">{{ title }}</h5>
             </slot>
-            <CloseButton data-bs-dismiss="modal" aria-label="Close" />
+            <CloseButton @click="close" aria-label="Close" />
           </div>
           <div class="modal-body">
             <slot></slot>
@@ -148,7 +148,7 @@ onUnmounted(() => {
             <button
               type="button"
               class="btn btn-secondary"
-              data-bs-dismiss="modal"
+              @click="close"
             >
               Close
             </button>
