@@ -33,3 +33,6 @@ export type DropdownAlignment = "start" | "end"
 
 // progress
 export type ProgressColor = Color
+
+// list group
+export type ListGroupColor = Color
