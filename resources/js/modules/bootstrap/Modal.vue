@@ -139,13 +139,13 @@ onUnmounted(() => {
             <slot name="header">
               <h5 class="modal-title">{{ title }}</h5>
             </slot>
-            <CloseButton @click="close" aria-label="Close" />
+            <CloseButton @click.prevent.stop="close" aria-label="Close" />
           </div>
           <div class="modal-body">
             <slot></slot>
           </div>
           <div v-if="!noFooter" class="modal-footer">
-            <button type="button" class="btn btn-secondary" @click="close">
+            <button type="button" class="btn btn-secondary" @click.prevent.stop="close">
               Close
             </button>
             <slot name="buttons"></slot>

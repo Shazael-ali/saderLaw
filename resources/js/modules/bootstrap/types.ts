@@ -1,5 +1,6 @@
 // base
 export type Color = "primary" | "secondary" | "success" | "danger" | "warning" | "info" | "light" | "dark"
+export type BreakPoint = "sm" | "md" | "lg" | "xl" | "xxl"
 
 // spinners
 export type SpinnerType = "border" | "grow"
@@ -20,5 +21,9 @@ export type AlertColor = Color
 
 // modal
 export type ModalSize = "sm" | "lg" | "xl"
-export type ModalFullscreen = "sm" | "md" | "lg" | "xl" | "xxl"
+export type ModalFullscreen = BreakPoint
+
+// offcanvas
+export type OffcanavsPlacement = "start" | "end" | "top" | "bottom"
+export type OffcanavsResponsive = BreakPoint
 

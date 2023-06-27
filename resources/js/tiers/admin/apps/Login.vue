@@ -6,6 +6,8 @@ import ButtonGroup from "@/modules/bootstrap/ButtonGroup.vue";
 import ButtonToolbar from "@/modules/bootstrap/ButtonToolbar.vue";
 import Modal from "@/modules/bootstrap/Modal.vue";
 import ModalButton from "@/modules/bootstrap/ModalButton.vue";
+import OffCanvasButton from "@/modules/bootstrap/OffCanvasButton.vue";
+import Offcanvas from "@/modules/bootstrap/Offcanvas.vue";
 import Spinner from "@/modules/bootstrap/Spinner.vue";
 import { onMounted, ref } from "vue";
 
@@ -60,6 +62,14 @@ onMounted(() => {
       </Modal>
     </template>
   </ModalButton>
+  <OffCanvasButton color="warning" outline>
+    <span>Open Me</span>
+    <template #offcanvas="{element, closed}">
+      <Offcanvas title="Title Here..." :ref="element" @closed="closed" placement="end">
+        <p>Offcanavs Content...</p>
+      </Offcanvas>
+    </template>
+  </OffCanvasButton>
 </template>
 <style scoped lang="scss">
 div {
