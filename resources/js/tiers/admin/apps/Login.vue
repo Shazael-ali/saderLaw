@@ -47,6 +47,9 @@ onMounted(() => {
     <h4 class="alert-heading">Title Here</h4>
     Hello I am an <a href="#" class="alert-link" @click.prevent.stop>alert</a>
   </Alert>
+  <Alert color="info" dismiss>
+    Hello I am an <a href="#" class="alert-link" @click.prevent.stop>alert</a>
+  </Alert>
 </template>
 <style scoped lang="scss">
 div {

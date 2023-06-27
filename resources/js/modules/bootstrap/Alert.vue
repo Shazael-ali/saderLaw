@@ -58,12 +58,12 @@ defineExpose({close})
 <template>
   <div
     ref="alertRef"
-    :class="{ alert: true, [`alert-${color}`]: true }"
+    :class="{ alert: true, [`alert-${color}`]: true, fade: true, show: true, 'alert-dismissible' : dismiss }"
     role="alert"
   >
     <slot></slot>
     <template v-if="dismiss">
-      <CloseButton @click="close" />
+      <CloseButton @click.prevent.stop="close" />
     </template>
   </div>
 </template>
