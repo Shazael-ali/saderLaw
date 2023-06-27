@@ -63,7 +63,15 @@ onMounted(() => {
     </template>
   </ModalButton>
   <OffCanvasButton color="warning" outline>
-    <span>Open Me</span>
+    <span>Open Start</span>
+    <template #offcanvas="{element, closed}">
+      <Offcanvas title="Title Here..." :ref="element" @closed="closed" placement="start">
+        <p>Offcanavs Content...</p>
+      </Offcanvas>
+    </template>
+  </OffCanvasButton>
+  <OffCanvasButton color="warning" outline>
+    <span>Open End</span>
     <template #offcanvas="{element, closed}">
       <Offcanvas title="Title Here..." :ref="element" @closed="closed" placement="end">
         <p>Offcanavs Content...</p>
