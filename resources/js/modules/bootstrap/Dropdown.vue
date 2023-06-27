@@ -156,8 +156,8 @@ onUnmounted(() => {
   >
     <Button
       :class="{ 'dropdown-toggle': !split }"
+      :data-bs-toggle="!split ? 'dropdown' : false"
       aria-expanded="false"
-      @click.prevent.stop="openNoSplit"
       v-binds="$attrs"
     >
       <slot name="button"> {{ button }} </slot>
@@ -165,8 +165,8 @@ onUnmounted(() => {
     <template v-if="split">
       <Button
         class="dropdown-toggle dropdown-toggle-split"
+        data-bs-toggle="dropdown"
         aria-expanded="false"
-        @click.prevent.stop="open"
         v-binds="$attrs"
       >
         <span class="visually-hidden">Toggle Dropdown</span>

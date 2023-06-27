@@ -97,7 +97,7 @@ onMounted(() => {
     </template>
   </ToggleButton>
   <div style="text-align:center;">
-    <Dropdown direction="end" alignment="end" div>
+    <Dropdown direction="end" alignment="end" split div>
       <template #button>
         Menu
       </template>
