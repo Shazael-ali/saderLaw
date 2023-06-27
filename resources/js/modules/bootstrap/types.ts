@@ -30,3 +30,6 @@ export type OffcanavsResponsive = BreakPoint
 // dropdown
 export type DropdownDirection = "start" | "end" | "up" | "down"
 export type DropdownAlignment = "start" | "end"
+
+// progress
+export type ProgressColor = Color

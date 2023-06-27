@@ -13,6 +13,7 @@ import Dropdown from "@/modules/bootstrap/Dropdown.vue";
 import DropdownItem from "@/modules/bootstrap/DropdownItem.vue";
 import DropdownDivider from "@/modules/bootstrap/DropdownDivider.vue";
 import DropdownHeader from "@/modules/bootstrap/DropdownHeader.vue";
+import Progress from "@/modules/bootstrap/Progress.vue";
 
 const btn = ref<any>(null);
 
@@ -112,6 +113,9 @@ onMounted(() => {
       <DropdownItem>Item 5</DropdownItem>
       <DropdownItem>Item 6</DropdownItem>
     </Dropdown>
+  </div>
+  <div style="padding: 25px;">
+    <Progress :value="36"></Progress>
   </div>
 </template>
 <style scoped lang="scss">
