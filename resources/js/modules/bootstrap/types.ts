@@ -18,3 +18,7 @@ export type BadgeColor = Color
 // alert
 export type AlertColor = Color
 
+// modal
+export type ModalSize = null | "sm" | "lg" | "xl"
+export type ModalFullscreen = boolean | "sm" | "md" | "lg" | "xl" | "xxl"
+
