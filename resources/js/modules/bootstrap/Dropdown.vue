@@ -93,12 +93,6 @@ const create = () => {
   dropdownRef.value.addEventListener("shown.bs.modal", onOpened);
 };
 
-const openNoSplit = () => {
-  if (!split) {
-    open();
-  }
-};
-
 const open = () => {
   dropdown.value?.show?.();
 };
