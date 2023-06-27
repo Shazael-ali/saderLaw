@@ -18,7 +18,10 @@ const opened = ref<boolean>(false);
 const open = () => {
   opened.value = true;
   nextTick(() => {
-    modalRef.value?.open();
+    modalRef.value?.open?.();
+    nextTick(() => {
+        modalRef.value?.update?.();
+    })
   });
 };
 

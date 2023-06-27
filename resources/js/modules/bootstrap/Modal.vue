@@ -145,11 +145,7 @@ onUnmounted(() => {
             <slot></slot>
           </div>
           <div v-if="!noFooter" class="modal-footer">
-            <button
-              type="button"
-              class="btn btn-secondary"
-              @click="close"
-            >
+            <button type="button" class="btn btn-secondary" @click="close">
               Close
             </button>
             <slot name="buttons"></slot>
