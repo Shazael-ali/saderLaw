@@ -175,10 +175,10 @@ onMounted(() => {
     </ProgressStacked>
   </div>
   <div>
-    <ListGroup type="orders" flush>
-      <ListGroupItem>Item One</ListGroupItem>
-      <ListGroupItem>Item Two</ListGroupItem>
-      <ListGroupItem>Item Three</ListGroupItem>
+    <ListGroup type="actions" horizontal>
+      <ListGroupItem color="info">Item One</ListGroupItem>
+      <ListGroupItem color="warning">Item Two</ListGroupItem>
+      <ListGroupItem color="success">Item Three</ListGroupItem>
     </ListGroup>
   </div>
 </template>
