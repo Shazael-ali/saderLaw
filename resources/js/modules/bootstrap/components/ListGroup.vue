@@ -31,6 +31,5 @@ const tag = computed(() =>
   </component>
 </template>
 <style lang="scss">
-@use "@scss/bootstrap/base" as *;
-@import "@node_modules/bootstrap/scss/list-group";
+@use "@scss/bootstrap/components/list-group" as *; 
 </style>

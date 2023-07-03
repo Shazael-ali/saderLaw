@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
 import CloseButton from "./CloseButton.vue";
-import { OffcanavsPlacement, OffcanavsResponsive } from "./types";
+import { OffcanavsPlacement, OffcanavsResponsive } from "../types";
 import Offcanvas from "bootstrap/js/src/offcanvas";
 
 type Slots = {
@@ -127,6 +127,5 @@ onUnmounted(() => {
   </Teleport>
 </template>
 <style lang="scss">
-@use "@scss/bootstrap/base" as *;
-@import "@node_modules/bootstrap/scss/offcanvas";
+@use "@scss/bootstrap/components/offcanvas" as *;
 </style>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import Button from "@/modules/bootstrap/Button.vue";
-import { DropdownDirection, DropdownAlignment } from "./types";
+import Button from "@/modules/bootstrap/components/Button.vue";
+import { DropdownDirection, DropdownAlignment } from "../types";
 import Dropdown from "bootstrap/js/src/dropdown";
 import { ref, onMounted, onUnmounted, computed } from "vue";
 
@@ -166,22 +166,11 @@ onUnmounted(() => {
         <span class="visually-hidden">Toggle Dropdown</span>
       </Button>
     </template>
-    <!-- <template v-if="div">
-      <div :class="menuClasses" v-binds="menuOptions">
-        <slot></slot>
-      </div>
-    </template>
-    <template v-else>
-      <ul :class="menuClasses" v-binds="menuOptions">
-        <slot></slot>
-      </ul>
-    </template> -->
     <component :is="div ? 'div' : 'ul'" :class="menuClasses" v-binds="menuOptions">
       <slot></slot>
     </component>
   </div>
 </template>
 <style lang="scss">
-@use "@scss/bootstrap/base" as *;
-@import "@node_modules/bootstrap/scss/dropdown";
+@use "@scss/bootstrap/components/dropdown" as *;
 </style>

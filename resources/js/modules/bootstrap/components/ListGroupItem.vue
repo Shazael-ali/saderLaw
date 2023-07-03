@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ListGroupColor } from "./types";
+import { ListGroupColor } from "../types";
 import { getCurrentInstance, computed } from 'vue';
 
 defineOptions({

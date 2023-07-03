@@ -6,7 +6,7 @@ import type {
   ButtonSize,
   SpinnerColor,
   SpinnerType,
-} from "./types";
+} from "../types";
 import Spinner from "./Spinner.vue";
 
 type Props = {
@@ -86,6 +86,5 @@ defineExpose({ enable, disable, start, stop, spinning: () => loading.value });
   </button>
 </template>
 <style lang="scss">
-@use "@scss/bootstrap/base" as *;
-@import "bootstrap/scss/buttons";
+@use "@scss/bootstrap/components/buttons" as *;
 </style>

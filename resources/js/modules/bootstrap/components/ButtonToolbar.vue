@@ -4,6 +4,5 @@
     </div>
 </template>
 <style lang="scss">
-@use "@scss/bootstrap/base" as *;
-@import "bootstrap/scss/button-group";
+@use "@scss/bootstrap/components/button-group" as *;
 </style>

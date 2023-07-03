@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import Button from "@/modules/bootstrap/Button.vue";
+import Button from "@/modules/bootstrap/components/Button.vue";
 import { ref, onMounted, nextTick } from "vue";
 
 defineOptions({

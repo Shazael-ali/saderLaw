@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { BadgeColor } from './types';
+import { BadgeColor } from '../types';
 
 type Props = {
     color?: BadgeColor
@@ -31,6 +31,5 @@ const classes = computed(() => {
     </span>
 </template>
 <style lang="scss">
-@use "@scss/bootstrap/base" as *;
-@import "bootstrap/scss/badge";
+@use "@scss/bootstrap/components/badge" as *;
 </style>

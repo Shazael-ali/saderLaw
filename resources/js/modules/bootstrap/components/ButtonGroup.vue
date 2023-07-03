@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ButtonGroupDirection, ButtonSize } from "./types";
+import { ButtonGroupDirection, ButtonSize } from "../types";
 
 type Props = {
   size?: ButtonSize;
@@ -19,6 +19,5 @@ const { size = null, direction = "horizontal" } = defineProps<Props>();
   </div>
 </template>
 <style lang="scss">
-@use "@scss/bootstrap/base" as *;
-@import "bootstrap/scss/button-group";
+@use "@scss/bootstrap/components/button-group" as *;
 </style>

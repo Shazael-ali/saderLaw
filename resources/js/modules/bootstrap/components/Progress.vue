@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from "vue";
-import { ProgressColor } from "./types";
+import { ProgressColor } from "../types";
 
 type Props = {
   value: number;
@@ -57,6 +57,5 @@ watch(
   </div>
 </template>
 <style lang="scss">
-@use "@scss/bootstrap/base" as *;
-@import "@node_modules/bootstrap/scss/progress";
+@use "@scss/bootstrap/components/progress" as *;
 </style>

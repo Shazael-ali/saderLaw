@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
-import { ModalSize, ModalFullscreen } from "./types";
+import { ModalSize, ModalFullscreen } from "../types";
 import CloseButton from "./CloseButton.vue";
 import Modal from "bootstrap/js/src/modal";
 
@@ -156,6 +156,5 @@ onUnmounted(() => {
   </Teleport>
 </template>
 <style lang="scss">
-@use "@scss/bootstrap/base" as *;
-@import "@node_modules/bootstrap/scss/modal";
+@use "@scss/bootstrap/components/modal" as *;
 </style>

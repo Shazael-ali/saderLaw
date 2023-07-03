@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { SpinnerColor, SpinnerType } from "./types";
+import type { SpinnerColor, SpinnerType } from "../types";
 
 type Props = {
   color?: SpinnerColor;
@@ -27,6 +27,5 @@ const {
   </span>
 </template>
 <style lang="scss">
-@use "@scss/bootstrap/base" as *;
-@import "bootstrap/scss/spinners";
+@use "@scss/bootstrap/components/spinners" as *;
 </style>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, nextTick } from "vue";
-import { AlertColor } from "./types";
+import { AlertColor } from "../types";
 import Alert from "bootstrap/js/src/alert";
 import CloseButton from "./CloseButton.vue";
 
@@ -68,6 +68,5 @@ defineExpose({close})
   </div>
 </template>
 <style lang="scss">
-@use "@scss/bootstrap/base" as *;
-@import "@node_modules/bootstrap/scss/alert";
+@use "@scss/bootstrap/components/alert" as *;
 </style>
