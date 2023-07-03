@@ -1,21 +1,30 @@
 <script setup lang="ts">
+import { computed } from "vue";
 
 defineOptions({
   inheritAttrs: false,
 });
 
 type Props = {
-  tag?: "ul" | "ol" | "div";
+  type?: "items" | "orders" | "actions";
   flush?: boolean;
   horizontal?: boolean;
 };
-const { tag = "ul" , flush = false, horizontal = false} = defineProps<Props>();
+const { type = "items", flush = false, horizontal = false } = defineProps<Props>();
+
+const tag = computed(() =>
+  type === "actions" ? "div" : type === "orders" ? "ol" : "ul"
+);
 </script>
 <template>
   <component
     :is="tag"
     class="list-group"
-    :class="{ 'list-group-numbered': tag === 'ol', 'list-group-flush': flush, 'list-group-horizontal': horizontal }"
+    :class="{
+      'list-group-numbered': tag === 'ol',
+      'list-group-flush': flush,
+      'list-group-horizontal': horizontal,
+    }"
     v-bind="$attrs"
   >
     <slot></slot>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ListGroupColor } from "./types";
+import { getCurrentInstance, computed } from 'vue';
 
 defineOptions({
   inheritAttrs: false,
@@ -8,15 +9,21 @@ defineOptions({
 type Props = {
   active?: boolean;
   disabled?: boolean;
-  clickable?: boolean;
   color?: ListGroupColor;
 };
 const {
   active = false,
   disabled = false,
-  clickable = false,
   color = "light",
 } = defineProps<Props>();
+
+const instance = getCurrentInstance();
+const parentTag = computed(
+  () => instance?.parent?.props?.type?.toString?.()?.toLowerCase?.() ?? null
+);
+
+const clickable = computed(() => parentTag.value === 'actions')
+
 </script>
 <template>
   <component

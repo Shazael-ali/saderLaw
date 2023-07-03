@@ -166,7 +166,7 @@ onUnmounted(() => {
         <span class="visually-hidden">Toggle Dropdown</span>
       </Button>
     </template>
-    <template v-if="div">
+    <!-- <template v-if="div">
       <div :class="menuClasses" v-binds="menuOptions">
         <slot></slot>
       </div>
@@ -175,7 +175,10 @@ onUnmounted(() => {
       <ul :class="menuClasses" v-binds="menuOptions">
         <slot></slot>
       </ul>
-    </template>
+    </template> -->
+    <component :is="div ? 'div' : 'ul'" :class="menuClasses" v-binds="menuOptions">
+      <slot></slot>
+    </component>
   </div>
 </template>
 <style lang="scss">

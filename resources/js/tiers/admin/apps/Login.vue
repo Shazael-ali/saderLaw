@@ -15,6 +15,8 @@ import DropdownDivider from "@/modules/bootstrap/DropdownDivider.vue";
 import DropdownHeader from "@/modules/bootstrap/DropdownHeader.vue";
 import Progress from "@/modules/bootstrap/Progress.vue";
 import ProgressStacked from "@/modules/bootstrap/ProgressStacked.vue";
+import ListGroup from "@/modules/bootstrap/ListGroup.vue";
+import ListGroupItem from "@/modules/bootstrap/ListGroupItem.vue";
 
 const btn = ref<any>(null);
 const progress = ref<any>(null);
@@ -171,6 +173,13 @@ onMounted(() => {
         <template #="{ progress }"> Population {{ progress }}% </template>
       </Progress>
     </ProgressStacked>
+  </div>
+  <div>
+    <ListGroup type="orders" flush>
+      <ListGroupItem>Item One</ListGroupItem>
+      <ListGroupItem>Item Two</ListGroupItem>
+      <ListGroupItem>Item Three</ListGroupItem>
+    </ListGroup>
   </div>
 </template>
 <style scoped lang="scss">
