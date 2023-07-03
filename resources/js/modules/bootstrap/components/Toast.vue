@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed, ref, onMounted, onUnmounted } from "vue";
+import { computed, ref, onMounted, onUnmounted, getCurrentInstance } from "vue";
 import Toast from "bootstrap/js/src/toast";
 import { ToastPosition, ToastColor } from "../types";
 import CloseButton from "./CloseButton.vue";
+
+const instance = getCurrentInstance();
 
 defineOptions({
   inheritAttrs: false,
@@ -14,13 +16,20 @@ type Slots = {
 };
 const slots = defineSlots<Slots>();
 
-type Props = {
+export type Props = {
   title?: false | string;
   position?: ToastPosition;
   color?: null | ToastColor;
   animated?: boolean;
   autohide?: boolean;
   delay?: number;
+};
+
+export type Expose = {
+  open: () => void;
+  close: () => void;
+  isShown: () => boolean;
+  dispose: () => void;
 };
 
 const {
@@ -37,12 +46,16 @@ const toast = ref<any>(null);
 const containerId = computed(() => `container-${position}`);
 
 type Emits = {
+  init: any;
+  create: any;
   close: any;
   closed: any;
   open: any;
   opened: any;
 };
 const emit = defineEmits<Emits>();
+
+emit("init", instance);
 
 const onClose = (e) => {
   emit("close", e);
@@ -123,6 +136,7 @@ const create = () => {
   toastRef.value.addEventListener("hidden.bs.toast", onClosed);
   toastRef.value.addEventListener("show.bs.toast", onOpen);
   toastRef.value.addEventListener("shown.bs.toast", onOpened);
+  emit("create", toast.value, toastRef.value, instance);
 };
 
 const open = () => {
@@ -150,10 +164,6 @@ defineExpose({ open, close, isShown, dispose });
 
 onMounted(() => {
   create();
-  // to remove...
-  setTimeout(() => {
-    open();
-  }, 300);
 });
 
 onUnmounted(() => {
@@ -177,12 +187,12 @@ onUnmounted(() => {
       <div v-if="title || slots.title" class="toast-header">
         <slot name="title-start"></slot>
         <slot name="title">
-            <strong class="me-auto">{{ title }}</strong>
+          <strong class="me-auto">{{ title }}</strong>
         </slot>
         <slot name="title-end"></slot>
         <CloseButton data-bs-dismiss="toast" />
       </div>
-      <div class="toast-body">
+      <div v-if="slots.default" class="toast-body">
         <slot></slot>
       </div>
     </div>

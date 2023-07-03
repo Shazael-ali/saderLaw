@@ -8,7 +8,7 @@ import Modal from "@/modules/bootstrap/components/Modal.vue";
 import ToggleButton from "@/modules/bootstrap/components/ToggleButton.vue";
 import Offcanvas from "@/modules/bootstrap/components/Offcanvas.vue";
 import Spinner from "@/modules/bootstrap/components/Spinner.vue";
-import { onMounted, ref } from "vue";
+import { onMounted, ref, h } from "vue";
 import Dropdown from "@/modules/bootstrap/components/Dropdown.vue";
 import DropdownItem from "@/modules/bootstrap/components/DropdownItem.vue";
 import DropdownDivider from "@/modules/bootstrap/components/DropdownDivider.vue";
@@ -18,12 +18,13 @@ import ProgressStacked from "@/modules/bootstrap/components/ProgressStacked.vue"
 import ListGroup from "@/modules/bootstrap/components/ListGroup.vue";
 import ListGroupItem from "@/modules/bootstrap/components/ListGroupItem.vue";
 import Toast from "@/modules/bootstrap/components/Toast.vue";
+import { ToastController } from "@/modules/bootstrap/controllers/toast-controller";
 
 const btn = ref<any>(null);
 const progress = ref<any>(null);
 const progressValue = ref<number>(0);
 
-onMounted(() => {
+onMounted(async () => {
   btn.value?.start?.();
   setInterval(() => {
     if (progressValue.value + 1 > 100) {
@@ -32,6 +33,26 @@ onMounted(() => {
       progressValue.value++;
     }
   }, 1000);
+
+  const toast = await ToastController(
+    {
+      position: "bottom-end",
+      color: "danger",
+      title: "User Authentication",
+    },
+    {
+      default: () =>
+        h(
+          "div",
+          {
+            class: "text-warning",
+          },
+          "Error Message Here..."
+        ),
+    }
+  );
+
+  toast.open();
 });
 </script>
 <template>
@@ -182,16 +203,16 @@ onMounted(() => {
       <ListGroupItem color="success">Item Three</ListGroupItem>
     </ListGroup>
   </div>
-  <Toast position="top-start" animated>Top Start</Toast>
+  <!-- <Toast position="top-start" animated>Top Start</Toast>
   <Toast position="top-center" color="primary" animated>Top Center</Toast>
   <Toast position="top-end" color="warning" animated>Top End</Toast>
   <Toast position="center-start" color="info" animated>Center Start</Toast>
   <Toast position="center" color="secondary" animated>Center</Toast>
   <Toast position="center-end" color="success" animated>Center End</Toast>
-  <Toast position="bottom-start" color="light" animated>Bottom Start</Toast>
+  <Toast position="bottom-start" color="light" animated title="Center Title">Bottom Start</Toast>
   <Toast position="bottom-center" color="dark" animated>Bottom Center</Toast>
   <Toast position="bottom-end" color="danger" animated>Bottom End</Toast>
-  <Toast position="top-end" animated>Top End 2</Toast>
+  <Toast position="top-end" animated>Top End 2</Toast> -->
 </template>
 <style scoped lang="scss">
 div {
