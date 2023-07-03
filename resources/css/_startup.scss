@@ -1,11 +1,13 @@
 @layer override, bootstrap, config, layout;
 
 @layer override {
+    // data | media-query
     $color-mode-type: media-query;
 }
 
 @layer bootstrap {
     @import "@scss/bootstrap/base";
+    @import "@scss/bootstrap/helpers";
 }
 
 @layer config {
