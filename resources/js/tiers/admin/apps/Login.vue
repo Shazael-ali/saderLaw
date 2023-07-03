@@ -17,6 +17,7 @@ import Progress from "@/modules/bootstrap/components/Progress.vue";
 import ProgressStacked from "@/modules/bootstrap/components/ProgressStacked.vue";
 import ListGroup from "@/modules/bootstrap/components/ListGroup.vue";
 import ListGroupItem from "@/modules/bootstrap/components/ListGroupItem.vue";
+import Toast from "@/modules/bootstrap/components/Toast.vue";
 
 const btn = ref<any>(null);
 const progress = ref<any>(null);
@@ -181,6 +182,15 @@ onMounted(() => {
       <ListGroupItem color="success">Item Three</ListGroupItem>
     </ListGroup>
   </div>
+  <Toast position="top-start" />
+  <Toast position="top-center" />
+  <Toast position="top-end" />
+  <Toast position="center-start" />
+  <Toast position="center" />
+  <Toast position="center-end" />
+  <Toast position="bottom-start" />
+  <Toast position="bottom-center" />
+  <Toast position="bottom-end" />
 </template>
 <style scoped lang="scss">
 div {

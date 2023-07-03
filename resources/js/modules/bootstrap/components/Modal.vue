@@ -26,6 +26,7 @@ type Props = {
   keyboard?: boolean;
   noHeader?: boolean;
   noFooter?: boolean;
+  noClose?: boolean;
 };
 const {
   title = null,
@@ -38,6 +39,7 @@ const {
   keyboard = false,
   noHeader = false,
   noFooter = false,
+  noClose = false,
 } = defineProps<Props>();
 
 const modalRef = ref<any>(null);
@@ -139,15 +141,23 @@ onUnmounted(() => {
             <slot name="header">
               <h5 class="modal-title">{{ title }}</h5>
             </slot>
-            <CloseButton @click.prevent.stop="close" aria-label="Close" />
+            <template v-if="!noClose">
+              <CloseButton data-bs-dismiss="modal" aria-label="Close" />
+            </template>
           </div>
           <div class="modal-body">
             <slot></slot>
           </div>
           <div v-if="!noFooter" class="modal-footer">
-            <button type="button" class="btn btn-secondary" @click.prevent.stop="close">
-              Close
-            </button>
+            <template v-if="!noClose">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Close
+              </button>
+            </template>
             <slot name="buttons"></slot>
           </div>
         </div>

@@ -36,3 +36,6 @@ export type ProgressColor = Color
 
 // list group
 export type ListGroupColor = Color
+
+// toast
+export type ToastPosition = 'top-start' | 'top-center' | 'top-end' | 'center-start' | 'center' | 'center-end' | 'bottom-start' | 'bottom-center' | 'bottom-end'
