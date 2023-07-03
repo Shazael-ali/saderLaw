@@ -1,18 +1,81 @@
 <script setup lang="ts">
-import { computed } from "vue";
-import { ToastPosition } from "../types";
+import { computed, ref, onMounted, onUnmounted } from "vue";
+import Toast from "bootstrap/js/src/toast";
+import { ToastPosition, ToastColor } from "../types";
 import CloseButton from "./CloseButton.vue";
 
+defineOptions({
+  inheritAttrs: false,
+});
+
+type Slots = {
+  default?: any;
+  title?: any;
+};
+const slots = defineSlots<Slots>();
+
 type Props = {
+  title?: false | string;
   position?: ToastPosition;
+  color?: null | ToastColor;
+  animated?: boolean;
+  autohide?: boolean;
+  delay?: number;
 };
 
-const { position = "bottom-end" } = defineProps<Props>();
+const {
+  title = false,
+  position = "bottom-end",
+  animated = false,
+  autohide = false,
+  delay = 5000,
+} = defineProps<Props>();
+
+const toastRef = ref<any>(null);
+const toast = ref<any>(null);
 
 const containerId = computed(() => `container-${position}`);
 
+type Emits = {
+  close: any;
+  closed: any;
+  open: any;
+  opened: any;
+};
+const emit = defineEmits<Emits>();
+
+const onClose = (e) => {
+  emit("close", e);
+};
+
+const onClosed = (e) => {
+  emit("closed", e);
+};
+
+const onOpen = (e) => {
+  emit("open", e);
+};
+
+const onOpened = (e) => {
+  emit("opened", e);
+};
+
+const createAriaPolite = () => {
+  let container = document.querySelector(`#aria-polite`);
+  if (!container) {
+    container = document.createElement("div");
+    container.setAttribute("id", "aria-polite");
+    container.setAttribute("aria-live", "polite");
+    container.setAttribute("aria-atomic", "true");
+    container.classList.add("position-relative");
+    document.body.appendChild(container);
+  }
+  return container;
+};
+
 const createContainer = () => {
   if (!document.querySelector(`#${containerId.value}`)) {
+    const politeContainer = createAriaPolite();
     const parts = position.split("-");
     const middle: any =
       position === "center"
@@ -46,27 +109,82 @@ const createContainer = () => {
       middle,
       "p-3"
     );
-    document.body.appendChild(container);
+    politeContainer.appendChild(container);
   }
 };
 
+const create = () => {
+  toast.value = new Toast(toastRef.value, {
+    animation: animated,
+    autohide,
+    delay,
+  });
+  toastRef.value.addEventListener("hide.bs.toast", onClose);
+  toastRef.value.addEventListener("hidden.bs.toast", onClosed);
+  toastRef.value.addEventListener("show.bs.toast", onOpen);
+  toastRef.value.addEventListener("shown.bs.toast", onOpened);
+};
+
+const open = () => {
+  toast.value?.show?.();
+};
+
+const close = () => {
+  toast.value?.hide?.();
+};
+
+const isShown = () => {
+  toast.value?.isShown?.();
+};
+
+const dispose = () => {
+  toastRef.value.removeEventListener("hide.bs.toast", onClose);
+  toastRef.value.removeEventListener("hidden.bs.toast", onClosed);
+  toastRef.value.removeEventListener("show.bs.toast", onOpen);
+  toastRef.value.removeEventListener("shown.bs.toast", onOpened);
+};
+
 createContainer();
+
+defineExpose({ open, close, isShown, dispose });
+
+onMounted(() => {
+  create();
+  // to remove...
+  setTimeout(() => {
+    open();
+  }, 300);
+});
+
+onUnmounted(() => {
+  dispose();
+});
 </script>
 <template>
   <Teleport :to="`#${containerId}`">
     <div
-      class="toast show"
+      ref="toastRef"
+      class="toast overlow-hidden"
+      :class="{
+        [`text-bg-${color}`]: color !== null,
+        'border-0': color !== null,
+      }"
       role="alert"
       aria-live="assertive"
       aria-atomic="true"
+      v-bind="$attrs"
     >
-      <div class="toast-header">
-        <!-- <img src="..." class="rounded me-2" alt="..." /> -->
-        <strong class="me-auto">Bootstrap</strong>
-        <small>11 mins ago</small>
+      <div v-if="title || slots.title" class="toast-header">
+        <slot name="title-start"></slot>
+        <slot name="title">
+            <strong class="me-auto">{{ title }}</strong>
+        </slot>
+        <slot name="title-end"></slot>
         <CloseButton data-bs-dismiss="toast" />
       </div>
-      <div class="toast-body">Hello, world! This is a toast message.</div>
+      <div class="toast-body">
+        <slot></slot>
+      </div>
     </div>
   </Teleport>
 </template>

@@ -182,15 +182,16 @@ onMounted(() => {
       <ListGroupItem color="success">Item Three</ListGroupItem>
     </ListGroup>
   </div>
-  <Toast position="top-start" />
-  <Toast position="top-center" />
-  <Toast position="top-end" />
-  <Toast position="center-start" />
-  <Toast position="center" />
-  <Toast position="center-end" />
-  <Toast position="bottom-start" />
-  <Toast position="bottom-center" />
-  <Toast position="bottom-end" />
+  <Toast position="top-start" animated>Top Start</Toast>
+  <Toast position="top-center" color="primary" animated>Top Center</Toast>
+  <Toast position="top-end" color="warning" animated>Top End</Toast>
+  <Toast position="center-start" color="info" animated>Center Start</Toast>
+  <Toast position="center" color="secondary" animated>Center</Toast>
+  <Toast position="center-end" color="success" animated>Center End</Toast>
+  <Toast position="bottom-start" color="light" animated>Bottom Start</Toast>
+  <Toast position="bottom-center" color="dark" animated>Bottom Center</Toast>
+  <Toast position="bottom-end" color="danger" animated>Bottom End</Toast>
+  <Toast position="top-end" animated>Top End 2</Toast>
 </template>
 <style scoped lang="scss">
 div {
