@@ -1,7 +1,7 @@
 <script setup lang="ts" generic="T">
 import Icon from "@/components/Icon.vue";
 import { Fields, FetchCallback, Field } from "@/modules/crud/lib/crud";
-import { mdiSortAlphabeticalAscending } from "@mdi/js";
+import { mdiSortAscending, mdiSortDescending } from "@mdi/js";
 import { shallowRef } from "vue";
 
 type Props = {
@@ -54,16 +54,16 @@ load();
               :key="`${field.name}-${index}`"
             >
               <th :class="{ fitable: field.fitable }">
-                <span>
-                  <slot :name="`${field.name}Header`" :field="field">
-                    {{ field.label }}
-                  </slot>
-                </span>
-                <template v-if="field.sortable">
-                  <a href="#" @click.prevent.stop="">
-                    <Icon :name="mdiSortAlphabeticalAscending" />
-                  </a>
-                </template>
+                <div class="d-flex gap-2" @click.prevent.stop="">
+                  <span>
+                    <slot :name="`${field.name}Header`" :field="field">
+                      {{ field.label }}
+                    </slot>
+                  </span>
+                  <template v-if="field.sortable">
+                    <Icon :name="mdiSortAscending" class="ms-auto" />
+                  </template>
+                </div>
               </th>
             </template>
           </tr>
