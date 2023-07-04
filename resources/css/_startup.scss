@@ -9,10 +9,13 @@
     @import "@scss/bootstrap/base";
     @import "@scss/bootstrap/components/containers";
     @import "@scss/bootstrap/components/grid";
+    @import "@scss/bootstrap/components/images";
+    @import "@scss/bootstrap/components/tables";
     @import "@scss/bootstrap/components/placeholders";
     @import "@scss/bootstrap/helpers"; 
 }
 
 @layer config {
-    $imagesPath: "../../images";
+    $rootPath : "../..";
+    $imagesPath: "#{$rootPath}/images";
 }
