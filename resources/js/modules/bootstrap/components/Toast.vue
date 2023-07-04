@@ -11,9 +11,11 @@ defineOptions({
   inheritAttrs: false,
 });
 
-type Slots = {
+export type Slots = {
   default?: any;
   title?: any;
+  titleStart?: any;
+  titleEnd?: any;
 };
 const slots = defineSlots<Slots>();
 
@@ -206,11 +208,11 @@ onUnmounted(() => {
       v-bind="$attrs"
     >
       <div v-if="title || slots.title" class="toast-header">
-        <slot name="title-start"></slot>
+        <slot name="titleStart"></slot>
         <slot name="title">
           <strong class="me-auto">{{ title }}</strong>
         </slot>
-        <slot name="title-end"></slot>
+        <slot name="titleEnd"></slot>
         <CloseButton data-bs-dismiss="toast" />
       </div>
       <div v-if="slots.default" class="toast-body">

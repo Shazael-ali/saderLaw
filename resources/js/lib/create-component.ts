@@ -2,11 +2,12 @@ import { App, createApp, h, nextTick } from "vue";
 
 export const createComponent = <
   Props extends Record<string, unknown>,
-  Expose extends Record<string, unknown>
+  Expose extends Record<string, unknown>,
+  Slots extends Record<string, unknown>,
 >(
   component: any
 ) => {
-  return (props: {} | Props = {}, slots: any = {}): Promise<Expose> => {
+  return (props: {} | Props = {}, slots: {} | Slots = {}): Promise<Expose> => {
     return new Promise<Expose>((resolve) => {
       const mountElement = document.createElement("div");
       document.body.appendChild(mountElement);

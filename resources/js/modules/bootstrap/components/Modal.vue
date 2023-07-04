@@ -8,7 +8,7 @@ defineOptions({
   inheritAttrs: false,
 });
 
-type Slots = {
+export type Slots = {
   default?: any;
   title?: any;
   buttons?: any;
