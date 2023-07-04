@@ -49,16 +49,22 @@ export const useThemeStore = defineStore("theme", () => {
     return themes[themeInc.value % 3];
   });
 
+  const isDarkTheme = computed(() => {
+    return (
+      theme.value === "dark" ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches &&
+        theme.value === "auto")
+    );
+  });
+
   const changeTheme = () => {
     themeInc.value++;
-    console.log(themeInc.value);
     nextTick(() => {
       setStoredTheme(theme.value);
       setTheme(theme.value);
     });
   };
-
-  return { theme, changeTheme };
+  return { theme, isDarkTheme, changeTheme };
 });
 
 window

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Crud from "@/modules/crud/components/Crud.vue";
 import { Field, Fields } from "@/modules/crud/lib/crud";
-import { shallowRef } from 'vue';
+import { shallowRef } from "vue";
 
 const fields: Fields = [
   {
@@ -59,23 +59,33 @@ const data = shallowRef<Item[]>([
   },
 ]);
 
-const fetch = ({}): Promise<Item[]> => {
+const fetch = ({ sort }: any): Promise<Item[]> => {
   return new Promise((resolve) => {
+    const desc = sort.startsWith("-");
+    const name = sort.replace("-", "");
+    data.value.sort((a: any, b: any) => {
+      if (desc) {
+        return b[name] < a[name] ? -1 : b[name] > a[name] ? 1 : 0;
+      }
+      return b[name] > a[name] ? -1 : b[name] < a[name] ? 1 : 0;
+    });
     resolve(data.value);
   });
 };
 </script>
 <template>
-  <Crud :fields="fields" :fetch="fetch">
-    <template #since="{ item }: { item: Item }">
-      <span class="text-danger">{{ item.since }}</span>
-    </template>
-    <template #sinceHeader="{ field }: { field: Field }">
-      <span class="text-danger">{{ field.label }}</span>
-    </template>
-    <template #before>
-      <h2>Crud Title</h2>
-    </template>
-  </Crud>
+  <div class="p-5">
+    <Crud :fields="fields" :fetch="fetch">
+      <template #since="{ item }: { item: Item }">
+        <span class="text-danger">{{ item.since }}</span>
+      </template>
+      <template #sinceHeader="{ field }: { field: Field }">
+        <span class="text-danger">{{ field.label }}</span>
+      </template>
+      <template #before>
+        <h2>Crud Title</h2>
+      </template>
+    </Crud>
+  </div>
 </template>
 <style scoped lang="scss"></style>
