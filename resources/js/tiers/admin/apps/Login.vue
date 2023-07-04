@@ -20,6 +20,7 @@ import ListGroupItem from "@/modules/bootstrap/components/ListGroupItem.vue";
 import Toast from "@/modules/bootstrap/components/Toast.vue";
 import { ToastController } from "@/modules/bootstrap/controllers/toast-controller";
 import { Color } from "@/modules/bootstrap/types";
+import { ModalController } from "@/modules/bootstrap/controllers/modal-controller";
 
 const btn = ref<any>(null);
 const progress = ref<any>(null);
@@ -32,7 +33,7 @@ const createToast = async (color: Color) => {
       color,
       title: "Title Here",
       autohide: true,
-      delay: 20000,
+      delay: 3000,
     },
     {
       default: () =>
@@ -45,8 +46,17 @@ const createToast = async (color: Color) => {
         ),
     }
   );
-
   toast.open();
+
+  // const modal = await ModalController(
+  //   {
+  //     title: "Modal title",
+  //   },
+  //   {
+  //     default: () => h("p", {}, "Paragraph text here..."),
+  //   }
+  // );
+  // modal.open();
 };
 
 onMounted(async () => {

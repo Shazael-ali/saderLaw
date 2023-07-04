@@ -31,6 +31,7 @@ export type Props = {
   animated?: boolean;
   autohide?: boolean;
   delay?: number;
+  controller?: any;
 };
 
 const {
@@ -40,6 +41,7 @@ const {
   animated = false,
   autohide = false,
   delay = 5000,
+  controller = null,
 } = defineProps<Props>();
 
 const toastRef = ref<any>(null);
@@ -66,6 +68,9 @@ const onClose = (e) => {
 
 const onClosed = (e) => {
   emit("closed", e);
+  if (controller) {
+    controller.removeController();
+  }
 };
 
 const onOpen = (e) => {
@@ -136,10 +141,10 @@ const create = () => {
     autohide: false,
     delay: 0,
   });
-  toastRef.value.addEventListener("hide.bs.toast", onClose);
-  toastRef.value.addEventListener("hidden.bs.toast", onClosed);
-  toastRef.value.addEventListener("show.bs.toast", onOpen);
-  toastRef.value.addEventListener("shown.bs.toast", onOpened);
+  toastRef.value?.addEventListener?.("hide.bs.toast", onClose);
+  toastRef.value?.addEventListener?.("hidden.bs.toast", onClosed);
+  toastRef.value?.addEventListener?.("show.bs.toast", onOpen);
+  toastRef.value?.addEventListener?.("shown.bs.toast", onOpened);
   emit("create", toast.value, toastRef.value, instance);
 };
 
@@ -156,10 +161,10 @@ const isShown = () => {
 };
 
 const dispose = () => {
-  toastRef.value.removeEventListener("hide.bs.toast", onClose);
-  toastRef.value.removeEventListener("hidden.bs.toast", onClosed);
-  toastRef.value.removeEventListener("show.bs.toast", onOpen);
-  toastRef.value.removeEventListener("shown.bs.toast", onOpened);
+  toastRef.value?.removeEventListener?.("hide.bs.toast", onClose);
+  toastRef.value?.removeEventListener?.("hidden.bs.toast", onClosed);
+  toastRef.value?.removeEventListener?.("show.bs.toast", onOpen);
+  toastRef.value?.removeEventListener?.("shown.bs.toast", onOpened);
 };
 
 const playProgress = () => {

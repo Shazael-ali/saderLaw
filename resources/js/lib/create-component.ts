@@ -6,25 +6,48 @@ export const createComponent = <
 >(
   component: any
 ) => {
-  return (props: Props, slots: any = {}): Promise<Expose> => {
+  return (props: {} | Props = {}, slots: any = {}): Promise<Expose> => {
     return new Promise<Expose>((resolve) => {
       const mountElement = document.createElement("div");
       document.body.appendChild(mountElement);
-      const toast: App<Element> = createApp(
+      const app: App<Element> = createApp(
         {
           components: { component },
+          data() {
+            return {
+              active: {
+                type: Boolean,
+                default: () => true,
+              },
+            };
+          },
           mounted() {
             Object.keys(this.$refs.wrapper).forEach((name: string) => {
-              this[name] = this.$refs.wrapper[name]
+              this[name] = this.$refs.wrapper[name];
             });
           },
           render() {
-            return h(component, { ...props, ref: "wrapper" }, slots);
+            if (this.active) {
+              return h(
+                component,
+                { ...props, controller: this, ref: "wrapper" },
+                slots
+              );
+            }
+          },
+          methods: {
+            removeController() {
+              this.active = false;
+              this.$nextTick(() => {
+                app.unmount();
+                mountElement?.parentElement?.removeChild?.(mountElement);
+              });
+            },
           },
         },
         {}
       );
-      const instance = toast.mount(mountElement);
+      const instance = app.mount(mountElement);
       nextTick(() => {
         resolve(instance as any);
       });

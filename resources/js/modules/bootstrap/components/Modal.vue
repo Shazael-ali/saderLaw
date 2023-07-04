@@ -15,7 +15,14 @@ type Slots = {
 };
 defineSlots<Slots>();
 
-type Props = {
+export type Expose = {
+  open: () => void;
+  close: () => void;
+  dispose: () => void;
+  update: () => void;
+};
+
+export type Props = {
   title?: null | string;
   center?: boolean;
   scrollable?: boolean;
@@ -27,6 +34,7 @@ type Props = {
   noHeader?: boolean;
   noFooter?: boolean;
   noClose?: boolean;
+  controller?: any;
 };
 const {
   title = null,
@@ -40,6 +48,7 @@ const {
   noHeader = false,
   noFooter = false,
   noClose = false,
+  controller = null,
 } = defineProps<Props>();
 
 const modalRef = ref<any>(null);
@@ -60,6 +69,9 @@ const onClose = (e) => {
 
 const onClosed = (e) => {
   emit("closed", e);
+  if (controller) {
+    controller.removeController();
+  }
 };
 
 const onPrevented = (e) => {
@@ -80,11 +92,11 @@ const create = () => {
     focus,
     keyboard,
   });
-  modalRef.value.addEventListener("hide.bs.modal", onClose);
-  modalRef.value.addEventListener("hidden.bs.modal", onClosed);
-  modalRef.value.addEventListener("hidePrevented.bs.modal", onPrevented);
-  modalRef.value.addEventListener("show.bs.modal", onOpen);
-  modalRef.value.addEventListener("shown.bs.modal", onOpened);
+  modalRef.value?.addEventListener?.("hide.bs.modal", onClose);
+  modalRef.value?.addEventListener?.("hidden.bs.modal", onClosed);
+  modalRef.value?.addEventListener?.("hidePrevented.bs.modal", onPrevented);
+  modalRef.value?.addEventListener?.("show.bs.modal", onOpen);
+  modalRef.value?.addEventListener?.("shown.bs.modal", onOpened);
 };
 
 const open = () => {
@@ -96,11 +108,11 @@ const close = () => {
 };
 
 const dispose = () => {
-  modalRef.value.removeEventListener("hide.bs.modal", onClose);
-  modalRef.value.removeEventListener("hidden.bs.modal", onClosed);
-  modalRef.value.removeEventListener("hidePrevented.bs.modal", onPrevented);
-  modalRef.value.removeEventListener("show.bs.modal", onOpen);
-  modalRef.value.removeEventListener("shown.bs.modal", onOpened);
+  modalRef.value?.removeEventListener?.("hide.bs.modal", onClose);
+  modalRef.value?.removeEventListener?.("hidden.bs.modal", onClosed);
+  modalRef.value?.removeEventListener?.("hidePrevented.bs.modal", onPrevented);
+  modalRef.value?.removeEventListener?.("show.bs.modal", onOpen);
+  modalRef.value?.removeEventListener?.("shown.bs.modal", onOpened);
   modalRef.value?.dispose?.();
 };
 
