@@ -17,6 +17,10 @@ const { fields, fetch, keyName = "id" } = defineProps<Props>();
 type GlobalSlots = {
   before: any;
   after: any;
+  actions: {
+    item: T;
+  };
+  topActions: {};
 };
 
 type HeaderSlots = {
@@ -120,7 +124,7 @@ load();
                     fitable: field.fitable,
                     'select-all': true,
                     'table-active': field.sortable && sortName === field.name,
-                    'border': field.sortable && sortName === field.name,
+                    border: field.sortable && sortName === field.name,
                   }"
                 >
                   <slot :name="`${field.name}`" :field="field" :item="item">
