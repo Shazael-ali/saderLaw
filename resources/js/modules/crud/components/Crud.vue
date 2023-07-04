@@ -1,5 +1,5 @@
 <script setup lang="ts" generic="T">
-import { Fields, FetchCallback, Field } from "../lib/crud";
+import { Fields, FetchCallback, Field } from "@/modules/crud/lib/crud";
 import { shallowRef } from "vue";
 
 type Props = {

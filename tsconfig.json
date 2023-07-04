@@ -22,7 +22,7 @@
     "allowJs": true,
     "noImplicitAny": false,
     "resolveJsonModule": true,
-    "isolatedModules": false,
+    "isolatedModules": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "noFallthroughCasesInSwitch": true,

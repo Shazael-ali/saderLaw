@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Crud from "@/modules/crud/components/Crud.vue";
 import { Field, Fields } from "@/modules/crud/lib/crud";
-import { ref } from "vue";
+import { shallowRef } from 'vue';
 
 const fields: Fields = [
   {
@@ -30,7 +30,13 @@ const fields: Fields = [
   },
 ];
 
-const data = ref<any>([
+type Item = {
+  id: number;
+  name: string;
+  since: string;
+};
+
+const data = shallowRef<Item[]>([
   {
     id: 1,
     name: "Codendot",
@@ -53,12 +59,6 @@ const data = ref<any>([
   },
 ]);
 
-type Item = {
-  id: number;
-  name: string;
-  since: string;
-};
-
 const fetch = ({}): Promise<Item[]> => {
   return new Promise((resolve) => {
     resolve(data.value);
@@ -72,6 +72,9 @@ const fetch = ({}): Promise<Item[]> => {
     </template>
     <template #sinceHeader="{ field }: { field: Field }">
       <span class="text-danger">{{ field.label }}</span>
+    </template>
+    <template #before>
+      <h2>Crud Title</h2>
     </template>
   </Crud>
 </template>
