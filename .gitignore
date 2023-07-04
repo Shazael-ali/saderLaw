@@ -16,4 +16,5 @@ public/index.php
 manifest.json
 robots.txt
 .meta.json
+.vscode
 

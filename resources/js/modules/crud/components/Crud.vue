@@ -17,10 +17,10 @@ const { fields, fetch, keyName = "id" } = defineProps<Props>();
 type GlobalSlots = {
   before: any;
   after: any;
+  topActions: any;
   actions: {
     item: T;
   };
-  topActions: {};
 };
 
 type HeaderSlots = {
@@ -71,6 +71,14 @@ load();
 <template>
   <div class="crud-component">
     <slot name="before"></slot>
+    <div class="row">
+      <div class="col-md-5">Search...</div>
+      <div class="col-md-7">
+        <div class="d-flex gap-2 justify-content-end align-items-center">
+          <slot name="topActions"></slot>
+        </div>
+      </div>
+    </div>
     <div class="table-responsive">
       <table
         class="table table-striped-columns table-hover table-bordered"
@@ -109,6 +117,9 @@ load();
                 </div>
               </th>
             </template>
+            <template v-if="$slots.actions">
+              <th class="fitable no-select">Actions</th>
+            </template>
           </tr>
         </thead>
         <tbody>
@@ -132,11 +143,19 @@ load();
                   </slot>
                 </td>
               </template>
+              <template v-if="$slots.actions">
+                <td class="fitable no-select">
+                  <div class="d-flex gap-2 align-items-start">
+                    <slot name="actions" :item="item"></slot>
+                  </div>
+                </td>
+              </template>
             </tr>
           </template>
         </tbody>
       </table>
     </div>
+    <div>Pagination...</div>
     <slot name="after"></slot>
   </div>
 </template>

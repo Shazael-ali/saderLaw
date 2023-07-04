@@ -42,7 +42,11 @@
     "types": ["vite-plugin-pwa/client"]
   },
   "vueCompilerOptions": {
-    "experimentalDisableTemplateSupport": true
+    "target": 3, // or 2.7 is not supported by Volar.
+    "plugins": [
+      "@vue-macros/volar/define-slots"
+      // ...more feature
+    ]
   },
   "include": [
     "resources/js/**/*.ts",

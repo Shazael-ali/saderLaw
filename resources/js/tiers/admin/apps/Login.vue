@@ -85,6 +85,12 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
       <template #before>
         <h2>Crud Title</h2>
       </template>
+      <template #actions="{item}: {item: Item}">
+        actions...
+      </template>
+      <template #topActions>
+        top actions...
+      </template>
     </Crud>
   </div>
 </template>
