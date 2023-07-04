@@ -21,42 +21,45 @@ import Toast from "@/modules/bootstrap/components/Toast.vue";
 import { ToastController } from "@/modules/bootstrap/controllers/toast-controller";
 import { Color } from "@/modules/bootstrap/types";
 import { ModalController } from "@/modules/bootstrap/controllers/modal-controller";
+import { toast, successToast } from '@/modules/bootstrap/lib/toast';
 
 const btn = ref<any>(null);
 const progress = ref<any>(null);
 const progressValue = ref<number>(0);
 
 const createToast = async (color: Color) => {
-  const toast = await ToastController(
-    {
-      position: "bottom-end",
-      color,
-      title: "Title Here",
-      autohide: true,
-      delay: 3000,
-    },
-    {
-      default: () =>
-        h(
-          "div",
-          {
-            class: "text-warning",
-          },
-          "Text Message Here..."
-        ),
-    }
-  );
-  toast.open();
-
-  // const modal = await ModalController(
+  // const toast = await ToastController(
   //   {
-  //     title: "Modal title",
+  //     position: "bottom-end",
+  //     color,
+  //     title: "Title Here",
+  //     autohide: true,
+  //     delay: 3000,
   //   },
   //   {
-  //     default: () => h("p", {}, "Paragraph text here..."),
+  //     default: () =>
+  //       h(
+  //         "div",
+  //         {
+  //           class: "text-warning",
+  //         },
+  //         "Text Message Here..."
+  //       ),
   //   }
   // );
-  // modal.open();
+  // toast.open();
+
+  const modal = await ModalController(
+    {
+      title: "Modal title",
+    },
+    {
+      default: () => h("p", {}, "Paragraph text here..."),
+    }
+  );
+  modal.open();
+
+  successToast("Modal title", "Opened!!!");
 };
 
 onMounted(async () => {
