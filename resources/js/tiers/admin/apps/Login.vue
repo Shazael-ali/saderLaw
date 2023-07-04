@@ -19,10 +19,35 @@ import ListGroup from "@/modules/bootstrap/components/ListGroup.vue";
 import ListGroupItem from "@/modules/bootstrap/components/ListGroupItem.vue";
 import Toast from "@/modules/bootstrap/components/Toast.vue";
 import { ToastController } from "@/modules/bootstrap/controllers/toast-controller";
+import { Color } from "@/modules/bootstrap/types";
 
 const btn = ref<any>(null);
 const progress = ref<any>(null);
 const progressValue = ref<number>(0);
+
+const createToast = async (color: Color) => {
+  const toast = await ToastController(
+    {
+      position: "bottom-end",
+      color,
+      title: "Title Here",
+      autohide: true,
+      delay: 20000,
+    },
+    {
+      default: () =>
+        h(
+          "div",
+          {
+            class: "text-warning",
+          },
+          "Text Message Here..."
+        ),
+    }
+  );
+
+  toast.open();
+};
 
 onMounted(async () => {
   btn.value?.start?.();
@@ -33,26 +58,6 @@ onMounted(async () => {
       progressValue.value++;
     }
   }, 1000);
-
-  const toast = await ToastController(
-    {
-      position: "bottom-end",
-      color: "danger",
-      title: "User Authentication",
-    },
-    {
-      default: () =>
-        h(
-          "div",
-          {
-            class: "text-warning",
-          },
-          "Error Message Here..."
-        ),
-    }
-  );
-
-  toast.open();
 });
 </script>
 <template>
@@ -63,10 +68,15 @@ onMounted(async () => {
       <Button outline color="info"> Login </Button>
     </ButtonGroup>
     <ButtonGroup>
-      <Button color="primary">Button 1</Button>
-      <Button color="secondary">Button 2</Button>
-      <Button color="success">Button 3</Button>
-      <Button color="danger" class="position-relative"
+      <Button color="primary" @click="createToast('primary')">Button 1</Button>
+      <Button color="secondary" @click="createToast('secondary')"
+        >Button 2</Button
+      >
+      <Button color="success" @click="createToast('success')">Button 3</Button>
+      <Button
+        color="danger"
+        class="position-relative"
+        @click="createToast('danger')"
         >Button 4<Badge
           bg-color="light"
           color="danger"

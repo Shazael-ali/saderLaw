@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { ref, watch, computed, nextTick } from "vue";
 import { ProgressColor } from "../types";
 
 type Props = {
@@ -32,16 +32,33 @@ watch(
     progress.value = newValue;
   }
 );
+
+const percentage = computed(() => {
+  return (progress.value * 100) / max;
+});
+
+const emit = defineEmits(["done"]);
+
+watch(
+  () => percentage.value,
+  () => {
+    if (percentage.value >= 100) {
+      setTimeout(() => {
+        emit("done");
+      }, 500);
+    }
+  }
+);
 </script>
 <template>
   <div
     class="progress"
     role="progressbar"
     aria-label="Basic example"
-    :aria-valuenow="progress"
+    :aria-valuenow="percentage"
     :aria-valuemin="min"
     :aria-valuemax="max"
-    :style="{ height, width: stacked ? `${progress}%` : '100%' }"
+    :style="{ height, width: stacked ? `${percentage}%` : '100%' }"
   >
     <div
       class="progress-bar overflow-visible"
@@ -50,9 +67,14 @@ watch(
         'progress-bar-animated': animated,
         [`bg-${color}`]: true,
       }"
-      :style="{ width: stacked ? '100%' : `${progress}%` }"
+      :style="{ width: stacked ? '100%' : `${percentage}%` }"
     >
-      <slot :progress="progress"></slot>
+      <slot
+        :percentage="percentage"
+        :progress="progress"
+        :min="min"
+        :max="max"
+      ></slot>
     </div>
   </div>
 </template>

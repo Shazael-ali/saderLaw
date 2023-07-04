@@ -3,6 +3,7 @@ import { computed, ref, onMounted, onUnmounted, getCurrentInstance } from "vue";
 import Toast from "bootstrap/js/src/toast";
 import { ToastPosition, ToastColor } from "../types";
 import CloseButton from "./CloseButton.vue";
+import Progress from "./Progress.vue";
 
 const instance = getCurrentInstance();
 
@@ -16,6 +17,13 @@ type Slots = {
 };
 const slots = defineSlots<Slots>();
 
+export type Expose = {
+  open: () => void;
+  close: () => void;
+  isShown: () => boolean;
+  dispose: () => void;
+};
+
 export type Props = {
   title?: false | string;
   position?: ToastPosition;
@@ -25,16 +33,10 @@ export type Props = {
   delay?: number;
 };
 
-export type Expose = {
-  open: () => void;
-  close: () => void;
-  isShown: () => boolean;
-  dispose: () => void;
-};
-
 const {
   title = false,
   position = "bottom-end",
+  color = null,
   animated = false,
   autohide = false,
   delay = 5000,
@@ -42,6 +44,7 @@ const {
 
 const toastRef = ref<any>(null);
 const toast = ref<any>(null);
+const progress = ref<number>(0);
 
 const containerId = computed(() => `container-${position}`);
 
@@ -70,6 +73,7 @@ const onOpen = (e) => {
 };
 
 const onOpened = (e) => {
+  playProgress();
   emit("opened", e);
 };
 
@@ -129,8 +133,8 @@ const createContainer = () => {
 const create = () => {
   toast.value = new Toast(toastRef.value, {
     animation: animated,
-    autohide,
-    delay,
+    autohide: false,
+    delay: 0,
   });
   toastRef.value.addEventListener("hide.bs.toast", onClose);
   toastRef.value.addEventListener("hidden.bs.toast", onClosed);
@@ -156,6 +160,18 @@ const dispose = () => {
   toastRef.value.removeEventListener("hidden.bs.toast", onClosed);
   toastRef.value.removeEventListener("show.bs.toast", onOpen);
   toastRef.value.removeEventListener("shown.bs.toast", onOpened);
+};
+
+const playProgress = () => {
+  if (autohide && color && delay > 0) {
+    const id = setInterval(() => {
+      if (progress.value >= delay) {
+        clearInterval(id);
+      } else {
+        progress.value += 50;
+      }
+    }, 50);
+  }
 };
 
 createContainer();
@@ -195,6 +211,19 @@ onUnmounted(() => {
       <div v-if="slots.default" class="toast-body">
         <slot></slot>
       </div>
+      <template v-if="autohide && color && delay > 0">
+        <Progress
+          :value="progress"
+          height="3px"
+          :min="0"
+          :max="delay"
+          :color="color"
+          striped
+          animated
+          class="rounded-0 border-top"
+          @done="close"
+        />
+      </template>
     </div>
   </Teleport>
 </template>

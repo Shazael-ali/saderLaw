@@ -1,4 +1,4 @@
-import { App, createApp, h, nextTick, ref } from "vue";
+import { App, createApp, h, nextTick } from "vue";
 
 export const createComponent = <
   Props extends Record<string, unknown>,
@@ -8,8 +8,8 @@ export const createComponent = <
 ) => {
   return (props: Props, slots: any = {}): Promise<Expose> => {
     return new Promise<Expose>((resolve) => {
-      const mountEl = document.createElement("div");
-      document.body.appendChild(mountEl);
+      const mountElement = document.createElement("div");
+      document.body.appendChild(mountElement);
       const toast: App<Element> = createApp(
         {
           components: { component },
@@ -24,7 +24,7 @@ export const createComponent = <
         },
         {}
       );
-      const instance = toast.mount(mountEl);
+      const instance = toast.mount(mountElement);
       nextTick(() => {
         resolve(instance as any);
       });
