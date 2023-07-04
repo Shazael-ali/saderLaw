@@ -1,25 +1,6 @@
 <script setup lang="ts" generic="T">
 import { Fields, FetchCallback, Field } from "../lib/crud";
-import { ref } from "vue";
-
-type GlobalSlots = {
-  before: any;
-  after: any;
-};
-
-type HeaderSlots = {
-  [name in keyof T]: any;
-};
-
-type ValueSlots = {
-  [name in keyof T]: {
-    field: Field;
-    item: T;
-  };
-};
-
-type Slots = GlobalSlots & HeaderSlots & ValueSlots;
-defineSlots<Slots>();
+import { shallowRef } from "vue";
 
 type Props = {
   fields: Fields;
@@ -29,7 +10,28 @@ type Props = {
 
 const { fields, fetch, keyName = "id" } = defineProps<Props>();
 
-const data = ref<any>(null);
+type GlobalSlots = {
+  before: any;
+  after: any;
+};
+
+type HeaderSlots = {
+  [Property in keyof T as `${Property}Header`]: {
+    field: () => Field;
+  };
+};
+
+type ValueSlots = {
+  [Property in keyof T]: {
+    field: () => Field;
+    item: () => T;
+  };
+};
+
+type Slots = GlobalSlots & HeaderSlots & ValueSlots;
+defineSlots<Slots>();
+
+const data = shallowRef<T[]>([]);
 
 const load = async () => {
   data.value = await fetch({ page: 1, perPage: 20, filter: {}, sort: "id" });
@@ -44,12 +46,12 @@ load();
       <table class="table">
         <thead>
           <tr>
-            <th>#</th>
+            <th class="fitable">#</th>
             <template
               v-for="(field, index) in fields"
               :key="`${field.name}-${index}`"
             >
-              <th>
+              <th :class="{ fitable: field.fitable }">
                 <span>
                   <slot :name="`${field.name}Header`" :field="field">
                     {{ field.label }}
@@ -62,12 +64,12 @@ load();
         <tbody>
           <template v-for="(item, r) in data" :key="item[keyName]">
             <tr>
-              <td>{{ r + 1 }}</td>
+              <td class="fitable">{{ r + 1 }}</td>
               <template
                 v-for="(field, c) in fields"
                 :key="`${field.name}-${c}`"
               >
-                <td>
+                <td :class="{ fitable: field.fitable }">
                   <slot :name="`${field.name}`" :field="field" :item="item">
                     {{ item[field.name] }}
                   </slot>
@@ -81,3 +83,10 @@ load();
     <slot name="after"></slot>
   </div>
 </template>
+<style scoped lang="scss">
+.fitable {
+  text-align: center;
+  white-space: nowrap;
+  width: 1%;
+}
+</style>

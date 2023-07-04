@@ -16,4 +16,4 @@ export type FetchCallbackArgs = {
   sort: string;
 };
 
-export type FetchCallback<T> = (args: FetchCallbackArgs) => Promise<T>;
+export type FetchCallback<T> = (args: FetchCallbackArgs) => Promise<T[]>;

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Crud from "@/modules/crud/components/Crud.vue";
-import { Fields } from "@/modules/crud/lib/crud";
+import { Field, Fields } from "@/modules/crud/lib/crud";
 import { ref } from "vue";
 
 const fields: Fields = [
@@ -57,9 +57,9 @@ type Item = {
   id: number;
   name: string;
   since: string;
-}
+};
 
-const fetch = ({}): Promise<Item> => {
+const fetch = ({}): Promise<Item[]> => {
   return new Promise((resolve) => {
     resolve(data.value);
   });
@@ -67,8 +67,11 @@ const fetch = ({}): Promise<Item> => {
 </script>
 <template>
   <Crud :fields="fields" :fetch="fetch">
-    <template #since="{item}">
+    <template #since="{ item }: { item: Item }">
       <span class="text-danger">{{ item.since }}</span>
+    </template>
+    <template #sinceHeader="{ field }: { field: Field }">
+      <span class="text-danger">{{ field.label }}</span>
     </template>
   </Crud>
 </template>
