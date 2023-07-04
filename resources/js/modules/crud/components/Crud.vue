@@ -1,5 +1,7 @@
 <script setup lang="ts" generic="T">
+import Icon from "@/components/Icon.vue";
 import { Fields, FetchCallback, Field } from "@/modules/crud/lib/crud";
+import { mdiSortAlphabeticalAscending } from "@mdi/js";
 import { shallowRef } from "vue";
 
 type Props = {
@@ -57,6 +59,11 @@ load();
                     {{ field.label }}
                   </slot>
                 </span>
+                <template v-if="field.sortable">
+                  <a href="#" @click.prevent.stop="">
+                    <Icon :name="mdiSortAlphabeticalAscending" />
+                  </a>
+                </template>
               </th>
             </template>
           </tr>
