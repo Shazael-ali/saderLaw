@@ -21,7 +21,8 @@ import Toast from "@/modules/bootstrap/components/Toast.vue";
 import { ToastController } from "@/modules/bootstrap/controllers/toast-controller";
 import { Color } from "@/modules/bootstrap/types";
 import { ModalController } from "@/modules/bootstrap/controllers/modal-controller";
-import { toast, successToast } from '@/modules/bootstrap/lib/toast';
+import { toast, successToast } from "@/modules/bootstrap/lib/toast";
+import { vPlaceholder } from "@/modules/bootstrap/directives/placeholder";
 
 const btn = ref<any>(null);
 const progress = ref<any>(null);
@@ -62,6 +63,8 @@ const createToast = async (color: Color) => {
   successToast("Modal title", "Opened!!!");
 };
 
+// const vPlaceholder = placeholder;
+
 onMounted(async () => {
   btn.value?.start?.();
   setInterval(() => {
@@ -74,6 +77,10 @@ onMounted(async () => {
 });
 </script>
 <template>
+  <div
+    class="px-5 py-3 w-25 border border-warning"
+    v-placeholder:[true]="[3, 5, 2, 4, 5, 6, 1, 3, 1, 7]"
+  ></div>
   <div><Spinner color="success" type="grow" small></Spinner> Login X...</div>
   <ButtonToolbar>
     <ButtonGroup class="me-3">

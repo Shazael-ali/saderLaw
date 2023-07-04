@@ -7,7 +7,10 @@
 
 @layer bootstrap {
     @import "@scss/bootstrap/base";
-    @import "@scss/bootstrap/helpers";
+    @import "@scss/bootstrap/components/containers";
+    @import "@scss/bootstrap/components/grid";
+    @import "@scss/bootstrap/components/placeholders";
+    @import "@scss/bootstrap/helpers"; 
 }
 
 @layer config {
