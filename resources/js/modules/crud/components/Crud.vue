@@ -19,14 +19,14 @@ type GlobalSlots = {
 
 type HeaderSlots = {
   [Property in keyof T as `${Property}Header`]: {
-    field: () => Field;
+    field: Field;
   };
 };
 
 type ValueSlots = {
   [Property in keyof T]: {
-    field: () => Field;
-    item: () => T;
+    field: Field;
+    item: T;
   };
 };
 
