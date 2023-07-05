@@ -2,6 +2,7 @@
 import Crud from "@/modules/crud/components/Crud.vue";
 import { Field, Fields } from "@/modules/crud/lib/crud";
 import { shallowRef } from "vue";
+import { createForm } from "@/modules/form/lib/form";
 
 const fields: Fields = [
   {
@@ -72,6 +73,22 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
     resolve(data.value);
   });
 };
+
+const form = createForm({
+  firstName: {
+    name: "first_name",
+    label: "First Name",
+    value: "Jawdat",
+  },
+  lastName: {
+    name: "last_name",
+    label: "Last Name",
+    value: "Sobh",
+  },
+});
+
+// console.log(form.firstName.label, " : ", form.firstName.value);
+// console.log(form.lastName.label, " : ", form.lastName.value);
 </script>
 <template>
   <div class="p-5">
@@ -85,13 +102,15 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
       <template #before>
         <h2>Crud Title</h2>
       </template>
-      <template #actions="{item}">
-        actions {{ item }}...
-      </template>
-      <template #topActions>
-        top actions...
-      </template>
+      <template #actions="{ item }"> actions {{ item }}... </template>
+      <template #topActions> top actions... </template>
     </Crud>
+  </div>
+  <div class="p-5 pt-0">
+    <input type="text" v-model="form.firstName.value" :placeholder="form.firstName.label" >
+    <pre>
+      {{ form.firstName.value }}
+    </pre>
   </div>
 </template>
 <style scoped lang="scss"></style>
