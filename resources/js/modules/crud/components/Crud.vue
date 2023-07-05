@@ -18,22 +18,17 @@ type GlobalSlots = {
   before: any;
   after: any;
   topActions: any;
-  actions: {
-    item: T;
-  };
+  actions: (props: { item: T }) => any;
 };
 
 type HeaderSlots = {
-  [Property in keyof T as `${Property}Header`]: {
+  [Property in keyof T as `${string & Property}Header`]: (props: {
     field: Field;
-  };
+  }) => any;
 };
 
 type ValueSlots = {
-  [Property in keyof T]: {
-    field: Field;
-    item: T;
-  };
+  [Property in keyof T]: (props: { field: Field; item: T }) => any;
 };
 
 type Slots = GlobalSlots & HeaderSlots & ValueSlots;
