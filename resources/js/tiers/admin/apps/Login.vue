@@ -3,6 +3,7 @@ import Crud from "@/modules/crud/components/Crud.vue";
 import { Field, Fields } from "@/modules/crud/lib/crud";
 import { shallowRef } from "vue";
 import { createForm } from "@/modules/form/lib/form";
+import { defineForm } from '../../../modules/form/hooks/define-form';
 
 const fields: Fields = [
   {
@@ -74,7 +75,7 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
   });
 };
 
-const form = createForm({
+const [model, form] = defineForm({
   firstName: {
     name: "first_name",
     label: "First Name",
@@ -86,6 +87,20 @@ const form = createForm({
     value: "Sobh",
   },
 });
+
+
+// const form = createForm({
+//   firstName: {
+//     name: "first_name",
+//     label: "First Name",
+//     value: "Jawdat",
+//   },
+//   lastName: {
+//     name: "last_name",
+//     label: "Last Name",
+//     value: "Sobh",
+//   },
+// });
 
 // console.log(form.firstName.label, " : ", form.firstName.value);
 // console.log(form.lastName.label, " : ", form.lastName.value);
@@ -102,15 +117,16 @@ const form = createForm({
       <template #before>
         <h2>Crud Title</h2>
       </template>
-      <template #actions="{ item }"> actions {{ item }}... </template>
+      <template #actions="{ item }"> actions... </template>
       <template #topActions> top actions... </template>
     </Crud>
   </div>
   <div class="p-5 pt-0">
-    <input type="text" v-model="form.firstName.value" :placeholder="form.firstName.label" >
-    <pre>
-      {{ form.firstName.value }}
-    </pre>
+    <input type="text" v-model="model.firstName.value" :placeholder="model.firstName.label" >
+    <input type="text" v-model="model.lastName.value" :placeholder="model.lastName.label" >
+    <div>
+      {{ model.firstName.value }} {{ model.lastName.value }}
+    </div>
   </div>
 </template>
 <style scoped lang="scss"></style>

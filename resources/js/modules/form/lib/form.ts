@@ -1,30 +1,34 @@
-import { Field } from './field';
-import { Ref, UnwrapNestedRefs, reactive, ref } from 'vue';
+import { Base } from "@/lib/base";
+import { createPrivateField } from "@/lib/private";
+import { Field } from "./field";
+import { FormDescriptor, Fields } from '../types';
 
-type FormDescriptorField = {
-  name: string;
-  label: string;
-  value: unknown;
-  validation?: string;
-};
+// const [fields, setFields] = createPrivateField<Form, {[p in string]: Field}>({});
 
-type FormDescriptor<T extends string = string> = {
-    [Property in T]: FormDescriptorField
-}
+export class Form<T extends string = string> extends Base {
+  private _fields: Fields<T> = {} as Fields<T>;
 
-type Form<K extends string> = { [P in K]: Field };
-
-export const createForm = <T extends string>(
-  descriptor: FormDescriptor<T>
-): UnwrapNestedRefs<Form<T>> => {
-  let out = {} as Form<T>;
-  for (const key in descriptor) {
-    out[key] = new Field(
-      descriptor[key].name,
-      descriptor[key].label,
-      descriptor[key].value,
-      descriptor[key].validation
-    );
+  constructor(descriptor: FormDescriptor<T>) {
+    super();
+    this.createFields(descriptor);
   }
-  return reactive<Form<T>>(out);
-};
+
+  private createFields(descriptor: FormDescriptor<T>) {
+    let out: any = {};
+    for (const key in descriptor) {
+      out[key] = new Field(
+        descriptor[key].name,
+        descriptor[key].label,
+        descriptor[key].value,
+        descriptor[key].rules
+      );
+    }
+    // setFields(this, out);
+    this._fields = out;
+  }
+
+  get fields(): Fields<T> {
+    // return fields(this);
+    return this._fields;
+  }
+}
