@@ -74,7 +74,7 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
 };
 </script>
 <template>
-  <div class="p-5">
+  <div class="p-4">
     <Crud :fields="fields" :fetch="fetch">
       <template #since="{ item }: { item: Item }">
         <span class="text-danger">{{ item.since }}</span>
