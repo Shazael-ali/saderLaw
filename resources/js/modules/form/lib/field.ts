@@ -44,47 +44,41 @@ const runAfterUpdate = (context: Field, originalContext: any = null) => {
 };
 
 export class Field extends Base<Events> {
-  constructor(name: string, label: string, initValue: unknown, hint?: string) {
+  private _value: unknown;
+
+  constructor(
+    public name: string,
+    public label: string,
+    private _initValue: unknown,
+    public hint?: string
+  ) {
     super();
-    setName(this, name);
-    setLabel(this, label);
-    setInitialValue(this, initValue);
-    setValue(this, initValue);
-    setHint(this, hint);
-    // this._value = JSON.parse(JSON.stringify(_initValue));
+    this._value = JSON.parse(JSON.stringify(_initValue));
   }
 
   get initialValue(): unknown {
-    return initialValue(this);
+    return this._initValue;
   }
 
   get value(): unknown {
-    return value(this);
+    return this._value;
   }
 
-  public get name(): string {
-    return name(this);
-  }
-
-  public get label(): string {
-    return label(this);
-  }
-
-  public get hint(): string {
-    return hint(this);
+  set value(value: unknown) {
+    this.update(value);
   }
 
   update(newValue: unknown) {
-    runBeforeUpdate(this);
+    this.events.beforeUpdate.dispatch({ sender: this });
     this.silentUpdate(value);
     if (touch(this)) {
       this.validate();
     }
-    runAfterUpdate(this);
+    this.events.afterUpdate.dispatch({ sender: this });
   }
 
-  silentUpdate(value: unknown | ((value: unknown) => void)): void {
-    setValue(this, value);
+  silentUpdate(value: unknown): void {
+    this.value = value;
   }
 
   get htmlLabel(): string {

@@ -114,11 +114,12 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
     </Crud>
   </div>
   <div class="p-5 pt-0">
-    <input type="text" :value="model.name.value" @input="model.name.update" :placeholder="model.name.label" >
-    <input type="text" :value="model.since.value" @input="model.since.update" :placeholder="model.since.label" >
-    <div>
-      {{ model.name.value }} {{ model.since.value }}
-    </div>
+    <input type="text" v-model="model.name.value" :placeholder="model.name.label" >
+    <input type="text" v-model="model.since.value" :placeholder="model.since.label" >
+    <pre>
+      {{ model.name.label }} : {{ model.name.value }}
+      {{ model.since.label }} : {{ model.since.value }}
+    </pre>
   </div>
 </template>
 <style scoped lang="scss"></style>
