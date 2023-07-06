@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import Crud from "@/modules/crud/components/Crud.vue";
 import { Fields } from "@/modules/crud/lib/crud";
-import { defineForm, defineModel } from "@/modules/form/hooks/define-form";
 import { shallowRef } from "vue";
-// import { createForm } from "@/modules/form/lib/form";
-// import { defineForm, newModel, defineModel } from '../../../modules/form/hooks/define-form';
+import { defineManager } from "@/modules/form/hooks/defines";
 
 const fields: Fields = [
   {
@@ -62,6 +60,27 @@ const data = shallowRef<Item[]>([
   },
 ]);
 
+const definition = {
+  id: {
+    name: "id",
+    label: "ID",
+    value: (data: Item) => data?.id ?? null,
+  },
+  name: {
+    name: "name",
+    label: "Name",
+    value: (data) => data?.name ?? "Jawdat Sobh",
+  },
+  since: {
+    name: "since",
+    label: "Since",
+    value: (data) => data?.since ?? "1987",
+  },
+};
+
+const {newModel} = defineManager(definition);
+const model = newModel();
+
 const fetch = ({ sort }: any): Promise<Item[]> => {
   return new Promise((resolve) => {
     const desc = sort.startsWith("-");
@@ -76,55 +95,12 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
   });
 };
 
-const form = defineForm({
-  firstName: {
-    name: "first_name",
-    label: "First Name",
-    value: <Item>(data: Item) => "Jawdat",
-  },
-  lastName: {
-    name: "last_name",
-    label: "Last Name",
-    value: (data) => "Sobh",
-  },
-});
+// (() => {
 
-const [model, newModel, destroyModel] = form.toModel();
+// })();
+// const model = newModel();
 
-// const [model, newModel, destroyModel] = defineModel(form);
-
-// newModel();
-
-// console.log(model.value);
-
-// const [model, form] = defineForm({
-//   firstName: {
-//     name: "first_name",
-//     label: "First Name",
-//     value: <Item>(data: Item) => "Jawdat",
-//   },
-//   lastName: {
-//     name: "last_name",
-//     label: "Last Name",
-//     value: (data) => "Sobh",
-//   },
-// });
-
-// const form = createForm({
-//   firstName: {
-//     name: "first_name",
-//     label: "First Name",
-//     value: "Jawdat",
-//   },
-//   lastName: {
-//     name: "last_name",
-//     label: "Last Name",
-//     value: "Sobh",
-//   },
-// });
-
-// console.log(form.firstName.label, " : ", form.firstName.value);
-// console.log(form.lastName.label, " : ", form.lastName.value);
+// console.log(' >>> ',model);
 </script>
 <template>
   <div class="p-5">
@@ -142,12 +118,12 @@ const [model, newModel, destroyModel] = form.toModel();
       <template #topActions> top actions... </template>
     </Crud>
   </div>
-  <!-- <div class="p-5 pt-0">
-    <input type="text" v-model="model.firstName.value" :placeholder="model.firstName.label" >
-    <input type="text" v-model="model.lastName.value" :placeholder="model.lastName.label" >
+  <div class="p-5 pt-0">
+    <input type="text" v-model="model.name.value" :placeholder="model.name.label" >
+    <input type="text" v-model="model.since.value" :placeholder="model.since.label" >
     <div>
-      {{ model.firstName.value }} {{ model.lastName.value }}
+      {{ model.name.value }} {{ model.since.value }}
     </div>
-  </div> -->
+  </div>
 </template>
 <style scoped lang="scss"></style>
