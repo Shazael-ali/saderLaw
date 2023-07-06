@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import Crud from "@/modules/crud/components/Crud.vue";
-import { Field, Fields } from "@/modules/crud/lib/crud";
+import { Fields } from "@/modules/crud/lib/crud";
+import { defineForm, defineModel } from "@/modules/form/hooks/define-form";
 import { shallowRef } from "vue";
 // import { createForm } from "@/modules/form/lib/form";
-import { defineForm } from '../../../modules/form/hooks/define-form';
+// import { defineForm, newModel, defineModel } from '../../../modules/form/hooks/define-form';
 
 const fields: Fields = [
   {
@@ -75,19 +76,39 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
   });
 };
 
-const [model, form] = defineForm({
+const form = defineForm({
   firstName: {
     name: "first_name",
     label: "First Name",
-    value: "Jawdat",
+    value: <Item>(data: Item) => "Jawdat",
   },
   lastName: {
     name: "last_name",
     label: "Last Name",
-    value: "Sobh",
+    value: (data) => "Sobh",
   },
 });
 
+const [model, newModel, destroyModel] = form.toModel();
+
+// const [model, newModel, destroyModel] = defineModel(form);
+
+// newModel();
+
+// console.log(model.value);
+
+// const [model, form] = defineForm({
+//   firstName: {
+//     name: "first_name",
+//     label: "First Name",
+//     value: <Item>(data: Item) => "Jawdat",
+//   },
+//   lastName: {
+//     name: "last_name",
+//     label: "Last Name",
+//     value: (data) => "Sobh",
+//   },
+// });
 
 // const form = createForm({
 //   firstName: {
@@ -121,12 +142,12 @@ const [model, form] = defineForm({
       <template #topActions> top actions... </template>
     </Crud>
   </div>
-  <div class="p-5 pt-0">
+  <!-- <div class="p-5 pt-0">
     <input type="text" v-model="model.firstName.value" :placeholder="model.firstName.label" >
     <input type="text" v-model="model.lastName.value" :placeholder="model.lastName.label" >
     <div>
       {{ model.firstName.value }} {{ model.lastName.value }}
     </div>
-  </div>
+  </div> -->
 </template>
 <style scoped lang="scss"></style>

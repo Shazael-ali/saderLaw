@@ -1,40 +1,13 @@
 import { Base } from "@/lib/base";
+import { FieldValue } from "../types";
 
-export class Field extends Base {
+export class Field<V extends unknown = unknown> extends Base {
   constructor(
     public name: string,
     public label: string,
-    public value: unknown,
+    public value: V,
     public rules?: string
   ) {
     super();
   }
-
-  validate(): Promise<boolean> {
-    return new Promise((resolve) => {
-      resolve(true);
-    });
-  }
 }
-
-let t: number = 0;
-
-class XCls {
-  constructor(public time: number) {}
-
-  static get instance() {
-    return new this(++t);
-  }
-
-  print() {
-    console.log(this.time);
-  }
-}
-
-const X = XCls.instance;
-
-X.print();
-X.print();
-X.print();
-X.print();
-X.print();
