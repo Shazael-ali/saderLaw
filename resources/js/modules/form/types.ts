@@ -1,15 +1,15 @@
 import { Field } from './lib/field';
 import { UnwrapNestedRefs } from 'vue';
 
-export type DataList<P extends string = string, V extends any = any> = {
-  [property in P]: V;
+export type DataList = {
+  [property in string]: unknown;
 };
 
 export type DefinitionField = {
   name: string;
   label: string;
   value: (data?: DataList) => unknown;
-  rules?: string;
+  hint?: string;
 };
 
 export type DefinitionFields<P extends string = string> = {

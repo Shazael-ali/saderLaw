@@ -1,11 +1,13 @@
 import { DefinitionFields, DataList, ModelUnwraper, Model } from "../types";
 import { Field } from "../lib/field";
-import { Base } from "@/lib/base";
-import { UnwrapNestedRefs, reactive } from "vue";
+import { reactive } from "vue";
 
 export const defineManager = <P extends string = string>(
   definitionFields: DefinitionFields<P>
-): {newModel: (data?: DataList) => ModelUnwraper<P>, validate: () => boolean} => {
+): {
+  newModel: (data?: DataList) => ModelUnwraper<P>;
+  validate: () => Promise<boolean>;
+} => {
   const createNewFields = (
     definitionFields: DefinitionFields,
     data?: DataList
@@ -14,20 +16,30 @@ export const defineManager = <P extends string = string>(
     for (let key in definitionFields) {
       const item = definitionFields[key];
       const value = item.value(data);
-      model[key] = new Field(item.name, item.label, value, item?.rules);
+      model[key] = new Field(
+        item.name,
+        item.label,
+        value,
+        item?.hint
+      );
     }
     return model;
   };
 
-  const newModel = (data?: DataList): ModelUnwraper<P> => {
+  const newModel = <K>(data?: DataList): ModelUnwraper<P> => {
     return reactive(createNewFields(definitionFields, data));
   };
 
-  const validate = (): boolean => {
-    return true;
+  const validate = (): Promise<boolean> => {
+    return new Promise((resolve) => {
+      resolve(true);
+    });
   };
 
-  const out: {newModel: (data?: DataList) => ModelUnwraper<P>, validate: () => boolean} = {
+  const out: {
+    newModel: (data?: DataList) => ModelUnwraper<P>;
+    validate: () => Promise<boolean>;
+  } = {
     newModel,
     validate,
   };

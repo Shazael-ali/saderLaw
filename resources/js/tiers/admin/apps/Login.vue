@@ -2,7 +2,7 @@
 import Crud from "@/modules/crud/components/Crud.vue";
 import { Fields } from "@/modules/crud/lib/crud";
 import { shallowRef } from "vue";
-import { defineManager } from "@/modules/form/hooks/defines";
+import { defineManager } from "@/modules/form/lib/defines";
 
 const fields: Fields = [
   {
@@ -64,7 +64,7 @@ const definition = {
   id: {
     name: "id",
     label: "ID",
-    value: (data: Item) => data?.id ?? null,
+    value: (data) => data?.id ?? null,
   },
   name: {
     name: "name",
@@ -80,6 +80,7 @@ const definition = {
 
 const {newModel} = defineManager(definition);
 const model = newModel();
+console.log(model)
 
 const fetch = ({ sort }: any): Promise<Item[]> => {
   return new Promise((resolve) => {
@@ -95,12 +96,6 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
   });
 };
 
-// (() => {
-
-// })();
-// const model = newModel();
-
-// console.log(' >>> ',model);
 </script>
 <template>
   <div class="p-5">
@@ -119,8 +114,8 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
     </Crud>
   </div>
   <div class="p-5 pt-0">
-    <input type="text" v-model="model.name.value" :placeholder="model.name.label" >
-    <input type="text" v-model="model.since.value" :placeholder="model.since.label" >
+    <input type="text" :value="model.name.value" @input="model.name.update" :placeholder="model.name.label" >
+    <input type="text" :value="model.since.value" @input="model.since.update" :placeholder="model.since.label" >
     <div>
       {{ model.name.value }} {{ model.since.value }}
     </div>
