@@ -18,6 +18,7 @@ type Props = {
   spinnerColor?: SpinnerColor;
   spinnerType?: SpinnerType;
   spinnerSmall?: boolean;
+  direction?: "horizontal" | "vertical";
 };
 
 const {
@@ -29,6 +30,7 @@ const {
   spinnerColor = "primary",
   spinnerType = "border",
   spinnerSmall = false,
+  direction = "horizontal",
 } = defineProps<Props>();
 
 const classes = computed(() => {
@@ -87,4 +89,11 @@ defineExpose({ enable, disable, start, stop, spinning: () => loading.value });
 </template>
 <style lang="scss">
 @use "@scss/bootstrap/components/buttons" as *;
+</style>
+<style scoped lang="scss">
+button {
+  display: flex;
+  flex-direction: v-bind(direction);
+  gap: 10px;
+}
 </style>
