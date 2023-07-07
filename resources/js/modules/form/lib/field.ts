@@ -1,18 +1,23 @@
-import { RequiredRule } from "./../rules/required";
-import { Base } from "@/lib/base";
-import { createPrivateField } from "@/lib/private";
+import type { ComponentInternalInstance } from "vue";
+import { Model } from "./model";
 import { Rule } from "./rule";
+import { createPrivateField } from "@/lib/private";
 import { EventDispatcher } from "@/lib/event-dispatcher";
+import { Base } from "@/lib/base";
+import { RequiredRule } from "../rules/required";
 
 const [name, setName] = createPrivateField<Field, string>("");
 const [label, setLabel] = createPrivateField<Field, string>("");
 const [value, setValue] = createPrivateField<Field, any>(null);
-const [initialValue, setInitialValue] = createPrivateField<Field, any>(null);
 const [hint, setHint] = createPrivateField<Field, string>("");
 const [errors, setErrors] = createPrivateField<Field, string[]>([]);
 const [rules, setRules] = createPrivateField<Field, Rule[]>([]);
 const [touch, setTouch] = createPrivateField<Field, boolean>(false);
 const [blur, setBlur] = createPrivateField<Field, boolean>(false);
+const [component, setComponent] = createPrivateField<
+  Field,
+  ComponentInternalInstance | null
+>(null);
 
 type Events = {
   beforeValidate: EventDispatcher;
@@ -23,7 +28,10 @@ type Events = {
   afterError: EventDispatcher;
 };
 
-const runBeforeUpdate = (context: Field, originalContext: any = null) => {
+const runBeforeUpdate = (
+  context: Field | Model,
+  originalContext: any = null
+) => {
   if (!originalContext) {
     originalContext = context;
   }
@@ -33,7 +41,10 @@ const runBeforeUpdate = (context: Field, originalContext: any = null) => {
   }
 };
 
-const runAfterUpdate = (context: Field, originalContext: any = null) => {
+const runAfterUpdate = (
+  context: Field | Model,
+  originalContext: any = null
+) => {
   if (!originalContext) {
     originalContext = context;
   }
@@ -44,41 +55,43 @@ const runAfterUpdate = (context: Field, originalContext: any = null) => {
 };
 
 export class Field extends Base<Events> {
-  private _value: unknown;
+  public parent: Model;
 
-  constructor(
-    public name: string,
-    public label: string,
-    private _initValue: unknown,
-    public hint?: string
-  ) {
+  constructor(name: string, label: string, value: any, hint: string = "") {
     super();
-    this._value = JSON.parse(JSON.stringify(_initValue));
+    setName(this, name);
+    setLabel(this, label);
+    setValue(this, value);
+    setHint(this, hint);
   }
 
-  get initialValue(): unknown {
-    return this._initValue;
-  }
-
-  get value(): unknown {
-    return this._value;
-  }
-
-  set value(value: unknown) {
-    this.update(value);
-  }
-
-  update(newValue: unknown) {
-    this.events.beforeUpdate.dispatch({ sender: this });
+  update(value: any | ((value: any) => void)): void {
+    runBeforeUpdate(this);
     this.silentUpdate(value);
     if (touch(this)) {
       this.validate();
     }
-    this.events.afterUpdate.dispatch({ sender: this });
+    runAfterUpdate(this);
   }
 
-  silentUpdate(value: unknown): void {
-    this.value = value;
+  silentUpdate(value: any | ((value: any) => void)): void {
+    setValue(this, value);
+  }
+
+  public get name(): string {
+    return name(this);
+  }
+
+  public get label(): string {
+    return label(this);
+  }
+
+  public get value(): any {
+    return value(this);
+  }
+
+  public get hint(): string {
+    return hint(this);
   }
 
   get htmlLabel(): string {
@@ -137,6 +150,27 @@ export class Field extends Base<Events> {
     }
   }
 
+  set component(component: ComponentInternalInstance | null) {
+    setComponent(this, component);
+  }
+
+  forceUpdate() {
+    component(this)?.proxy?.$forceUpdate();
+  }
+
+  toString(): string {
+    return JSON.stringify(
+      {
+        name: this.name,
+        label: this.label,
+        value: this.value,
+        hint: this.hint,
+      },
+      null,
+      2
+    );
+  }
+
   validate(): Promise<boolean> {
     return new Promise((resolve) => {
       this.events.beforeValidate.dispatch({ sender: this });
@@ -158,21 +192,9 @@ export class Field extends Base<Events> {
           this.events.afterError.dispatch({ sender: this, messages });
         }
         this.events.afterValidate.dispatch({ sender: this, valid });
+        this.forceUpdate();
         resolve(valid);
       });
     });
-  }
-
-  toString(): string {
-    return JSON.stringify(
-      {
-        name: this.name,
-        label: this.label,
-        value: this.value,
-        hint: this.hint,
-      },
-      null,
-      2
-    );
   }
 }

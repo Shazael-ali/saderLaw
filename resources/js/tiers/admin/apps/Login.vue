@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import Button from "@/modules/bootstrap/components/Button.vue";
 import Crud from "@/modules/crud/components/Crud.vue";
 import { Fields } from "@/modules/crud/lib/crud";
+import { createModel } from "@/modules/form/hooks/model";
+import { Field } from "@/modules/form/lib/field";
+import { Model } from "@/modules/form/lib/model";
+import { RequiredRule } from "@/modules/form/rules/required";
 import { shallowRef } from "vue";
-import { defineManager } from "@/modules/form/lib/defines";
 
 const fields: Fields = [
   {
@@ -60,27 +64,34 @@ const data = shallowRef<Item[]>([
   },
 ]);
 
-const definition = {
-  id: {
-    name: "id",
-    label: "ID",
-    value: (data) => data?.id ?? null,
-  },
-  name: {
-    name: "name",
-    label: "Name",
-    value: (data) => data?.name ?? "Jawdat Sobh",
-  },
-  since: {
-    name: "since",
-    label: "Since",
-    value: (data) => data?.since ?? "1987",
-  },
+const Member = class extends Model {
+  get id(): Field {
+    return this.field("id", "ID", this.initData?.id ?? null);
+  }
+
+  get name(): Field {
+    return this.field("name", "Name", this.initData?.name ?? "");
+  }
+
+  get since(): Field {
+    return this.field("since", "Since", this.initData?.since ?? "");
+  }
+
+  get rules(): any[] {
+    return [[[this.name], RequiredRule]];
+  }
 };
 
-const {newModel} = defineManager(definition);
-const model = newModel();
-console.log(model)
+const [model, newModel, destroyModel] = createModel(Member);
+
+newModel();
+
+const save = async () => {
+  const valid = await model.value?.validate();
+  if (valid) {
+    // todo...
+  }
+};
 
 const fetch = ({ sort }: any): Promise<Item[]> => {
   return new Promise((resolve) => {
@@ -95,7 +106,6 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
     resolve(data.value);
   });
 };
-
 </script>
 <template>
   <div class="p-5">
@@ -113,13 +123,32 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
       <template #topActions> top actions... </template>
     </Crud>
   </div>
-  <div class="p-5 pt-0">
-    <input type="text" v-model="model.name.value" :placeholder="model.name.label" >
-    <input type="text" v-model="model.since.value" :placeholder="model.since.label" >
+  <form v-if="model" class="p-5 pt-0" @submit.prevent="save">
+    <div class="mb-3">
+      <input
+        type="text"
+        :value="model.name.value"
+        @input="(e: any) => model?.name.update(e.target.value)"
+        :placeholder="model.name.label"
+        @focus="model.name.touch"
+        @blur="model.name.blur"
+        class="form-control"
+      />
+      <template v-if="model.name.hasErrors">
+        <div class="text-danger">{{ model.name.errors.join(", ") }}</div>
+      </template>
+    </div>
+    <input
+      type="text"
+      :value="model.since.value"
+      @input="(e: any) => model?.since.update(e.target.value)"
+      :placeholder="model.since.label"
+    />
     <pre>
       {{ model.name.label }} : {{ model.name.value }}
       {{ model.since.label }} : {{ model.since.value }}
     </pre>
-  </div>
+    <Button type="submit">Save</Button>
+  </form>
 </template>
 <style scoped lang="scss"></style>
