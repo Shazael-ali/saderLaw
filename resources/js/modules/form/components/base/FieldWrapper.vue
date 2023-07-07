@@ -1,19 +1,27 @@
 <script lang="ts" setup>
-import { getCurrentInstance, onMounted } from "vue";
+import { getCurrentInstance, onMounted, computed } from "vue";
 import { Field } from "../../lib/field";
 import Label from "./Label.vue";
 import Error from "./Error.vue";
+import { autoId } from "@/lib/helper/strings";
 
 defineOptions({
   inheritAttrs: false,
 });
 
 type Slots = {
-  default: any;
+  default: (props: { id: string }) => any;
   label: any;
 };
 
-defineSlots<Slots>();
+export type GroupSlots = {
+  before: (props: { field: Field }) => any;
+  after: (props: { field: Field }) => any;
+  buttonBefore: (props: { field: Field }) => any;
+  buttonAfter: (props: { field: Field }) => any;
+};
+
+defineSlots<Slots & GroupSlots>();
 
 type Props = {
   field: Field;
@@ -27,6 +35,8 @@ const instance: any = getCurrentInstance();
 field?.events.afterValidate.listen(() => {
   instance?.proxy?.$forceUpdate();
 });
+
+const id = autoId(`${field.name}`);
 
 onMounted(() => {
   if (field && instance) {
@@ -42,12 +52,27 @@ onMounted(() => {
     v-bind="$attrs"
   >
     <slot v-if="field && !noLabel" name="label">
-      <Label :field="field" />
+      <Label :field="field" :for="id" />
     </slot>
-    <div class="input">
-      <slot />
+    <div class="input-group">
+      <template v-if="$slots.before">
+        <div class="input-group-text">
+          <slot name="before" :field="field"></slot>
+        </div>
+      </template>
+      <template v-if="$slots.buttonBefore">
+        <slot name="buttonBefore" :field="field"></slot>
+      </template>
+      <slot :id="id" />
+      <template v-if="$slots.after">
+        <div class="input-group-text">
+          <slot name="after" :field="field"></slot>
+        </div>
+      </template>
+      <template v-if="$slots.buttonAfter">
+        <slot name="buttonAfter" :field="field"></slot>
+      </template>
     </div>
     <Error v-if="field && field.hasErrors" :field="field" />
   </div>
 </template>
-

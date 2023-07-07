@@ -3,6 +3,7 @@ import Button from "@/modules/bootstrap/components/Button.vue";
 import { DropdownDirection, DropdownAlignment } from "../types";
 import Dropdown from "bootstrap/js/src/dropdown";
 import { ref, onMounted, onUnmounted, computed } from "vue";
+import Wrapper from "@/components/Wrapper.vue";
 
 defineOptions({
   inheritAttrs: false,
@@ -15,7 +16,7 @@ type Slots = {
 defineSlots<Slots>();
 
 type Props = {
-  button?: string;
+  title?: string;
   split?: boolean;
   center?: boolean;
   direction?: DropdownDirection;
@@ -34,9 +35,10 @@ type Props = {
   offset?: [number, number];
   menuOptions?: { [name: string]: any };
   div?: boolean;
+  flat?: boolean;
 };
 const {
-  button = "",
+  title = "",
   split = false,
   center = false,
   direction = "down",
@@ -55,6 +57,7 @@ const {
   offset = [0, 2],
   menuOptions = {},
   div = false,
+  flat = false,
 } = defineProps<Props>();
 
 const dropdownRef = ref<any>(null);
@@ -141,8 +144,8 @@ onUnmounted(() => {
 });
 </script>
 <template>
-  <div
-    ref="dropdownRef"
+  <Wrapper
+    :tag="flat ? 'div' : false"
     :class="{
       'btn-group': true,
       [`drop${direction}${center ? '-center' : ''}`]: true,
@@ -154,7 +157,40 @@ onUnmounted(() => {
       aria-expanded="false"
       v-binds="$attrs"
     >
-      <slot name="button"> {{ button }} </slot>
+      <slot name="button"> {{ title }} </slot>
+    </Button>
+    <template v-if="split">
+      <Button
+        class="dropdown-toggle dropdown-toggle-split"
+        data-bs-toggle="dropdown"
+        aria-expanded="false"
+        v-binds="$attrs"
+      >
+        <span class="visually-hidden">Toggle Dropdown</span>
+      </Button>
+    </template>
+    <component
+      :is="div ? 'div' : 'ul'"
+      :class="menuClasses"
+      v-binds="menuOptions"
+    >
+      <slot></slot>
+    </component>
+  </Wrapper>
+  <!-- <div
+    ref="dropdownRef"
+    :class="{
+      'btn-group': !flat,
+      [`drop${direction}${center ? '-center' : ''}`]: !flat,
+    }"
+  >
+    <Button
+      :class="{ 'dropdown-toggle': !split }"
+      :data-bs-toggle="!split ? 'dropdown' : false"
+      aria-expanded="false"
+      v-binds="$attrs"
+    >
+      <slot name="button"> {{ title }} </slot>
     </Button>
     <template v-if="split">
       <Button
@@ -169,7 +205,7 @@ onUnmounted(() => {
     <component :is="div ? 'div' : 'ul'" :class="menuClasses" v-binds="menuOptions">
       <slot></slot>
     </component>
-  </div>
+  </div> -->
 </template>
 <style lang="scss">
 @use "@scss/bootstrap/components/dropdown" as *;

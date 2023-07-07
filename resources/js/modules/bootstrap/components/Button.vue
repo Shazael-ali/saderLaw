@@ -95,5 +95,8 @@ button {
   display: flex;
   flex-direction: v-bind(direction);
   gap: 10px;
+  white-space: nowrap;
+  justify-content: center;
+  align-items: center;
 }
 </style>

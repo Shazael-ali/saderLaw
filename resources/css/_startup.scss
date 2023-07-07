@@ -13,10 +13,10 @@
     @import "@scss/bootstrap/components/tables";
     @import "@scss/bootstrap/components/placeholders";
     @import "@scss/bootstrap/components/forms";
-    @import "@scss/bootstrap/helpers"; 
+    @import "@scss/bootstrap/helpers";
 }
 
 @layer config {
-    $rootPath : "../..";
+    $rootPath: "../..";
     $imagesPath: "#{$rootPath}/images";
 }
