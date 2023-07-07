@@ -2,6 +2,7 @@
 import Button from "@/modules/bootstrap/components/Button.vue";
 import Crud from "@/modules/crud/components/Crud.vue";
 import { Fields } from "@/modules/crud/lib/crud";
+import StringInput from "@/modules/form/components/StringInput.vue";
 import { createModel } from "@/modules/form/hooks/model";
 import { Field } from "@/modules/form/lib/field";
 import { Model } from "@/modules/form/lib/model";
@@ -125,18 +126,7 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
   </div>
   <form v-if="model" class="p-5 pt-0" @submit.prevent="save">
     <div class="mb-3">
-      <input
-        type="text"
-        :value="model.name.value"
-        @input="(e: any) => model?.name.update(e.target.value)"
-        :placeholder="model.name.label"
-        @focus="model.name.touch"
-        @blur="model.name.blur"
-        class="form-control"
-      />
-      <template v-if="model.name.hasErrors">
-        <div class="text-danger">{{ model.name.errors.join(", ") }}</div>
-      </template>
+      <StringInput :field="model.name" />
     </div>
     <input
       type="text"
