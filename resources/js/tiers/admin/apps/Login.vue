@@ -141,7 +141,7 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
       {{ model.since.label }} : {{ model.since.value }}
     </pre>
     <Button type="submit">
-      <Icon :name="mdiFloppy" :rotate="60" />Save
+      <Icon :path="mdiFloppy" :rotate="-60" />Save
     </Button>
   </form>
 </template>

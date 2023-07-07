@@ -102,12 +102,12 @@ load();
                   </span>
                   <template v-if="field.sortable && sortName === field.name">
                     <Icon
-                      :name="sortAsc ? mdiSortAscending : mdiSortDescending"
+                      :path="sortAsc ? mdiSortAscending : mdiSortDescending"
                       class="ms-auto text-primary"
                     />
                   </template>
                   <template v-else>
-                    <Icon :name="mdiSort" class="ms-auto text-muted" />
+                    <Icon :path="mdiSort" class="ms-auto text-muted" />
                   </template>
                 </div>
               </th>

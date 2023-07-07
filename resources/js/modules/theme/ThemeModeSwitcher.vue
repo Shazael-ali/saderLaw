@@ -12,13 +12,13 @@ const { theme } = storeToRefs<any>(themeStore)
   <div class="theme-switcher" :class="{ [theme]: true }" @click.prevent.stop="themeStore.changeTheme">
     <div class="theme">
       <template v-if="theme === 'light'">
-        <Icon :name="mdiWeatherSunny" />
+        <Icon :path="mdiWeatherSunny" />
       </template>
       <template v-if="theme === 'dark'">
-        <Icon :name="mdiWeatherNight" />
+        <Icon :path="mdiWeatherNight" />
       </template>
       <template v-if="theme === 'auto'">
-        <Icon :name="mdiThemeLightDark" />
+        <Icon :path="mdiThemeLightDark" />
       </template>
     </div>
   </div>
