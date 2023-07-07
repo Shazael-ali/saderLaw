@@ -76,7 +76,7 @@ load();
     </div>
     <div class="table-responsive">
       <table
-        class="table table-striped-columns table-hover table-bordered"
+        class="table table-bordered table-striped table-hover"
         :class="{ 'table-dark': isDarkTheme }"
       >
         <thead>

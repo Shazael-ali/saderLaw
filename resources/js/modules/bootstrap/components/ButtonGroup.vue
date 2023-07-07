@@ -18,6 +18,3 @@ const { size = null, direction = "horizontal" } = defineProps<Props>();
     <slot></slot>
   </div>
 </template>
-<style lang="scss">
-@use "@scss/bootstrap/components/button-group" as *;
-</style>

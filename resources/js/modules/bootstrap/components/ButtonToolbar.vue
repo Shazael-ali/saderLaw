@@ -3,6 +3,3 @@
         <slot></slot>
     </div>
 </template>
-<style lang="scss">
-@use "@scss/bootstrap/components/button-group" as *;
-</style>

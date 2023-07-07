@@ -1,22 +1,44 @@
-@layer override, bootstrap, config, layout;
+@layer override, config, bootstrap, layout;
 
 @layer override {
     // data | media-query
     $color-mode-type: media-query;
 }
 
-@layer bootstrap {
-    @import "@scss/bootstrap/base";
-    @import "@scss/bootstrap/components/containers";
-    @import "@scss/bootstrap/components/grid";
-    @import "@scss/bootstrap/components/images";
-    @import "@scss/bootstrap/components/tables";
-    @import "@scss/bootstrap/components/placeholders";
-    @import "@scss/bootstrap/components/forms";
-    @import "@scss/bootstrap/helpers";
-}
-
 @layer config {
     $rootPath: "../..";
     $imagesPath: "#{$rootPath}/images";
 }
+
+@layer bootstrap {
+    @import "@scss/bootstrap/base";
+
+    // Layout & components
+    @import "bootstrap/scss/root";
+    @import "bootstrap/scss/reboot";
+    @import "bootstrap/scss/type";
+
+    @import "@scss/bootstrap/components/images";
+    @import "@scss/bootstrap/components/containers";
+    @import "@scss/bootstrap/components/grid";
+    @import "@scss/bootstrap/components/tables";
+    @import "@scss/bootstrap/components/forms";
+    @import "@scss/bootstrap/components/placeholders";
+
+    @import "@scss/bootstrap/components/alert";
+    @import "@scss/bootstrap/components/badge";
+    @import "@scss/bootstrap/components/buttons";
+    @import"@scss/bootstrap/components/button-group";
+    @import"@scss/bootstrap/components/close";
+    @import "@scss/bootstrap/components/dropdown";
+    @import "@scss/bootstrap/components/list-group"; 
+    @import "@scss/bootstrap/components/modal";
+    @import "@scss/bootstrap/components/offcanvas";
+    @import "@scss/bootstrap/components/progress";
+    @import "@scss/bootstrap/components/spinners";
+    @import "@scss/bootstrap/components/toasts";
+
+    @import "@scss/bootstrap/helpers";
+}
+
+

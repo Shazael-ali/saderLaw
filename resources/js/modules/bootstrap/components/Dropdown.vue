@@ -177,36 +177,4 @@ onUnmounted(() => {
       <slot></slot>
     </component>
   </Wrapper>
-  <!-- <div
-    ref="dropdownRef"
-    :class="{
-      'btn-group': !flat,
-      [`drop${direction}${center ? '-center' : ''}`]: !flat,
-    }"
-  >
-    <Button
-      :class="{ 'dropdown-toggle': !split }"
-      :data-bs-toggle="!split ? 'dropdown' : false"
-      aria-expanded="false"
-      v-binds="$attrs"
-    >
-      <slot name="button"> {{ title }} </slot>
-    </Button>
-    <template v-if="split">
-      <Button
-        class="dropdown-toggle dropdown-toggle-split"
-        data-bs-toggle="dropdown"
-        aria-expanded="false"
-        v-binds="$attrs"
-      >
-        <span class="visually-hidden">Toggle Dropdown</span>
-      </Button>
-    </template>
-    <component :is="div ? 'div' : 'ul'" :class="menuClasses" v-binds="menuOptions">
-      <slot></slot>
-    </component>
-  </div> -->
 </template>
-<style lang="scss">
-@use "@scss/bootstrap/components/dropdown" as *;
-</style>

@@ -8,8 +8,6 @@
  *
  */
 
-import "@scss/tiers/website/website.scss";
-
 (() => {
 
 	function main()

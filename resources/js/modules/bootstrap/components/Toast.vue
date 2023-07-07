@@ -234,6 +234,3 @@ onUnmounted(() => {
     </div>
   </Teleport>
 </template>
-<style lang="scss">
-@use "@scss/bootstrap/components/toasts" as *;
-</style>

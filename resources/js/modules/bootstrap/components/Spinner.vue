@@ -26,6 +26,3 @@ const {
     <span class="visually-hidden">Loading...</span>
   </span>
 </template>
-<style lang="scss">
-@use "@scss/bootstrap/components/spinners" as *;
-</style>

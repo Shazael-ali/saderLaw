@@ -78,6 +78,3 @@ watch(
     </div>
   </div>
 </template>
-<style lang="scss">
-@use "@scss/bootstrap/components/progress" as *;
-</style>

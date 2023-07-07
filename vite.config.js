@@ -3,7 +3,7 @@ import vue from "@vitejs/plugin-vue";
 import { VitePWA } from "vite-plugin-pwa";
 import { md5 } from "md5js";
 const { resolve } = require("path");
-const fs = require('fs');
+const fs = require("fs");
 
 const { jawdatPlugin } = require("./resources/js/dev/vite/jawdat-plugin");
 
@@ -26,7 +26,7 @@ export default defineConfig(async (args) => {
     appType: "custom",
     envPrefix: "CND_",
     clearScreen: isProd,
-    logLevel: 'info',
+    logLevel: "info",
     resolve: {
       alias: {
         "@node_modules": `${resolve(__dirname, "./node_modules")}`,
@@ -92,6 +92,12 @@ export default defineConfig(async (args) => {
     },
     css: {
       devSourcemap: isDev,
+      // transformer: "lightningcss",
+      preprocessorOptions: {
+        scss: {
+          additionalData: `@import "@scss/tiers/${tier}/${tier}.scss";`,
+        },
+      },
     },
     plugins: [
       jawdatPlugin({
@@ -103,7 +109,7 @@ export default defineConfig(async (args) => {
         script: {
           propsDestructure: true,
           defineModel: true,
-        }
+        },
       }),
       VitePWA({
         mode,

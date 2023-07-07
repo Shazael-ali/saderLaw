@@ -13,7 +13,6 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@jamescoyle/vue-icon": "^0.1.2",
     "@mdi/js": "^7.2.96",
     "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.3.0",
@@ -32,6 +31,7 @@
     "chokidar": "^3.5.3",
     "cli-box": "^6.0.10",
     "dotenv": "^16.3.1",
+    "lightningcss": "^1.21.5",
     "md5js": "^1.0.7",
     "minimist": "^1.2.8",
     "mv": "^2.1.1",

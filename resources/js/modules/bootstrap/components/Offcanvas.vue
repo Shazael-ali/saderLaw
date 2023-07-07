@@ -126,6 +126,3 @@ onUnmounted(() => {
     </div>
   </Teleport>
 </template>
-<style lang="scss">
-@use "@scss/bootstrap/components/offcanvas" as *;
-</style>

@@ -67,6 +67,3 @@ defineExpose({close})
     </template>
   </div>
 </template>
-<style lang="scss">
-@use "@scss/bootstrap/components/alert" as *;
-</style>

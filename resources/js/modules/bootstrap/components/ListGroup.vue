@@ -30,6 +30,3 @@ const tag = computed(() =>
     <slot></slot>
   </component>
 </template>
-<style lang="scss">
-@use "@scss/bootstrap/components/list-group" as *; 
-</style>

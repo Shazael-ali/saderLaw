@@ -87,9 +87,6 @@ defineExpose({ enable, disable, start, stop, spinning: () => loading.value });
     </template>
   </button>
 </template>
-<style lang="scss">
-@use "@scss/bootstrap/components/buttons" as *;
-</style>
 <style scoped lang="scss">
 button {
   display: flex;

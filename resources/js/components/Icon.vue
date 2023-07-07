@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { NumberRange } from "@/lib/helper/types";
-// import SvgIcon from "@jamescoyle/vue-icon";
 import { computed } from "vue";
 
 type Props = {

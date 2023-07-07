@@ -8,8 +8,6 @@
  *
  */
 
-import "@scss/tiers/admin/admin.scss";
-
 (() => {
 
 	function main()

@@ -30,6 +30,3 @@ const classes = computed(() => {
         <slot></slot>
     </span>
 </template>
-<style lang="scss">
-@use "@scss/bootstrap/components/badge" as *;
-</style>
