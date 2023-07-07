@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Icon from "@/components/Icon.vue";
 import Button from "@/modules/bootstrap/components/Button.vue";
 import Crud from "@/modules/crud/components/Crud.vue";
 import { Fields } from "@/modules/crud/lib/crud";
@@ -7,6 +8,7 @@ import { createModel } from "@/modules/form/hooks/model";
 import { Field } from "@/modules/form/lib/field";
 import { Model } from "@/modules/form/lib/model";
 import { RequiredRule } from "@/modules/form/rules/required";
+import { mdiFloppy } from "@mdi/js";
 import { shallowRef } from "vue";
 
 const fields: Fields = [
@@ -138,7 +140,9 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
       {{ model.name.label }} : {{ model.name.value }}
       {{ model.since.label }} : {{ model.since.value }}
     </pre>
-    <Button type="submit">Save</Button>
+    <Button type="submit">
+      <Icon :name="mdiFloppy" :rotate="60" />Save
+    </Button>
   </form>
 </template>
 <style scoped lang="scss"></style>
