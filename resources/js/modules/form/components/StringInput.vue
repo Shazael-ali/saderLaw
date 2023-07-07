@@ -9,9 +9,11 @@ defineOptions({
 type Props = {
   field: Field;
   noLabel?: boolean;
+  placeholder?: string;
 };
+const props = defineProps<Props>();
 
-const { field, noLabel = false } = defineProps<Props>();
+const { field, noLabel = false, placeholder = props.field.label } = props;
 
 const update = (e) => {
   field.update(e.target.value);
@@ -37,6 +39,7 @@ const blur = (e) => {
       @blur="blur"
       autocomplete="off"
       spellcheck="false"
+      :placeholder="placeholder"
     />
   </FieldWrapper>
 </template>

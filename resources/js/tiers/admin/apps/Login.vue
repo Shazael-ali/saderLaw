@@ -130,12 +130,9 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
     <div class="mb-3">
       <StringInput :field="model.name" />
     </div>
-    <input
-      type="text"
-      :value="model.since.value"
-      @input="(e: any) => model?.since.update(e.target.value)"
-      :placeholder="model.since.label"
-    />
+    <div class="mb-3">
+      <StringInput :field="model.since" placeholder="Type Birth Year" />
+    </div>
     <pre>
       {{ model.name.label }} : {{ model.name.value }}
       {{ model.since.label }} : {{ model.since.value }}
