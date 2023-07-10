@@ -140,12 +140,12 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
       <StringInput :field="model.since" placeholder="Type Birth Year">
         <template #buttonBefore>
           <Dropdown title="Select Defined">
-            <DropdownItem>1987</DropdownItem>
-            <DropdownItem>1990</DropdownItem>
-            <DropdownItem>2000</DropdownItem>
-            <DropdownItem>2010</DropdownItem>
-            <DropdownItem>2020</DropdownItem>
-            <DropdownItem>2023</DropdownItem>
+            <DropdownItem @click.prevent>1987</DropdownItem>
+            <DropdownItem @click.prevent>1990</DropdownItem>
+            <DropdownItem @click.prevent>2000</DropdownItem>
+            <DropdownItem @click.prevent>2010</DropdownItem>
+            <DropdownItem @click.prevent>2020</DropdownItem>
+            <DropdownItem @click.prevent>2023</DropdownItem>
           </Dropdown>
         </template>
         <template #after>

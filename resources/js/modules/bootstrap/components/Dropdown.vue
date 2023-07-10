@@ -116,7 +116,13 @@ const update = () => {
   dropdown.value?.update?.();
 };
 
-defineExpose({ open, close, dispose, update });
+defineExpose({
+  open,
+  close,
+  dispose,
+  update,
+  tagName: () => (div ? "div" : "ul"),
+});
 
 const menuClasses = computed(() => {
   return {

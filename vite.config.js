@@ -92,12 +92,6 @@ export default defineConfig(async (args) => {
     },
     css: {
       devSourcemap: isDev,
-      // transformer: "lightningcss",
-      preprocessorOptions: {
-        scss: {
-          additionalData: `@import "@scss/tiers/${tier}/${tier}.scss";`,
-        },
-      },
     },
     plugins: [
       jawdatPlugin({

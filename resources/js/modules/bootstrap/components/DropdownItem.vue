@@ -1,9 +1,17 @@
 <script setup lang="ts">
 import { getCurrentInstance, computed } from "vue";
 
+defineOptions({
+  inheritAttrs: false,
+});
+
 const instance = getCurrentInstance();
+
 const type = computed(
-  () => instance?.parent?.subTree?.type?.toString?.()?.toLowerCase?.() ?? null
+  () =>
+    instance?.parent?.subTree?.children?.[2]?.type
+      ?.toString?.()
+      ?.toLowerCase?.() ?? null
 );
 </script>
 <template>
