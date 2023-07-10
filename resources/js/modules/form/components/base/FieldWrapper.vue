@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { getCurrentInstance, onMounted, computed } from "vue";
+import { getCurrentInstance, onMounted } from 'vue';
 import { Field } from "../../lib/field";
 import Label from "./Label.vue";
 import Error from "./Error.vue";
