@@ -10,6 +10,7 @@ import { createModel } from "@/modules/form/hooks/model";
 import { Field } from "@/modules/form/lib/field";
 import { Model } from "@/modules/form/lib/model";
 import { RequiredRule } from "@/modules/form/rules/required";
+import { defineForm } from "@/modules/form2/model";
 import { mdiAccount, mdiCalendar, mdiFloppy } from "@mdi/js";
 import { shallowRef } from "vue";
 
@@ -111,10 +112,29 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
     resolve(data.value);
   });
 };
+
+const form2 = () => {
+  const User = defineForm({
+    name: {
+      name: "name",
+      label: "Name",
+    },
+    since: {
+      name: "since",
+      label: "Since",
+    },
+  });
+
+  const form = User();
+
+  console.log(form.fields.name.name);
+};
+
+form2();
 </script>
 <template>
   <div class="p-5">
-    <Crud :fields="fields" :fetch="fetch"> 
+    <Crud :fields="fields" :fetch="fetch">
       <template #since="{ item }">
         <span class="text-danger">{{ item.since }}</span>
       </template>
@@ -130,7 +150,7 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
   </div>
   <form v-if="model" class="p-5 pt-0" @submit.prevent="save">
     <div class="mb-3">
-      <StringInput :field="model.name"> 
+      <StringInput :field="model.name">
         <template #before>
           <Icon :path="mdiAccount" />
         </template>
@@ -159,27 +179,5 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
     </pre>
     <Button type="submit"> <Icon :path="mdiFloppy" />Save </Button>
   </form>
-  <div class="input-group mb-3">
-    <button
-      class="btn btn-outline-secondary dropdown-toggle"
-      type="button"
-      data-bs-toggle="dropdown"
-      aria-expanded="false"
-    >
-      Dropdown
-    </button>
-    <ul class="dropdown-menu">
-      <li><a class="dropdown-item" href="#">Action</a></li>
-      <li><a class="dropdown-item" href="#">Another action</a></li>
-      <li><a class="dropdown-item" href="#">Something else here</a></li>
-      <li><hr class="dropdown-divider" /></li>
-      <li><a class="dropdown-item" href="#">Separated link</a></li>
-    </ul>
-    <input
-      type="text"
-      class="form-control"
-      aria-label="Text input with dropdown button"
-    />
-  </div>
 </template>
 <style scoped lang="scss"></style>
