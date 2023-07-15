@@ -10,11 +10,12 @@ export class Form<Property extends string = string> {
     public initialValues: InitialValues<Property>
   ) {
     this.model = reactive(model);
-    this._setInitialValues();
+    this._prepareModel();
   }
 
-  private _setInitialValues() {
+  private _prepareModel() {
     Object.keys(this.initialValues).forEach((property: string) => {
+      this.model[property].assignForm(this);
       this.model[property].update(this.initialValues[property](this.inputData));
     });
   }

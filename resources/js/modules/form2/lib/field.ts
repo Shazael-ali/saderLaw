@@ -1,6 +1,7 @@
 import { Rule } from "./rule";
 import { Base } from "@/lib/base";
 import { EventDispatcher } from "@/lib/event-dispatcher";
+import { Form } from "./form";
 
 type Events = {
   create: EventDispatcher;
@@ -15,6 +16,7 @@ export class Field extends Base<Events> {
   private _touch: boolean = false;
   private _blur: boolean = false;
   private _rules: Array<Rule> = [];
+  private _form?: Form = undefined;
 
   constructor(
     public name: string,
@@ -60,5 +62,9 @@ export class Field extends Base<Events> {
 
   assignRule(rule: Rule) {
     this._rules.push(rule);
+  }
+
+  assignForm(form: Form) {
+    this._form = form;
   }
 }

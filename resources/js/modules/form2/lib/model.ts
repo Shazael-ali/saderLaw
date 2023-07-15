@@ -13,6 +13,8 @@ export type ModelStructures<Property extends string = string> = {
   [property in Property]: ModelStructure<Property>;
 };
 
+export type Rules = () => {}
+
 export type Model<Property extends string = string> = {
   [property in keyof ModelStructure<Property>]: Field;
 };
