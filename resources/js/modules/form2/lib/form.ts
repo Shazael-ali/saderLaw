@@ -1,13 +1,13 @@
-import { Model, InputData, InitialValues } from "./model";
+import { Model, InitialValues } from "./model";
 import { reactive, UnwrapNestedRefs } from "vue";
 
-export class Form<Property extends string = string> {
+export class Form<Property extends string = string, Item = {}> {
   public model: UnwrapNestedRefs<Model<Property>>;
 
   constructor(
     model: Model<Property>,
-    public inputData: InputData = {},
-    public initialValues: InitialValues<Property>
+    public inputData: Item | undefined,
+    public initialValues: InitialValues<Property, Item>
   ) {
     this.model = reactive(model);
     this._prepareModel();

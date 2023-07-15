@@ -114,24 +114,27 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
 };
 
 const form2 = () => {
-  const User = defineForm({
+  const User = defineForm<Item>({
+    id: {
+      name: "id",
+      label: "ID",
+      value: (inputData) => inputData?.id || null,
+    },
     name: {
       name: "name",
       label: "Name",
-      value: (inputData: InputData<string> | undefined) =>
-        inputData?.name || "Jawdat Sobh",
+      value: (inputData) => inputData?.name || "Jawdat Sobh",
     },
     since: {
       name: "since",
       label: "Since",
-      value: (inputData?: InputData<string> | undefined) =>
-        inputData?.since || "1987",
+      value: (inputData) => inputData?.since || "1987",
     },
   });
 
-  const { model } = User();
+  const form = User();
 
-  console.log(model.name.name, model.name.value);
+  console.log(form.model.name.name, form.model.name.value);
 };
 
 form2();
