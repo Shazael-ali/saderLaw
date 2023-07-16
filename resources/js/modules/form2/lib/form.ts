@@ -1,5 +1,6 @@
 import { Model, InitialValues } from "./model";
 import { reactive, UnwrapNestedRefs } from "vue";
+import { Field } from "./field";
 
 export class Form<Property extends string = string, Item = {}> {
   public model: UnwrapNestedRefs<Model<Property>>;
@@ -17,6 +18,16 @@ export class Form<Property extends string = string, Item = {}> {
     Object.keys(this.initialValues).forEach((property: string) => {
       this.model[property].assignForm(this);
       this.model[property].update(this.initialValues[property](this.inputData));
+    });
+  }
+
+  validate(): Promise<boolean> {
+    return new Promise((resolve) => {
+      let valid = true;
+      Object.values(this.model).forEach(async (field: Field) => {
+        valid = valid && (await field.validate());
+      });
+      resolve(valid);
     });
   }
 }

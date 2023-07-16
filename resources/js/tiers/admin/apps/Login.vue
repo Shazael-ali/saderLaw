@@ -10,7 +10,7 @@ import { createModel } from "@/modules/form/hooks/model";
 import { Field } from "@/modules/form/lib/field";
 import { Model } from "@/modules/form/lib/model";
 import { RequiredRule } from "@/modules/form/rules/required";
-import { defineForm, InputData } from "@/modules/form2/lib/model";
+import { defineForm } from "@/modules/form2/lib/model";
 import { mdiAccount, mdiCalendar, mdiFloppy } from "@mdi/js";
 import { shallowRef } from "vue";
 
@@ -42,9 +42,9 @@ const fields: Fields = [
 ];
 
 type Item = {
-  id: number;
-  name: string;
-  since: string;
+  id?: number;
+  name?: string;
+  since?: string;
 };
 
 const data = shallowRef<Item[]>([
@@ -132,7 +132,7 @@ const form2 = () => {
     },
   });
 
-  const form = User();
+  const form = User({name: "Oussama Sobh"});
 
   console.log(form.model.name.name, form.model.name.value);
 };

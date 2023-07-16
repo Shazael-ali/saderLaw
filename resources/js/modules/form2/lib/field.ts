@@ -67,4 +67,14 @@ export class Field extends Base<Events> {
   assignForm(form: Form) {
     this._form = form;
   }
+
+  validate(): Promise<boolean> {
+    return new Promise((resolve) => {
+      let valid = true;
+      this._rules.forEach(async (rule: Rule) => {
+        valid = valid && (await rule.validate());
+      });
+      resolve(valid);
+    });
+  }
 }
