@@ -135,6 +135,10 @@ const form2 = () => {
   const form = User({name: "Oussama Sobh"});
 
   console.log(form.model.name.name, form.model.name.value);
+
+  form.validate().then((valid: boolean) => {
+    console.log(valid)
+  })
 };
 
 form2();
