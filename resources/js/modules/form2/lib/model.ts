@@ -5,13 +5,10 @@ import {
   ModelRule,
   ModelRules,
   ModelStructure,
-  ModelStructures,
   Structure,
 } from "../types";
 import { Field } from "./field";
-import { FieldDescription } from "./field-description";
 import { Form } from "./form";
-import { RuleDescription } from "./rule-description";
 
 export const defineForm = <Item = {}, Property extends string = string>(
   structure: Structure<Item, Property>,
