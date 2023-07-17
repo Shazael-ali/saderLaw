@@ -15,7 +15,10 @@ import { Required } from "@/modules/form2/rules/required";
 import { Structure } from "@/modules/form2/types";
 import { mdiAccount, mdiCalendar, mdiFloppy } from "@mdi/js";
 import { shallowRef } from "vue";
-import { ModelRules, Model as Model2 } from '../../../modules/form2/types';
+import { ModelRules, Model as Model2 } from "@/modules/form2/types";
+import {
+  defineFormDescription,
+} from "@/modules/form2/lib/model";
 
 const fields: Fields = [
   {
@@ -116,31 +119,34 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
   });
 };
 
-const fields2: Structure<Item> = {
-  id: {
-    name: "id",
-    label: "ID",
-    value: (inputData) => inputData?.id || null,
-  },
-  name: {
-    name: "name",
-    label: "Name",
-    value: (inputData) => inputData?.name || "Jawdat Sobh",
-  },
-  since: {
-    name: "since",
-    label: "Since",
-    value: (inputData) => inputData?.since || "1987",
-  },
-};
+const [addField, fields3, addRule, rules3] = defineFormDescription<Item>();
+addField((descriptor) =>
+  descriptor
+    .name("id")
+    .label("ID")
+    .value((data) => data?.id ?? null)
+);
+addField((descriptor) =>
+  descriptor
+    .name("name")
+    .label("Name")
+    .value((data) => data?.name ?? "Lea Sobh")
+);
+addField((descriptor) =>
+  descriptor
+    .name("since")
+    .label("Since")
+    .value((data) => data?.since ?? "2017")
+);
 
-const rules: ModelRules = (model) => [[model.name, Required]];
+addRule((descriptor) => descriptor.rule(Required).field((model) => model.name))
 
 const data2: Item = { name: "Oussama Sobh" };
 </script>
 <template>
   <div class="p-5">
-    <Form :fields="fields2" :rules="rules" :data="data2">
+    <pre>{{ fields3() }}</pre>
+    <Form :fields="fields3()" :rules="rules3()" :data="data2">
       <template #="{ model, data }">
         <pre>{{ data }}</pre>
         {{ model }}

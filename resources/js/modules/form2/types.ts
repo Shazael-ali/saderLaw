@@ -23,11 +23,15 @@ export type Model<Property extends string = string> = {
   [property in Property]: Field;
 };
 
-export type ModelRules<Property extends string = string> = (
+export type FieldRule<Property extends string = string> = (
   model: Model<Property>
-) =>
-  | Array<[Array<Field> | Field, typeof Rule]>
-  | Array<[Array<Field> | Field, typeof Rule, (rule: Rule) => void]>;
+) => Field;
+
+export type ModelRule<Property extends string = string> =
+  | [FieldRule<Property> | Array<FieldRule<Property>>, typeof Rule]
+  | [FieldRule<Property> | Array<FieldRule<Property>>, typeof Rule, (rule: Rule) => void];
+
+export type ModelRules<Property extends string = string> = Array<ModelRule>;
 
 export type InputValue<Item = {}> = (inputData?: Item) => any;
 
