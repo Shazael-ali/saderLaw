@@ -1,9 +1,17 @@
-import { DefineFormOutput, InitialValues, Model, ModelStructure, Structure } from "../types";
+import {
+  DefineFormOutput,
+  InitialValues,
+  Model,
+  ModelRules,
+  ModelStructure,
+  Structure,
+} from "../types";
 import { Field } from "./field";
 import { Form } from "./form";
 
 export const defineForm = <Item = {}, Property extends string = string>(
-  structure: Structure<Item, Property>
+  structure: Structure<Item, Property>,
+  rules?: ModelRules
 ): DefineFormOutput<Property, Item> => {
   const createFields = (): [Model<Property>, InitialValues<Property, Item>] => {
     const fields = {} as Model<Property>;
@@ -19,6 +27,6 @@ export const defineForm = <Item = {}, Property extends string = string>(
 
   return (inputData?: Item) => {
     const [fields, initialValues] = createFields();
-    return new Form<Property, Item>(fields, inputData, initialValues);
+    return new Form<Property, Item>(fields, inputData, initialValues, rules);
   };
 };

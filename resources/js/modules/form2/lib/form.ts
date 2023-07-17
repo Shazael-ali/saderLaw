@@ -1,4 +1,4 @@
-import { Model, InitialValues } from "../types";
+import { Model, InitialValues, ModelRules } from "../types";
 import { reactive, UnwrapNestedRefs } from "vue";
 import { Field } from "./field";
 
@@ -8,7 +8,8 @@ export class Form<Property extends string = string, Item = {}> {
   constructor(
     model: Model<Property>,
     public inputData: Item | undefined,
-    public initialValues: InitialValues<Property, Item>
+    public initialValues: InitialValues<Property, Item>,
+    public rules?: ModelRules
   ) {
     this.model = reactive(model);
     this._prepareModel();

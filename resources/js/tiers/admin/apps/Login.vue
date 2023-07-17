@@ -11,9 +11,11 @@ import { Field } from "@/modules/form/lib/field";
 import { Model } from "@/modules/form/lib/model";
 import { RequiredRule } from "@/modules/form/rules/required";
 import Form from "@/modules/form2/components/Form.vue";
+import { Required } from "@/modules/form2/rules/required";
 import { Structure } from "@/modules/form2/types";
 import { mdiAccount, mdiCalendar, mdiFloppy } from "@mdi/js";
 import { shallowRef } from "vue";
+import { ModelRules, Model as Model2 } from '../../../modules/form2/types';
 
 const fields: Fields = [
   {
@@ -132,16 +134,26 @@ const fields2: Structure<Item> = {
   },
 };
 
+const rules: ModelRules = (model: Model2) => [[model.name, Required]];
+
 const data2 = { name: "Oussama Sobh" };
 </script>
 <template>
   <div class="p-5">
-    <Form :fields="fields2" :data="data2">
-      <template #="{model, data}">
+    <Form :fields="fields2" :rules="rules" :data="data2">
+      <template #="{ model, data }">
         <pre>{{ data }}</pre>
-        <input :value="model.name.value" @input="(e: any) => model.name.update(e?.target?.value ?? '')">
+        {{ model }}
+        <input
+          :value="model.name.value"
+          @input="(e: any) => model.name.update(e?.target?.value ?? '')"
+        />
         <pre>{{ model.name.value }}</pre>
-        <input type="number" :value="model.since.value" @input="(e: any) => model.since.update(e?.target?.value ?? '')">
+        <input
+          type="number"
+          :value="model.since.value"
+          @input="(e: any) => model.since.update(e?.target?.value ?? '')"
+        />
         <pre>{{ model.since.value }}</pre>
       </template>
     </Form>

@@ -1,24 +1,26 @@
-<script setup lang="ts" generic="T">
+<script setup lang="ts" generic="Item = {},Property extends string = string">
 import { defineForm } from "../lib/model";
-import { Structure, Model } from "../types";
+import { Structure, Model, ModelRules } from "../types";
+import { UnwrapNestedRefs } from 'vue';
 
 type Slots = {
-  default: (props: { model: Model; data: any }) => void;
+  default: (props: { model: UnwrapNestedRefs<Model<Property>>; data: any }) => void;
 };
 defineSlots<Slots>();
 
 type Props = {
-  fields: Structure<T>;
-  data?: T;
+  fields: Structure<Item, Property>;
+  rules?: ModelRules<Property>;
+  data?: Item;
 };
-const { fields, data = undefined } = defineProps<Props>();
+const { fields, rules = undefined, data = undefined } = defineProps<Props>();
 
 type Emits = {
   submit: [data: any];
 };
 const emit = defineEmits<Emits>();
 
-const Form = defineForm<T>(fields);
+const Form = defineForm<Item, Property>(fields, rules);
 
 const form = Form(data);
 
