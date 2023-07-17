@@ -3,11 +3,6 @@ import { defineForm } from "../lib/model";
 import { Structure, Model, ModelRules } from "../types";
 import { UnwrapNestedRefs } from 'vue';
 
-type Slots = {
-  default: (props: { model: UnwrapNestedRefs<Model<Property>>; data: any }) => void;
-};
-defineSlots<Slots>();
-
 type Props = {
   fields: Structure<Item, Property>;
   rules?: ModelRules<Property>;
@@ -15,8 +10,13 @@ type Props = {
 };
 const { fields, rules = undefined, data = undefined } = defineProps<Props>();
 
+type Slots = {
+  default: (props: { model: UnwrapNestedRefs<Model<Property>>; data: Item }) => void;
+};
+defineSlots<Slots>();
+
 type Emits = {
-  submit: [data: any];
+  submit: [data: Item];
 };
 const emit = defineEmits<Emits>();
 

@@ -134,9 +134,9 @@ const fields2: Structure<Item> = {
   },
 };
 
-const rules: ModelRules = (model: Model2) => [[model.name, Required]];
+const rules: ModelRules = (model) => [[model.name, Required]];
 
-const data2 = { name: "Oussama Sobh" };
+const data2: Item = { name: "Oussama Sobh" };
 </script>
 <template>
   <div class="p-5">
