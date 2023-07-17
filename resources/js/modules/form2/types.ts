@@ -29,9 +29,15 @@ export type FieldRule<Property extends string = string> = (
 
 export type ModelRule<Property extends string = string> =
   | [FieldRule<Property> | Array<FieldRule<Property>>, typeof Rule]
-  | [FieldRule<Property> | Array<FieldRule<Property>>, typeof Rule, (rule: Rule) => void];
+  | [
+      FieldRule<Property> | Array<FieldRule<Property>>,
+      typeof Rule,
+      (rule: Rule) => void
+    ];
 
-export type ModelRules<Property extends string = string> = Array<ModelRule>;
+export type ModelRules<Property extends string = string> = Array<
+  ModelRule<Property>
+>;
 
 export type InputValue<Item = {}> = (inputData?: Item) => any;
 

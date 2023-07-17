@@ -16,9 +16,6 @@ import { Structure } from "@/modules/form2/types";
 import { mdiAccount, mdiCalendar, mdiFloppy } from "@mdi/js";
 import { shallowRef } from "vue";
 import { ModelRules, Model as Model2 } from "@/modules/form2/types";
-import {
-  defineFormDescription,
-} from "@/modules/form2/lib/model";
 
 const fields: Fields = [
   {
@@ -119,37 +116,36 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
   });
 };
 
-const [addField, fields3, addRule, rules3] = defineFormDescription<Item>();
-addField((descriptor) =>
-  descriptor
-    .name("id")
-    .label("ID")
-    .value((data) => data?.id ?? null)
-);
-addField((descriptor) =>
-  descriptor
-    .name("name")
-    .label("Name")
-    .value((data) => data?.name ?? "Lea Sobh")
-);
-addField((descriptor) =>
-  descriptor
-    .name("since")
-    .label("Since")
-    .value((data) => data?.since ?? "2017")
-);
+// form 2 .....................................................................
 
-addRule((descriptor) => descriptor.rule(Required).field((model) => model.name))
+const fields2 = {
+  id: {
+    name: "id",
+    label: "ID",
+    value: (data?: Item) => data?.id ?? null,
+  },
+  name: {
+    name: "name",
+    label: "Name",
+    value: (data?: Item) => data?.name ?? "Jawdat Sobh",
+  },
+  since: {
+    name: "since",
+    label: "Since",
+    value: (data?: Item) => data?.since ?? "1987",
+  },
+};
+
+const rules2: ModelRules = [
+  [(model) => model.name, Required]
+];
 
 const data2: Item = { name: "Oussama Sobh" };
 </script>
 <template>
   <div class="p-5">
-    <pre>{{ fields3() }}</pre>
-    <Form :fields="fields3()" :rules="rules3()" :data="data2">
+    <Form :fields="fields2" :rules="rules2" :data="data2">
       <template #="{ model, data }">
-        <pre>{{ data }}</pre>
-        {{ model }}
         <input
           :value="model.name.value"
           @input="(e: any) => model.name.update(e?.target?.value ?? '')"
@@ -161,6 +157,7 @@ const data2: Item = { name: "Oussama Sobh" };
           @input="(e: any) => model.since.update(e?.target?.value ?? '')"
         />
         <pre>{{ model.since.value }}</pre>
+        <pre>{{ data }}</pre>
       </template>
     </Form>
   </div>
