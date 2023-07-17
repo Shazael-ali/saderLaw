@@ -1,6 +1,6 @@
 <script setup lang="ts" generic="T">
-import { Model, defineForm } from "../lib/model";
-import { Structure } from "../lib/model";
+import { defineForm } from "../lib/model";
+import { Structure, Model } from "../types";
 
 type Slots = {
   default: (props: { model: Model; data: any }) => void;

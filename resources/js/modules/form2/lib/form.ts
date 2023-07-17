@@ -1,4 +1,4 @@
-import { Model, InitialValues } from "./model";
+import { Model, InitialValues } from "../types";
 import { reactive, UnwrapNestedRefs } from "vue";
 import { Field } from "./field";
 

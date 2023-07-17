@@ -11,7 +11,7 @@ import { Field } from "@/modules/form/lib/field";
 import { Model } from "@/modules/form/lib/model";
 import { RequiredRule } from "@/modules/form/rules/required";
 import Form from "@/modules/form2/components/Form.vue";
-import { Structure, defineForm } from "@/modules/form2/lib/model";
+import { Structure } from "@/modules/form2/types";
 import { mdiAccount, mdiCalendar, mdiFloppy } from "@mdi/js";
 import { shallowRef } from "vue";
 
@@ -114,34 +114,6 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
   });
 };
 
-const form2 = () => {
-  const User = defineForm<Item>({
-    id: {
-      name: "id",
-      label: "ID",
-      value: (inputData) => inputData?.id || null,
-    },
-    name: {
-      name: "name",
-      label: "Name",
-      value: (inputData) => inputData?.name || "Jawdat Sobh",
-    },
-    since: {
-      name: "since",
-      label: "Since",
-      value: (inputData) => inputData?.since || "1987",
-    },
-  });
-
-  const form = User({ name: "Oussama Sobh" });
-
-  console.log(form.model.name.name, form.model.name.value);
-
-  form.validate().then((valid: boolean) => {
-    console.log(valid);
-  });
-};
-
 const fields2: Structure<Item> = {
   id: {
     name: "id",
@@ -161,17 +133,15 @@ const fields2: Structure<Item> = {
 };
 
 const data2 = { name: "Oussama Sobh" };
-
-form2();
 </script>
 <template>
   <div class="p-5">
     <Form :fields="fields2" :data="data2">
       <template #="{model, data}">
         <pre>{{ data }}</pre>
-        <input :value="model.name.value" @input="model.name.update($event?.target?.value ?? '')">
+        <input :value="model.name.value" @input="(e: any) => model.name.update(e?.target?.value ?? '')">
         <pre>{{ model.name.value }}</pre>
-        <input type="number" :value="model.since.value" @input="model.since.update($event?.target?.value ?? '')">
+        <input type="number" :value="model.since.value" @input="(e: any) => model.since.update(e?.target?.value ?? '')">
         <pre>{{ model.since.value }}</pre>
       </template>
     </Form>
