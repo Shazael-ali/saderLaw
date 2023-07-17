@@ -15,7 +15,7 @@ import { Required } from "@/modules/form2/rules/required";
 import { Structure } from "@/modules/form2/types";
 import { mdiAccount, mdiCalendar, mdiFloppy } from "@mdi/js";
 import { shallowRef } from "vue";
-import { ModelRules, Model as Model2 } from "@/modules/form2/types";
+import { ModelRules } from "@/modules/form2/types";
 
 const fields: Fields = [
   {
@@ -150,13 +150,11 @@ const data2: Item = { name: "Oussama Sobh" };
           :value="model.name.value"
           @input="(e: any) => model.name.update(e?.target?.value ?? '')"
         />
-        <pre>{{ model.name.value }}</pre>
         <input
           type="number"
           :value="model.since.value"
           @input="(e: any) => model.since.update(e?.target?.value ?? '')"
         />
-        <pre>{{ model.since.value }}</pre>
         <pre>{{ data }}</pre>
       </template>
     </Form>

@@ -2,7 +2,6 @@ import {
   DefineFormOutput,
   InitialValues,
   Model,
-  ModelRule,
   ModelRules,
   ModelStructure,
   Structure,

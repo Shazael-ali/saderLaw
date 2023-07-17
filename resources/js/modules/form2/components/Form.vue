@@ -10,8 +10,6 @@ type Props = {
 };
 const { fields, rules = undefined, data = undefined } = defineProps<Props>();
 
-console.log(rules)
-
 type Slots = {
   default: (props: { model: UnwrapNestedRefs<Model<Property>>; data: Item }) => void;
 };
