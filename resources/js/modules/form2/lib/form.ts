@@ -30,4 +30,11 @@ export class Form<Property extends string = string, Item = {}> {
       resolve(valid);
     });
   }
+
+  get data(): any {
+    return Object.values(this.model).reduce((list: any, field: Field) => {
+      list[field.name] = field.value;
+      return list;
+    }, {});
+  }
 }

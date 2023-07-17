@@ -9,14 +9,14 @@ export type ModelStructure<Item = {}> = {
   value: InputValue<Item>;
 };
 
-export type ModelStructures<Property extends string = string, Item = {}> = {
+export type ModelStructures<Item = {}, Property extends string = string> = {
   [property in Property]: ModelStructure<Item>;
 };
 
 export type ModelRules = {rules?: () => {}};
 
-export type Structure<Property extends string = string, Item = {}> =
-  ModelStructures<Property, Item> & ModelRules;
+export type Structure<Item = {}, Property extends string = string> =
+  ModelStructures<Item, Property> & ModelRules;
 
 export type Model<Property extends string = string> = {
   [property in Property]: Field;
@@ -35,7 +35,7 @@ export type DefineFormOutput<Property extends string = string, Item = {}> = (
 ) => Form<Property, Item>;
 
 export const defineForm = <Item = {}, Property extends string = string>(
-  structure: Structure<Property, Item>
+  structure: Structure<Item, Property>
 ): DefineFormOutput<Property, Item> => {
   const createFields = (): [Model<Property>, InitialValues<Property, Item>] => {
     const fields = {} as Model<Property>;
