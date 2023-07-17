@@ -2,6 +2,8 @@ import { Rule } from "./rule";
 import { Base } from "@/lib/base";
 import { EventDispatcher } from "@/lib/event-dispatcher";
 import { Form } from "./form";
+import { ref, Ref, UnwrapRef } from "vue";
+import { createPrivateField } from "@/lib/private";
 
 type Events = {
   create: EventDispatcher;
@@ -10,6 +12,11 @@ type Events = {
   touched: EventDispatcher;
   blured: EventDispatcher;
 };
+
+const [errors, setErrors] = createPrivateField<
+  Field,
+  Ref<UnwrapRef<undefined | string[]>>
+>(ref<string[] | undefined>(undefined));
 
 export class Field extends Base<Events> {
   private _value: any;
@@ -25,6 +32,7 @@ export class Field extends Base<Events> {
     public help?: string
   ) {
     super();
+    this.emptyErrors();
     this.events.create.dispatch({ sender: this });
   }
 
@@ -42,13 +50,19 @@ export class Field extends Base<Events> {
     return this._value;
   }
 
-  touch() {
+  touch(e: any) {
     this._touch = true;
     this.events.touched.dispatch({ sender: this });
   }
 
-  blur() {
-    this._blur = true;
+  blur(e: any) {
+    if (e.target.value) {
+      this._blur = true;
+    }
+    if (this._blur) {
+      this.validate();
+    }
+
     this.events.blured.dispatch({ sender: this });
   }
 
@@ -69,12 +83,36 @@ export class Field extends Base<Events> {
   }
 
   validate(): Promise<boolean> {
-    return new Promise((resolve) => {
-      let valid = true;
-      this._rules.forEach(async (rule: Rule) => {
-        valid = valid && (await rule.validate());
-      });
-      resolve(valid);
+    this.emptyErrors();
+    return new Promise(async (resolve) => {
+      let validate = true;
+      for (let rule of this._rules) {
+        const { valid, field, message } = await rule.runValidation();
+        validate = validate && valid;
+        if (!validate && message) {
+          this.addError(message);
+        }
+      }
+      resolve(validate);
     });
+  }
+
+  emptyErrors() {
+    const err = errors(this);
+    err.value = undefined;
+    setErrors(this, err);
+  }
+
+  addError(message: string) {
+    const err = errors(this);
+    if (!err.value) {
+      err.value = [];
+    }
+    err.value.push(message);
+    setErrors(this, err);
+  }
+
+  get errors(): Ref<UnwrapRef<undefined | string[]>> {
+    return errors(this);
   }
 }

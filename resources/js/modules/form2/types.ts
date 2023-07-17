@@ -27,11 +27,11 @@ export type FieldRule<Property extends string = string> = (
   model: Model<Property>
 ) => Field;
 
-export type ModelRule<Property extends string = string> =
-  | [FieldRule<Property> | Array<FieldRule<Property>>, typeof Rule]
+export type ModelRule<Property extends string = string, T extends Rule = Rule> =
+  | [FieldRule<Property> | Array<FieldRule<Property>>, T]
   | [
       FieldRule<Property> | Array<FieldRule<Property>>,
-      typeof Rule,
+      T,
       (rule: Rule) => void
     ];
 

@@ -136,7 +136,7 @@ const fields2 = {
   },
 };
 
-const rules2: ModelRules = [
+const rules2 = [
   [(model) => model.name, Required]
 ];
 
@@ -145,17 +145,23 @@ const data2: Item = { name: "Oussama Sobh" };
 <template>
   <div class="p-5">
     <Form :fields="fields2" :rules="rules2" :data="data2">
-      <template #="{ model, data }">
+      <template #="{ model, data, errors }">
         <input
           :value="model.name.value"
           @input="(e: any) => model.name.update(e?.target?.value ?? '')"
+          @focus="model.name.touch"
+          @blur="model.name.blur"
         />
+        <template v-if="model.name.errors">
+          {{  model?.name?.errors?.join?.(',')  }}
+        </template>
         <input
           type="number"
           :value="model.since.value"
           @input="(e: any) => model.since.update(e?.target?.value ?? '')"
         />
         <pre>{{ data }}</pre>
+        <pre>{{ errors?.name?.join?.(',') }}</pre>
       </template>
     </Form>
   </div>

@@ -11,7 +11,7 @@ import { Form } from "./form";
 
 export const defineForm = <Item = {}, Property extends string = string>(
   structure: Structure<Item, Property>,
-  rules?: ModelRules
+  rules?: ModelRules<Property>
 ): DefineFormOutput<Property, Item> => {
   const createFields = (): [Model<Property>, InitialValues<Property, Item>] => {
     const fields = {} as Model<Property>;
@@ -27,6 +27,10 @@ export const defineForm = <Item = {}, Property extends string = string>(
 
   return (inputData?: Item) => {
     const [fields, initialValues] = createFields();
-    return new Form<Property, Item>(fields, inputData, initialValues, rules);
+    const form = new Form<Property, Item>(fields, inputData, initialValues);
+    if (rules) {
+      form.applyRules(rules);
+    }
+    return form;
   };
 };
