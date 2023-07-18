@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Form from "@/modules/form2/components/Form.vue";
-import { defineRules, defineInit } from "@/modules/form2/lib/model";
+import { defineFields } from "@/modules/form2/lib/model";
 import { Required } from "@/modules/form2/rules/required";
 import StringInput from "@/modules/form2/components/StringInput.vue";
 import Icon from "@/components/Icon.vue";
@@ -30,11 +30,13 @@ const fields = {
   },
 };
 
-const rules = defineRules(fields, (model) => {
+const { defineRules, defineReady } = defineFields(fields);
+
+const rules = defineRules((model) => {
   Required(model.name);
 });
 
-const onFormInit = defineInit(fields, (form) => {
+const ready = defineReady((form) => {
   form.model.name.events.afterUpdate.listen(({ sender }) => {
     console.log(sender?.label, " : ", sender?.value);
   });
@@ -43,7 +45,7 @@ const onFormInit = defineInit(fields, (form) => {
 const data = { name: "Oussama Sobh" };
 </script>
 <template>
-  <Form :fields="fields" :rules="rules" :data="data" @init="onFormInit">
+  <Form :fields="fields" :rules="rules" :data="data" @ready="ready">
     <template #="{ model, data, errors }">
       <div class="mb-3">
         <StringInput :field="model.name">

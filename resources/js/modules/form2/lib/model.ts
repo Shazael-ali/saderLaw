@@ -35,16 +35,15 @@ export const createForm = <Item = {}, Property extends string = string>(
   };
 };
 
-export const defineRules = <Property extends string = string>(
-  fields: Structure<any, Property>,
-  rules: ModelRules<Property>
+export const defineFields = <Item = {}, Property extends string = string>(
+  fields: Structure<Item, Property>
 ) => {
-  return rules;
-};
-
-export const defineInit = <Item = {}, Property extends string = string>(
-  fields: Structure<Item, Property>,
-  callback: (form: Form<Property, Item>) => void
-): ((form: Form<Property, Item>) => void) => {
-  return callback;
+  return {
+    defineRules: (callback: ModelRules<Property>) => {
+      return callback;
+    },
+    defineReady: (callback: (form: Form<Property, Item>) => void) => {
+      return callback;
+    },
+  };
 };

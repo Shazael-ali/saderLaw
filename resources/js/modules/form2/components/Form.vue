@@ -34,7 +34,7 @@ type Slots = {
 defineSlots<Slots>();
 
 type Emits = {
-  init: [form: Form<Property, Item>];
+  ready: [form: Form<Property, Item>];
   submit: [data: Item];
 };
 const emit = defineEmits<Emits>();
@@ -43,7 +43,7 @@ const newForm = createForm<Item, Property>(fields, rules);
 
 const form = newForm(data);
 
-emit("init", form);
+emit("ready", form);
 
 const btn = ref<any>(null);
 const setBtn = (el) => {
