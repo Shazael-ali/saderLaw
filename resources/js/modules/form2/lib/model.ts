@@ -35,7 +35,7 @@ export const createForm = <Item = {}, Property extends string = string>(
   };
 };
 
-export const defineFields = <Item = {}, Property extends string = string>(
+export const defineForm = <Item = {}, Property extends string = string>(
   fields: Structure<Item, Property>
 ) => {
   return {

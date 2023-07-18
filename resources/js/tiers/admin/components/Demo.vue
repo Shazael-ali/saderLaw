@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Form from "@/modules/form2/components/Form.vue";
-import { defineFields } from "@/modules/form2/lib/model";
+import { defineForm } from "@/modules/form2/lib/model";
 import { Required } from "@/modules/form2/rules/required";
 import StringInput from "@/modules/form2/components/StringInput.vue";
 import Icon from "@/components/Icon.vue";
@@ -30,7 +30,7 @@ const fields = {
   },
 };
 
-const { defineRules, defineReady } = defineFields(fields);
+const { defineRules, defineReady } = defineForm(fields);
 
 const rules = defineRules((model) => {
   Required(model.name);
