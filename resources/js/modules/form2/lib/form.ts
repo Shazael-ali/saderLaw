@@ -125,4 +125,16 @@ export class Form<Property extends string = string, Item = {}>
       | undefined
       | { [property in Property]: string[] };
   }
+
+  findField(name: string) {
+    return Object.hasOwn(this.model, name) ? this.model[name] : null;
+  }
+
+  get primarykey(): any {
+    return this.findField("id")?.value ?? null;
+  }
+
+  get isNewRecord(): boolean {
+    return !this.primarykey;
+  }
 }
