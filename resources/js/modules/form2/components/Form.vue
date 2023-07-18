@@ -3,13 +3,24 @@ import Button from "@/modules/bootstrap/components/Button.vue";
 import { createForm } from "../lib/model";
 import { Structure, Model, ModelRules } from "../types";
 import { Form } from "../lib/form";
+import { ref } from "vue";
+
+defineOptions({
+  inheritAttrs: false,
+});
 
 type Props = {
   fields: Structure<Item, Property>;
   rules?: ModelRules<Property>;
   data?: Item;
+  buttonLabel?: string;
 };
-const { fields, rules = undefined, data = undefined } = defineProps<Props>();
+const {
+  fields,
+  rules = undefined,
+  data = undefined,
+  buttonLabel = "Save",
+} = defineProps<Props>();
 
 type Slots = {
   default: (props: {
@@ -17,6 +28,8 @@ type Slots = {
     data: Item;
     errors: undefined | { [property in Property]?: string[] };
   }) => void;
+  submit: (props: { ref: (el: any) => void }) => void;
+  insideSubmit: () => void;
 };
 defineSlots<Slots>();
 
@@ -32,22 +45,37 @@ const form = newForm(data);
 
 emit("init", form);
 
+const btn = ref<any>(null);
+const setBtn = (el) => {
+  btn.value = el;
+};
+
 const submit = () => {
-  form.validate().then((valid: boolean) => {
-    if (valid) {
-      emit("submit", form.data);
-    }
-  });
+  btn.value?.start?.();
+  form
+    .validate()
+    .then((valid: boolean) => {
+      if (valid) {
+        emit("submit", form.data);
+      }
+    })
+    .finally(() => {
+      btn.value?.stop?.();
+    });
 };
 </script>
 <template>
-  <form @submit.prevent="submit">
+  <form @submit.prevent="submit" v-binds="$attrs">
     <slot
       name="default"
       :model="form.model"
       :data="form.data"
       :errors="form.errors"
     ></slot>
-    <Button type="submit" color="primary">Save</Button>
+    <slot name="submit" :ref="setBtn">
+      <Button ref="btn" type="submit" color="primary">
+        <slot name="insideSubmit">{{ buttonLabel }}</slot>
+      </Button>
+    </slot>
   </form>
 </template>
