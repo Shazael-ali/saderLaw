@@ -149,8 +149,8 @@ const data2: Item = { name: "Oussama Sobh" };
         <input
           :value="model.name.value"
           @input="(e: any) => model.name.update(e?.target?.value ?? '')"
-          @focus="model.name.touch"
-          @blur="model.name.blur"
+          @focus="() => model.name.touch()"
+          @blur="(e) => model.name.blur(e)"
         />
         <template v-if="model.name.errors">
           {{  model?.name?.errors?.join?.(',')  }}

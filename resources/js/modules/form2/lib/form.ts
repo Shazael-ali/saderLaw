@@ -5,13 +5,20 @@ import {
   ModelRule,
   FieldRule,
 } from "../types";
-import { reactive, UnwrapNestedRefs } from "vue";
+import { reactive, Ref, UnwrapNestedRefs, ref } from "vue";
 import { Field } from "./field";
+import { createPrivateField } from "@/lib/private";
 
-export class Form<Property extends string = string, Item = {}> implements Iterable<Field> {
+const [errors, setErrors] = createPrivateField<
+  Form<any, any>,
+  Ref<undefined | { [property in string]: string[] }>
+>();
+
+export class Form<Property extends string = string, Item = {}>
+  implements Iterable<Field>
+{
   public model: UnwrapNestedRefs<Model<Property>>;
   private _rules: ModelRules<Property>;
-  private _errors?: { [property in Property]: string[] } = undefined;
 
   constructor(
     model: Model<Property>,
@@ -19,22 +26,23 @@ export class Form<Property extends string = string, Item = {}> implements Iterab
     public initialValues: InitialValues<Property, Item>
   ) {
     this.model = reactive(model);
+    setErrors(this, ref<string[] | undefined>(undefined));
     this._prepareModel();
   }
 
   public [Symbol.iterator]() {
-		let i = -1
+    let i = -1;
     const fields = Object.values(this.model);
-		return {
-			next: function () {
-				i++
-				return {
-					done: fields.length === i,
-					value: fields.at(i),
-				}
-			}.bind(this),
-		}
-	}
+    return {
+      next: function () {
+        i++;
+        return {
+          done: fields.length === i,
+          value: fields.at(i),
+        };
+      }.bind(this),
+    };
+  }
 
   private _prepareModel() {
     Object.keys(this.initialValues).forEach((property: string) => {
@@ -61,21 +69,17 @@ export class Form<Property extends string = string, Item = {}> implements Iterab
   }
 
   validate(): Promise<boolean> {
-    this._errors = undefined;
+    this.emptyErrors();
     return new Promise(async (resolve) => {
       let validate = true;
       for (let field of Object.values(this.model)) {
         const valid = await field.validate();
         validate = validate && valid;
         if (!validate && !valid) {
-          if (!this._errors) {
-            this._errors = {} as any;
-          }
-          if (this._errors) {
-            this._errors[field.name] = field.errors;
-          }
+          this.addErrors(field.name, field.errors);
         }
       }
+      console.log(errors(this))
       resolve(validate);
     });
   }
@@ -87,7 +91,34 @@ export class Form<Property extends string = string, Item = {}> implements Iterab
     }, {});
   }
 
+  emptyErrors() {
+    setErrors(
+      this,
+      (err: Ref<undefined | { [property in string]: string[] }>) => {
+        if (typeof err === "undefined") {
+          err = ref<undefined | { [property in string]: string[] }>(undefined);
+        } else {
+          err.value = undefined;
+        }
+        return err;
+      }
+    );
+  }
+
+  addErrors(name: string, messages: string[]) {
+    setErrors(
+      this,
+      (err: Ref<undefined | { [property in string]: string[] }>) => {
+        if (!err.value) {
+          err.value = {};
+        }
+        err.value[name] = messages;
+        return err;
+      }
+    );
+  }
+
   get errors(): undefined | { [property in Property]: string[] } {
-    return this._errors;
+    return errors(this).value as (undefined | { [property in Property]: string[] });
   }
 }
