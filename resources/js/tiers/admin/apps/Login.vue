@@ -16,8 +16,7 @@ import { mdiAccount, mdiCalendar, mdiFloppy } from "@mdi/js";
 import { shallowRef } from "vue";
 import {
   defineRules,
-  defineInit,
-  defineFields,
+  defineInit
 } from "@/modules/form2/lib/model";
 
 const fields: Fields = [
@@ -150,14 +149,6 @@ const onFormInit = defineInit(fields2, (form) => {
     console.log(sender?.label, " : ", sender?.value);
   });
 });
-
-const fields3 = defineFields((fields) => {
-  fields.firstName.name("first_name").label("First Name");
-  fields.lastName.name("last_name").label("Last Name");
-  fields.age.label("Age");
-});
-
-console.log(fields3);
 </script>
 <template>
   <div class="p-5">
