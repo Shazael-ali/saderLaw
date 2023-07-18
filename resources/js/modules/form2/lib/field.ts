@@ -12,6 +12,8 @@ type Events = {
   afterValidate: EventDispatcher;
   beforeUpdate: EventDispatcher;
   afterUpdate: EventDispatcher;
+  beforeError: EventDispatcher;
+  afterError: EventDispatcher;
   touched: EventDispatcher;
   blured: EventDispatcher;
 };
@@ -167,7 +169,9 @@ export class Field extends Base<Events> {
         const { valid, field, message } = await rule.runValidation();
         validate = validate && valid;
         if (!validate && message) {
+          this.events.beforeError.dispatch({ sender: this, message });
           this.addError(message);
+          this.events.afterError.dispatch({ sender: this, message });
         }
       }
       this.events.afterValidate.dispatch({ sender: this, valid: validate });
@@ -203,5 +207,23 @@ export class Field extends Base<Events> {
 
   forceUpdate() {
     component(this)?.proxy?.$forceUpdate?.();
+  }
+
+  get hasErrors(): boolean {
+    return (this.errors?.length ?? 0) > 0;
+  }
+
+  toString(): string {
+    return JSON.stringify(
+      {
+        name: this.name,
+        label: this.label,
+        value: this.value,
+        hint: this.hint,
+        help: this.help,
+      },
+      null,
+      2
+    );
   }
 }

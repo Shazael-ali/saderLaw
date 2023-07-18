@@ -29,6 +29,8 @@ const Form = createForm<Item, Property>(fields, rules);
 
 const form = Form(data);
 
+form.events.beforeValidate.listen(({}) => {})
+
 const submit = () => {
   form.validate().then((valid: boolean) => {
     if (valid) {

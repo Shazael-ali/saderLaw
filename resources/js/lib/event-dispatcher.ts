@@ -6,24 +6,24 @@ const [events, setEvents] = createPrivateField<
 	EventListen[]
 >([])
 
-type EventListen = (params: { [name: string]: any }) => void
+type EventListen<Args extends {} = {}> = (params: { [name in keyof Args]?: Args[name] }) => void
 
-export class EventDispatcher {
+export class EventDispatcher<Args extends {} = {}> {
 	constructor(public name: string, public sender: any) {
 		setActive(this, true)
 		setEvents(this, [])
 	}
 
-	listen(callback: EventListen) {
-		setEvents(this, (events: EventListen[]) => {
+	listen(callback: EventListen<Args>) {
+		setEvents(this, (events: EventListen<Args>[]) => {
 			events.push(callback)
             return events
 		})
 	}
 
-	dispatch(params: { [name: string]: any } = {}) {
+	dispatch(params: { [name in keyof Args]?: Args[name] } = {}) {
 		if (active(this)) {
-			events(this).forEach((callback: EventListen) => {
+			events(this).forEach((callback: EventListen<Args>) => {
 				callback(params)
 			})
 		}

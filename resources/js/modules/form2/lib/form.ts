@@ -1,8 +1,4 @@
-import {
-  Model,
-  InitialValues,
-  ModelRules,
-} from "../types";
+import { Model, InitialValues, ModelRules } from "../types";
 import { reactive, Ref, UnwrapNestedRefs, ref } from "vue";
 import { Field } from "./field";
 import { createPrivateField } from "@/lib/private";
@@ -10,8 +6,8 @@ import { EventDispatcher } from "@/lib/event-dispatcher";
 import { Base } from "@/lib/base";
 
 type Events = {
-  beforeValidate: EventDispatcher;
-  afterValidate: EventDispatcher;
+  beforeValidate: EventDispatcher<{ sender: Form<any, any> }>;
+  afterValidate: EventDispatcher<{ sender: Form<any, any>; valid: boolean }>;
   beforeUpdate: EventDispatcher;
   afterUpdate: EventDispatcher;
 };
@@ -73,6 +69,7 @@ export class Form<Property extends string = string, Item = {}>
   validate(): Promise<boolean> {
     this.emptyErrors();
     return new Promise(async (resolve) => {
+      this.events.beforeValidate.dispatch({ sender: this });
       let validate = true;
       for (let field of Object.values(this.model) as Field[]) {
         const valid = await field.validate();
@@ -81,7 +78,7 @@ export class Form<Property extends string = string, Item = {}>
           this.addErrors(field.name, field.errors);
         }
       }
-      console.log(errors(this));
+      this.events.afterValidate.dispatch({ sender: this, valid: validate });
       resolve(validate);
     });
   }
