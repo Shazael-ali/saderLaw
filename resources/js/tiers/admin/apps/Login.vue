@@ -113,10 +113,6 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
     resolve(data.value);
   });
 };
-
-// form 2 .....................................................................
-
-
 </script>
 <template>
   <div class="p-5">
