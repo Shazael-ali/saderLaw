@@ -73,7 +73,7 @@ const submit = () => {
       :errors="form.errors"
     ></slot>
     <slot name="submit" :ref="setBtn">
-      <Button ref="btn" type="submit" color="primary">
+      <Button ref="btn" type="submit" color="primary" spinner-color="light">
         <slot name="insideSubmit">{{ buttonLabel }}</slot>
       </Button>
     </slot>

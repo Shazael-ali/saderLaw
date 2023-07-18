@@ -34,13 +34,13 @@ const rules = defineRules(fields, (model) => {
   Required(model.name);
 });
 
-const data = { name: "Oussama Sobh" };
-
 const onFormInit = defineInit(fields, (form) => {
   form.model.name.events.afterUpdate.listen(({ sender }) => {
     console.log(sender?.label, " : ", sender?.value);
   });
 });
+
+const data = { name: "Oussama Sobh" };
 </script>
 <template>
   <Form :fields="fields" :rules="rules" :data="data" @init="onFormInit">
