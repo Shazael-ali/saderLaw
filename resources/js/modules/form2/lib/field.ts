@@ -7,15 +7,15 @@ import { createPrivateField } from "@/lib/private";
 import { Required } from "../rules/required";
 
 type Events = {
-  create: EventDispatcher;
-  beforeValidate: EventDispatcher;
-  afterValidate: EventDispatcher;
-  beforeUpdate: EventDispatcher;
-  afterUpdate: EventDispatcher;
-  beforeError: EventDispatcher;
-  afterError: EventDispatcher;
-  touched: EventDispatcher;
-  blured: EventDispatcher;
+  create: EventDispatcher<{sender: Field}>;
+  beforeValidate: EventDispatcher<{sender: Field}>;
+  afterValidate: EventDispatcher<{sender: Field, valid: boolean}>;
+  beforeUpdate: EventDispatcher<{sender: Field}>;
+  afterUpdate: EventDispatcher<{sender: Field}>;
+  beforeError: EventDispatcher<{sender: Field, message: string}>;
+  afterError: EventDispatcher<{sender: Field, message: string}>;
+  touched: EventDispatcher<{sender: Field}>;
+  blured: EventDispatcher<{sender: Field}>;
 };
 
 const [errors, setErrors] = createPrivateField<

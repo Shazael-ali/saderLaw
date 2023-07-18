@@ -8,8 +8,6 @@ import { Base } from "@/lib/base";
 type Events = {
   beforeValidate: EventDispatcher<{ sender: Form<any, any> }>;
   afterValidate: EventDispatcher<{ sender: Form<any, any>; valid: boolean }>;
-  beforeUpdate: EventDispatcher;
-  afterUpdate: EventDispatcher;
 };
 
 const [errors, setErrors] = createPrivateField<

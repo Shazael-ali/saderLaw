@@ -2,7 +2,7 @@
 import Button from "@/modules/bootstrap/components/Button.vue";
 import { createForm } from "../lib/model";
 import { Structure, Model, ModelRules } from "../types";
-import { Ref, UnwrapNestedRefs, computed, ref, reactive } from 'vue';
+import { Form } from "../lib/form";
 
 type Props = {
   fields: Structure<Item, Property>;
@@ -21,15 +21,16 @@ type Slots = {
 defineSlots<Slots>();
 
 type Emits = {
+  init: [form: Form<Property, Item>];
   submit: [data: Item];
 };
 const emit = defineEmits<Emits>();
 
-const Form = createForm<Item, Property>(fields, rules);
+const newForm = createForm<Item, Property>(fields, rules);
 
-const form = Form(data);
+const form = newForm(data);
 
-form.events.beforeValidate.listen(({}) => {})
+emit("init", form);
 
 const submit = () => {
   form.validate().then((valid: boolean) => {

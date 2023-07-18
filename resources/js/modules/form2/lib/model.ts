@@ -41,3 +41,7 @@ export const defineRules = <Property extends string = string>(
 ) => {
   return rules;
 };
+
+export const defineInit = <Item = {}, Property extends string = string>(fields: Structure<Item, Property>, callback: (form: Form<Property, Item>) => void): (form: Form<Property, Item>) => void => {
+  return callback;
+}

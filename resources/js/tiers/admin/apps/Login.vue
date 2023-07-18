@@ -14,7 +14,7 @@ import Form from "@/modules/form2/components/Form.vue";
 import { Required } from "@/modules/form2/rules/required";
 import { mdiAccount, mdiCalendar, mdiFloppy } from "@mdi/js";
 import { shallowRef } from "vue";
-import { defineRules } from "@/modules/form2/lib/model";
+import { defineRules, defineInit } from "@/modules/form2/lib/model";
 
 const fields: Fields = [
   {
@@ -163,10 +163,17 @@ const rules2 = defineRules(fields2, (model) => {
 })
 
 const data2: Item = { name: "Oussama Sobh" };
+
+const onFormInit = defineInit(fields2, (form) => {
+  form.model.name.events.afterUpdate.listen(({sender}) => {
+    console.log(sender?.label, ' : ', sender?.value)
+  })
+})
+
 </script>
 <template>
   <div class="p-5">
-    <Form :fields="fields2" :rules="rules2" :data="data2">
+    <Form :fields="fields2" :rules="rules2" :data="data2" @init="onFormInit">
       <template #="{ model, data, errors }">
         <input
           :value="model.name.value"
