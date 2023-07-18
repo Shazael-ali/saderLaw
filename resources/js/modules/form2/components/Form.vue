@@ -1,8 +1,8 @@
 <script setup lang="ts" generic="Item = {},Property extends string = string">
 import Button from "@/modules/bootstrap/components/Button.vue";
-import { defineForm } from "../lib/model";
+import { createForm } from "../lib/model";
 import { Structure, Model, ModelRules } from "../types";
-import { Ref, UnwrapNestedRefs } from "vue";
+import { Ref, UnwrapNestedRefs, computed, ref, reactive } from 'vue';
 
 type Props = {
   fields: Structure<Item, Property>;
@@ -13,7 +13,7 @@ const { fields, rules = undefined, data = undefined } = defineProps<Props>();
 
 type Slots = {
   default: (props: {
-    model: UnwrapNestedRefs<Model<Property>>;
+    model: Model<Property>;
     data: Item;
     errors: undefined | { [property in Property]: string[] };
   }) => void;
@@ -25,7 +25,7 @@ type Emits = {
 };
 const emit = defineEmits<Emits>();
 
-const Form = defineForm<Item, Property>(fields, rules);
+const Form = createForm<Item, Property>(fields, rules);
 
 const form = Form(data);
 

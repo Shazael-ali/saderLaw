@@ -2,12 +2,14 @@ import { Rule } from "./rule";
 import { Base } from "@/lib/base";
 import { EventDispatcher } from "@/lib/event-dispatcher";
 import { Form } from "./form";
-import { ref, Ref } from "vue";
+import { ComponentInternalInstance, getCurrentInstance, ref, Ref } from "vue";
 import { createPrivateField } from "@/lib/private";
 import { Required } from "../rules/required";
 
 type Events = {
   create: EventDispatcher;
+  beforeValidate: EventDispatcher;
+  afterValidate: EventDispatcher;
   beforeUpdate: EventDispatcher;
   afterUpdate: EventDispatcher;
   touched: EventDispatcher;
@@ -23,12 +25,41 @@ const [blur, setBlur] = createPrivateField<Field, boolean>(false);
 const [rules, setRules] = createPrivateField<Field, Rule[]>([]);
 const [form, setForm] = createPrivateField<Field, undefined | Form>(undefined);
 const [value, setValue] = createPrivateField<Field, any>(undefined);
-const [name, setName] = createPrivateField<Field, string>("");
-const [label, setLabel] = createPrivateField<Field, string>("");
-const [hint, setHint] = createPrivateField<Field, string>("");
-const [help, setHelp] = createPrivateField<Field, string>("");
+const [getName, setName] = createPrivateField<Field, string>("");
+const [getLabel, setLabel] = createPrivateField<Field, string>("");
+const [getHint, setHint] = createPrivateField<Field, undefined | string>(
+  undefined
+);
+const [getHelp, setHelp] = createPrivateField<Field, undefined | string>(
+  undefined
+);
+const [component, setComponent] = createPrivateField<
+  Field,
+  ComponentInternalInstance | null
+>(null);
+
+const runBeforeUpdate = (context: Field, originalContext: any = null) => {
+  if (!originalContext) {
+    originalContext = context;
+  }
+  context.events.beforeUpdate.dispatch({ sender: originalContext });
+  if (context.hasOwnProperty("parent") && context["parent"]) {
+    runBeforeUpdate(context["parent"], originalContext);
+  }
+};
+
+const runAfterUpdate = (context: Field, originalContext: any = null) => {
+  if (!originalContext) {
+    originalContext = context;
+  }
+  context.events.afterUpdate.dispatch({ sender: originalContext });
+  if (context.hasOwnProperty("parent") && context["parent"]) {
+    runAfterUpdate(context["parent"], originalContext);
+  }
+};
 
 export class Field extends Base<Events> {
+
   constructor(name: string, label: string, hint?: string, help?: string) {
     super();
     setName(this, name);
@@ -36,29 +67,33 @@ export class Field extends Base<Events> {
     setHint(this, hint);
     setHelp(this, help);
     setErrors(this, ref<string[] | undefined>(undefined));
+    setComponent(this, getCurrentInstance());
     this.events.create.dispatch({ sender: this });
   }
 
   get name(): string {
-    return name(this);
+    return getName(this);
   }
 
   get label(): string {
-    return label(this);
+    return getLabel(this);
   }
 
-  get hint(): string {
-    return hint(this);
+  get hint(): undefined | string {
+    return getHint(this);
   }
 
-  get help(): string {
-    return help(this);
+  get help(): undefined | string {
+    return getHelp(this);
   }
 
   update(value: any) {
-    this.events.beforeUpdate.dispatch({ sender: this });
+    runBeforeUpdate(this);
     this.silentUpdate(value);
-    this.events.afterUpdate.dispatch({ sender: this });
+    if (touch(this)) {
+      this.validate();
+    }
+    runAfterUpdate(this);
   }
 
   silentUpdate(value: any) {
@@ -125,8 +160,9 @@ export class Field extends Base<Events> {
   }
 
   validate(): Promise<boolean> {
-    this.emptyErrors();
     return new Promise(async (resolve) => {
+      this.events.beforeValidate.dispatch({ sender: this });
+      this.emptyErrors();
       let validate = true;
       for (let rule of rules(this)) {
         const { valid, field, message } = await rule.runValidation();
@@ -135,6 +171,8 @@ export class Field extends Base<Events> {
           this.addError(message);
         }
       }
+      this.events.afterValidate.dispatch({ sender: this, valid: validate });
+      this.forceUpdate();
       resolve(validate);
     });
   }
@@ -160,8 +198,11 @@ export class Field extends Base<Events> {
     });
   }
 
-  get errors(): Ref<undefined | string[]> {
-    console.log(errors(this));
-    return errors(this);
+  get errors(): undefined | string[] {
+    return errors(this).value;
+  }
+
+  forceUpdate() {
+    component(this)?.proxy?.$forceUpdate?.();
   }
 }

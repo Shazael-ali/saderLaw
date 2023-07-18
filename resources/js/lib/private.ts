@@ -1,6 +1,6 @@
 type GetType<T, Q> = (sender: T) => Q;
 type SetType<T, Q> = (sender: T, value: any | ((value: Q) => Q)) => void;
-type SetValue<T> = T extends any ? (T | (() => T)) : boolean
+type SetValue<T> = T extends any ? T | (() => T) : boolean;
 
 export function createPrivateField<T extends {}, Q extends unknown = unknown>(
   initialValue?: Q

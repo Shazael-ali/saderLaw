@@ -2,12 +2,19 @@ import {
   Model,
   InitialValues,
   ModelRules,
-  ModelRule,
-  FieldRule,
 } from "../types";
 import { reactive, Ref, UnwrapNestedRefs, ref } from "vue";
 import { Field } from "./field";
 import { createPrivateField } from "@/lib/private";
+import { EventDispatcher } from "@/lib/event-dispatcher";
+import { Base } from "@/lib/base";
+
+type Events = {
+  beforeValidate: EventDispatcher;
+  afterValidate: EventDispatcher;
+  beforeUpdate: EventDispatcher;
+  afterUpdate: EventDispatcher;
+};
 
 const [errors, setErrors] = createPrivateField<
   Form<any, any>,
@@ -15,9 +22,10 @@ const [errors, setErrors] = createPrivateField<
 >();
 
 export class Form<Property extends string = string, Item = {}>
+  extends Base<Events>
   implements Iterable<Field>
 {
-  public model: UnwrapNestedRefs<Model<Property>>;
+  public model: Model<Property>;
   private _rules: ModelRules<Property>;
 
   constructor(
@@ -25,14 +33,15 @@ export class Form<Property extends string = string, Item = {}>
     public inputData: Item | undefined,
     public initialValues: InitialValues<Property, Item>
   ) {
-    this.model = reactive(model);
+    super();
+    this.model = model;
     setErrors(this, ref<string[] | undefined>(undefined));
     this._prepareModel();
   }
 
-  public [Symbol.iterator]() {
+  public [Symbol.iterator]<Field>() {
     let i = -1;
-    const fields = Object.values(this.model);
+    const fields = Object.values(this.model) as Field[];
     return {
       next: function () {
         i++;
@@ -44,23 +53,16 @@ export class Form<Property extends string = string, Item = {}>
     };
   }
 
+  get reactiveModel(): UnwrapNestedRefs<Model<Property>> {
+    return reactive(this.model);
+  }
+
   private _prepareModel() {
     Object.keys(this.initialValues).forEach((property: string) => {
       this.model[property].assignForm(this);
-      this.model[property].update(this.initialValues[property](this.inputData));
-    });
-  }
-
-  applyRules(rules: ModelRules<Property>) {
-    rules.forEach((ruleDef: ModelRule<Property>) => {
-      if (!Array.isArray(ruleDef[0])) {
-        ruleDef[0] = [ruleDef[0]];
-      }
-      ruleDef[0].forEach((fieldCallback: FieldRule<Property>) => {
-        const field = fieldCallback(this.model as Model<Property>);
-        const Cls = ruleDef[1] as any;
-        Cls.assign(field);
-      });
+      this.model[property].silentUpdate(
+        this.initialValues[property](this.inputData)
+      );
     });
   }
 
@@ -72,23 +74,26 @@ export class Form<Property extends string = string, Item = {}>
     this.emptyErrors();
     return new Promise(async (resolve) => {
       let validate = true;
-      for (let field of Object.values(this.model)) {
+      for (let field of Object.values(this.model) as Field[]) {
         const valid = await field.validate();
         validate = validate && valid;
         if (!validate && !valid) {
           this.addErrors(field.name, field.errors);
         }
       }
-      console.log(errors(this))
+      console.log(errors(this));
       resolve(validate);
     });
   }
 
   get data(): any {
-    return Object.values(this.model).reduce((list: any, field: Field) => {
-      list[field.name] = field.value;
-      return list;
-    }, {});
+    return (Object.values(this.model) as Field[]).reduce(
+      (list: any, field: Field, index: number, original: any) => {
+        list[field.name] = field.value;
+        return list;
+      },
+      {}
+    );
   }
 
   emptyErrors() {
@@ -105,10 +110,12 @@ export class Form<Property extends string = string, Item = {}>
     );
   }
 
-  addErrors(name: string, messages: string[]) {
+  addErrors(name: string, messages: undefined | string[]) {
     setErrors(
       this,
-      (err: Ref<undefined | { [property in string]: string[] }>) => {
+      (
+        err: Ref<undefined | { [property in string]: undefined | string[] }>
+      ) => {
         if (!err.value) {
           err.value = {};
         }
@@ -119,6 +126,8 @@ export class Form<Property extends string = string, Item = {}>
   }
 
   get errors(): undefined | { [property in Property]: string[] } {
-    return errors(this).value as (undefined | { [property in Property]: string[] });
+    return errors(this).value as
+      | undefined
+      | { [property in Property]: string[] };
   }
 }

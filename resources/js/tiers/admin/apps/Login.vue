@@ -12,10 +12,9 @@ import { Model } from "@/modules/form/lib/model";
 import { RequiredRule } from "@/modules/form/rules/required";
 import Form from "@/modules/form2/components/Form.vue";
 import { Required } from "@/modules/form2/rules/required";
-import { Structure } from "@/modules/form2/types";
 import { mdiAccount, mdiCalendar, mdiFloppy } from "@mdi/js";
 import { shallowRef } from "vue";
-import { ModelRules } from "@/modules/form2/types";
+import { defineForm } from "@/modules/form2/lib/model";
 
 const fields: Fields = [
   {
@@ -118,27 +117,28 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
 
 // form 2 .....................................................................
 
-const fields2 = {
-  id: {
-    name: "id",
-    label: "ID",
-    value: (data?: Item) => data?.id ?? null,
+const [fields2, rules2] = defineForm<Item>({
+  fields: {
+    id: {
+      name: "id",
+      label: "ID",
+      value: (data?: Item) => data?.id ?? null,
+    },
+    name: {
+      name: "name",
+      label: "Name",
+      value: (data?: Item) => data?.name ?? "Jawdat Sobh",
+    },
+    since: {
+      name: "since",
+      label: "Since",
+      value: (data?: Item) => data?.since ?? "1987",
+    },
   },
-  name: {
-    name: "name",
-    label: "Name",
-    value: (data?: Item) => data?.name ?? "Jawdat Sobh",
+  rules: (model) => {
+    Required(model.name);
   },
-  since: {
-    name: "since",
-    label: "Since",
-    value: (data?: Item) => data?.since ?? "1987",
-  },
-};
-
-const rules2 = [
-  [(model) => model.name, Required]
-];
+});
 
 const data2: Item = { name: "Oussama Sobh" };
 </script>
@@ -153,15 +153,17 @@ const data2: Item = { name: "Oussama Sobh" };
           @blur="(e) => model.name.blur(e)"
         />
         <template v-if="model.name.errors">
-          {{  model?.name?.errors?.join?.(',')  }}
+          {{ model?.name?.errors?.join?.(",") }}
         </template>
         <input
           type="number"
           :value="model.since.value"
           @input="(e: any) => model.since.update(e?.target?.value ?? '')"
+          @focus="() => model.since.touch()"
+          @blur="(e) => model.since.blur(e)"
         />
         <pre>{{ data }}</pre>
-        <pre>{{ errors?.name?.join?.(',') }}</pre>
+        <pre>{{ errors?.name?.join?.(",") }}</pre>
       </template>
     </Form>
   </div>

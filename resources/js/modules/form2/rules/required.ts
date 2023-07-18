@@ -1,6 +1,7 @@
+import { Field } from "../lib/field";
 import { Rule } from "../lib/rule";
 
-export class Required extends Rule {
+class RequiredRule extends Rule {
   get defaultMessage(): string {
     return "{attribute} is Required"
   }
@@ -10,3 +11,5 @@ export class Required extends Rule {
     });
   }
 }
+
+export const Required = (...fields: Field[]) => RequiredRule.assign(...fields)
