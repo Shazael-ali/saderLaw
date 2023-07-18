@@ -59,24 +59,6 @@ const onFormInit = defineInit(fields, (form) => {
           </template>
         </StringInput>
       </div>
-      <input
-        :value="model.name.value"
-        @input="(e: any) => model.name.update(e?.target?.value ?? '')"
-        @focus="() => model.name.touch()"
-        @blur="(e) => model.name.blur(e)"
-      />
-      <template v-if="model.name.errors">
-        {{ model?.name?.errors?.join?.(",") }}
-      </template>
-      <input
-        type="number"
-        :value="model.since.value"
-        @input="(e: any) => model.since.update(e?.target?.value ?? '')"
-        @focus="() => model.since.touch()"
-        @blur="(e) => model.since.blur(e)"
-      />
-      <pre>{{ data }}</pre>
-      <pre>{{ errors?.name?.join?.(",") }}</pre>
     </template>
   </Form>
 </template>

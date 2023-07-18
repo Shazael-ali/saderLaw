@@ -17,7 +17,7 @@ const { field } = defineProps<Props>();
         class="invalid-feedback d-block"
         v-bind="$attrs"
     >
-        <ul v-if="field.hasErrors">
+        <ul v-if="(field.errors?.length ?? 0) > 1">
             <li
                 v-for="(error, i) in field.errors"
                 :key="i"
