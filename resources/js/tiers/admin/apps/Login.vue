@@ -11,13 +11,9 @@ import { Field } from "@/modules/form/lib/field";
 import { Model } from "@/modules/form/lib/model";
 import { RequiredRule } from "@/modules/form/rules/required";
 import Form from "@/modules/form2/components/Form.vue";
-import { Required } from "@/modules/form2/rules/required";
 import { mdiAccount, mdiCalendar, mdiFloppy } from "@mdi/js";
 import { shallowRef } from "vue";
-import {
-  defineRules,
-  defineInit
-} from "@/modules/form2/lib/model";
+import Demo from "../components/Demo.vue";
 
 const fields: Fields = [
   {
@@ -120,60 +116,11 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
 
 // form 2 .....................................................................
 
-const fields2 = {
-  id: {
-    name: "id",
-    label: "ID",
-    value: (data?: Item) => data?.id ?? null,
-  },
-  name: {
-    name: "name",
-    label: "Name",
-    value: (data?: Item) => data?.name ?? "Jawdat Sobh",
-  },
-  since: {
-    name: "since",
-    label: "Since",
-    value: (data?: Item) => data?.since ?? "1987",
-  },
-};
 
-const rules2 = defineRules(fields2, (model) => {
-  Required(model.name);
-});
-
-const data2 = { name: "Oussama Sobh" };
-
-const onFormInit = defineInit(fields2, (form) => {
-  form.model.name.events.afterUpdate.listen(({ sender }) => {
-    console.log(sender?.label, " : ", sender?.value);
-  });
-});
 </script>
 <template>
   <div class="p-5">
-    <Form :fields="fields2" :rules="rules2" :data="data2" @init="onFormInit">
-      <template #="{ model, data, errors }">
-        <input
-          :value="model.name.value"
-          @input="(e: any) => model.name.update(e?.target?.value ?? '')"
-          @focus="() => model.name.touch()"
-          @blur="(e) => model.name.blur(e)"
-        />
-        <template v-if="model.name.errors">
-          {{ model?.name?.errors?.join?.(",") }}
-        </template>
-        <input
-          type="number"
-          :value="model.since.value"
-          @input="(e: any) => model.since.update(e?.target?.value ?? '')"
-          @focus="() => model.since.touch()"
-          @blur="(e) => model.since.blur(e)"
-        />
-        <pre>{{ data }}</pre>
-        <pre>{{ errors?.name?.join?.(",") }}</pre>
-      </template>
-    </Form>
+    <Demo></Demo>
   </div>
   <div class="p-5">
     <Crud :fields="fields" :fetch="fetch">
