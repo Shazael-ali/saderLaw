@@ -117,29 +117,6 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
 
 // form 2 .....................................................................
 
-// const [fields2, rules2] = defineForm<Item>({
-//   fields: {
-//     id: {
-//       name: "id",
-//       label: "ID",
-//       value: (data?: Item) => data?.id ?? null,
-//     },
-//     name: {
-//       name: "name",
-//       label: "Name",
-//       value: (data?: Item) => data?.name ?? "Jawdat Sobh",
-//     },
-//     since: {
-//       name: "since",
-//       label: "Since",
-//       value: (data?: Item) => data?.since ?? "1987",
-//     },
-//   },
-//   rules(model) {
-//     Required(model.name);
-//   },
-// });
-
 const fields2 = {
   id: {
     name: "id",
@@ -160,16 +137,15 @@ const fields2 = {
 
 const rules2 = defineRules(fields2, (model) => {
   Required(model.name);
-})
+});
 
-const data2: Item = { name: "Oussama Sobh" };
+const data2 = { name: "Oussama Sobh" };
 
 const onFormInit = defineInit(fields2, (form) => {
-  form.model.name.events.afterUpdate.listen(({sender}) => {
-    console.log(sender?.label, ' : ', sender?.value)
-  })
-})
-
+  form.model.name.events.afterUpdate.listen(({ sender }) => {
+    console.log(sender?.label, " : ", sender?.value);
+  });
+});
 </script>
 <template>
   <div class="p-5">
