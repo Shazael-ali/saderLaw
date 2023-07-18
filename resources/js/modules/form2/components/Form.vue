@@ -15,7 +15,7 @@ type Slots = {
   default: (props: {
     model: Model<Property>;
     data: Item;
-    errors: undefined | { [property in Property]: string[] };
+    errors: undefined | { [property in Property]?: string[] };
   }) => void;
 };
 defineSlots<Slots>();

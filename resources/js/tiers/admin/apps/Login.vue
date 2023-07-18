@@ -14,7 +14,7 @@ import Form from "@/modules/form2/components/Form.vue";
 import { Required } from "@/modules/form2/rules/required";
 import { mdiAccount, mdiCalendar, mdiFloppy } from "@mdi/js";
 import { shallowRef } from "vue";
-import { defineForm } from "@/modules/form2/lib/model";
+import { defineRules } from "@/modules/form2/lib/model";
 
 const fields: Fields = [
   {
@@ -117,28 +117,50 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
 
 // form 2 .....................................................................
 
-const [fields2, rules2] = defineForm<Item>({
-  fields: {
-    id: {
-      name: "id",
-      label: "ID",
-      value: (data?: Item) => data?.id ?? null,
-    },
-    name: {
-      name: "name",
-      label: "Name",
-      value: (data?: Item) => data?.name ?? "Jawdat Sobh",
-    },
-    since: {
-      name: "since",
-      label: "Since",
-      value: (data?: Item) => data?.since ?? "1987",
-    },
+// const [fields2, rules2] = defineForm<Item>({
+//   fields: {
+//     id: {
+//       name: "id",
+//       label: "ID",
+//       value: (data?: Item) => data?.id ?? null,
+//     },
+//     name: {
+//       name: "name",
+//       label: "Name",
+//       value: (data?: Item) => data?.name ?? "Jawdat Sobh",
+//     },
+//     since: {
+//       name: "since",
+//       label: "Since",
+//       value: (data?: Item) => data?.since ?? "1987",
+//     },
+//   },
+//   rules(model) {
+//     Required(model.name);
+//   },
+// });
+
+const fields2 = {
+  id: {
+    name: "id",
+    label: "ID",
+    value: (data?: Item) => data?.id ?? null,
   },
-  rules: (model) => {
-    Required(model.name);
+  name: {
+    name: "name",
+    label: "Name",
+    value: (data?: Item) => data?.name ?? "Jawdat Sobh",
   },
-});
+  since: {
+    name: "since",
+    label: "Since",
+    value: (data?: Item) => data?.since ?? "1987",
+  },
+};
+
+const rules2 = defineRules(fields2, (model) => {
+  Required(model.name);
+})
 
 const data2: Item = { name: "Oussama Sobh" };
 </script>

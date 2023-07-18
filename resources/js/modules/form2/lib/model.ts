@@ -28,9 +28,6 @@ export const createForm = <Item = {}, Property extends string = string>(
   return (inputData?: Item) => {
     const [fields, initialValues] = createFields();
     const form = new Form<Property, Item>(fields, inputData, initialValues);
-    // if (rules) {
-    //   form.applyRules(rules);
-    // }
     if (rules) {
       rules(form.model);
     }
@@ -38,16 +35,9 @@ export const createForm = <Item = {}, Property extends string = string>(
   };
 };
 
-type FormDescription<Item = {}, Property extends string = string> = {
-  fields: Structure<Item, Property>;
-  rules?: ModelRules<Property>;
-};
-
-export const defineForm = <
-  Item = {},
-  Property extends string = string
->(
-  description: FormDescription<Item, Property>
-): [Structure<Item, Property>, undefined | ModelRules<Property>] => {
-  return [description.fields, description.rules];
+export const defineRules = <Property extends string = string>(
+  fields: Structure<any, Property>,
+  rules: ModelRules<Property>
+) => {
+  return rules;
 };

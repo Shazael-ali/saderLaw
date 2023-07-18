@@ -59,7 +59,6 @@ const runAfterUpdate = (context: Field, originalContext: any = null) => {
 };
 
 export class Field extends Base<Events> {
-
   constructor(name: string, label: string, hint?: string, help?: string) {
     super();
     setName(this, name);

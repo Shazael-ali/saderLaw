@@ -1,6 +1,5 @@
 import { Field } from "./lib/field";
 import { Form } from "./lib/form";
-import { Rule } from "./lib/rule";
 
 export type ModelStructure<Item = {}> = {
   name: string;
