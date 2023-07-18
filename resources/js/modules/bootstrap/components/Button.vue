@@ -48,6 +48,7 @@ const classes = computed(() => {
 
 const isDisabled = ref<boolean>(disabled);
 const loading = ref<boolean>(false);
+const btn = ref<any>(null);
 
 const enable = () => {
   isDisabled.value = false;
@@ -71,10 +72,10 @@ const stop = () => {
   });
 };
 
-defineExpose({ enable, disable, start, stop, spinning: () => loading.value });
+defineExpose({ enable, disable, start, stop, spinning: () => loading.value, element: () => btn.value });
 </script>
 <template>
-  <button :type="type" :class="classes" :disabled="isDisabled" v-bind="$attrs">
+  <button :type="type" :class="classes" :disabled="isDisabled" v-bind="$attrs" ref="btn">
     <template v-if="loading">
       <Spinner
         :color="spinnerColor"

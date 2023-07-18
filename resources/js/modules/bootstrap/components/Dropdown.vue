@@ -2,7 +2,7 @@
 import Button from "@/modules/bootstrap/components/Button.vue";
 import { DropdownDirection, DropdownAlignment } from "../types";
 import Dropdown from "bootstrap/js/src/dropdown";
-import { ref, onMounted, onUnmounted, computed } from "vue";
+import { ref, onMounted, onUnmounted, computed, watch } from "vue";
 import Wrapper from "@/components/Wrapper.vue";
 
 defineOptions({
@@ -63,6 +63,16 @@ const {
 const dropdownRef = ref<any>(null);
 const dropdown = ref<any>(null);
 
+watch(
+  () => dropdownRef,
+  (newRef) => {
+    if (newRef) {
+      create();
+    }
+  },
+  { deep: true }
+);
+
 type Emits = {
   close: any;
   closed: any;
@@ -90,10 +100,10 @@ const onOpened = (e) => {
 
 const create = () => {
   dropdown.value = new Dropdown(dropdownRef.value, { autoClose, offset });
-  dropdownRef.value.addEventListener("hide.bs.modal", onClose);
-  dropdownRef.value.addEventListener("hidden.bs.modal", onClosed);
-  dropdownRef.value.addEventListener("show.bs.modal", onOpen);
-  dropdownRef.value.addEventListener("shown.bs.modal", onOpened);
+  dropdownRef.value.addEventListener("hide.bs.dropdown", onClose);
+  dropdownRef.value.addEventListener("hidden.bs.dropdown", onClosed);
+  dropdownRef.value.addEventListener("show.bs.dropdown", onOpen);
+  dropdownRef.value.addEventListener("shown.bs.dropdown", onOpened);
 };
 
 const open = () => {
@@ -105,10 +115,10 @@ const close = () => {
 };
 
 const dispose = () => {
-  dropdownRef.value.removeEventListener("hide.bs.modal", onClose);
-  dropdownRef.value.removeEventListener("hidden.bs.modal", onClosed);
-  dropdownRef.value.removeEventListener("show.bs.modal", onOpen);
-  dropdownRef.value.removeEventListener("shown.bs.modal", onOpened);
+  dropdownRef.value.removeEventListener("hide.bs.dropdown", onClose);
+  dropdownRef.value.removeEventListener("hidden.bs.dropdown", onClosed);
+  dropdownRef.value.removeEventListener("show.bs.dropdown", onOpen);
+  dropdownRef.value.removeEventListener("shown.bs.dropdown", onOpened);
   dropdown.value?.dispose?.();
 };
 
@@ -142,7 +152,7 @@ const menuClasses = computed(() => {
 });
 
 onMounted(() => {
-  create();
+  // create();
 });
 
 onUnmounted(() => {
@@ -161,6 +171,13 @@ onUnmounted(() => {
       :class="{ 'dropdown-toggle': !split }"
       :data-bs-toggle="!split ? 'dropdown' : false"
       aria-expanded="false"
+      :ref="
+        (el: any) => {
+          if (!split) {
+            dropdownRef = el.element();
+          }
+        }
+      "
       v-binds="$attrs"
     >
       <slot name="button"> {{ title }} </slot>
@@ -171,6 +188,11 @@ onUnmounted(() => {
         data-bs-toggle="dropdown"
         aria-expanded="false"
         v-binds="$attrs"
+        :ref="(el: any) => {
+          if (!split) {
+            dropdownRef = el.element();
+          }
+        }"
       >
         <span class="visually-hidden">Toggle Dropdown</span>
       </Button>

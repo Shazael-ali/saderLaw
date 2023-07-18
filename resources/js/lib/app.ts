@@ -46,6 +46,7 @@ class Application extends Base<Events> {
           trace: string
         ) => {
           // warnInfo(msg, instance, trace)
+          console.warn(msg, instance, trace)
         };
 
         // On Error
@@ -55,6 +56,7 @@ class Application extends Base<Events> {
           info: string
         ) => {
           // errorInfo(err, instance, info)
+          console.error(err, instance, info)
         };
 
         this.events.mount.dispatch({ vue: app, sender: this });

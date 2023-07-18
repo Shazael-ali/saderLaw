@@ -4,18 +4,18 @@ import { EventDispatcher } from "@/lib/event-dispatcher";
 import { Form } from "./form";
 import { ComponentInternalInstance, getCurrentInstance, ref, Ref } from "vue";
 import { createPrivateField } from "@/lib/private";
-import { Required } from "../rules/required";
+import { RequiredRule } from "../rules/required";
 
 type Events = {
-  create: EventDispatcher<{sender: Field}>;
-  beforeValidate: EventDispatcher<{sender: Field}>;
-  afterValidate: EventDispatcher<{sender: Field, valid: boolean}>;
-  beforeUpdate: EventDispatcher<{sender: Field}>;
-  afterUpdate: EventDispatcher<{sender: Field}>;
-  beforeError: EventDispatcher<{sender: Field, message: string}>;
-  afterError: EventDispatcher<{sender: Field, message: string}>;
-  touched: EventDispatcher<{sender: Field}>;
-  blured: EventDispatcher<{sender: Field}>;
+  create: EventDispatcher<{ sender: Field }>;
+  beforeValidate: EventDispatcher<{ sender: Field }>;
+  afterValidate: EventDispatcher<{ sender: Field; valid: boolean }>;
+  beforeUpdate: EventDispatcher<{ sender: Field }>;
+  afterUpdate: EventDispatcher<{ sender: Field }>;
+  beforeError: EventDispatcher<{ sender: Field; message: string }>;
+  afterError: EventDispatcher<{ sender: Field; message: string }>;
+  touched: EventDispatcher<{ sender: Field }>;
+  blured: EventDispatcher<{ sender: Field }>;
 };
 
 const [errors, setErrors] = createPrivateField<
@@ -152,8 +152,9 @@ export class Field extends Base<Events> {
     return `
         <span>${this.label}</span>
         ${
-          this.rules.filter((rule) => rule instanceof Required && rule.isEnable)
-            .length > 0
+          this.rules.filter(
+            (rule) => rule instanceof RequiredRule && rule.isEnable
+          ).length > 0
             ? `<strong class="required text-danger" title="${this.label} is required">*</strong>`
             : ""
         }

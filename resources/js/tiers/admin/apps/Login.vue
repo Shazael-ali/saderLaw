@@ -148,7 +148,7 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
     <div class="mb-3">
       <StringInput :field="model.since" placeholder="Type Birth Year">
         <template #buttonBefore>
-          <Dropdown title="Select Defined">
+          <Dropdown title="Select Defined" auto-close>
             <DropdownItem @click.prevent>1987</DropdownItem>
             <DropdownItem @click.prevent>1990</DropdownItem>
             <DropdownItem @click.prevent>2000</DropdownItem>

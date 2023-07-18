@@ -1,7 +1,7 @@
 import { Field } from "../lib/field";
 import { Rule } from "../lib/rule";
 
-class RequiredRule extends Rule {
+export class RequiredRule extends Rule {
   get defaultMessage(): string {
     return "{attribute} is Required"
   }
