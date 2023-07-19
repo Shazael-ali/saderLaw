@@ -23,16 +23,6 @@ export abstract class Rule extends Base<Events> {
 
   public init() {}
 
-  public static assign<T extends Rule>(
-    this: new (field: Field) => T,
-    ...fields: Field[]
-  ) {
-    fields.forEach((field) => {
-      const rule = new this(field);
-      field.assignRule(rule);
-    });
-  }
-
   abstract get defaultMessage(): string;
   abstract validate(): Promise<boolean>;
 
@@ -104,5 +94,31 @@ export abstract class Rule extends Base<Events> {
       }
       resolve({ valid, field: this.field, message });
     });
+  }
+
+  static __invoke<T extends Rule>(this: new (field: Field) => T) {
+    return (...fields: Field[]) => {
+      return new Promise<(callback: (rule: T) => void) => void>((resolve) => {
+        const p: Promise<T>[] = [];
+        fields.forEach((field) => {
+          p.push(
+            new Promise((subResolve) => {
+              const rule = new this(field);
+              field.assignRule(rule);
+              subResolve(rule);
+            })
+          );
+        });
+        Promise.all(p).then((values) => {
+          const instance = (callback: (rule: T) => void) => {
+            values.forEach((rule: T) => {
+              callback(rule);
+            });
+          };
+
+          resolve(instance);
+        });
+      });
+    };
   }
 }

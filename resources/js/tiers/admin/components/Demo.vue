@@ -32,8 +32,11 @@ const fields = {
 
 const { defineRules, defineReady } = defineForm(fields);
 
-const rules = defineRules((model) => {
-  Required(model.name);
+const rules = defineRules(async (model) => {
+  const req = await Required(model.name);
+  req((rule) => {
+    console.log(rule)
+  })
 });
 
 const ready = defineReady((form) => {

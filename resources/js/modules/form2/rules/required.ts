@@ -1,4 +1,3 @@
-import { Field } from "../lib/field";
 import { Rule } from "../lib/rule";
 
 export class RequiredRule extends Rule {
@@ -12,4 +11,4 @@ export class RequiredRule extends Rule {
   }
 }
 
-export const Required = (...fields: Field[]) => RequiredRule.assign(...fields)
+export const Required = RequiredRule.__invoke();
