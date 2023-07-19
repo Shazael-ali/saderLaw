@@ -1,7 +1,7 @@
 <script setup lang="ts" generic="Item = {},Property extends string = string">
 import Button from "@/modules/bootstrap/components/Button.vue";
 import { createForm } from "../lib/model";
-import { Structure, Model, ModelRules } from "../types";
+import { Structure, Model, FormRules } from "../types";
 import { Form } from "../lib/form";
 import { ref } from "vue";
 
@@ -11,7 +11,7 @@ defineOptions({
 
 type Props = {
   fields: Structure<Item, Property>;
-  rules?: ModelRules<Property>;
+  rules?: FormRules<Item, Property>;
   data?: Item;
   buttonLabel?: string;
 };

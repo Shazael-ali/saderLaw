@@ -1,4 +1,4 @@
-import { Model, InitialValues, ModelRules } from "../types";
+import { Model, InitialValues, FormRules } from "../types";
 import { reactive, Ref, UnwrapNestedRefs, ref } from "vue";
 import { Field } from "./field";
 import { createPrivateField } from "@/lib/private";
@@ -14,21 +14,20 @@ const [errors, setErrors] = createPrivateField<
   Form<any, any>,
   Ref<undefined | { [property in string]: string[] }>
 >();
+const [model, setModel] = createPrivateField<Form<any, any>, Model<any>>();
 
 export class Form<Property extends string = string, Item = {}>
   extends Base<Events>
   implements Iterable<Field>
 {
-  public model: Model<Property>;
-  private _rules: ModelRules<Property>;
-
   constructor(
     model: Model<Property>,
     public inputData: Item | undefined,
     public initialValues: InitialValues<Property, Item>
   ) {
     super("@/modules/form2/lib/Form");
-    this.model = model;
+    // this.model = model;
+    setModel(this, model);
     setErrors(this, ref<string[] | undefined>(undefined));
     this._prepareModel();
   }
@@ -47,6 +46,10 @@ export class Form<Property extends string = string, Item = {}>
     };
   }
 
+  get model(): Model<Property> {
+    return model(this) as Model<Property>;
+  }
+
   get reactiveModel(): UnwrapNestedRefs<Model<Property>> {
     return reactive(this.model);
   }
@@ -58,10 +61,6 @@ export class Form<Property extends string = string, Item = {}>
         this.initialValues[property](this.inputData)
       );
     });
-  }
-
-  get rules(): undefined | ModelRules<Property> {
-    return this._rules;
   }
 
   validate(): Promise<boolean> {

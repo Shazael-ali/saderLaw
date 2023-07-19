@@ -17,8 +17,8 @@ export type Model<Property extends string = string> = {
   [property in Property]: Field;
 };
 
-export type ModelRules<Property extends string = string> = (
-  model: Model<Property>
+export type FormRules<Item = {}, Property extends string = string> = (
+  model: Form<Property, Item>
 ) => void;
 
 export type InputValue<Item = {}> = (inputData?: Item) => any;

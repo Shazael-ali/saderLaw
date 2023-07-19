@@ -1,5 +1,4 @@
 import { Base } from "@/lib/base";
-import { EventDispatcher } from "@/lib/event-dispatcher";
 import { Field } from "./field";
 import { createPrivateField } from "@/lib/private";
 import { isPromise } from "@/lib/helper/functions";
