@@ -17,6 +17,16 @@ export type Model<Property extends string = string> = {
   [property in Property]: Field;
 };
 
+export type RelationStructure<Item = {}, Property extends string = string> = {
+  property: Property;
+  qty: number;
+  generator: (inputData?: Item) => Form<Property, Item>;
+};
+
+export type RelationStructures<Item = {}, Property extends string = string> = Array<RelationStructure<Item, Property>>;
+
+export type Relation<Output, Property extends string = string> = {[property in Property]: Output}
+
 export type FormReady<Item = {}, Property extends string = string> = (
   model: Form<Property, Item>
 ) => void;

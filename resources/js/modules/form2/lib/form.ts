@@ -1,4 +1,4 @@
-import { Model, InitialValues } from "../types";
+import { Model, InitialValues, Relation, RelationStructure } from "../types";
 import { reactive, Ref, UnwrapNestedRefs, ref } from "vue";
 import { Field } from "./field";
 import { createPrivateField } from "@/lib/private";
@@ -15,6 +15,7 @@ const [errors, setErrors] = createPrivateField<
   Ref<undefined | { [property in string]: string[] }>
 >();
 const [model, setModel] = createPrivateField<Form<any, any>, Model<any>>();
+const [relation, setRelation] = createPrivateField<Form<any, any>, Relation<any>>();
 
 export class Form<Property extends string = string, Item = {}>
   extends Base<Events>
@@ -26,7 +27,6 @@ export class Form<Property extends string = string, Item = {}>
     public initialValues: InitialValues<Property, Item>
   ) {
     super("@/modules/form2/lib/Form");
-    // this.model = model;
     setModel(this, model);
     setErrors(this, ref<string[] | undefined>(undefined));
     this._prepareModel();
@@ -135,5 +135,36 @@ export class Form<Property extends string = string, Item = {}>
 
   get isNewRecord(): boolean {
     return !this.primarykey;
+  }
+
+  addRelation<I = {}, P extends string = string>(
+    structure: RelationStructure<I, P>
+  ) {
+    setRelation(this, (relations) => {
+      if (structure.qty > 0) {
+        if (typeof relations === "undefined") {
+          relations = {};
+        }
+        if (structure.qty === 1) {
+          const inputDataList = this.inputData as {
+            [property in P]: I;
+          };
+          let inputData: undefined | I = undefined;
+          if (
+            inputDataList !== undefined &&
+            Object.hasOwn(inputDataList, structure.property)
+          ) {
+            inputData = inputDataList[structure.property];
+          }
+          relations[structure.property] = structure.generator(inputData);
+        }
+        relations = { ...relations, ...relation };
+      }
+      return relations;
+    });
+  }
+
+  get relation(): Relation<any> {
+    return relation(this);
   }
 }

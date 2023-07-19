@@ -5,12 +5,18 @@ import { require } from "@/modules/form2/rules/require";
 import StringInput from "@/modules/form2/components/StringInput.vue";
 import Icon from "@/components/Icon.vue";
 import { mdiAccount, mdiCalendar } from "@mdi/js";
+import { hasOne } from "@/modules/form2/lib/relation";
 
 type Item = {
   id?: number;
   first_name?: string;
   last_name?: string;
   since?: string;
+};
+
+type Image = {
+  url?: string;
+  size?: string;
 };
 
 const fields = {
@@ -36,8 +42,25 @@ const fields = {
   },
 };
 
+const image = {
+  url: {
+    name: "url",
+    label: "Url",
+    value: (data) => data?.url ?? "",
+  },
+  size: {
+    name: "size",
+    label: "Size",
+    value: (data) => data?.size ?? "",
+  },
+};
+
 const ready = defineForm(fields, (form) => {
   require(form.model.firstName, form.model.lastName).enable(true);
+
+  hasOne<Image, string, Item, keyof typeof fields>(form, "avatar", image);
+
+  console.log(form.relation)
 
   form.model.firstName.events.afterUpdate.listen(({ sender }) => {
     console.log(sender?.label, " : ", sender?.value);

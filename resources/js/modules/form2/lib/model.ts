@@ -26,8 +26,7 @@ export const createForm = <Item = {}, Property extends string = string>(
 
   return (inputData?: Item) => {
     const [fields, initialValues] = createFields();
-    const form = new Form<Property, Item>(fields, inputData, initialValues);
-    return form;
+    return new Form<Property, Item>(fields, inputData, initialValues);
   };
 };
 
