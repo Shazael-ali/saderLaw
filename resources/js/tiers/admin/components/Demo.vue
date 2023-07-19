@@ -44,7 +44,7 @@ const ready = defineForm(fields, (form) => {
   });
 });
 
-const data = { first_name: "Oussama", last_name: "Sobh" };
+const data = { first_name: "Oussama", last_name: "Sobh", since: "2023" };
 </script>
 <template>
   <Form :fields="fields" :data="data" @ready="ready">
