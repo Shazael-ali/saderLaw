@@ -1,4 +1,4 @@
-import { Model, InitialValues, FormRules } from "../types";
+import { Model, InitialValues } from "../types";
 import { reactive, Ref, UnwrapNestedRefs, ref } from "vue";
 import { Field } from "./field";
 import { createPrivateField } from "@/lib/private";

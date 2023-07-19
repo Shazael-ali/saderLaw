@@ -4,7 +4,7 @@ import { EventDispatcher } from "@/lib/event-dispatcher";
 import { Form } from "./form";
 import { ComponentInternalInstance, getCurrentInstance, ref, Ref } from "vue";
 import { createPrivateField } from "@/lib/private";
-import { RequiredRule } from "../rules/required";
+import { RequireRule } from "../rules/require";
 
 type Events = {
   create: EventDispatcher<{ sender: Field }>;
@@ -152,7 +152,7 @@ export class Field extends Base<Events> {
     return `
         <span>${this.label}</span>
         ${
-          this.rules.find((rule) => rule instanceof RequiredRule && rule.enabled)
+          this.rules.find((rule) => rule instanceof RequireRule && rule.enabled)
             ? `<strong class="required text-danger" title="${this.label} is required">*</strong>`
             : ""
         }

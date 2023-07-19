@@ -17,7 +17,7 @@ export type Model<Property extends string = string> = {
   [property in Property]: Field;
 };
 
-export type FormRules<Item = {}, Property extends string = string> = (
+export type FormReady<Item = {}, Property extends string = string> = (
   model: Form<Property, Item>
 ) => void;
 

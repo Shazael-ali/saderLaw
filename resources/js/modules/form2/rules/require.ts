@@ -1,8 +1,8 @@
 import { Rule } from "../lib/rule";
 
-export class RequiredRule extends Rule {
+export class RequireRule extends Rule {
   init() {
-    this.className = "@/modules/form2/rules/RequiredRule";
+    this.className = "@/modules/form2/rules/RequireRule";
   }
 
   get defaultMessage(): string {
@@ -15,4 +15,4 @@ export class RequiredRule extends Rule {
   }
 }
 
-export const Required = RequiredRule.__invoke();
+export const require = RequireRule.__invoke();

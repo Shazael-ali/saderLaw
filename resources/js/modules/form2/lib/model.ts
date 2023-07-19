@@ -2,7 +2,7 @@ import {
   CreateFormOutput,
   InitialValues,
   Model,
-  FormRules,
+  FormReady,
   ModelStructure,
   Structure,
 } from "../types";
@@ -10,8 +10,7 @@ import { Field } from "./field";
 import { Form } from "./form";
 
 export const createForm = <Item = {}, Property extends string = string>(
-  structure: Structure<Item, Property>,
-  rules?: FormRules<Item, Property>
+  structure: Structure<Item, Property>
 ): CreateFormOutput<Property, Item> => {
   const createFields = (): [Model<Property>, InitialValues<Property, Item>] => {
     const fields = {} as Model<Property>;
@@ -28,22 +27,13 @@ export const createForm = <Item = {}, Property extends string = string>(
   return (inputData?: Item) => {
     const [fields, initialValues] = createFields();
     const form = new Form<Property, Item>(fields, inputData, initialValues);
-    if (rules) {
-      rules(form);
-    }
     return form;
   };
 };
 
 export const defineForm = <Item = {}, Property extends string = string>(
-  fields: Structure<Item, Property>
+  structure: Structure<Item, Property>,
+  callback: FormReady<Item, Property>
 ) => {
-  return {
-    defineRules: (callback: FormRules<Item, Property>) => {
-      return callback;
-    },
-    defineReady: (callback: (form: Form<Property, Item>) => void) => {
-      return callback;
-    },
-  };
+  return callback;
 };
