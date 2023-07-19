@@ -4,39 +4,25 @@ import { Field } from "./field";
 import { createPrivateField } from "@/lib/private";
 import { isPromise } from "@/lib/helper/functions";
 
-type Events = {
-  beforeValidate: EventDispatcher;
-  afterValidate: EventDispatcher;
-};
-
 const [message, setMessage] = createPrivateField<Rule, string>();
 const [skipOnEmpty, setSkipOnEmpty] = createPrivateField<Rule, boolean>(false);
-const [enabled, setEnabled] = createPrivateField<Rule, (rule: Rule) => boolean>(
-  (rule: Rule) => true
-);
+const [enabled, setEnable] = createPrivateField<Rule, boolean>(true);
 
-export abstract class Rule extends Base<Events> {
+export abstract class Rule extends Base {
   constructor(public field: Field) {
-    super();
-    this.init();
+    super("@/modules/form2/lib/Rule");
   }
-
-  public init() {}
 
   abstract get defaultMessage(): string;
   abstract validate(): Promise<boolean>;
 
-  enabled(callback: (rule: Rule) => boolean = (rule: Rule) => true): this {
-    setEnabled(this, callback);
+  enable(value: boolean) {
+    setEnable(this, value);
     return this;
   }
 
-  get isEnable(): boolean {
-    const check = enabled(this);
-    if (typeof check === "function") {
-      return check(this);
-    }
-    return check;
+  get enabled(): boolean {
+    return enabled(this);
   }
 
   skipOnEmpty(): this {
@@ -44,7 +30,7 @@ export abstract class Rule extends Base<Events> {
     return this;
   }
 
-  get isSkipOnEmpty(): boolean {
+  get skipedOnEmpty(): boolean {
     return skipOnEmpty(this);
   }
 
@@ -85,7 +71,7 @@ export abstract class Rule extends Base<Events> {
     return new Promise(async (resolve) => {
       let valid: boolean = true;
       let message: string | null = null;
-      if (this.isEnable) {
+      if (this.enabled) {
         this.execute();
         valid = await this.validate();
         if (!valid) {
@@ -98,27 +84,35 @@ export abstract class Rule extends Base<Events> {
 
   static __invoke<T extends Rule>(this: new (field: Field) => T) {
     return (...fields: Field[]) => {
-      return new Promise<(callback: (rule: T) => void) => void>((resolve) => {
-        const p: Promise<T>[] = [];
-        fields.forEach((field) => {
-          p.push(
-            new Promise((subResolve) => {
-              const rule = new this(field);
-              field.assignRule(rule);
-              subResolve(rule);
-            })
-          );
-        });
-        Promise.all(p).then((values) => {
-          const instance = (callback: (rule: T) => void) => {
-            values.forEach((rule: T) => {
-              callback(rule);
-            });
-          };
-
-          resolve(instance);
-        });
+      const rules: T[] = [];
+      fields.forEach((field) => {
+        const rule = new this(field);
+        field.assignRule(rule);
+        rules.push(rule);
       });
+      return new RuleCollection(rules) as T;
     };
   }
+}
+
+function RuleCollection<T extends Rule>(rules: T[]) {
+  // collect properties and methods
+  let properties = new Set<string>();
+  let currentObj = rules[0];
+  do {
+    Object.getOwnPropertyNames(currentObj).map((item) => properties.add(item));
+  } while ((currentObj = Object.getPrototypeOf(currentObj)));
+
+  // apply properties and methods
+  [...properties.keys()].forEach((key) => {
+    if (typeof rules[0][key] === "function") {
+      this[key] = (...args) => {
+        rules.forEach((rule) => {
+          rule[key](...args);
+        });
+      };
+    } else {
+      this[key] = rules[0][key];
+    }
+  });
 }

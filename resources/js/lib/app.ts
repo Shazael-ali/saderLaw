@@ -20,7 +20,7 @@ type Events = {
 
 class Application extends Base<Events> {
   constructor(public name: string, public component: any) {
-    super();
+    super("@/lib/Application");
   }
 
   mount() {

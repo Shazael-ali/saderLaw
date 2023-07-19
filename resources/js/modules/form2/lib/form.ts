@@ -27,7 +27,7 @@ export class Form<Property extends string = string, Item = {}>
     public inputData: Item | undefined,
     public initialValues: InitialValues<Property, Item>
   ) {
-    super();
+    super("@/modules/form2/lib/Form");
     this.model = model;
     setErrors(this, ref<string[] | undefined>(undefined));
     this._prepareModel();

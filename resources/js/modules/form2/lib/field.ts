@@ -62,7 +62,7 @@ const runAfterUpdate = (context: Field, originalContext: any = null) => {
 
 export class Field extends Base<Events> {
   constructor(name: string, label: string, hint?: string, help?: string) {
-    super();
+    super("@/modules/form2/lib/Field");
     setName(this, name);
     setLabel(this, label);
     setHint(this, hint);
@@ -152,9 +152,7 @@ export class Field extends Base<Events> {
     return `
         <span>${this.label}</span>
         ${
-          this.rules.filter(
-            (rule) => rule instanceof RequiredRule && rule.isEnable
-          ).length > 0
+          this.rules.find((rule) => rule instanceof RequiredRule && rule.enabled)
             ? `<strong class="required text-danger" title="${this.label} is required">*</strong>`
             : ""
         }

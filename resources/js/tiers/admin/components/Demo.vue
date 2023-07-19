@@ -32,14 +32,12 @@ const fields = {
 
 const { defineRules, defineReady } = defineForm(fields);
 
-const rules = defineRules(async (model) => {
-  const req = await Required(model.name);
-  req((rule) => {
-    console.log(rule)
-  })
+const rules = defineRules((model) => {
+  Required(model.name).enable(true);
 });
 
 const ready = defineReady((form) => {
+  console.log(form.className)
   form.model.name.events.afterUpdate.listen(({ sender }) => {
     console.log(sender?.label, " : ", sender?.value);
   });
