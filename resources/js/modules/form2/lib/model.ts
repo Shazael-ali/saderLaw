@@ -30,7 +30,7 @@ export const createForm = <Item = {}, Property extends string = string>(
   };
 };
 
-export const defineForm = <Item = {}, Property extends string = string>(
+export const defineReady = <Item = {}, Property extends string = string>(
   structure: Structure<Item, Property>,
   callback: FormReady<Item, Property>
 ) => {

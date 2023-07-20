@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Form from "@/modules/form2/components/Form.vue";
-import { defineForm } from "@/modules/form2/lib/model";
+import { defineReady } from "@/modules/form2/lib/model";
 import { require } from "@/modules/form2/rules/require";
 import StringInput from "@/modules/form2/components/StringInput.vue";
 import Icon from "@/components/Icon.vue";
@@ -55,12 +55,12 @@ const image = {
   },
 };
 
-const ready = defineForm(fields, (form) => {
+const ready = defineReady(fields, (form) => {
   require(form.model.firstName, form.model.lastName).enable(true);
 
   hasOne<Image, string, Item, keyof typeof fields>(form, "avatar", image);
 
-  console.log(form.relation)
+  console.log(form.relation);
 
   form.model.firstName.events.afterUpdate.listen(({ sender }) => {
     console.log(sender?.label, " : ", sender?.value);
@@ -88,12 +88,14 @@ const data = { first_name: "Oussama", last_name: "Sobh", since: "2023" };
           </StringInput>
         </div>
       </div>
-      <div class="mb-3">
-        <StringInput :field="model.since" type="number">
-          <template #before>
-            <Icon :path="mdiCalendar" />
-          </template>
-        </StringInput>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <StringInput :field="model.since" type="number">
+            <template #before>
+              <Icon :path="mdiCalendar" />
+            </template>
+          </StringInput>
+        </div>
       </div>
     </template>
   </Form>

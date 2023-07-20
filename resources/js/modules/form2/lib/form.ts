@@ -15,7 +15,10 @@ const [errors, setErrors] = createPrivateField<
   Ref<undefined | { [property in string]: string[] }>
 >();
 const [model, setModel] = createPrivateField<Form<any, any>, Model<any>>();
-const [relation, setRelation] = createPrivateField<Form<any, any>, Relation<any>>();
+const [relation, setRelation] = createPrivateField<
+  Form<any, any>,
+  Relation<any>
+>();
 
 export class Form<Property extends string = string, Item = {}>
   extends Base<Events>
@@ -157,6 +160,8 @@ export class Form<Property extends string = string, Item = {}>
             inputData = inputDataList[structure.property];
           }
           relations[structure.property] = structure.generator(inputData);
+        } else {
+          
         }
         relations = { ...relations, ...relation };
       }
