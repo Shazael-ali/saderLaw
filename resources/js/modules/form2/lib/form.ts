@@ -27,7 +27,8 @@ export class Form<Property extends string = string, Item = {}>
   constructor(
     model: Model<Property>,
     public inputData: Item | undefined,
-    public initialValues: InitialValues<Property, Item>
+    public initialValues: InitialValues<Property, Item>,
+    public relations?: any
   ) {
     super("@/modules/form2/lib/Form");
     setModel(this, model);
@@ -160,8 +161,11 @@ export class Form<Property extends string = string, Item = {}>
             inputData = inputDataList[structure.property];
           }
           relations[structure.property] = structure.generator(inputData);
+          // this.forceUpdate(relations[structure.property])
+        } else if (structure.qty === Infinity) {
+          // todo...
         } else {
-          
+          // todo...
         }
         relations = { ...relations, ...relation };
       }
@@ -171,5 +175,11 @@ export class Form<Property extends string = string, Item = {}>
 
   get relation(): Relation<any> {
     return relation(this);
+  }
+
+  forceUpdate(form: this){
+    Object.values(form.model).forEach((field: any) => {
+      field.forceUpdate();
+    });
   }
 }

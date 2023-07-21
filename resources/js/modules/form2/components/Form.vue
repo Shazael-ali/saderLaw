@@ -14,17 +14,14 @@ type Props = {
   data?: Item;
   buttonLabel?: string;
 };
-const {
-  fields,
-  data = undefined,
-  buttonLabel = "Save",
-} = defineProps<Props>();
+const { fields, data = undefined, buttonLabel = "Save" } = defineProps<Props>();
 
 type Slots = {
   default: (props: {
-    model: Model<Property>;
-    data: Item;
-    errors: undefined | { [property in Property]?: string[] };
+    form: Form<Property, Item>;
+    // model: Model<Property>;
+    // data: Item;
+    // errors: undefined | { [property in Property]?: string[] };
   }) => void;
   submit: (props: { ref: (el: any) => void }) => void;
   insideSubmit: () => void;
@@ -66,9 +63,7 @@ const submit = () => {
   <form @submit.prevent="submit" v-binds="$attrs">
     <slot
       name="default"
-      :model="form.model"
-      :data="form.data"
-      :errors="form.errors"
+      :form="form"
     ></slot>
     <slot name="submit" :ref="setBtn">
       <Button ref="btn" type="submit" color="primary" spinner-color="light">

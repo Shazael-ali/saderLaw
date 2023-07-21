@@ -7,16 +7,30 @@ import Icon from "@/components/Icon.vue";
 import { mdiAccount, mdiCalendar } from "@mdi/js";
 import { hasOne } from "@/modules/form2/lib/relation";
 
+type Image = {
+  url?: string;
+  size?: string;
+};
+
 type Item = {
   id?: number;
   first_name?: string;
   last_name?: string;
   since?: string;
+  avatar?: Image;
 };
 
-type Image = {
-  url?: string;
-  size?: string;
+const image = {
+  url: {
+    name: "url",
+    label: "Url",
+    value: (data) => data?.url ?? "",
+  },
+  size: {
+    name: "size",
+    label: "Size",
+    value: (data) => data?.size ?? "",
+  },
 };
 
 const fields = {
@@ -40,29 +54,21 @@ const fields = {
     label: "Since",
     value: (data?: Item) => data?.since ?? "1987",
   },
-};
-
-const image = {
-  url: {
-    name: "url",
-    label: "Url",
-    value: (data) => data?.url ?? "",
-  },
-  size: {
-    name: "size",
-    label: "Size",
-    value: (data) => data?.size ?? "",
-  },
+  avatar: image,
+  identity: [image, image],
 };
 
 const ready = defineReady(fields, (form) => {
-  require(form.model.firstName, form.model.lastName).enable(true);
+  console.log(form.model)
+  require(form.firstName, form.lastName, form.avatar.url).enable(true);
 
-  hasOne<Image, string, Item, keyof typeof fields>(form, "avatar", image);
+  // console.log(form.firstName)
 
-  console.log(form.relation);
+  // hasOne<Image, string, Item, keyof typeof fields>(form, "avatar", image);
 
-  form.model.firstName.events.afterUpdate.listen(({ sender }) => {
+  // console.log(form.relation.avatar);
+
+  form.firstName.events.afterUpdate.listen(({ sender }) => {
     console.log(sender?.label, " : ", sender?.value);
   });
 });
@@ -71,17 +77,18 @@ const data = { first_name: "Oussama", last_name: "Sobh", since: "2023" };
 </script>
 <template>
   <Form :fields="fields" :data="data" @ready="ready">
-    <template #="{ model, data, errors }">
+    <template #="{ form }">
+      <pre>{{ Form.errors }}</pre>
       <div class="row mb-3">
         <div class="col-md-6">
-          <StringInput :field="model.firstName">
+          <StringInput :field="form.firstName">
             <template #before>
               <Icon :path="mdiAccount" />
             </template>
           </StringInput>
         </div>
         <div class="col-md-6">
-          <StringInput :field="model.lastName">
+          <StringInput :field="form.lastName">
             <template #before>
               <Icon :path="mdiAccount" />
             </template>
@@ -89,8 +96,22 @@ const data = { first_name: "Oussama", last_name: "Sobh", since: "2023" };
         </div>
       </div>
       <div class="row mb-3">
-        <div class="col-md-6">
-          <StringInput :field="model.since" type="number">
+        <div class="col-md-4">
+          <StringInput :field="form.since" type="number">
+            <template #before>
+              <Icon :path="mdiCalendar" />
+            </template>
+          </StringInput>
+        </div>
+        <div class="col-md-4">
+          <StringInput :field="form.avatar.url">
+            <template #before>
+              <Icon :path="mdiCalendar" />
+            </template>
+          </StringInput>
+        </div>
+        <div class="col-md-4">
+          <StringInput :field="form.avatar.size">
             <template #before>
               <Icon :path="mdiCalendar" />
             </template>

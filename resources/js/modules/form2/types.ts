@@ -9,9 +9,21 @@ export type ModelStructure<Item = {}> = {
   value: InputValue<Item>;
 };
 
-export type Structure<Item = {}, Property extends string = string> = {
-  [property in Property]: ModelStructure<Item>;
-};
+export type StrucureField<Item = {}, Property extends string = string> = {
+  [property in Property]: ModelStructure<Item> | Structure<Item> | Array<Structure<Item>> | (() => Structure<Item>);
+}
+
+export type HasOneStructure<Item = {}, Property extends string = string> = {
+  [property in Property]?: Structure<Item>;
+}
+
+// export type Exclude<T,U> = T extends (infer E) ? E : U;
+
+// export type Structure<Item = {}, Property extends string = string> = StrucureField<Item,Property> & HasOneStructure<Item,Property>;
+// export type Structure<Item = {}, Property extends string = string> = Exclude<StrucureField<Item,Property>, HasOneStructure<Item,Property>>;
+
+export type Structure<Item = {}, Property extends string = string> = StrucureField<Item,Property>
+
 
 export type Model<Property extends string = string> = {
   [property in Property]: Field;
@@ -40,3 +52,7 @@ export type InitialValues<Property extends string = string, Item = {}> = {
 export type CreateFormOutput<Property extends string = string, Item = {}> = (
   inputData?: Item
 ) => Form<Property, Item>;
+
+export function isModelStructure<Item>(object): object is ModelStructure<Item> {
+  return "value" in object;
+}
