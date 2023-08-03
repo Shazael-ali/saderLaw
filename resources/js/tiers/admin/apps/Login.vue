@@ -14,6 +14,7 @@ import Form from "@/modules/form2/components/Form.vue";
 import { mdiAccount, mdiCalendar, mdiFloppy } from "@mdi/js";
 import { shallowRef } from "vue";
 import Demo from "../components/Demo.vue";
+import Demo3 from "../components/Demo3.vue";
 
 const fields: Fields = [
   {
@@ -116,8 +117,11 @@ const fetch = ({ sort }: any): Promise<Item[]> => {
 </script>
 <template>
   <div class="p-5">
-    <Demo></Demo>
+    <Demo3></Demo3>
   </div>
+  <!-- <div class="p-5">
+    <Demo></Demo>
+  </div> -->
   <div class="p-5">
     <Crud :fields="fields" :fetch="fetch">
       <template #since="{ item }">

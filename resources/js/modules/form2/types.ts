@@ -9,20 +9,18 @@ export type ModelStructure<Item = {}> = {
   value: InputValue<Item>;
 };
 
-export type StrucureField<Item = {}, Property extends string = string> = {
-  [property in Property]: ModelStructure<Item> | Structure<Item> | Array<Structure<Item>> | (() => Structure<Item>);
-}
-
-export type HasOneStructure<Item = {}, Property extends string = string> = {
-  [property in Property]?: Structure<Item>;
-}
+// export type HasOneStructure<Item = {}, Property extends string = string> = {
+//   [property in Property]?: Structure<Item>;
+// }
 
 // export type Exclude<T,U> = T extends (infer E) ? E : U;
 
 // export type Structure<Item = {}, Property extends string = string> = StrucureField<Item,Property> & HasOneStructure<Item,Property>;
 // export type Structure<Item = {}, Property extends string = string> = Exclude<StrucureField<Item,Property>, HasOneStructure<Item,Property>>;
 
-export type Structure<Item = {}, Property extends string = string> = StrucureField<Item,Property>
+export type Structure<Item = {}, Property extends string = string> = {
+  [property in Property]: ModelStructure<Item> | Structure<Item> | Array<Structure<Item>> | (() => Structure<Item>);
+}
 
 
 export type Model<Property extends string = string> = {
@@ -39,8 +37,12 @@ export type RelationStructures<Item = {}, Property extends string = string> = Ar
 
 export type Relation<Output, Property extends string = string> = {[property in Property]: Output}
 
+// export type FormReady<Item = {}, Property extends string = string> = (
+//   model: Form<Property, Item>
+// ) => void;
+
 export type FormReady<Item = {}, Property extends string = string> = (
-  model: Form<Property, Item>
+  form: ({[property in keyof Property]: Field}) & Form<Property, Item>
 ) => void;
 
 export type InputValue<Item = {}> = (inputData?: Item) => any;

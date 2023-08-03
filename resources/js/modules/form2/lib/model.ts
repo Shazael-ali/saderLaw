@@ -59,7 +59,7 @@ export const createForm = <Item = {}, Property extends string = string>(
     return [fields, initialValues, relations];
   };
 
-  return (inputData?: Item): Form<keyof typeof fields, Item> => {
+  return (inputData?: Item): {[property in keyof typeof fields]: (typeof fields)[property]} & Form<keyof typeof fields, Item> => {
     const [fields, initialValues, relations] = createFields(inputData);
     const form = new Form<keyof typeof fields, Item>(
       fields,
@@ -81,7 +81,7 @@ export const createForm = <Item = {}, Property extends string = string>(
         }
         return Reflect.get(target, p, receiver);
       },
-    });
+    }) as {[property in keyof typeof fields]: (typeof fields)[property]} & Form<keyof typeof fields, Item>;
   };
 };
 

@@ -59,7 +59,7 @@ const fields = {
 };
 
 const ready = defineReady(fields, (form) => {
-  console.log(form.model)
+  console.log(form)
   require(form.firstName, form.lastName, form.avatar.url).enable(true);
 
   // console.log(form.firstName)
