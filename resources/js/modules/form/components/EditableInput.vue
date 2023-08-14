@@ -1,9 +1,7 @@
 <script lang="ts" setup>
-import { nextTick, ref, watch, onMounted, onUnmounted } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 import { Field } from "../lib/field";
 import FieldWrapper, { GroupSlots } from "./base/FieldWrapper.vue";
-// import { setCaretPosition } from '@/lib/helper/functions';
-import { placeCaretAtEnd } from "@/lib/helper/functions";
 
 defineOptions({
   inheritAttrs: false,
