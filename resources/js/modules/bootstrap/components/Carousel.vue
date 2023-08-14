@@ -1,4 +1,5 @@
 <script setup lang="ts" generic="T extends any = any">
+import { autoId } from "@/lib/helper/strings";
 import { Carousel } from "bootstrap";
 import { ref, onMounted, onUnmounted } from "vue";
 
@@ -14,6 +15,7 @@ type Props = {
   ride?: "carousel" | boolean;
   touch?: boolean;
   wrap?: boolean;
+  start?: number;
 };
 const {
   list,
@@ -23,6 +25,7 @@ const {
   ride = false,
   touch = false,
   wrap = false,
+  start = 0,
 } = defineProps<Props>();
 
 type Slots = {
@@ -47,9 +50,11 @@ type Emits = {
 };
 const emit = defineEmits<Emits>();
 
+const id = autoId("carousel");
+
 const element = ref<any>(null);
 const carousel = ref<any>(null);
-const active = ref<number>(0);
+const active = ref<number>(start);
 
 const onSliding = (event) => {
   emit("sliding", event.direction, event.from, event.to, event.relatedTarget);
@@ -106,7 +111,7 @@ onUnmounted(() => {
 });
 </script>
 <template>
-  <div ref="element" class="carousel slide">
+  <div :id="id" ref="element" class="carousel slide">
     <div class="carousel-indicators">
       <template v-for="(item, i) in list" :key="i">
         <button
@@ -115,12 +120,13 @@ onUnmounted(() => {
           aria-current="true"
           :aria-label="`Slide ${i + 1}`"
           @click="to(i)"
+          :data-bs-target="`#${id}`"
         ></button>
       </template>
     </div>
     <div class="carousel-inner">
       <template v-for="(item, i) in list" :key="i">
-        <div class="carousel-item" :class="{ active: i === 0 }">
+        <div class="carousel-item" :class="{ active: i === start }">
           <slot name="slide" :item="item" :index="i"></slot>
           <template v-if="$slots.caption">
             <div class="carousel-caption d-none d-md-block">
@@ -130,11 +136,11 @@ onUnmounted(() => {
         </div>
       </template>
     </div>
-    <button class="carousel-control-prev" type="button" @click="prev">
+    <button class="carousel-control-prev" type="button" @click="prev" :data-bs-target="`#${id}`">
       <span class="carousel-control-prev-icon" aria-hidden="true"></span>
       <span class="visually-hidden">Previous</span>
     </button>
-    <button class="carousel-control-next" type="button" @click="next">
+    <button class="carousel-control-next" type="button" @click="next" :data-bs-target="`#${id}`">
       <span class="carousel-control-next-icon" aria-hidden="true"></span>
       <span class="visually-hidden">Next</span>
     </button>
