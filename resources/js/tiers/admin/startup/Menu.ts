@@ -1,10 +1,10 @@
 /**
  * Menu.vue Startup File
  *
- * @project Tiqmo
+ * @project Startup
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Wednesday, July 26, 2023 at 04:55 PM GMT+3
+ * @since Monday, August 14, 2023 at 11:55 AM GMT+3
  *
  */
 

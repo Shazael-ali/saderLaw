@@ -32,12 +32,7 @@ export default class author {
         if (valid) {
             return {...this.appInstance?.form()}
         }
-        dangerToast('Error','Invalid Form Data')
+        // dangerToast('Error','Invalid Form Data')
         return {};
-		// return {
-		// 	image: this.appInstance?.image(),
-		// 	name: this.appInstance?.name(),
-		// 	form: this.appInstance?.form(),
-		// }
 	}
 }

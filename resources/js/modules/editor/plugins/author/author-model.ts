@@ -12,6 +12,10 @@ export class AuthorModel extends Model {
         return this.field('bio', 'Bio', this.initData?.bio ?? "")
     }
 
+    get image (): Field {
+        return this.field('image', 'Image', this.initData?.image ?? null)
+    }
+
 	get rules(): any[] {
         return [
             [[this.name], RequiredRule]

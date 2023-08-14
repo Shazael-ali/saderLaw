@@ -1,10 +1,10 @@
 /**
  * Settings.vue Startup File
  *
- * @project Tiqmo
+ * @project Startup
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Friday, August 4, 2023 at 08:46 AM GMT+3
+ * @since Monday, August 14, 2023 at 11:55 AM GMT+3
  *
  */
 

@@ -1,49 +1,42 @@
 <script setup lang="ts">
-import { createModel } from '@/modules/form/hooks/model';
-import { ref } from 'vue';
-import { AuthorModel } from './author-model';
-import StringInput from '@/modules/form/components/StringInput.vue';
-import TextInput from '@/modules/form/components/TextInput.vue';
-import ImageUploader from '@/modules/upload/components/ImageUploader.vue';
+import { createModel } from "@/modules/form/hooks/model";
+import { onUnmounted } from "vue";
+import { AuthorModel } from "./author-model";
+import TextInput from "@/modules/form/components/TextInput.vue";
+import ImageInput from "@/modules/upload/components/form/ImageInput.vue";
+import EditableInput from "@/modules/form/components/EditableInput.vue";
+import { keypress } from '../../../../lib/helper/html';
 
 type Props = {
-    data: any
-}
+  data?: any;
+};
 
-const props = defineProps<Props>()
+const { data = {} } = defineProps<Props>();
 
-const [model, newModel, destroyModel] = createModel(AuthorModel)
+const [model, newModel, destroyModel] = createModel(AuthorModel);
 
-const image = ref<any>(props.data?.image ?? null)
-const name = ref<any>(props.data?.name ?? "")
+newModel(data);
 
-const onImage = (imageData: any) => {
-    image.value = imageData
-}
+defineExpose({
+  validate: () => model.value?.validate(),
+  form: () => model.value?.data,
+  messages: () => model.value?.errors,
+});
 
-newModel(props.data?.form)
-
-defineExpose({ image: () => image.value, name: () => name.value, validate: () => model.value?.validate(), form: () => model.value?.data, messages: () => model.value?.errors })
+onUnmounted(() => {
+  destroyModel();
+});
 </script>
 <template>
-    <div class="row">
-        <div class="col-md-6">
-            <div v-if="model">
-                <StringInput :field="model.name" />
-                <TextInput :field="model.bio" />
-            </div>
-        </div>
-        <div class="col-md-6">
-            <ImageUploader
-                crop
-                :aspect-ratio="1"
-                @image="onImage"
-                :url="image"
-            ></ImageUploader>
-            <input
-                v-model="name"
-                placeholder="Author Name"
-            >
-        </div>
+  <div v-if="model" class="row py-4 m-3 border">
+    <div class="col-md-6">
+      <div>
+        <EditableInput :field="model.name" @keydown.enter.stop />
+        <TextInput :field="model.bio" @keydown.enter.stop />
+      </div>
     </div>
+    <div class="col-md-6">
+      <ImageInput :field="model.image" />
+    </div>
+  </div>
 </template>

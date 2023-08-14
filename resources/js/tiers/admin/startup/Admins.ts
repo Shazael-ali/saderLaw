@@ -1,10 +1,10 @@
 /**
  * Admins.vue Startup File
  *
- * @project Tiqmo
+ * @project Startup
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Thursday, July 27, 2023 at 10:24 AM GMT+3
+ * @since Monday, August 14, 2023 at 11:55 AM GMT+3
  *
  */
 
