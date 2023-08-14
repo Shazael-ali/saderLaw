@@ -21,8 +21,18 @@ const initValue = field.value;
 
 const input = ref<any>(null);
 
+const updateHtml = (html) => {
+  const regex = /<div>(.*?)<\/div>/gm;
+
+  html = html.replace(regex, function(text, subText){
+    return `\n${subText}`;
+  });
+
+  field.update(html);
+}
+
 const update = (e) => {
-  field.update(e.target.innerHTML);
+  updateHtml(e.target.innerHTML)
 };
 
 const touch = (e) => {
@@ -37,7 +47,7 @@ let observer: any = null;
 
 onMounted(() => {
   observer = new MutationObserver((mutationList, observer) => {
-    field.update(input.value.innerHTML);
+    updateHtml(input.value.innerHTML)
   });
 
   observer.observe(input.value, {
@@ -78,6 +88,7 @@ onUnmounted(() => observer && observer.disconnect());
   -moz-appearance: textfield-multiline;
   -webkit-appearance: textarea;
   resize: none;
+  white-space: pre-wrap;
   &:before {
     content: attr(placeholder);
     display: block; /* For Firefox */
