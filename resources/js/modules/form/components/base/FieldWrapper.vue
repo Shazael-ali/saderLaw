@@ -4,6 +4,7 @@ import { Field } from "../../lib/field";
 import Label from "./Label.vue";
 import Error from "./Error.vue";
 import { autoId } from "@/lib/helper/strings";
+import Hint from './Hint.vue';
 
 defineOptions({
   inheritAttrs: false,
@@ -54,6 +55,7 @@ onMounted(() => {
     <slot v-if="field && !noLabel" name="label">
       <Label :field="field" :for="id" />
     </slot>
+    <Hint :field="field" />
     <div class="input-group">
       <template v-if="$slots.before">
         <div class="input-group-text">

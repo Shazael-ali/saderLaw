@@ -5,7 +5,7 @@ import { RequiredRule } from "@/modules/form/rules/required"
 export class AuthorModel extends Model {
 
     get name (): Field {
-        return this.field('name', 'Name', this.initData?.name ?? "")
+        return this.field('name', 'Name', this.initData?.name ?? "", "The complete name of author")
     }
 
     get bio (): Field {

@@ -32,7 +32,7 @@ onUnmounted(() => {
     <div class="col-md-6">
       <div>
         <EditableInput :field="model.name" @keydown.enter.stop />
-        <TextInput :field="model.bio" @keydown.enter.stop />
+        <EditableInput :field="model.bio" @keydown.enter.stop />
       </div>
     </div>
     <div class="col-md-6">
