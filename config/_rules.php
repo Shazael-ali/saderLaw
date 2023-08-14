@@ -14,6 +14,7 @@ return function () {
     return [
         ...$rules,
         // default
+        '' => '/default/index',
         '<controller>/<action>' => '<controller>/<action>',
         '<controller>' => '/<controller>/index',
         [
@@ -21,6 +22,5 @@ return function () {
             'route' => '/default/index',
             'suffix' => '/',
         ],
-        '' => '/default/index',
     ];
 };

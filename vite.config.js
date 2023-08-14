@@ -88,10 +88,18 @@ export default defineConfig(async (args) => {
       minify: "esbuild",
       outDir: `${resolve(__dirname, `./public/${directoryName}/${tier}`)}`,
       assetsDir: `${resolve(__dirname, `./public/${directoryName}/assets`)}`,
-      sourcemap: isProd ? false : "inline",
+      sourcemap: isDev,
     },
     css: {
       devSourcemap: isDev,
+      transformer: 'postcss',
+      preprocessorOptions: {
+        scss: {
+          quietDeps: true,
+          sourceMap: true,
+          sourceMapIncludeSources: true,
+        }
+      },
     },
     plugins: [
       jawdatPlugin({
@@ -103,6 +111,9 @@ export default defineConfig(async (args) => {
         script: {
           propsDestructure: true,
           defineModel: true,
+        },
+        style: {
+          trim: true,
         },
       }),
       VitePWA({

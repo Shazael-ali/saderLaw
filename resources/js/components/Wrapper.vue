@@ -9,9 +9,9 @@ type Slots = {
 defineSlots<Slots>();
 
 type Props = {
-  tag: string | false;
+  tag?: string | false;
 };
-const { tag } = defineProps<Props>();
+const { tag = false } = defineProps<Props>();
 </script>
 <template>
   <template v-if="tag">

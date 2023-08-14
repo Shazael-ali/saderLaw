@@ -1,1 +1,1 @@
-# Yii2 Startup Template
+# Tiqmo Website

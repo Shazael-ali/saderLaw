@@ -1,13 +1,13 @@
 {{ void(this.beginPage()) }}
 {{ register_asset_bundle("app/components/AppAsset") }}
 <!doctype html>
-<html lang="{{ app.language }}" data-tier="{{ tier().id }}">
+<html lang="{{ app.language }}" data-tier="{{ tier().id }}" data-bs-theme="{{ ('theme-' ~ tier().id) | cookies }}">
 	<head>
         <base href="{{ url.base(true) }}">
 		<meta charset="{{ app.charset }}"/>
         <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title>{{ html.encode(this.title) }}</title>
+		<title>{{ html.encode(this.title) }} | {{ env("APP_NAME") }}</title>
         {{ html.csrfMetaTags | raw }}
 		<script>{{ initJavascriptData(tier()) }}</script>
 		{{ void(this.head) }}

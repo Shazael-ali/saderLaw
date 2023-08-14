@@ -36,6 +36,7 @@ type Props = {
   menuOptions?: { [name: string]: any };
   div?: boolean;
   flat?: boolean;
+  noArrow?: boolean;
 };
 const {
   title = "",
@@ -58,6 +59,7 @@ const {
   menuOptions = {},
   div = false,
   flat = false,
+  noArrow = false,
 } = defineProps<Props>();
 
 const dropdownRef = ref<any>(null);
@@ -168,9 +170,10 @@ onUnmounted(() => {
     }"
   >
     <Button
-      :class="{ 'dropdown-toggle': !split }"
+      :class="{ 'dropdown-toggle': !split, 'no-arrow': noArrow }"
       :data-bs-toggle="!split ? 'dropdown' : false"
       aria-expanded="false"
+      @click="open"
       :ref="
         (el: any) => {
           if (!split) {
@@ -185,8 +188,10 @@ onUnmounted(() => {
     <template v-if="split">
       <Button
         class="dropdown-toggle dropdown-toggle-split"
+        :class="{ 'no-arrow': noArrow }"
         data-bs-toggle="dropdown"
         aria-expanded="false"
+        @click="open"
         v-binds="$attrs"
         :ref="(el: any) => {
           if (!split) {
@@ -206,3 +211,12 @@ onUnmounted(() => {
     </component>
   </Wrapper>
 </template>
+<style scoped lang="scss">
+.dropdown-toggle {
+  &.no-arrow {
+    &:after {
+      display: none;
+    }
+  }
+}
+</style>

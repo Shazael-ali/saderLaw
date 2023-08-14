@@ -17,13 +17,13 @@ const type = computed(
 <template>
   <template v-if="type === 'ul'">
     <li>
-      <a class="dropdown-item" href="#" v-bind="$attrs">
+      <a class="dropdown-item" href="#" v-bind="$attrs" @click.prevent>
         <slot></slot>
       </a>
     </li>
   </template>
   <template v-if="type === 'div'">
-    <a class="dropdown-item" href="#" v-bind="$attrs">
+    <a class="dropdown-item" href="#" v-bind="$attrs" @click.prevent>
       <slot></slot>
     </a>
   </template>

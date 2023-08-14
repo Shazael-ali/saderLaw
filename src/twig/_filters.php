@@ -16,6 +16,12 @@ TwigFilter::assign(\app\twig\filters\FormErrors::class);
 TwigFilter::assign(\app\twig\filters\Meta::class);
 TwigFilter::assign(\app\twig\filters\OpenGraphMeta::class);
 TwigFilter::assign(\app\twig\filters\Call::class);
+TwigFilter::assign(\app\twig\filters\Run::class);
 TwigFilter::assign(\app\twig\filters\Pad::class);
+TwigFilter::assign(\app\twig\filters\Letters::class);
+TwigFilter::assign(\app\twig\filters\Setting::class);
+TwigFilter::assign(\app\twig\filters\Nl2Br::class);
+TwigFilter::assign(\app\twig\filters\Language::class);
+TwigFilter::assign(\app\twig\filters\Cookies::class);
 
 return TwigFilter::filters();

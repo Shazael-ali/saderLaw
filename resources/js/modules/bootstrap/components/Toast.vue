@@ -207,7 +207,7 @@ onUnmounted(() => {
       aria-atomic="true"
       v-bind="$attrs"
     >
-      <div v-if="title || slots.title" class="toast-header">
+      <div v-if="title || $slots.title" class="toast-header">
         <slot name="titleStart"></slot>
         <slot name="title">
           <strong class="me-auto">{{ title }}</strong>
@@ -215,7 +215,7 @@ onUnmounted(() => {
         <slot name="titleEnd"></slot>
         <CloseButton data-bs-dismiss="toast" />
       </div>
-      <div v-if="slots.default" class="toast-body">
+      <div v-if="$slots.default" class="toast-body">
         <slot></slot>
       </div>
       <template v-if="autohide && color && delay > 0">

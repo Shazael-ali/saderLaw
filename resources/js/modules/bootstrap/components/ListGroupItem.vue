@@ -38,6 +38,7 @@ const clickable = computed(() => parentTag.value === 'actions')
     }"
     :aria-current="active ? 'true' : undefined"
     :aria-disabled="disabled ? 'true' : undefined"
+    @click.prevent
     v-bind="$attrs"
   >
     <slot></slot>

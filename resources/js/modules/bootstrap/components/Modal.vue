@@ -3,6 +3,9 @@ import { ref, onMounted, onUnmounted } from "vue";
 import { ModalSize, ModalFullscreen } from "../types";
 import CloseButton from "./CloseButton.vue";
 import Modal from "bootstrap/js/src/modal";
+import Icon from "@/components/Icon.vue";
+import { mdiClose } from "@mdi/js";
+import Button from "./Button.vue";
 
 defineOptions({
   inheritAttrs: false,
@@ -11,6 +14,7 @@ defineOptions({
 export type Slots = {
   default?: any;
   title?: any;
+  header?: any;
   buttons?: any;
 };
 defineSlots<Slots>();
@@ -35,6 +39,9 @@ export type Props = {
   noFooter?: boolean;
   noClose?: boolean;
   controller?: any;
+  closeText?: string;
+  tag?: string;
+  padding?: string;
 };
 const {
   title = null,
@@ -49,6 +56,9 @@ const {
   noFooter = false,
   noClose = false,
   controller = null,
+  closeText = "Close",
+  tag = "div",
+  padding = "1rem",
 } = defineProps<Props>();
 
 const modalRef = ref<any>(null);
@@ -60,6 +70,7 @@ type Emits = {
   prevented: any;
   open: any;
   opened: any;
+  dismiss: any;
 };
 const emit = defineEmits<Emits>();
 
@@ -84,6 +95,10 @@ const onOpen = (e) => {
 
 const onOpened = (e) => {
   emit("opened", e);
+};
+
+const dismiss = (e) => {
+  emit("dismiss", e);
 };
 
 const create = () => {
@@ -120,7 +135,7 @@ const update = () => {
   modal.value?.handleUpdate?.();
 };
 
-defineExpose({ open, close, dispose, update });
+defineExpose<Expose>({ open, close, dispose, update });
 
 onMounted(() => {
   create();
@@ -132,7 +147,13 @@ onUnmounted(() => {
 </script>
 <template>
   <Teleport to="body">
-    <div ref="modalRef" class="modal fade" tabindex="-1" v-bind="$attrs">
+    <component
+      :is="tag"
+      ref="modalRef"
+      class="modal fade"
+      tabindex="-1"
+      v-bind="$attrs"
+    >
       <div
         class="modal-dialog"
         :class="{
@@ -150,30 +171,37 @@ onUnmounted(() => {
       >
         <div class="modal-content">
           <div v-if="!noHeader" class="modal-header">
-            <slot name="header">
+            <slot name="title">
               <h5 class="modal-title">{{ title }}</h5>
             </slot>
+            <slot name="header"></slot>
             <template v-if="!noClose">
-              <CloseButton data-bs-dismiss="modal" aria-label="Close" />
+              <CloseButton
+                data-bs-dismiss="modal"
+                aria-label="Close"
+                @click="dismiss"
+              />
             </template>
           </div>
-          <div class="modal-body">
+          <div
+            v-if="$slots.default"
+            class="modal-body"
+            :style="{ '--bs-modal-padding': padding }"
+          >
             <slot></slot>
           </div>
           <div v-if="!noFooter" class="modal-footer">
-            <template v-if="!noClose">
-              <button
-                type="button"
-                class="btn btn-secondary"
-                data-bs-dismiss="modal"
-              >
-                Close
-              </button>
-            </template>
-            <slot name="buttons"></slot>
+            <div class="d-flex flex-row gap-3">
+              <template v-if="!noClose">
+                <Button color="dark" data-bs-dismiss="modal" @click="dismiss">
+                  <Icon :path="mdiClose" />{{ closeText }}
+                </Button>
+              </template>
+              <slot name="buttons"></slot>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </component>
   </Teleport>
 </template>

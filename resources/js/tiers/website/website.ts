@@ -19,7 +19,7 @@ import "@scss/tiers/website/website.scss";
 
 	document.addEventListener("readystatechange", async (event: any) => {
 		if (event.target.readyState === 'complete') {
-			(await import("@/modules/theme"))?.initTheme?.()
+			// (await import("@/modules/theme"))?.initTheme?.()
 			main()
 		}
 	})

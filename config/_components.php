@@ -1,10 +1,31 @@
 <?php
 
+use app\components\Cms;
 use app\twig\Extension;
 use Twig\Extra\Intl\IntlExtension;
 
 return function () {
     $config = [];
+    $config['cms'] = [
+        'class' => Cms::class,
+    ];
+    $config['mailer'] = [
+        'class' => 'yii\swiftmailer\Mailer',
+        'viewPath' => '@resources/mail',
+        'useFileTransport' => envBool('MAILER_USE_FILE_TRANSPORT'),
+        'fileTransportPath' => '@runtime/mail',
+    ];
+    $config['db'] = [
+        'class' => 'yii\db\Connection',
+        'dsn' => 'mysql:host=' . env('DB_HOST') . ';dbname=' . env('DB_NAME'),
+        'username' => env('DB_USER'),
+        'password' => env('DB_PASS'),
+        'tablePrefix' => env('DB_PREFIX'),
+        'charset' => 'utf8',
+        'on afterOpen' => function ($event) {
+            $event->sender->createCommand("SET sql_mode = 'STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION';")->execute();
+        },
+    ];
     if (tier()->through === 'http') {
         $config['request'] = [
             'baseUrl' => tier()->path,
@@ -14,10 +35,12 @@ return function () {
         $config['user'] = [
             'identityClass' => 'app\models\User',
             'enableAutoLogin' => true,
-            'identityCookie' => ['name' => '_identity-' . env('APP_ID', 'app') . tier()->id, 'httpOnly' => true],
+            'identityCookie' => ['name' => '_identity-' . env('APP_ID', 'app') . tier()->id, 'httpOnly' => true, 'expire' => time() + YII_EXPIRATION],
         ];
         $config['session'] = [
             'name' => '_session-' . env('APP_ID', 'app') . tier()->id,
+            'cookieParams' => ['lifetime' => time() + YII_EXPIRATION],
+            'timeout' => time() + YII_EXPIRATION,
         ];
         $config['urlManager'] = [
             'baseUrl' => tier()->path,
@@ -28,13 +51,6 @@ return function () {
         ];
     }
     if (tier()->target === 'web') {
-        $functions = get_defined_functions(true)['user'];
-        $funcs = [];
-        foreach ($functions as $function) {
-            $f = new \ReflectionFunction($function);
-            $funcs[$f->name] = $f->getClosure();
-        }
-
         $config['view'] = [
             'renderers' => [
                 'twig' => [
@@ -56,7 +72,6 @@ return function () {
                         'ip' => ['class' => '\yii\helpers\IpHelper'],
                         'formatConverter' => ['class' => '\yii\helpers\FormatConverter'],
                     ],
-                    'functions' => $funcs,
                     'uses' => ['yii\bootstrap'],
                     'extensions' => [
                         new IntlExtension(),

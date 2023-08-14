@@ -1,0 +1,14 @@
+{
+    "Contents List": {
+        "prefix": "contents",
+        "body": "{% contents type=\"\" sort=\"\" limit=\"\" categories=\"\" %}...{% endcontents %}",
+        "description": "Contents Model Block",
+        "scope": "twig"
+    },
+    "Content Widget": {
+        "prefix": "content",
+        "body": "{% content \"id or reference\" %}...{% endcontent %}",
+        "description": "Content Widget Block",
+        "scope": "twig"
+    }
+}

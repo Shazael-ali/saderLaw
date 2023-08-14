@@ -1,7 +1,10 @@
 import chalk from "chalk";
 import { scanAppComponents } from "../lib/pre-vue";
+const fs = require("fs");
 
 export function jawdatPlugin({ rootPath, tier, env = {} }) {
+  const ids = [];
+
   return {
     name: "jawdatPlugin",
     config: async (config, { command }) => {
@@ -36,9 +39,43 @@ export function jawdatPlugin({ rootPath, tier, env = {} }) {
     options(options) {},
     buildStart(options) {},
     resolveId(source, importer, options) {},
-    load(id) {},
-    transform(code, id) {},
+    load(id) {
+      ids.push(id);
+    },
+    transform(code, id) {
+      if (id.includes("?vue&type=style")) {
+        return {
+          code: `@layer components { ${code} }`,
+          map: null,
+        };
+      } else if (id.includes("node_modules") && id.includes(".css")) {
+        return {
+          code: `@layer components { ${code} }`,
+          map: null,
+        };
+      }
+      return {
+        code,
+        map: null,
+      };
+    },
     buildEnd(error) {},
-    closeBundle() {},
+    closeBundle() {
+      const mode = env.YII_ENV;
+      const filename = `${rootPath}/public/${mode}/${tier}/main.css`;
+      let css = fs.readFileSync(filename, { encoding: "utf8", flag: "r" });
+      css = css.replace(
+        '@charset "UTF-8";',
+        '@charset "UTF-8";@layer bootstrap, preLayout, layout, components, end;'
+      );
+      fs.writeFileSync(filename, css);
+      if (!fs.existsSync(`${rootPath}/runtime/vite`)) {
+        fs.mkdirSync(`${rootPath}/runtime/vite`);
+      }
+      fs.writeFileSync(
+        `${rootPath}/runtime/vite/${mode}-${tier}-files.txt`,
+        ids.join("\n")
+      );
+    },
   };
 }

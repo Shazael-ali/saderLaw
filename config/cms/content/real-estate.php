@@ -1,0 +1,13 @@
+<?php
+
+use app\lib\cms\ContentType;
+
+$setting = new ContentType();
+
+$setting->linked();
+$setting->col1()->field("date")->label("Date")->type("date")->defaultValue(null)->prop("cleanable", true);
+$setting->col1()->field("available_until")->label("Available Until")->type("date")->defaultValue(null)->prop("cleanable", true)->prop("popover", true);
+$setting->col2()->field("image")->label("Image")->type("image")->prop("accept", "images/jpg")->prop("aspect-ratio", 4/3)->prop("crop", true);
+$setting->col3()->field("gallery")->label("Gallery")->type("gallery")->prop("accept", "images/jpg")->prop("aspect-ratio", 4/3)->prop("crop", true);
+
+return $setting();

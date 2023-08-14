@@ -22,7 +22,7 @@ class Vue extends TwigFilter
 
     public function execute()
     {
-        $tier = null;
+        $tier = tier()->id;
         $app = $this->name;
 
         $dir = explode('/', $this->name);

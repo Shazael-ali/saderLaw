@@ -1,0 +1,8 @@
+{% extends '@resources/tiers/_base.twig' %}
+{% block body %}
+	{{ 'main-layout' | layoutClass }}
+	{{ parent() }}
+{% endblock %}
+{% block content %}
+	{{ content | raw }}
+{% endblock %}

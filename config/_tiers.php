@@ -11,7 +11,7 @@ return function () {
             'id' => 'admin',
             'target' => 'web',
             'namespace' => 'app\\tiers\\admin\\controllers',
-            'api' => '/cnd-admin/api',
+            'api' => '/api',
         ],
         '/api' => [
             'id' => 'website_api',

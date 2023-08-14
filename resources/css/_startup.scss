@@ -1,16 +1,6 @@
-@layer override, config, bootstrap, layout;
-
-@layer override {
-    // data | media-query
-    $color-mode-type: media-query;
-}
-
-@layer config {
-    $rootPath: "../..";
-    $imagesPath: "#{$rootPath}/images";
-}
-
 @layer bootstrap {
+    @import "@scss/config";
+
     @import "@scss/bootstrap/base";
 
     // Layout & components
@@ -24,6 +14,8 @@
     @import "@scss/bootstrap/components/tables";
     @import "@scss/bootstrap/components/forms";
     @import "@scss/bootstrap/components/placeholders";
+    @import "@scss/bootstrap/components/card";
+    @import "@scss/bootstrap/components/pagination";
 
     @import "@scss/bootstrap/components/alert";
     @import "@scss/bootstrap/components/badge";
@@ -31,14 +23,48 @@
     @import "@scss/bootstrap/components/button-group";
     @import "@scss/bootstrap/components/close";
     @import "@scss/bootstrap/components/dropdown";
-    @import "@scss/bootstrap/components/list-group"; 
+    @import "@scss/bootstrap/components/list-group";
     @import "@scss/bootstrap/components/modal";
     @import "@scss/bootstrap/components/offcanvas";
     @import "@scss/bootstrap/components/progress";
     @import "@scss/bootstrap/components/spinners";
     @import "@scss/bootstrap/components/toasts";
+    @import "@scss/bootstrap/components/nav";
+    @import "@scss/bootstrap/components/popover";
+    @import "@scss/bootstrap/components/tooltip";
 
     @import "@scss/bootstrap/helpers";
+
+    @import "@scss/sections/grid";
 }
 
+@layer preLayout {
+    @import "@scss/config";
 
+    html {
+        height: 100%;
+        width: 100%;
+    }
+    body {
+        width: 100%;
+        min-height: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+    }
+    *::selection {
+        background: $primary;
+        color: $white;
+        -webkit-text-stroke: 1px transparent;
+    }
+
+    .pointer {
+        cursor: pointer;
+        user-select: none;
+    }
+}
+
+@layer end {
+    @import "@scss/sections/fancybox";
+}

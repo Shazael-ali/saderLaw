@@ -1,3 +1,5 @@
+import { setCookie } from "@/lib/helper/cookies";
+import { metadata } from "@/lib/metadata";
 import { defineStore } from "pinia";
 import { computed, nextTick, ref } from "vue";
 
@@ -7,8 +9,10 @@ export const THEME_AUTO = 2;
 
 export const themes = ["light", "dark", "auto"];
 
-export const getStoredTheme = () => localStorage.getItem("theme");
-export const setStoredTheme = (theme) => localStorage.setItem("theme", theme);
+export const getStoredTheme = () => localStorage.getItem(`theme-${metadata?.()?.tier}`);
+export const setStoredTheme = (theme) => {
+  localStorage.setItem(`theme-${metadata?.()?.tier}`, theme);
+};
 
 export const getPreferredTheme = () => {
   const storedTheme = getStoredTheme();
@@ -27,8 +31,10 @@ export const setTheme = (theme) => {
     window.matchMedia("(prefers-color-scheme: dark)").matches
   ) {
     document.documentElement.setAttribute("data-bs-theme", "dark");
+    setCookie(`theme-${metadata?.()?.tier}`, "dark", 73200);
   } else {
     document.documentElement.setAttribute("data-bs-theme", theme);
+    setCookie(`theme-${metadata?.()?.tier}`, theme, 73200);
   }
 };
 
@@ -66,6 +72,11 @@ export const useThemeStore = defineStore("theme", () => {
   };
   return { theme, isDarkTheme, changeTheme };
 });
+
+export function isDark() {
+  const themeStore = useThemeStore();
+  return themeStore.isDarkTheme;
+}
 
 window
   .matchMedia("(prefers-color-scheme: dark)")

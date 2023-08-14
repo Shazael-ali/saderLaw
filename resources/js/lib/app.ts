@@ -1,5 +1,6 @@
 import { EventDispatcher } from "@/lib/event-dispatcher";
 import { Base } from "@/lib/base";
+import { pinia } from "@/lib/pinia";
 import {
   App as VueApp,
   ComponentPublicInstance,
@@ -12,10 +13,10 @@ window.codendot = window.codendot ?? {};
 window.codendot.vueApps = window.codendot.vueApps ?? {}; 
 
 type Events = {
-  init: EventDispatcher;
-  start: EventDispatcher;
-  mount: EventDispatcher;
-  mounted: EventDispatcher;
+  init: EventDispatcher<{sender: Application}>;
+  start: EventDispatcher<{sender: Application}>;
+  mount: EventDispatcher<{sender: Application, vue: VueApp<Element>}>;
+  mounted: EventDispatcher<{sender: Application, vue: VueApp<Element>}>;
 };
 
 class Application extends Base<Events> {
@@ -58,6 +59,8 @@ class Application extends Base<Events> {
           // errorInfo(err, instance, info)
           console.error(err, instance, info)
         };
+
+        app.use(pinia);
 
         this.events.mount.dispatch({ vue: app, sender: this });
 

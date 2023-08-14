@@ -26,6 +26,8 @@ function createApp(string $dir)
             env('YII_MAINTENANCE', 'off') == 'on'
         );
 
+    defined('YII_EXPIRATION') or define('YII_EXPIRATION', (env("JWT_EXPIRATION_DAYS", 30) * 24 * 60 * 60));
+
     if (YII_ENV === 'dev') {
         ini_set('display_errors', 1);
         ini_set('display_startup_errors', 1);

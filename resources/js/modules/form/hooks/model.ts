@@ -1,7 +1,7 @@
 import { computed, ComputedRef, getCurrentInstance, ref, shallowRef } from "vue"
 import { DataList, Model } from '../lib/model';
 
-interface IConstructor<T extends Model> {
+export interface IConstructor<T extends Model> {
 	new (initData: DataList): T
 }
 
@@ -18,9 +18,6 @@ export function createModel<T extends Model>(ModelClass: IConstructor<T>) {
 		const _model = new ModelClass(initData)
 
 		_model.events.afterValidate.listen(({ sender }) => {
-			instance?.proxy?.$forceUpdate()
-		})
-		_model.events.afterUpdate.listen(({ sender }) => {
 			instance?.proxy?.$forceUpdate()
 		})
 

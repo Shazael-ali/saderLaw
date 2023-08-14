@@ -1,15 +1,19 @@
 <script setup lang="ts">
 import { mdiThemeLightDark, mdiWeatherNight, mdiWeatherSunny } from "@mdi/js";
 import Icon from "@/components/Icon.vue";
-import { useThemeStore } from './index';
+import { useThemeStore } from "./index";
 import { storeToRefs } from "pinia";
 
-const themeStore = useThemeStore()
+const themeStore = useThemeStore();
 
-const { theme } = storeToRefs<any>(themeStore)
+const { theme } = storeToRefs<any>(themeStore);
 </script>
 <template>
-  <div class="theme-switcher" :class="{ [theme]: true }" @click.prevent.stop="themeStore.changeTheme">
+  <div
+    class="theme-switcher"
+    :class="{ [theme]: true }"
+    @click.prevent.stop="themeStore.changeTheme"
+  >
     <div class="theme">
       <template v-if="theme === 'light'">
         <Icon :path="mdiWeatherSunny" />
@@ -24,6 +28,9 @@ const { theme } = storeToRefs<any>(themeStore)
   </div>
 </template>
 <style scoped lang="scss">
+@import "@scss/config";
+@import "@scss/mixins/dark";
+
 .theme-switcher {
   position: relative;
   cursor: pointer;
@@ -31,15 +38,26 @@ const { theme } = storeToRefs<any>(themeStore)
   display: flex;
   flex-direction: row;
   align-items: center;
-  width: 45px;
+  width: 55px;
   height: 30px;
+  padding: 0 5px;
   transition: all 0.25s ease;
-  background: #000;
+  background: $gray-3;
+  @include dark {
+    background: $gray-8;
+  }
 
   .theme {
     width: 30px;
     height: 30px;
-    color: white;
+    color: $black;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    @include dark {
+      color: $white;
+    }
   }
 
   &.light {

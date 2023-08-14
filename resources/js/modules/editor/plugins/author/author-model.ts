@@ -1,0 +1,20 @@
+import { Field } from "@/modules/form/lib/field"
+import { Model } from "@/modules/form/lib/model"
+import { RequiredRule } from "@/modules/form/rules/required"
+
+export class AuthorModel extends Model {
+
+    get name (): Field {
+        return this.field('name', 'Name', this.initData?.name ?? "")
+    }
+
+    get bio (): Field {
+        return this.field('bio', 'Bio', this.initData?.bio ?? "")
+    }
+
+	get rules(): any[] {
+        return [
+            [[this.name], RequiredRule]
+        ]
+	}
+}

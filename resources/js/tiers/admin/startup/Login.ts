@@ -1,10 +1,10 @@
 /**
  * Login.vue Startup File
  *
- * @project yii2
+ * @project Tiqmo
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Wednesday, June 21, 2023 at 04:13 PM GMT+3
+ * @since Tuesday, July 25, 2023 at 10:52 AM GMT+3
  *
  */
 

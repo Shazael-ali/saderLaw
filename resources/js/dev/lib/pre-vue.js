@@ -53,13 +53,12 @@ class PreVue {
 				results = await this.scanDirectory(fullPath, tier, results);
 			} else if (ext.toLowerCase() === ".vue") {
 				const file = parse(fullPath);
-				const prefix = tier === this.env.DEFAULT_TIER ? "" : `${tier}_`;
+				const prefix = `${tier}_`;
 				results[`${this.slugify(`${prefix}${f.replace(".vue", "")}`)}`] =
 					await this.createVueTsFile(tier, file.name, stat);
 			}
 		}
-		results[tier] = await this.createCommonFile(tier);
-		return results;
+		return { [tier]: await this.createCommonFile(tier), ...results };
 	}
 
 	createCommonFile(tier) {

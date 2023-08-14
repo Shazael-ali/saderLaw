@@ -1,6 +1,8 @@
 <?php
 
 use app\lib\core\Tier;
+use app\models\Admin;
+use app\models\User as ModelsUser;
 use yii\base\Application as BaseApplication;
 use yii\base\Module;
 use yii\web\Application as WebApplication;
@@ -273,6 +275,16 @@ function script($script, $position = WebView::POS_END): void
 function user(): User
 {
     return app()->user;
+}
+
+function identity(): ModelsUser|null
+{
+    return user()->identity;
+}
+
+function profile(): Admin|null
+{
+    return identity()?->profile ?? null;
 }
 
 function isGuest(): bool

@@ -7,13 +7,11 @@
  * @since Monday, June 26, 2023 at 12:20 PM GMT+3
  *
  */
-import { App } from "@/lib/app"
-import { createPinia } from "pinia";
+import { App } from "@/lib/app";
+import { pinia } from "@/lib/pinia";
 
-const pinia = createPinia()
-
-export default function(app: App){
-    app.events.mount.listen(({vue}) => {
-        vue.use(pinia);
-    })
+export default function (app: App) {
+  app.events.mount.listen(({ vue }) => {
+    vue?.use(pinia);
+  });
 }
