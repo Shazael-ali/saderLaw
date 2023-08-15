@@ -92,7 +92,6 @@ export default defineConfig(async (args) => {
     },
     css: {
       devSourcemap: isDev,
-      transformer: 'postcss',
       preprocessorOptions: {
         scss: {
           quietDeps: true,

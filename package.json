@@ -59,8 +59,6 @@
     "midas": "^2.0.3",
     "minimist": "^1.2.8",
     "mv": "^2.1.1",
-    "postcss-load-config": "^4.0.1",
-    "postcss-scss": "^4.0.6",
     "sass": "^1.64.1",
     "sass-globber": "^2.0.2",
     "terser": "^5.19.2",
