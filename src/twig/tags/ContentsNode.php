@@ -47,9 +47,6 @@ class ContentsNode extends Node
                 "local" => function($query){
                     $query->alias("local");
                 },
-                "categories" => function($query){
-                    $query->alias("categories");
-                },
             ], true, "INNER JOIN");
         ';
 
@@ -60,6 +57,12 @@ class ContentsNode extends Node
         }
         if ($options["categories"]) {
             $code .= '
+                $query->joinWith([
+                    "categories" => function($query){
+                        $query->alias("categories");
+                    },
+                ], true, "INNER JOIN");
+                
                 $query->andWhere(["categories.id" => ' . $options["categories"] . ']);
             ';
         }
