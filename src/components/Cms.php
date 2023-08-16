@@ -31,7 +31,7 @@ class Cms extends Component
                         $typeId = $entityId > 0 ? "[$entityId]" : "";
                         $key = "cms.contents$keyId.$basename" . ($max > 1 ? "." . ($i + 1) : '');
                         $callback && $callback("   Reference : $key\n");
-                        $id = Setting::reference($key);
+                        $id = Setting::reference($key)->value;
                         $content = Content::find()->where(['id' => $id])->one();
                         if (!$content) {
                             $content = new Content();
