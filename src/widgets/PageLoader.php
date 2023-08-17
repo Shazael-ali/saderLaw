@@ -2,7 +2,7 @@
 
 namespace app\widgets;
 
-use app\components\inherits\base\widget;
+use app\components\inherits\base\Widget;
 use yii\helpers\Url;
 use yii\web\View;
 

@@ -2,7 +2,7 @@
 
 namespace app\widgets;
 
-use app\components\inherits\base\widget;
+use app\components\inherits\base\Widget;
 use app\enums\ContentStatus;
 use app\models\Content as ModelsContent;
 use app\models\Setting;
