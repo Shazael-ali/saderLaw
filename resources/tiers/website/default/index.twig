@@ -12,8 +12,8 @@
     </div> 
 {% endcontent %}
 
-{% contents type="real-estate" sort="-position,local.title" limit="3" categories="1" %}
+{#% contents type="real-estate" sort="-position,local.title" limit="3" categories="1" %}
     {% for content in contents %}
         <h2>{{ content.local.title | nl2br }}</h2>
     {% endfor %} 
-{% endcontents %}
+{% endcontents %#}
