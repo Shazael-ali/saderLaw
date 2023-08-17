@@ -6,7 +6,7 @@ use app\components\inherits\base\widget;
 use yii\helpers\Url;
 use yii\web\View;
 
-class PageLoader extends widget
+class PageLoader extends Widget
 {
 
   public function init()

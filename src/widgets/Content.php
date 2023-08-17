@@ -7,7 +7,7 @@ use app\enums\ContentStatus;
 use app\models\Content as ModelsContent;
 use app\models\Setting;
 
-class Content extends widget
+class Content extends Widget
 {
 
     public string | int $id;
