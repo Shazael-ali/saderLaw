@@ -176,7 +176,7 @@ onUnmounted(() => {
       @click="open"
       :ref="
         (el: any) => {
-          if (!split) {
+          if (!split && el) {
             dropdownRef = el.element();
           }
         }
@@ -194,7 +194,7 @@ onUnmounted(() => {
         @click="open"
         v-binds="$attrs"
         :ref="(el: any) => {
-          if (!split) {
+          if (!split && el) {
             dropdownRef = el.element();
           }
         }"

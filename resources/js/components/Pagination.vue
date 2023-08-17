@@ -86,7 +86,7 @@ const decrement = () => {
 };
 const changeSize = (size) => {
   pageSize.value = size;
-  dropDown.close();
+  dropDown.value.close();
 };
 
 defineExpose({ goTo, increment, decrement, changeSize });
