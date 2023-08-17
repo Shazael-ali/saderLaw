@@ -8,7 +8,7 @@ use Twig\Compiler;
 class ContentNode extends Node
 {
 
-    public function __construct(Node $body, $attributes = [], int $lineno, string $tag = null)
+    public function __construct(Node $body, $attributes = [], int $lineno = 0, string $tag = null)
     {
         parent::__construct(['body' => $body], $attributes, $lineno, $tag);
     }
