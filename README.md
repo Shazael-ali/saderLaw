@@ -40,4 +40,4 @@ git clone git@gitlab.com:codendot/yii2-solutions/yii2-startup.git .
   - password: `[[ a password from your choose ]]`
   - type: `developer` then yes
 - open your admin: `[[ url ]]/cnd-admin`
-- change admin path prefix in tiers files located in  config, ex: cnd-admin -> xyz-admin 
+- change admin path prefix in `_tiers.php` file located in config, ex: cnd-admin -> xyz-admin 
