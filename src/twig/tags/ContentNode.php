@@ -12,6 +12,7 @@ class ContentNode extends Node
     {
         parent::__construct(['body' => $body], $attributes, $lineno, $tag);
     }
+    
     public function compile(Compiler $compiler)
     {
         $compiler
