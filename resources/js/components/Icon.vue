@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Color } from "@/modules/bootstrap/types";
-import { computed, ref } from 'vue';
+import { computed, ref } from "vue";
 
 defineOptions({
   inheritAttrs: false,
@@ -45,20 +45,20 @@ const styles = computed(() => ({
   "--sx": ["both", "horizontal"].includes(flip) ? "-1" : "1",
   "--sy": ["both", "vertical"].includes(flip) ? "-1" : "1",
   "--r": isNaN(rotate) ? rotate : rotate + "deg",
-  "fill": color ? `var(--bs-${color})`: 'currentColor'
+  "--color": color ? `var(--bs-${color})` : "currentColor",
 }));
 
 const defaults = computed(() => types[type] || types.default);
 const sizeValue = computed(() => size || defaults.value.size);
 const viewboxValue = computed(() => viewbox || defaults.value.viewbox);
 
-const svg = ref<any>(null)
+const svg = ref<any>(null);
 
 export type Expose = {
   svg: () => string;
-}
+};
 
-defineExpose<Expose>({ svg: () => svg.value?.innerHtml })
+defineExpose<Expose>({ svg: () => svg.value?.innerHtml });
 </script>
 <template>
   <svg
@@ -69,15 +69,15 @@ defineExpose<Expose>({ svg: () => svg.value?.innerHtml })
     :class="{ [`${color ? 'text' : 'default'}-${color ?? 'color'}`]: true }"
     v-bind="$attrs"
   >
-    <path :d="path" />
+    <path :d="path" style="fill: currentColor" />
   </svg>
 </template>
 <style scoped lang="scss">
 svg {
   transform: rotate(var(--r, 0deg)) scale(var(--sx, 1), var(--sy, 1));
-}
-
-path {
-  fill: currentColor;
+  fill: var(--color);
+  path {
+    fill: currentColor;
+  }
 }
 </style>
