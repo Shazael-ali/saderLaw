@@ -9,6 +9,8 @@ const path = Icons[props.path] ?? props.path;
 const style = computed(() => ({
   transform: "rotate(var(--r, 0deg)) scale(var(--sx, 1), var(--sy, 1))",
   color: "var(--color)",
+  width: "var(--size)",
+  height: "var(--size)",
 }));
 </script>
 <template>

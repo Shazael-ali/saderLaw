@@ -41,18 +41,19 @@ const types = {
   },
 };
 
-const styles = computed(() => ({
-  "--sx": ["both", "horizontal"].includes(flip) ? "-1" : "1",
-  "--sy": ["both", "vertical"].includes(flip) ? "-1" : "1",
-  "--r": isNaN(rotate) ? rotate : rotate + "deg",
-  "--color": color ? `var(--bs-${color})` : "currentColor",
-}));
-
 const defaults = computed(() => types[type] || types.default);
 const sizeValue = computed(() => size || defaults.value.size);
 const viewboxValue = computed(() => viewbox || defaults.value.viewbox);
 
 const svg = ref<any>(null);
+
+const styles = computed(() => ({
+  "--sx": ["both", "horizontal"].includes(flip) ? "-1" : "1",
+  "--sy": ["both", "vertical"].includes(flip) ? "-1" : "1",
+  "--r": isNaN(rotate) ? rotate : rotate + "deg",
+  "--color": color ? `var(--bs-${color})` : "currentColor",
+  "--size": `${sizeValue.value}px`
+}));
 
 export type Expose = {
   svg: () => string;
