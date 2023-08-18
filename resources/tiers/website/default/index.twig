@@ -9,7 +9,8 @@
             <p>{{ content.model.local.excerpt | nl2br }}</p>
         </div>
         <div class="col-md-8">
-            {{ content.html | raw }}
+            {#{ content.html | raw }#}
+            <web-view blocks="{{ content.model.local.blocks | json }}"></web-view>
         </div>
     </div> 
 {% endcontent %}

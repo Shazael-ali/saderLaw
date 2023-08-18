@@ -24,6 +24,7 @@ class AppAsset extends AssetBundle
             'href' => './' . $mode . '/' . $mainSuffix . '/main.css?v=' . fileVersion('@webroot/' . $mode . '/' . $mainSuffix . '/main.css'),
             'as' => 'style',
             'onload' => "this.onload=null;this.rel='stylesheet';document.getElementById('coverage')?.remove()",
+            'id' => 'main-css',
         ]);
     }
 }
