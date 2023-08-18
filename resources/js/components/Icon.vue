@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Color } from "@/modules/bootstrap/types";
-import { computed, ref } from "vue";
+import { computed, ref, getCurrentInstance, onMounted } from "vue";
 
 defineOptions({
   inheritAttrs: false,
@@ -45,6 +45,8 @@ const defaults = computed(() => types[type] || types.default);
 const sizeValue = computed(() => size || defaults.value.size);
 const viewboxValue = computed(() => viewbox || defaults.value.viewbox);
 
+const instance = getCurrentInstance();
+
 const svg = ref<any>(null);
 
 const styles = computed(() => ({
@@ -52,7 +54,7 @@ const styles = computed(() => ({
   "--sy": ["both", "vertical"].includes(flip) ? "-1" : "1",
   "--r": isNaN(rotate) ? rotate : rotate + "deg",
   "--color": color ? `var(--bs-${color})` : "currentColor",
-  "--size": `${sizeValue.value}px`
+  "--size": `${sizeValue.value}px`,
 }));
 
 export type Expose = {
@@ -60,6 +62,13 @@ export type Expose = {
 };
 
 defineExpose<Expose>({ svg: () => svg.value?.innerHtml });
+
+onMounted(() => {
+  const host = instance!.vnode!.el!.parentNode.host;
+  if (host && typeof host === "object") {
+    host.style.setProperty("--size", `${sizeValue.value}px`);
+  }
+});
 </script>
 <template>
   <svg

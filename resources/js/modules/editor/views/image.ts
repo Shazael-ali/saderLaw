@@ -23,13 +23,13 @@ export default class extends View {
 		const { withBorder, stretched, withBackground } = this.block.data
 
 		const out: string[] = []
-		if (withBorder) {
+		if (withBorder === "true") {
 			out.push("image-border")
 		}
-		if (stretched) {
+		if (stretched === "true") {
 			out.push("image-stretched")
 		}
-		if (withBackground) {
+		if (withBackground === "true") {
 			out.push("image-bg")
 		}
 		return out

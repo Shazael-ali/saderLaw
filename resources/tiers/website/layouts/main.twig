@@ -4,5 +4,42 @@
 	{{ parent() }}
 {% endblock %}
 {% block content %}
-	{{ content | raw }}
+	<header class="header-wrapper">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-2">
+					<a href="{{ "/default/index" | url }}" class="logo"></a>
+				</div>
+				<div class="col-md-8">
+					<div class="menu">
+						{{ "Home" | link("/default/index")}}
+						{{ "About" | link("/default/content", {id: 'cms.contents.default.about'})}}
+						{{ "Projects" | link("/default/projects")}}
+						{{ "Services" | link("/default/services")}}
+						{{ "Contact" | link("/default/contact")}}
+					</div>
+				</div>
+				<div class="col-md-2">
+					<div class="socials">
+						<a href="{{ "social.facebook" | setting('#') }}" target="_blank">
+							<web-icon path="mdiFacebook"></web-icon>
+						</a>
+						<a href="{{ "social.twitter" | setting('#') }}" target="_blank">
+							<web-icon path="mdiTwitter"></web-icon>
+						</a>
+						<a href="{{ "social.youtube" | setting('#') }}" target="_blank">
+							<web-icon path="mdiYoutube"></web-icon>
+						</a>
+						<a href="{{ "social.instagram" | setting('#') }}" target="_blank">
+							<web-icon path="mdiInstagram"></web-icon>
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</header>
+	<main class="body-wrapper">
+		{{ content | raw }}
+	</main>
+	<footer class="footer-wrapper"></footer>
 {% endblock %}

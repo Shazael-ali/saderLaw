@@ -1,1 +1,1 @@
-{{ "content" | vue({content: model.toArray([],['local', 'categories'])}) }}
+{{ ("content#content-" ~ random(1, 999999) ) | vue({content: model.toArray([],['local', 'categories'])}) }}

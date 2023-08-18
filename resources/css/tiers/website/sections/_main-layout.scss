@@ -1,0 +1,98 @@
+@import "@scss/config";
+@import "@scss/mixins/font-size";
+
+.main-layout {
+    .header-wrapper {
+        position: relative;
+        z-index: 3;
+        min-height: 100px;
+        background: $gray-3;
+
+        .logo {
+            position: relative;
+            display: block;
+            height: 100px;
+            background: url("#{$imagesPath}/logo.svg") no-repeat left center;
+            background-size: auto 80%;
+        }
+
+        .menu {
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            gap: 15px;
+            height: 100px;
+
+            > a {
+                flex: auto;
+                position: relative;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                text-decoration: none;
+                color: $primary;
+                @include font-size(1.7);
+                transition: all 0.25s ease;
+                font-weight: bold;
+
+                &:hover {
+                    color: $info;
+                }
+
+                &.active {
+                    color: $orange;
+                    background: white;
+                    &:before {
+                        content: "";
+                        display: block;
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        height: 6px;
+                        width: 100%;
+                        background: $blue;
+                    }
+                }
+            }
+        }
+
+        .socials {
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            gap: 5px;
+            height: 100px;
+
+            > a {
+                flex: auto;
+                position: relative;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                text-decoration: none;
+                color: $gray-5;
+                @include font-size(1);
+                transition: all 0.25s ease;
+
+                &:hover {
+                    color: $primary;
+                    scale: 1.2;
+                }
+            }
+        }
+    }
+    .body-wrapper {
+        position: relative;
+        z-index: 2;
+        flex: auto;
+    }
+    .footer-wrapper {
+        position: relative;
+        z-index: 1;
+        margin-top: auto;
+        min-height: 50px;
+        background: $gray-3;
+    }
+}
