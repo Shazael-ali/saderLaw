@@ -107,6 +107,11 @@ export default defineConfig(async (args) => {
         env,
       }),
       vue({
+        template: {
+          compilerOptions: {
+            isCustomElement: (tag) => tag.startsWith('web-')
+          }
+        },
         script: {
           propsDestructure: true,
           defineModel: true,

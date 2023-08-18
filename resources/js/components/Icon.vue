@@ -45,6 +45,7 @@ const styles = computed(() => ({
   "--sx": ["both", "horizontal"].includes(flip) ? "-1" : "1",
   "--sy": ["both", "vertical"].includes(flip) ? "-1" : "1",
   "--r": isNaN(rotate) ? rotate : rotate + "deg",
+  "fill": color ? `var(--bs-${color})`: 'currentColor'
 }));
 
 const defaults = computed(() => types[type] || types.default);

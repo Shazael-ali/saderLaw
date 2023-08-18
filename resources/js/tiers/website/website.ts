@@ -9,6 +9,7 @@
  */
 
 import "@scss/tiers/website/website.scss";
+import "@/native";
 
 (() => {
 

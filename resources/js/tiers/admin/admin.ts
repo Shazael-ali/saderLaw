@@ -9,6 +9,7 @@
  */
 
 import "@scss/tiers/admin/admin.scss";
+import "@/native";
 
 (() => {
 

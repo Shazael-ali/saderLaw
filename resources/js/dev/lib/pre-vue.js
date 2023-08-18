@@ -87,6 +87,7 @@ class PreVue {
 					 */
 
 					import "@scss/tiers/${tier}/${tier}.scss";
+					import "@/native";
 
 					(() => {
 
