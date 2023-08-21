@@ -12,7 +12,6 @@ class DefaultController extends Controller
 
     public function actionIndex()
     {
-        devEmail("Default Title", "Default text...");
         return $this->render("index.twig");
     }
 
