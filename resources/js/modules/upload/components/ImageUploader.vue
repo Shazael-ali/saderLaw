@@ -258,8 +258,7 @@ const gradient = computed(() => {
 defineExpose({ image: () => image.value });
 </script>
 <style scoped lang="scss">
-@import "@scss/config/colors";
-@import "@scss/mixins/font-size";
+@import "@scss/bootstrap";
 
 .image {
   position: relative;

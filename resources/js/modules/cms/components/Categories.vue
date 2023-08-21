@@ -239,9 +239,7 @@ const select = (tab: any) => {
   </ModalForm>
 </template>
 <style scoped lang="scss">
-@import "@scss/config";
-@import "@scss/mixins/font-size";
-@import "@scss/mixins/dark";
+@import "@scss/bootstrap";
 
 .actions {
   position: relative;

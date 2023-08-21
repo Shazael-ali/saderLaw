@@ -112,9 +112,7 @@ onUnmounted(() => {
   </Modal>
 </template>
 <style lang="scss">
-@import "@scss/config/colors";
-@import "@scss/mixins/font-size";
-@import "@scss/mixins/dark";
+@import "@scss/bootstrap";
 
 .editor-wrapper {
   position: relative;

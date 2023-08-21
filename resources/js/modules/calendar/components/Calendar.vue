@@ -258,8 +258,7 @@ const days = computed(() => {
   </div>
 </template>
 <style scoped lang="scss">
-@import "@scss/config";
-@import "@scss/mixins/dark";
+@import "@scss/bootstrap";
 
 .calendar-component {
   position: relative;

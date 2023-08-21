@@ -42,9 +42,7 @@ onMounted(() => {
   </div>
 </template>
 <style lang="scss">
-@import "@scss/config/colors";
-@import "@scss/mixins/font-size";
-@import "@scss/mixins/dark";
+@import "@scss/bootstrap";
 
 .editor-view-wrapper {
   display: flex;

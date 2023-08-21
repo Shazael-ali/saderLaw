@@ -28,9 +28,7 @@ const { theme } = storeToRefs<any>(themeStore);
   </div>
 </template>
 <style scoped lang="scss">
-@import "@scss/config";
-@import "@scss/mixins/dark";
-
+@import "@scss/bootstrap";
 .theme-switcher {
   position: relative;
   cursor: pointer;

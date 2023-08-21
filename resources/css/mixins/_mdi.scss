@@ -1,4 +1,0 @@
-@mixin mdi($name) {
-    @extend .#{$mdi-css-prefix};
-    @extend .#{$mdi-css-prefix}-#{$name};
-}
