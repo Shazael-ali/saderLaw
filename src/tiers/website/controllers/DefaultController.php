@@ -27,4 +27,9 @@ class DefaultController extends Controller
         }
         return $this->render("content.twig", ['model' => $model]);
     }
+
+    public function actionContents(string $type)
+    {
+        return $this->render("contents.twig", ['type' => $type]);
+    }
 }
