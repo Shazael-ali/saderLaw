@@ -1,7 +1,9 @@
-@layer bootstrap {
-    @import "@scss/config";
+@import "@scss/bootstrap/base";
 
-    @import "@scss/bootstrap/base";
+@layer bootstrap {
+    
+    // @import "@scss/config";
+    // @import "@scss/bootstrap/base";
 
     // Layout & components
     @import "bootstrap/scss/root";
@@ -40,7 +42,7 @@
 }
 
 @layer preLayout {
-    @import "@scss/config";
+    // @import "@scss/config";
 
     html {
         height: 100%;
