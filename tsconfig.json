@@ -34,6 +34,7 @@
     "noImplicitThis": false,
     "traceResolution": false,
     "paths": {
+      "@bs/*": ["node_modules/bootstrap/scss/*"],
       "@node_modules/*": ["node_modules/*"],
       "@scss/*": ["resources/css/*"],
       "@apps/*": ["resources/js/tiers/*"],

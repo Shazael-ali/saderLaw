@@ -29,6 +29,7 @@ export default defineConfig(async (args) => {
     logLevel: "info",
     resolve: {
       alias: {
+        "@bs": `${resolve(__dirname, "./node_modules/bootstrap/scss")}`,
         "@node_modules": `${resolve(__dirname, "./node_modules")}`,
         "@apps": `${resolve(__dirname, "./resources/js/tiers")}`,
         "@scss": `${resolve(__dirname, "./resources/css")}`,
