@@ -1,6 +1,7 @@
 <?php
 
 use app\components\Cms;
+use app\components\UploadManager;
 use app\twig\Extension;
 use Twig\Extra\Intl\IntlExtension;
 
@@ -39,6 +40,9 @@ return function () {
                 ],
             ],
         ],
+    ];
+    $config['uploadManager'] = [
+        'class' => UploadManager::class,
     ];
     if (tier()->through === 'http') {
         $config['request'] = [

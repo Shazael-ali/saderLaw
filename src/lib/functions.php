@@ -7,6 +7,7 @@ use app\components\DataImporter;
 use app\components\Keep;
 use app\components\PushNotification;
 use app\components\TmpTransfer;
+use app\components\UploadManager;
 use hisorange\BrowserDetect\Parser as Browser;
 use yii\db\ActiveQuery;
 use app\forms\LoginForm;
@@ -723,7 +724,7 @@ function seo($target, $title, $description, $keywords = [], $isDefault = false)
         $model->description = $description;
         $model->keywords = $keywords;
         $model->is_default = intval($isDefault);
-        if(!$model->save()){
+        if (!$model->save()) {
             print_r($model->errors);
         }
     }
@@ -746,4 +747,9 @@ function seo($target, $title, $description, $keywords = [], $isDefault = false)
             'content' => implode(',', $model->keywords),
         ]);
     });
+}
+
+function uploadManager(): UploadManager
+{
+    return app()->uploadManager;
 }
