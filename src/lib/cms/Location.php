@@ -15,10 +15,10 @@ class Location
 
     public function at(string $name): FieldCollection | null
     {
-        if (array_key_exists($name, $this->_collections)) {
-            return $this->_collections[$name];
+        if (!array_key_exists($name, $this->_collections)) {
+            $this->_collections[$name] = new FieldCollection($name);
         }
-        return null;
+        return $this->_collections[$name];
     }
 
     public function toArray(): array

@@ -47,6 +47,11 @@ class ContentType
         return $this->_location->at("3");
     }
 
+    public function repeater(string $property): FieldCollection | null
+    {
+        return $this->_location->at("repeater_$property");
+    }
+
     public function toArray(): array
     {
         return [

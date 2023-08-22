@@ -6,6 +6,9 @@ import { ref, onMounted } from "vue";
 import Button from "@/modules/bootstrap/components/Button.vue";
 import Icon from "@/components/Icon.vue";
 import { mdiClose, mdiPlusThick } from "@mdi/js";
+import { Attrs } from "../forms/attrs";
+import AttrsInput from "./AttrsInput.vue";
+import { DataList } from "../types";
 
 defineOptions({
   inheritAttrs: false,
@@ -23,37 +26,53 @@ const props = defineProps<Props>();
 
 const { field, noLabel = false, base = 12, layout } = props;
 
-const list = ref<any[]>(field.value ?? []);
+let models: any = [];
+const u = ref<number>(0);
 
-const add = () => {
-  const item: any = {};
+const add = (data: DataList = {}) => {
+  const fields: any = [];
   layout?.forEach((row) => {
-    row.forEach((col) => {
-      item[col] = "";
+    row.forEach((field) => {
+      fields.push(field);
     });
   });
-  list.value.push(item);
+  const model: any = Attrs.generate(
+    fields,
+    data
+  );
+  model.events.afterUpdate.listen(() => {
+    console.log('Updated')
+    update();
+  })
+  models.push(model);
+  update();
+  u.value++;
 };
 
 const remove = (i: number) => {
-  list.value.splice(i, 1);
-  list.value = list.value.filter((item) => item);
+  models.splice(i, 1);
+  models = models.filter((item) => item);
+  update();
+  u.value++;
 };
 
 const update = () => {
-  field.update(list.value);
+  field.update(models.map((model) => model.data));
 };
 
-const touch = (e) => {
-  field.touch(e);
-};
-
-const blur = (e) => {
-  field.blur(e);
+const findField = (model: any, name: string) => {
+  model.fields.find((fld) => {
+    return fld.name === name;
+  });
+  return model.fields.find((fld) => fld.name === name);
 };
 
 onMounted(() => {
-  if (!list.value.length) {
+  if (Array.isArray(field.value) && field.value.length > 0) {
+    field.value.forEach((data) => {
+      add(data);
+    });
+  } else {
     add();
   }
 });
@@ -64,16 +83,22 @@ onMounted(() => {
       <slot :name="slot" v-bind="{ ...scope }" />
     </template>
     <template #="{ id }">
-      <div class="repeater-layout d-flex flex-column gap-3">
-        <template v-for="(value, v) in list" :key="v">
+      <div :key="u" class="repeater-layout d-flex flex-column gap-3">
+        <template v-for="(model, v) in models" :key="v">
           <div class="row">
             <div class="col-md-10">
               <div class="repeater-item d-flex flex-column gap-3">
                 <template v-for="(row, i) in layout" :key="i">
                   <div class="row">
-                    <template v-for="(col, c) in row" :key="c">
+                    <template v-for="(fld, c) in row" :key="c">
                       <div :class="{ [`col-md-${base / row.length}`]: true }">
-                        <input
+                        <AttrsInput
+                          :type="fld.type"
+                          :field="findField(model, fld.name)"
+                          :attributes="fld.attributes"
+                          :props="fld.props"
+                        />
+                        <!--<input
                           :id="id"
                           class="form-control"
                           v-model="value[col]"
@@ -83,7 +108,7 @@ onMounted(() => {
                           autocomplete="off"
                           spellcheck="false"
                           :placeholder="col"
-                        />
+                        />-->
                       </div>
                     </template>
                   </div>

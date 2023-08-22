@@ -1,4 +1,10 @@
 {
+    "Categories List": {
+        "prefix": "categories",
+        "body": "{% categories type=\"\" sort=\"\" limit=\"\" %}...{% endcategories %}",
+        "description": "Categories Model Block",
+        "scope": "twig"
+    },
     "Contents List": {
         "prefix": "contents",
         "body": "{% contents type=\"\" sort=\"\" limit=\"\" categories=\"\" %}...{% endcontents %}",
