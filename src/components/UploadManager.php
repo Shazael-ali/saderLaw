@@ -18,14 +18,15 @@ class UploadManager extends Component
 
     public function image(string $section, string $base64)
     {
-        $path = \ensureDirExist('@public/uploads/' . $section . '/' . date('Y/m/d'));
+        $aliasPath = '@public/uploads/' . $section . '/' . date('Y/m/d');
+        $path = \ensureDirExist($aliasPath);
         $extension = explode('/', mime_content_type($base64))[1];
         $filename = rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . time() . '.' . $extension;
         if (file_put_contents($path . '/' . $filename, file_get_contents($base64))) {
             $size = getimagesize($path . '/' . $filename);
             return [
                 'url' => \baseAssetUrl() . '/uploads/' . $section . '/' . date('Y/m/d') . '/' . $filename,
-                'path' => $path . '/' . $filename,
+                'path' => $aliasPath . '/' . $filename,
                 'size' => sizeFormat(\filesize($path . '/' . $filename)),
                 'width' => $size[0],
                 'height' => $size[1],
@@ -38,7 +39,8 @@ class UploadManager extends Component
 
     public function binaryImage(string $section, array $binary)
     {
-        $path = \ensureDirExist('@public/uploads/' . $section . '/' . date('Y/m/d'));
+        $aliasPath = '@public/uploads/' . $section . '/' . date('Y/m/d');
+        $path = \ensureDirExist($aliasPath);
         $targetFile = $path . basename($binary["name"]);
         $extension = strtolower(pathinfo($targetFile, PATHINFO_EXTENSION));
         $filename = rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . time() . '.' . $extension;
@@ -50,7 +52,7 @@ class UploadManager extends Component
                     'success' => 1,
                     'file' => [
                         'url' => \baseAssetUrl() . '/uploads/editor/' . date('Y/m/d') . '/' . $filename,
-                        'path' => $path . '/' . $filename,
+                        'path' => $aliasPath . '/' . $filename,
                         'size' => sizeFormat(\filesize($path . '/' . $filename)),
                         'width' => $size[0],
                         'height' => $size[1],
@@ -67,14 +69,15 @@ class UploadManager extends Component
     {
         $originalName = pathinfo($name, \PATHINFO_FILENAME);
         $extension = pathinfo($name, PATHINFO_EXTENSION);
-        $path = \ensureDirExist('@public/uploads/' . $section . '/' . date('Y/m/d'));
+        $aliasPath = '@public/uploads/' . $section . '/' . date('Y/m/d');
+        $path = \ensureDirExist($aliasPath);
         $extension = explode('/', mime_content_type($base64))[1];
         $filename = rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . rand(1000, 9999) . '-' . time() . '.' . $extension;
         if (file_put_contents($path . '/' . $filename, file_get_contents($base64))) {
             return [
                 'name' => $originalName,
                 'url' => \baseUrl() . '/uploads/' . $section . '/' . date('Y/m/d') . '/' . $filename,
-                'path' => $path . '/' . $filename,
+                'path' => $aliasPath . '/' . $filename,
                 'size' => sizeFormat(\filesize($path . '/' . $filename)),
                 'mime' => mime_content_type($path . '/' . $filename),
                 'extension' => $extension,
