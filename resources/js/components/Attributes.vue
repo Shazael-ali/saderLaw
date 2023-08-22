@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, withDefaults } from "vue";
+import { ref } from "vue";
 import Icon from "@/components/Icon.vue";
 import { mdiPlusThick, mdiMinusThick } from "@mdi/js";
 
