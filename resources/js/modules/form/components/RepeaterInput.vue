@@ -41,7 +41,6 @@ const add = (data: DataList = {}) => {
     data
   );
   model.events.afterUpdate.listen(() => {
-    console.log('Updated')
     update();
   })
   models.push(model);
