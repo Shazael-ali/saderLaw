@@ -51,6 +51,7 @@ const blur = (base64) => {
 const remove = (i: number) => {
   const image = items.value[i];
   items.value.splice(i, 1);
+  items.value = items.value.filter((item) => item);
   version.value++;
   emit("update", items.value, image);
   emit("remove", items.value, image);
