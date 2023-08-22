@@ -36,6 +36,7 @@ class CategoriesNode extends Node
             "type" => $this->hasAttribute("type") ? $this->getAttribute("type") : null,
             "limit" => $this->hasAttribute("limit") ? $this->getAttribute("limit") : 20,
             "sort" => implode(",",$orderBy),
+            "parent" => $this->hasAttribute("parent") ? $this->getAttribute("parent") : null,
         ];
 
         $code = '
@@ -53,6 +54,16 @@ class CategoriesNode extends Node
         if ($options["type"]) {
             $code .= '
                 $query->andWhere(["category.type" => "' . $options["type"] . '"]); 
+            ';
+        }
+
+        if ($options["parent"] > 0) {
+            $code .= '
+                $query->andWhere(["category.parent_id" => ' . $options["parent"] . ']); 
+            ';
+        }else{
+            $code .= '
+                $query->andWhere(["category.parent_id" => null]); 
             ';
         }
 

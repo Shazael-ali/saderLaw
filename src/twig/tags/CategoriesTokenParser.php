@@ -22,7 +22,7 @@ class CategoriesTokenParser extends AbstractTokenParser
     {
         $stream = $this->parser->getStream();
 
-        $keys = ["type", "limit", "sort"];
+        $keys = ["type", "limit", "sort", "parent"];
 
         $options = [];
 

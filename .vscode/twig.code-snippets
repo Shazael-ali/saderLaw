@@ -1,7 +1,7 @@
 {
     "Categories List": {
         "prefix": "categories",
-        "body": "{% categories type=\"\" sort=\"\" limit=\"\" %}...{% endcategories %}",
+        "body": "{% categories type=\"\" sort=\"\" limit=\"\" parent=\"\" %}...{% endcategories %}",
         "description": "Categories Model Block",
         "scope": "twig"
     },
