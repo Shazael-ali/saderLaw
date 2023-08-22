@@ -21,4 +21,9 @@
         <web-view blocks="{{ content.local.blocks | json }}"></web-view>
     {% endfor %}
     {% endcontents %}
+	{% categories type="real-estate" sort="local.title" limit="100" %}
+		{% for category in categories %}
+			<h3>{{ category.local.title }}</h3>
+		{% endfor %}
+	{% endcategories %}
 </div>
