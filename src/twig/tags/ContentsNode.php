@@ -4,6 +4,7 @@ namespace app\twig\tags;
 
 use Twig\Node\Node;
 use Twig\Compiler;
+use Twig\Node\Expression\AbstractExpression;
 use yii\helpers\Json;
 
 class ContentsNode extends Node
@@ -13,7 +14,7 @@ class ContentsNode extends Node
     {
         parent::__construct(['body' => $body], $attributes, $lineno, $tag);
     }
-    
+
     public function compile(Compiler $compiler)
     {
         $sortKey = "id";
@@ -23,62 +24,75 @@ class ContentsNode extends Node
         if ($this->hasAttribute("sort")) {
             $sorts = explode(",", $this->getAttribute("sort"));
             foreach ($sorts as $sort) {
+                $sortWay = "ASC";
                 $sort = trim($sort);
                 if (str_starts_with($sort, "-")) {
                     $sortWay = "DESC";
                 }
                 $sortKey = str_replace("-", "", $sort);
-                $orderBy[] = $sortKey." ".$sortWay;
+                $orderBy[] = $sortKey . " " . $sortWay;
             }
         }
 
         $options = [
             "type" => $this->hasAttribute("type") ? $this->getAttribute("type") : null,
             "limit" => $this->hasAttribute("limit") ? $this->getAttribute("limit") : 20,
-            "sort" => implode(",",$orderBy),
-            "categories" => $this->hasAttribute("categories") ? Json::encode(explode(",",$this->getAttribute("categories"))) : null,
+            "sort" => implode(",", $orderBy),
+            "category" => $this->hasAttribute("category") ? $this->getAttribute("category") : null,
         ];
 
-        $code = '
-            $query = \app\models\Content::find()->alias("content");
+        $compileExpression = function (Compiler $compiler, mixed $expression) {
+            if ($expression instanceof AbstractExpression) {
+                $compiler->subcompile($expression);
+            } else {
+                $compiler->repr($expression);
+            }
+        };
 
-            $query->orderBy("' . $options["sort"] . '")->limit(' . $options["limit"] . ')->where(["content.status" => \app\enums\ContentStatus::ACTIVE->value]);
-
+        $compiler->addDebugInfo($this)
+            ->write("\$context['_parent'] = \$context;\n")
+            ->write('$query = \app\models\Content::find()->alias("content");');
+        $compiler->write('$query->where(["content.status" => \app\enums\ContentStatus::ACTIVE->value]);');
+        $compiler->write('
             $query->joinWith([
                 "local" => function($query){
                     $query->alias("local");
                 },
             ], true, "INNER JOIN");
-        ';
-
-        if ($options["type"]) {
-            $code .= '
-                $query->andWhere(["content.type" => "' . $options["type"] . '"]); 
-            ';
+        ');
+        if ($options["sort"]) {
+            $compiler->write('$query->orderBy("');
+            $compileExpression($compiler, $options["sort"]);
+            $compiler->write('");');
         }
-        if ($options["categories"]) {
-            $code .= '
+        if ($options["limit"]) {
+            $compiler->write('$query->limit(');
+            $compileExpression($compiler, $options["limit"]);
+            $compiler->write(');');
+        }
+        if ($options["type"]) {
+            $compiler->write('$query->andWhere(["content.type" => ');
+            $compileExpression($compiler, $options["type"]);
+            $compiler->write(']);');
+        }
+        if ($options["category"]) {
+            $compiler->write('
                 $query->joinWith([
                     "categories" => function($query){
                         $query->alias("categories");
                     },
                 ], true, "INNER JOIN");
-                
-                $query->andWhere(["categories.id" => ' . $options["categories"] . ']);
-            ';
+            ');
+            $compiler->write('$query->andWhere(["categories.id" => ');
+            $compileExpression($compiler, $options["category"]);
+            $compiler->write(']);');
         }
-
-        $code .= '
+        $compiler->write('
             $context["sql"] = sql($query);
             $context["contents"] = $query->all();
-        ';
-
-        $compiler
-            ->addDebugInfo($this)
-            ->write($code)
-            ->indent()
+        ');
+        $compiler->indent()
             ->subcompile($this->getNode('body'))
-            ->outdent()
-            ->write("\n");
+            ->outdent()->write("\n");
     }
 }

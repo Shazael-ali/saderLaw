@@ -22,13 +22,14 @@ class ContentsTokenParser extends AbstractTokenParser
     {
         $stream = $this->parser->getStream();
 
-        $keys = ["type", "limit", "sort", "categories"];
+        $keys = ["type", "limit", "sort", "category"];
 
         $options = [];
 
         $i = 0;
         $key = "";
-        while ($value = $stream->next()->getValue()) {
+
+        while ($value = $i % 3 == 2 ? $this->parser->getExpressionParser()->parseExpression() : $stream->next()->getValue()) {
             switch ($i % 3) {
                 case 0:
                     $value = strtolower($value);

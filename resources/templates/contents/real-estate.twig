@@ -1,0 +1,5 @@
+{% set x = get('type') %}
+{% set limit = 50 %}
+{% contents type=type limit=limit category=get('cid') %}       
+    {{ sql }}
+{% endcontents %}   
