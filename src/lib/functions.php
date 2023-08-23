@@ -29,16 +29,6 @@ function inMaintenanceMode()
     return YII_MAINTENANCE;
 }
 
-function baseUrls($tier = null)
-{
-    return [
-        'codendot' => baseUrl(),
-        'admin' => baseUrl() . "/cnd-admin",
-        'api' => baseUrl() . '/api',
-        'api-admin' => baseUrl() . '/cnd-admin/api',
-    ];
-}
-
 function baseUrl()
 {
     return Url::base(true);
@@ -52,13 +42,22 @@ function baseAssetUrl()
     return str_replace(tier()->path, "", baseUrl());
 }
 
-function createUrl($path, $args = [])
+function createUrl($path, $args = [], $basePath = null)
 {
+    if (!$basePath) {
+        $basePath = tier()->path;
+    }
     $path = (array)$path;
     if ($args !== []) {
         $path = array_merge($path, $args);
     }
-    return Url::to($path, true);
+    Url::$urlManager = urlManager();
+    Url::$urlManager->setBaseUrl($basePath);
+    $url = Url::to($path, true);
+    if (tier()->path == "/") {
+        return $url;
+    }
+    return str_replace(tier()->path, "", $url);
 }
 
 function appName(): string

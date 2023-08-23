@@ -26,6 +26,9 @@ use yii\db\Expression;
  * @property Category $parent
  * @property Category[] $children
  * @property Category[] $parents
+ * 
+ * @property string $url
+ * @property string $typeUrl
  */
 class Category extends \app\components\inherits\db\ActiveRecord
 {
@@ -141,6 +144,22 @@ class Category extends \app\components\inherits\db\ActiveRecord
     }
 
     /**
+     * @return string
+     */
+    public function getUrl()
+    {
+        return createUrl('/default/category', ['id' => $this->id], "/");
+    }
+
+    /**
+     * @return string
+     */
+    public function getTypeUrl()
+    {
+        return createUrl('/default/contents', ['type' => $this->type], "/");
+    }
+
+    /**
      * {@inheritdoc}
      * @return \app\queries\CategoryQuery the active query used by this AR class.
      */
@@ -153,6 +172,21 @@ class Category extends \app\components\inherits\db\ActiveRecord
             $query->groupBy('category.id');
         }
         return $query;
+    }
+
+    public function fields()
+    {
+        $list = parent::fields();
+
+        $list['url'] = function () {
+            return $this->url;
+        };
+
+        $list['typeUrl'] = function () {
+            return $this->typeUrl;
+        };
+
+        return $list;
     }
 
     public function extraFields()

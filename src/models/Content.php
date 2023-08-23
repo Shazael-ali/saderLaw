@@ -4,6 +4,7 @@ namespace app\models;
 
 use app\components\AttrBehavior;
 use Yii;
+use yii\helpers\Url;
 
 /**
  * This is the model class for table "{{%content}}".
@@ -20,6 +21,9 @@ use Yii;
  * @property Category[] $categories
  * @property ContentLocal[] $locals
  * @property ContentLocal $local
+ * 
+ * @property string $url
+ * @property string $typeUrl
  */
 class Content extends \app\components\inherits\db\ActiveRecord
 {
@@ -108,6 +112,22 @@ class Content extends \app\components\inherits\db\ActiveRecord
     }
 
     /**
+     * @return string
+     */
+    public function getUrl()
+    {
+        return createUrl('/default/content', ['id' => $this->id], "/");
+    }
+
+    /**
+     * @return string
+     */
+    public function getTypeUrl()
+    {
+        return createUrl('/default/contents', ['type' => $this->type], "/");
+    }
+
+    /**
      * {@inheritdoc}
      * @return \app\queries\ContentQuery the active query used by this AR class.
      */
@@ -120,6 +140,21 @@ class Content extends \app\components\inherits\db\ActiveRecord
             $query->groupBy('content.id');
         }
         return $query;
+    }
+
+    public function fields()
+    {
+        $list = parent::fields();
+
+        $list['url'] = function () {
+            return $this->url;
+        };
+
+        $list['typeUrl'] = function () {
+            return $this->typeUrl;
+        };
+
+        return $list;
     }
 
     public function extraFields()
