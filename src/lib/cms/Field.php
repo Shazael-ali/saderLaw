@@ -61,8 +61,16 @@ class Field
             'label' => $this->_label,
             'icon' => $this->_icon,
             'defaultValue' => $this->_defaultValue,
-            'props' => $this->_props,
+            'props' => $this->_resolveProps($this->_props),
             'attributes' => $this->_attributes,
         ];
+    }
+
+    private function _resolveProps(array $props)
+    {
+        if(in_array($this->_type, ['select', 'checkbox', 'radio']) && array_key_exists('options', $props) && is_callable($props['options'])){
+            $props['options'] = $props['options']();
+        }
+        return $props;
     }
 }

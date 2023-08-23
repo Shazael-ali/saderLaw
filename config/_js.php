@@ -1,13 +1,12 @@
 <?php
 
 use app\lib\core\Tier;
-use app\models\Setting;
 use yii\helpers\Url;
 
 return function (Tier $tier) {
     $admin = [];
     if ($tier->id === "admin") {
-        $admin['cms'] = require __DIR__ . '/_cms.php';
+        $admin['cms'] = (require __DIR__ . '/_cms.php')();
         $admin['settings'] = require __DIR__ . '/settings/settings.php';
     }
     return [

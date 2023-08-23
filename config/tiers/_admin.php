@@ -11,7 +11,7 @@ return [
                 'items' => [
                     ...array_map(function($item){
                         return [$item['label'], Url::to(['/panel/contents', 'type' => $item['name']], true), route() == "panel/contents" && get("type") == $item['name']];
-                    }, param('cms.type')),
+                    }, param('cms_type')),
                     ['SEO', Url::to(['/panel/seo'], true), route() == "panel/seo"]
                 ],
             ],
