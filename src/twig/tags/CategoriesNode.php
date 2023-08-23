@@ -4,6 +4,7 @@ namespace app\twig\tags;
 
 use Twig\Node\Node;
 use Twig\Compiler;
+use Twig\Node\Expression\AbstractExpression;
 use yii\helpers\Json;
 
 class CategoriesNode extends Node
@@ -39,45 +40,58 @@ class CategoriesNode extends Node
             "parent" => $this->hasAttribute("parent") ? $this->getAttribute("parent") : null,
         ];
 
-        $code = '
-            $query = \app\models\Category::find()->alias("category");
+        $compileExpression = function (Compiler $compiler, mixed $expression) {
+            if ($expression instanceof AbstractExpression) {
+                $compiler->subcompile($expression);
+            } else {
+                $compiler->repr($expression);
+            }
+        };
 
-            $query->orderBy("' . $options["sort"] . '")->limit(' . $options["limit"] . ')->where(["category.status" => \app\enums\CategoryStatus::ACTIVE->value]);
-
+        $compiler->addDebugInfo($this)
+            ->write('$query = \app\models\Category::find()->alias("category");');
+        $compiler->write('$query->where(["category.status" => \app\enums\CategoryStatus::ACTIVE->value]);');
+        $compiler->write('
             $query->joinWith([
                 "local" => function($query){
                     $query->alias("local");
                 },
             ], true, "INNER JOIN");
-        ';
+        ');
+
+        if ($options["sort"]) {
+            $compiler->write('$query->orderBy("');
+            $compileExpression($compiler, $options["sort"]);
+            $compiler->write('");');
+        }
+
+        if ($options["limit"]) {
+            $compiler->write('$query->limit(');
+            $compileExpression($compiler, $options["limit"]);
+            $compiler->write(');');
+        }
 
         if ($options["type"]) {
-            $code .= '
-                $query->andWhere(["category.type" => "' . $options["type"] . '"]); 
-            ';
+            $compiler->write('$query->andWhere(["category.type" => ');
+            $compileExpression($compiler, $options["type"]);
+            $compiler->write(']);');
         }
-
-        if ($options["parent"] > 0) {
-            $code .= '
-                $query->andWhere(["category.parent_id" => ' . $options["parent"] . ']); 
-            ';
+        
+        if ($options["parent"]) {
+            $compiler->write('$query->andWhere(["category.parent_id" => ');
+            $compileExpression($compiler, $options["parent"]);
+            $compiler->write(']);');
         }else{
-            $code .= '
-                $query->andWhere(["category.parent_id" => null]); 
-            ';
+            $compiler->write('$query->andWhere(["category.parent_id" => NULL]);');
         }
 
-        $code .= '
+
+        $compiler->write('
             $context["sql"] = sql($query);
             $context["categories"] = $query->all();
-        ';
-
-        $compiler
-            ->addDebugInfo($this)
-            ->write($code)
-            ->indent()
+        ');
+        $compiler->indent()
             ->subcompile($this->getNode('body'))
-            ->outdent()
-            ->write("\n");
+            ->outdent()->write("\n");
     }
 }

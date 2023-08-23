@@ -28,7 +28,7 @@ class CategoriesTokenParser extends AbstractTokenParser
 
         $i = 0;
         $key = "";
-        while ($value = $stream->next()->getValue()) {
+        while ($value = $i % 3 == 2 ? $this->parser->getExpressionParser()->parseExpression() : $stream->next()->getValue()) {
             switch ($i % 3) {
                 case 0:
                     $value = strtolower($value);
@@ -57,6 +57,7 @@ class CategoriesTokenParser extends AbstractTokenParser
 
         $body = $this->parser->subparse([$this, 'decideContentEnd'], true);
         $stream->expect(Token::BLOCK_END_TYPE);
+        
         return new CategoriesNode($body, $options, $token->getLine(), $this->getTag());
     }
 

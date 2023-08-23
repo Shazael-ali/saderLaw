@@ -1,1 +1,7 @@
- 
+{% contents type=type limit=50 category=get('cid') %}          
+    <pre>{{ sql }}</pre>
+{% endcontents %}  
+
+{% categories parent=5 type=type %}    
+    <pre>{{ sql }}</pre>
+{% endcategories %}

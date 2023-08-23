@@ -50,7 +50,6 @@ class ContentsNode extends Node
         };
 
         $compiler->addDebugInfo($this)
-            ->write("\$context['_parent'] = \$context;\n")
             ->write('$query = \app\models\Content::find()->alias("content");');
         $compiler->write('$query->where(["content.status" => \app\enums\ContentStatus::ACTIVE->value]);');
         $compiler->write('
@@ -65,16 +64,19 @@ class ContentsNode extends Node
             $compileExpression($compiler, $options["sort"]);
             $compiler->write('");');
         }
+
         if ($options["limit"]) {
             $compiler->write('$query->limit(');
             $compileExpression($compiler, $options["limit"]);
             $compiler->write(');');
         }
+        
         if ($options["type"]) {
             $compiler->write('$query->andWhere(["content.type" => ');
             $compileExpression($compiler, $options["type"]);
             $compiler->write(']);');
         }
+
         if ($options["category"]) {
             $compiler->write('
                 $query->joinWith([
