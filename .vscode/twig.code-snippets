@@ -7,7 +7,7 @@
     },
     "Contents List": {
         "prefix": "contents",
-        "body": "{% contents type=\"\" sort=\"\" limit=\"\" categories=\"\" %}...{% endcontents %}",
+        "body": "{% contents type=\"\" sort=\"\" limit=\"\" category=\"\" %}...{% endcontents %}",
         "description": "Contents Model Block",
         "scope": "twig"
     },
