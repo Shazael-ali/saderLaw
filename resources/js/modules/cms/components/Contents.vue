@@ -35,8 +35,8 @@ import Modal from "@/modules/bootstrap/components/Modal.vue";
 import Categories from "./Categories.vue";
 import Ref from "@/components/Ref.vue";
 import EditorView from "@/modules/editor/components/EditorView.vue";
-import { createComponent } from '@/lib/create-component';
 import SeoModal from "@/modules/seo/components/SeoModal.vue";
+import FriendlyUrlModal from "@/modules/friendlyurl/components/FriendlyUrlModal.vue";
 
 type Props = {
   type: string;
@@ -121,7 +121,7 @@ const add = () => {
   modal.value?.open?.({ type: `${id > 0 ? `[${id}]` : ``}${type}` });
 };
 const edit = (data) => {
-  const record = {...data}
+  const record = { ...data };
   if (record.categories) {
     record.categories = record.categories.map((item: any) => item.id);
   }
@@ -230,7 +230,7 @@ const fetchCategories = () => {
         },
         data,
         {
-          delimiter: icon({path: mdiRayStart})
+          delimiter: icon({ path: mdiRayStart }),
         }
       );
     });
@@ -244,6 +244,8 @@ const closeCategories = () => {
   fetchCategories();
 };
 
+const realType = computed(() => `${id > 0 ? `[${id}]` : ``}${type}`);
+
 fetchCategories();
 </script>
 <template>
@@ -255,11 +257,22 @@ fetchCategories();
       Item >
       ('/contents',
       'local,locals,categories',
-      { filter: { type: { like: `${id > 0 ? `[${id}]` : ``}${type}` } } })
+      { filter: { type: { like: realType } } })
     "
   >
     <template #topActions>
       <template v-if="!maxContents(type)">
+        <FriendlyUrlModal
+          :target="`content:${realType}`"
+          :name="type"
+          route="/default/contents"
+          :params="{ type: realType }"
+        ></FriendlyUrlModal>
+        <SeoModal
+          :target="`contents:${realType}-`"
+          :title="type"
+          color="primary"
+        ></SeoModal>
         <Button color="primary" @click="openCategories">
           <Icon :path="mdiFileTree" color="info" />{{ translate("Categories") }}
         </Button>
@@ -271,7 +284,20 @@ fetchCategories();
       </template>
     </template>
     <template #actions="{ item }">
-      <SeoModal :target="`content:${item.id}-`" :title="item?.local?.title" color="warning" size="sm"></SeoModal>
+      <FriendlyUrlModal
+        :target="`content:${item.id}`"
+        :name="item.local?.title ?? na()"
+        route="/default/content"
+        :params="{ id: item.id }"
+        color="success"
+        size="sm"
+      ></FriendlyUrlModal>
+      <SeoModal
+        :target="`content:${item.id}-`"
+        :title="item?.local?.title"
+        color="warning"
+        size="sm"
+      ></SeoModal>
       <Button color="info" class="text-light" @click="edit(item)" size="sm">
         <Icon :path="mdiPencil" color="light" />Edit
       </Button>

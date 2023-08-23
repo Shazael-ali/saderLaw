@@ -13,8 +13,8 @@
 				<div class="col-md-8">
 					<div class="menu">
 						{{ "Home" | link("/default/index")}}
-						{{ "About" | link("/default/content", {id: 'cms.contents.default.about'})}}
-						{{ "Projects" | link("/default/projects")}}
+						{{ "About" | link("/default/content", {id: 'cms.contents.default.about' | ref})}}
+						{{ "Real Estate" | link("/default/contents", { type: 'real-estate' })}}
 						{{ "Services" | link("/default/services")}}
 						{{ "Contact" | link("/default/contact")}}
 					</div>

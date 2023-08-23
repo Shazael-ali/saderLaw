@@ -172,7 +172,7 @@ onUnmounted(() => {
         <div class="modal-content">
           <div v-if="!noHeader" class="modal-header">
             <slot name="title">
-              <h5 class="modal-title">{{ title }}</h5>
+              <h5 class="modal-title" v-html="title"></h5>
             </slot>
             <slot name="header"></slot>
             <template v-if="!noClose">

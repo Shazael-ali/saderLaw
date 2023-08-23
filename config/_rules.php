@@ -1,17 +1,21 @@
 <?php
 
 return function () {
+    $friendlyRules = [];
+    if(tier()->id == "website" && is_file(dirname(__DIR__) . "/runtime/friendly-url.php")){
+        $friendlyRules = require_once dirname(__DIR__) . "/runtime/friendly-url.php";
+    }
 
     $name = tier()->id;
     $file = __DIR__."/rules/_$name.php";
 
     $rules = [];
-
     if(file_exists($file)){
         $rules = require_once $file;
     }
 
     return [
+        ...$friendlyRules,
         ...$rules,
         // default
         '' => '/default/index',

@@ -9,6 +9,7 @@ use yii\helpers\Inflector;
 use app\enums\UserStatus;
 use app\lib\Jwt;
 use app\models\Admin;
+use app\models\FriendlyUrl;
 
 class MakeController extends Controller
 {
@@ -73,5 +74,10 @@ class MakeController extends Controller
         cms()->syncContents(callback: function (string $text) {
             echo $text;
         });
+    }
+
+    public function actionFriendlyUrl()
+    {
+        FriendlyUrl::generateRules();
     }
 }

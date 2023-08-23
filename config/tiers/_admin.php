@@ -3,6 +3,7 @@
 use yii\helpers\Url;
 
 return [
+    'language' => 'en',
     'params' => [
         'menu' => fn() => [
             ['mdiHome', 'Dashboard', Url::to(['/panel/index'], true), route() == "panel/index"],
