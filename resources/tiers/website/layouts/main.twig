@@ -41,5 +41,36 @@
 	<main class="body-wrapper">
 		{{ content | raw }}
 	</main>
-	<footer class="footer-wrapper"></footer>
+	<footer class="footer-wrapper">
+		<div class="container">
+			<div class="row">
+				<div class="col-md-4">
+					<div class="rights">
+						&copy;
+						{{ 'All rights reserved' | t }},
+						<span class="name">{{ app().name }}</span>
+						<span class="year">{{ "now" | date("Y") }}</span>
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="languages">
+						{% for lang in languages() %}
+							{% if lang.value == language() %}
+								<span class="language active">{{ lang.label }}</span>
+							{% else %}
+								<a href="{{ url.current({language: lang.value}) }}" class="language link">{{ lang.label }}</a>
+							{% endif %}
+
+						{% endfor %}
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="power">
+						{{ 'Powerd by' | t }}
+						<a href="https://codendot.com" target="_blank">Codendot</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</footer>
 {% endblock %}

@@ -93,5 +93,76 @@
         margin-top: auto;
         min-height: 50px;
         background: $gray-3;
+        user-select: none;
+
+        .rights {
+            position: relative;
+            height: 50px;
+            line-height: 50px;
+            display: flex;
+            flex-direction: row;
+            gap: 5px;
+
+            .name {
+                font-weight: bold;
+                color: $primary;
+            }
+
+            .year {
+                color: $primary;
+            }
+        }
+
+        .power {
+            position: relative;
+            height: 50px;
+            line-height: 50px;
+            text-align: right;
+
+            @include ar {
+                text-align: left;
+            }
+
+            a {
+                text-decoration: none;
+                font-weight: bold;
+                transition: all 0.25s ease;
+                color: $black;
+
+                &:hover {
+                    color: $primary;
+                }
+            }
+        }
+
+        .languages {
+            position: relative;
+            height: 50px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            .language {
+                position: relative;
+                display: flex;
+                flex-direction: row;
+                min-height: 100%;
+                align-items: center;
+                padding: 0 15px;
+                &.link {
+                    text-decoration: none;
+                    transition: all 0.25s ease;
+                    &:hover {
+                        color: $primary;
+                    }
+                }
+                &.active {
+                    background: $primary;
+                    color: $white;
+                }
+            }
+        }
     }
 }
