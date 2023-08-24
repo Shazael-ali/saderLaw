@@ -1,19 +1,19 @@
 {
     "Categories List": {
         "prefix": "categories",
-        "body": "{% categories type=\"\" sort=\"\" limit=\"\" parent=\"\" %}...{% endcategories %}",
+        "body": "{% categories type=\"\" sort=\"\" limit=\"\" parent=\"\" %} {{ categories }} {{ sql }} {% endcategories %}",
         "description": "Categories Model Block",
         "scope": "twig"
     },
     "Contents List": {
         "prefix": "contents",
-        "body": "{% contents type=\"\" sort=\"\" limit=\"\" category=\"\" %}...{% endcontents %}",
+        "body": "{% contents type=\"\" sort=\"\" limit=\"\" category=\"\" %} {{ contents }} {{ sql }} {% endcontents %}",
         "description": "Contents Model Block",
         "scope": "twig"
     },
     "Content Widget": {
         "prefix": "content",
-        "body": "{% content \"id or reference\" %}...{% endcontent %}",
+        "body": "{% content \"id or reference\" %} {{ widget }} {{ content }} {{ html | run | raw }} {% endcontent %}",
         "description": "Content Widget Block",
         "scope": "twig"
     }

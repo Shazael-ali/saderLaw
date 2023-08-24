@@ -1,14 +1,19 @@
 {% contents type=type limit=50 category=get('cid') sort="position,-local.title" %}          
-    <pre>{{ sql }}</pre>
+    {% for content in contents %}
+        <h2>{{ content.local.title }}</h2>
+    {% endfor %}     
+    {{ sql | debug }}
 {% endcontents %}  
 
 {% set order = '-position,local.title' %}
-
-{% categories parent=1 type=type sort=order %}       
-    <pre>{{ sql }}</pre>
+{% categories type=type sort=order %} 
+    {% for category in categories %}
+        <h2>{{ category.local.title }}</h2>
+    {% endfor %}     
+    {{ sql | debug }}
 {% endcategories %}
 
 {% content "cms.contents.default.about" %} 
-    <h1>{{ content.model.local.title }}</h1>
-    <pre>{{ content.model | debug }}</pre>
+    <h1>{{ content.local.title }}</h1> 
+    <div>{{ html | run | raw }}</div>
 {% endcontent %}

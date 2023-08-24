@@ -26,9 +26,11 @@ class ContentNode extends Node
         
         $compiler
             ->addDebugInfo($this)
-            ->write("\$context['content'] = \app\widgets\Content::begin(['id' => ");
+            ->write("\$context['widget'] = \app\widgets\Content::begin(['id' => ");
             $compileExpression($compiler, $this->getAttribute('id'));
             $compiler->write("]);")
+            ->write("\$context['content'] = \$context['widget']->model;")
+            ->write("\$context['html'] = fn() => \$context['widget']->html;") 
             ->indent()
             ->subcompile($this->getNode('body'))
             ->outdent()
