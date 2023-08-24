@@ -1,14 +1,27 @@
 <script setup lang="ts">
 import { rgbaToHex, sortHexColors } from "@/lib/helper/strings";
 import { ImageData } from "@/modules/upload/lib/types";
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
+import { Fancybox } from "@/lib/fancybox";
 
 type Props = {
   meta: string;
+  fancybox?: boolean;
 };
 const props = defineProps<Props>();
 
 const meta: ImageData = JSON.parse(props.meta);
+const fancybox = ref<boolean>(props.fancybox);
+
+watch(
+  () => props.fancybox,
+  (newValue: boolean) => {
+    fancybox.value = newValue;
+  },
+  {
+    deep: true,
+  }
+);
 
 const wrapper = ref<any>(null);
 
@@ -54,12 +67,24 @@ const height = computed(() => {
 const error = () => {
   wrapper.value?.remove?.();
 };
+
+const open = () => {
+  if (fancybox.value && meta?.url) {
+    Fancybox.show([
+      {
+        src: meta?.url,
+      },
+    ]);
+  }
+};
 </script>
 <template>
   <figure
     ref="wrapper"
     class="figure image"
+    :class="{ 'with-fancybox': fancybox }"
     :style="{ background: gradient, width, height, margin: 0 }"
+    @click="open"
   >
     <img
       :src="meta?.url"
@@ -67,7 +92,40 @@ const error = () => {
       :alt="meta?.size"
       loading="lazy"
       @error="error"
-      style="max-width:100%;"
+      style="max-width: 100%"
     />
   </figure>
 </template>
+<style lang="scss">
+.figure {
+  --color: #fff;
+  --bg: rgba(0, 0, 0, 0.7);
+  position: relative;
+  &.with-fancybox {
+    cursor: pointer;
+    &:after {
+      content: "Click to Enlarge";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg);
+      color: var(--color);
+      z-index: -1;
+      opacity: 0;
+      transition: all 0.25s ease;
+    }
+  }
+  &:hover {
+    &:after {
+      z-index: 1;
+      opacity: 1;
+    }
+  }
+}
+</style>

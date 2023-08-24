@@ -11,10 +11,16 @@
         "description": "Contents Model Block",
         "scope": "twig"
     },
-    "Content Widget": {
+    "Content Model": {
         "prefix": "content",
         "body": "{% content \"id or reference\" %} {{ widget }} {{ content }} {{ html | run | raw }} {% endcontent %}",
-        "description": "Content Widget Block",
+        "description": "Content Model Block",
+        "scope": "twig"
+    },
+    "Category Model": {
+        "prefix": "category",
+        "body": "{% category \"id or reference\" %} {{ category }} {% endcategory %}",
+        "description": "Category Model Block",
         "scope": "twig"
     }
 }
