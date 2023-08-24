@@ -6,16 +6,16 @@ import { Fancybox } from "@/lib/fancybox";
 
 type Props = {
   meta: string;
-  fancybox?: boolean;
+  fancybox?: boolean | string;
 };
 const props = defineProps<Props>();
 
 const meta: ImageData = JSON.parse(props.meta);
-const fancybox = ref<boolean>(props.fancybox);
+const fancybox = ref<boolean | string | undefined>(props.fancybox);
 
 watch(
   () => props.fancybox,
-  (newValue: boolean) => {
+  (newValue: boolean | string | undefined) => {
     fancybox.value = newValue;
   },
   {
@@ -70,11 +70,28 @@ const error = () => {
 
 const open = () => {
   if (fancybox.value && meta?.url) {
-    Fancybox.show([
-      {
+    const options: any = {};
+    const data: any = [];
+    if (typeof fancybox.value === "string") {
+      options.groupAttr = "fancybox";
+      options.groupAll = true;
+      document
+        .querySelectorAll(`[${options.groupAttr}=${fancybox.value}]`)
+        .forEach((el: any, i: number) => {
+          const { url } = JSON.parse(el.meta);
+          data.push({
+            src: url,
+          });
+          if (url === meta?.url) {
+            options.startIndex = i;
+          }
+        });
+    } else {
+      data.push({
         src: meta?.url,
-      },
-    ]);
+      });
+    }
+    Fancybox.show(data, options);
   }
 };
 </script>

@@ -19,6 +19,9 @@
     {% for content in contents %}
         <h2>{{ content.local.title | nl2br }}</h2> 
 		<web-image meta="{{ content.attrs.image | json }}" fancybox></web-image>
+		{% for image in content.attrs.gallery %}
+			<web-image meta="{{ image | json }}" fancybox="gallery"></web-image>
+		{% endfor %}
         <web-view blocks="{{ content.local.blocks | json }}"></web-view>
     {% endfor %}
     {% endcontents %}
