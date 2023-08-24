@@ -17,26 +17,10 @@ class CategoriesNode extends Node
     
     public function compile(Compiler $compiler)
     {
-        $sortKey = "id";
-        $sortWay = "ASC";
-        $orderBy = [];
-
-        if ($this->hasAttribute("sort")) {
-            $sorts = explode(",", $this->getAttribute("sort"));
-            foreach ($sorts as $sort) {
-                $sort = trim($sort);
-                if (str_starts_with($sort, "-")) {
-                    $sortWay = "DESC";
-                }
-                $sortKey = str_replace("-", "", $sort);
-                $orderBy[] = $sortKey." ".$sortWay;
-            }
-        }
-
         $options = [
             "type" => $this->hasAttribute("type") ? $this->getAttribute("type") : null,
             "limit" => $this->hasAttribute("limit") ? $this->getAttribute("limit") : 20,
-            "sort" => implode(",",$orderBy),
+            "sort" => $this->hasAttribute("sort")?$this->getAttribute("sort") : null,
             "parent" => $this->hasAttribute("parent") ? $this->getAttribute("parent") : null,
         ];
 
@@ -60,9 +44,9 @@ class CategoriesNode extends Node
         ');
 
         if ($options["sort"]) {
-            $compiler->write('$query->orderBy("');
+            $compiler->write('$query->sort(');
             $compileExpression($compiler, $options["sort"]);
-            $compiler->write('");');
+            $compiler->write(');');
         }
 
         if ($options["limit"]) {

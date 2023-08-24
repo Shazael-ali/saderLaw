@@ -20,7 +20,8 @@ class ContentTokenParser extends AbstractTokenParser
     public function parse(Token $token): Node
     {
         $stream = $this->parser->getStream();
-        $id = $stream->expect(Token::STRING_TYPE)->getValue();
+        // $id = $stream->expect(Token::STRING_TYPE)->getValue();
+        $id = $this->parser->getExpressionParser()->parseExpression();
         $stream->expect(Token::BLOCK_END_TYPE);
         $body = $this->parser->subparse([$this, 'decideContentEnd'], true);
         $stream->expect(Token::BLOCK_END_TYPE);
