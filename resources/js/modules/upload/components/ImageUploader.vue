@@ -309,7 +309,7 @@ defineExpose({ image: () => image.value });
       @drop="handleDrop"
     >
       <template v-if="dragOver">
-        <div class="drop-zone">Drop image here to upload</div>
+        <div class="drop-zone">Drop an image to upload</div>
       </template>
       <template v-else>
         <input
