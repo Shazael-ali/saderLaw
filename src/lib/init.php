@@ -130,7 +130,7 @@ function initJavascriptData(Tier $tier)
 
 function debug($content)
 {
-    return '<pre class="pre-debug">' . print_r($content, true) . '</pre>';
+    return '<pre class="pre-debug" style="white-space: pre-wrap;padding: 15px; background: #FFEB3B; color: #212121; ">' . print_r($content, true) . '</pre>';
 }
 
 function isConsole(): bool
