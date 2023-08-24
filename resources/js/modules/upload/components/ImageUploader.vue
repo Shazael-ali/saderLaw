@@ -40,11 +40,32 @@ const cropperWrapper = ref<any>(null);
 const cropper = ref<Crop>(null);
 const image = ref<any>(url || null);
 const uploading = ref<boolean>(false);
+const dragOver = ref<boolean>(false);
 
 const emit = defineEmits(["image", "add", "remove", "done", "view", "cancel"]);
 
 const loadFiles = (e: any) => {
   const files = e.target.files;
+  if (files.length > 0) {
+    loadFile(files[0]);
+  } else {
+    emit("cancel");
+  }
+};
+
+const handleDragOver = (event: DragEvent) => {
+  event.preventDefault();
+  dragOver.value = true;
+};
+
+const handleDragLeave = (event: DragEvent) => {
+  event.preventDefault();
+  dragOver.value = false;
+};
+
+const handleDrop = (event: DragEvent) => {
+  event.preventDefault();
+  const files = event.dataTransfer?.files ?? []
   if (files.length > 0) {
     loadFile(files[0]);
   } else {
@@ -257,8 +278,72 @@ const gradient = computed(() => {
 
 defineExpose({ image: () => image.value });
 </script>
+<template>
+  <template v-if="image">
+    <div class="image">
+      <img :src="image?.url ?? image" loading="lazy" class="img-fluid" />
+      <div v-if="uploading" class="uploading">
+        <div
+          class="spinner-border text-primary"
+          role="status"
+          style="width: 3rem; height: 3rem"
+        >
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+      <div v-if="!uploading" class="actions">
+        <button type="button" class="btn btn-primary btn-sm" @click="view">
+          <Icon :path="mdiEye" />
+        </button>
+        <button type="button" class="btn btn-danger btn-sm" @click="remove">
+          <Icon :path="mdiDelete" />
+        </button>
+      </div>
+    </div>
+  </template>
+  <template v-else>
+    <label
+      class="media-input-wrapper"
+      @dragover="handleDragOver"
+      @dragleave="handleDragLeave"
+      @drop="handleDrop"
+    >
+      <template v-if="dragOver">
+        <div class="drop-zone">Drop image here to upload</div>
+      </template>
+      <template v-else>
+        <input
+          type="file"
+          @input="loadFiles"
+          class="file-input"
+          :accept="Array.isArray(accept) ? accept.join(',') : accept"
+        />
+        <slot name="add">
+          <div class="add-btn">
+            <Icon :path="mdiPlusThick" />
+          </div>
+        </slot>
+      </template>
+    </label>
+  </template>
+  <Modal
+    v-if="crop"
+    title="Crop Image"
+    ref="cropperModal"
+    size="xl"
+    @close="closeCropModal"
+  >
+    <div class="image-crop-wrapper" ref="cropperWrapper"></div>
+    <template #buttons>
+      <button type="button" class="btn btn-primary" @click="saveCrop">
+        <Icon :path="mdiCrop" />&nbsp;{{ translate("Crop") }}
+      </button>
+    </template>
+  </Modal>
+</template>
 <style scoped lang="scss">
 @import "@scss/bootstrap";
+@import "@scss/mixins/font-size";
 
 .image {
   position: relative;
@@ -331,6 +416,27 @@ defineExpose({ image: () => image.value });
       color: $blue;
     }
   }
+
+  .drop-zone {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    @include font-size(1.2);
+    border: 1px solid $gray-3;
+    background: $white;
+    transition: all 0.25s ease;
+    border-radius: 10px;
+    height: v-bind(addBtnHeight);
+    max-width: 200px;
+    width: 100%;
+    cursor: pointer;
+    color: $gray-7;
+    transition: all 0.25s ease;
+    white-space: pre-wrap;
+  }
 }
 
 .image-crop-wrapper {
@@ -338,56 +444,3 @@ defineExpose({ image: () => image.value });
   min-height: 200px;
 }
 </style>
-<template>
-  <template v-if="image">
-    <div class="image">
-      <img :src="image?.url ?? image" loading="lazy" class="img-fluid" />
-      <div v-if="uploading" class="uploading">
-        <div
-          class="spinner-border text-primary"
-          role="status"
-          style="width: 3rem; height: 3rem"
-        >
-          <span class="visually-hidden">Loading...</span>
-        </div>
-      </div>
-      <div v-if="!uploading" class="actions">
-        <button type="button" class="btn btn-primary btn-sm" @click="view">
-          <Icon :path="mdiEye" />
-        </button>
-        <button type="button" class="btn btn-danger btn-sm" @click="remove">
-          <Icon :path="mdiDelete" />
-        </button>
-      </div>
-    </div>
-  </template>
-  <template v-else>
-    <label class="media-input-wrapper">
-      <input
-        type="file"
-        @input="loadFiles"
-        class="file-input"
-        :accept="Array.isArray(accept) ? accept.join(',') : accept"
-      />
-      <slot name="add">
-        <div class="add-btn">
-          <Icon :path="mdiPlusThick" />
-        </div>
-      </slot>
-    </label>
-  </template>
-  <Modal
-    v-if="crop"
-    title="Crop Image"
-    ref="cropperModal"
-    size="xl"
-    @close="closeCropModal"
-  >
-    <div class="image-crop-wrapper" ref="cropperWrapper"></div>
-    <template #buttons>
-      <button type="button" class="btn btn-primary" @click="saveCrop">
-        <Icon :path="mdiCrop" />&nbsp;{{ translate("Crop") }}
-      </button>
-    </template>
-  </Modal>
-</template>
