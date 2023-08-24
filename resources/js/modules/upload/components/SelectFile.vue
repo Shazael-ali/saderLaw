@@ -79,8 +79,70 @@ const remove = () => {
     })
 }
 </script>
+<template>
+    <div class="select-file-component">
+        <template v-if="file">
+            <div
+                class="file-output"
+            >
+                <div :class="{ icon: true, [file.extension]: true }">
+                    <div class="extension">{{ file.extension }}</div>
+                    <div class="mime">{{ file.mime }}</div>
+                    <div class="size">{{ file.size }}</div>
+                </div>
+                <div class="name">{{ file.name }}</div>
+            </div>
+            <div
+                v-if="uploading"
+                class="uploading"
+            >
+                <div
+                    class="spinner-border text-primary"
+                    role="status"
+                    style="width: 3rem; height: 3rem;"
+                >
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+            <div
+                v-if="!uploading"
+                class="actions"
+            >
+                <button
+                    type="button"
+                    class="btn btn-primary btn-sm"
+                    @click="open"
+                >
+                    <Icon :path="mdiEye" />
+                </button>
+                <button
+                    type="button"
+                    class="btn btn-danger btn-sm"
+                    @click="remove"
+                >
+                    <Icon :path="mdiDelete" />
+                </button>
+            </div>
+        </template>
+        <template v-else>
+            <label class="file-input">
+                <input
+                    type="file"
+                    @input="loadFiles"
+                    class="file-input"
+                    :accept="Array.isArray(accept) ? accept.join(',') : accept"
+                >
+                <slot name="add">
+                    <div class="add-btn">
+                        <Icon :path="mdiPlusThick" />
+                    </div>
+                </slot>
+            </label>
+        </template>
+    </div>
+</template>
 <style scoped lang="scss">
-@import "@scss/config/colors";
+@import "@scss/bootstrap";
 @import "@scss/mixins/font-size";
 
 .select-file-component {
@@ -231,65 +293,3 @@ const remove = () => {
     }
 }
 </style>
-<template>
-    <div class="select-file-component">
-        <template v-if="file">
-            <div
-                class="file-output"
-            >
-                <div :class="{ icon: true, [file.extension]: true }">
-                    <div class="extension">{{ file.extension }}</div>
-                    <div class="mime">{{ file.mime }}</div>
-                    <div class="size">{{ file.size }}</div>
-                </div>
-                <div class="name">{{ file.name }}</div>
-            </div>
-            <div
-                v-if="uploading"
-                class="uploading"
-            >
-                <div
-                    class="spinner-border text-primary"
-                    role="status"
-                    style="width: 3rem; height: 3rem;"
-                >
-                    <span class="visually-hidden">Loading...</span>
-                </div>
-            </div>
-            <div
-                v-if="!uploading"
-                class="actions"
-            >
-                <button
-                    type="button"
-                    class="btn btn-primary btn-sm"
-                    @click="open"
-                >
-                    <Icon :path="mdiEye" />
-                </button>
-                <button
-                    type="button"
-                    class="btn btn-danger btn-sm"
-                    @click="remove"
-                >
-                    <Icon :path="mdiDelete" />
-                </button>
-            </div>
-        </template>
-        <template v-else>
-            <label class="file-input">
-                <input
-                    type="file"
-                    @input="loadFiles"
-                    class="file-input"
-                    :accept="Array.isArray(accept) ? accept.join(',') : accept"
-                >
-                <slot name="add">
-                    <div class="add-btn">
-                        <Icon :path="mdiPlusThick" />
-                    </div>
-                </slot>
-            </label>
-        </template>
-    </div>
-</template>

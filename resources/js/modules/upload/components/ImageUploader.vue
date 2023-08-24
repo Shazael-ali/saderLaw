@@ -65,7 +65,7 @@ const handleDragLeave = (event: DragEvent) => {
 
 const handleDrop = (event: DragEvent) => {
   event.preventDefault();
-  const files = event.dataTransfer?.files ?? []
+  const files = event.dataTransfer?.files ?? [];
   if (files.length > 0) {
     loadFile(files[0]);
   } else {
@@ -79,7 +79,7 @@ const loadFile = (file: File) => {
   reader.onload = (e: any) => {
     const base64 = e.target.result;
     emit("add", "base64", base64);
-    if (crop) {
+    if (crop && !["image/svg+xml"].includes(file.type)) {
       cropImage(base64);
     } else {
       imageDataFromBase64(base64).then((imageData: ImageData) => {
@@ -280,7 +280,7 @@ defineExpose({ image: () => image.value });
 </script>
 <template>
   <template v-if="image">
-    <div class="image">
+    <div class="image" :class="{ [image.extension]: true }">
       <img :src="image?.url ?? image" loading="lazy" class="img-fluid" />
       <div v-if="uploading" class="uploading">
         <div
@@ -347,18 +347,32 @@ defineExpose({ image: () => image.value });
 
 .image {
   position: relative;
-  max-width: 200px;
+  width: 200px;
   height: auto;
   border-radius: 10px;
   overflow: hidden;
-  // background: v-bind(gradient);
-  // background-blend-mode: screen;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  background: v-bind(gradient);
+  background-blend-mode: screen;
+
+  &.svg {
+    background: $white;
+    min-height: 160px;
+
+    img {
+      scale: 0.8;
+    }
+  }
 
   .uploading,
   .actions {
     position: absolute;
-    top: 0;
-    left: 0;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
     width: 100%;
     height: 100%;
     z-index: 2;
