@@ -7,15 +7,6 @@ use Twig\TokenParser\AbstractTokenParser;
 use Twig\Token;
 use Twig\Node\Node;
 
-/**
- * Represent content if visitor is authenticated
- *
- *  {% auth %}
- *    content here...
- *  {% endauth %}
- *
- * @internal
- */
 class ContentsTokenParser extends AbstractTokenParser
 {
     public function parse(Token $token): Node
