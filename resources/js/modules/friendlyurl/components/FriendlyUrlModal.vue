@@ -91,7 +91,7 @@ const save = (model: FriendlyUrl, done: () => void) => {
 };
 </script>
 <template>
-  <Button ref="btn" @click="open"  v-bind="$attrs"> <Icon :path="mdiLink"></Icon>Url</Button>
+  <Button ref="btn" @click="open" v-bind="$attrs" spinner-small> <Icon :path="mdiLink"></Icon>Url</Button>
   <ModalForm
     ref="modal"
     :name="nl2br(name)"
