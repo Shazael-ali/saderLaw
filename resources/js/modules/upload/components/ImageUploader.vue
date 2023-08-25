@@ -69,6 +69,7 @@ const handleDragLeave = (event: DragEvent) => {
 
 const handleDrop = (event: DragEvent) => {
   event.preventDefault();
+  dragOver.value = false;
   const files = event.dataTransfer?.files ?? [];
   if (files.length > 0) {
     loadFile(files[0]);
