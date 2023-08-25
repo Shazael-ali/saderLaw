@@ -41,3 +41,7 @@ git clone git@gitlab.com:codendot/yii2-solutions/yii2-startup.git .
   - type: `developer` then yes
 - open your admin: `[[ url ]]/cnd-admin`
 - change admin path prefix in `_tiers.php` file located in config, ex: cnd-admin -> xyz-admin 
+
+## Documentation
+
+[Read Documentation](./docs/index.md)
