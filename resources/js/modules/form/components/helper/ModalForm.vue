@@ -14,7 +14,7 @@ defineOptions({
 
 type Slots = {
   default?: (props: { model: T }) => void;
-  header?: any
+  header?: any;
 };
 defineSlots<Slots>();
 
@@ -32,7 +32,7 @@ const {
 } = defineProps<Props>();
 
 type Emits = {
-  save: [model: T, done: () => void];
+  save: [model: T, done: (onlyStop?: boolean) => void];
 };
 const emit = defineEmits<Emits>();
 
@@ -42,7 +42,7 @@ const button = ref<any>(null);
 const [model, newModel, destroyModel] = createModel(modelClass);
 
 const open = <Item>(data?: Item) => {
-  newModel({...(data ?? {})});
+  newModel({ ...(data ?? {}) });
   nextTick(() => {
     modal.value?.open?.();
   });
@@ -52,11 +52,13 @@ const send = () => {
   model.value?.validate?.()?.then?.((valid: boolean) => {
     if (valid && model.value) {
       button.value?.start?.();
-      emit("save", model.value, () => {
+      emit("save", model.value, (onlyStop: boolean = false) => {
         button.value?.stop?.();
-        nextTick(() => {
-          modal.value?.close?.();
-        });
+        if (!onlyStop) {
+          nextTick(() => {
+            modal.value?.close?.();
+          });
+        }
       });
     }
   });

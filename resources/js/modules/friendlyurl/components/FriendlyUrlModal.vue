@@ -75,7 +75,7 @@ const open = () => {
     });
 };
 
-const save = (model: FriendlyUrl, done: () => void) => {
+const save = (model: FriendlyUrl, done: (onlyStop?: boolean) => void) => {
   let request;
   if (model.isNewRecord) {
     request = api().post("/friendlyUrl", model.data);
@@ -87,7 +87,10 @@ const save = (model: FriendlyUrl, done: () => void) => {
       `${name} url Saved Successfully`
     );
     done();
-  });
+  }).catch((err) => {
+    done(true);
+    model?.addRemoteErrors?.(err);
+  })
 };
 </script>
 <template>

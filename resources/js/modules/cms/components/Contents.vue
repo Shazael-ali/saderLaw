@@ -214,12 +214,6 @@ const fetchCategories = () => {
       `/categories?expand=local&filter[type]=${type}&sort=position,local.name`
     )
     .then(async ({ data }: any) => {
-      // const icon = await (createComponent<IconProps, IconExpose, any>(Icon))({
-      //       path: mdiRayStart,
-      //     });
-      //     console.log(icon)
-      // console.log(mdiRayStart)
-      // console.log(icon.svg())
       categories.value = displayTree(
         (item: any, prefix: string, level: number, hasChildren: boolean) => {
           return {

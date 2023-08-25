@@ -147,7 +147,7 @@ const edit = (data) => {
   modal.value?.open?.(record);
 };
 
-const save = (model: Seo, done: () => void) => {
+const save = (model: Seo, done: (onlyStop?: boolean) => void) => {
   const data = model.data;
   data.keywords = data.keywords?.split?.(",") ?? [];
   api()
@@ -156,7 +156,10 @@ const save = (model: Seo, done: () => void) => {
       successToast("Seo Created Successfully");
       crud.value?.refresh?.();
       done();
-    });
+    }).catch((err) => {
+    done(true);
+    model?.addRemoteErrors?.(err);
+  });
 };
 
 const params = computed(() => {
