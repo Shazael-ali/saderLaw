@@ -98,20 +98,6 @@ const updated = (event: SortableJS.SortableEvent) => {
 </script>
 <template>
   <div class="gallery" :key="version" v-bind="$attrs">
-    <template v-if="!max || (max && items.length < max)">
-      <ImageUploader
-        :accept="accept"
-        :aspect-ratio="aspectRatio"
-        :crop="crop"
-        :height="height"
-        :section="section"
-        :width="width"
-        @add="touch"
-        @image="update"
-        @done="blur"
-        class="add-item"
-      ></ImageUploader>
-    </template>
     <Sortable
       :list="items"
       item-key="url"
@@ -140,6 +126,20 @@ const updated = (event: SortableJS.SortableEvent) => {
         </div>
       </template>
     </Sortable>
+    <template v-if="!max || (max && items.length < max)">
+      <ImageUploader
+        :accept="accept"
+        :aspect-ratio="aspectRatio"
+        :crop="crop"
+        :height="height"
+        :section="section"
+        :width="width"
+        @add="touch"
+        @image="update"
+        @done="blur"
+        :class="{'add-item': items.length > 0}"
+      ></ImageUploader>
+    </template>
   </div>
 </template>
 <style lang="scss">
