@@ -7,7 +7,7 @@ use app\lib\TwigFilter;
 class At extends TwigFilter
 {
     public function __construct(
-        public array $data,
+        public ?array $data,
         public int | string $key,
         public ?string $defaultValue = null,
     ) {
@@ -20,6 +20,6 @@ class At extends TwigFilter
 
     public function execute()
     {
-        return array_key_exists($this->key, $this->data) ? $this->data[$this->key] : $this->defaultValue;
+        return is_array($this->data) && array_key_exists($this->key, $this->data) ? $this->data[$this->key] : $this->defaultValue;
     }
 }
