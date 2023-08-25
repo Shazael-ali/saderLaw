@@ -1,7 +1,11 @@
+ImageUploader
 <script setup lang="ts">
 import { ref } from "vue";
 import { Fancybox } from "@/lib/fancybox";
 import ImageUploader from "./ImageUploader.vue";
+import SortableJS from "sortablejs";
+import { Sortable } from "sortablejs-vue3";
+import { autoId } from "@/lib/helper/strings";
 
 type Accept = "image/jpeg" | "image/png" | "image/webp";
 
@@ -75,36 +79,25 @@ const view = (index: number) => {
   );
   emit("view", fancybox);
 };
+
+const options: SortableJS.SortableOptions = {
+  group: autoId(),
+};
+
+const updated = (event: SortableJS.SortableEvent) => {
+  const { oldIndex, newIndex } = event;
+
+  const list = [...items.value];
+  const element = list.splice(oldIndex, 1).at(0);
+  list.splice(newIndex, 0, element);
+
+  items.value = [...list];
+  version.value++;
+  emit("update", items.value, element);
+};
 </script>
-<style scoped lang="scss">
-.gallery {
-  display: flex;
-  flex-direction: v-bind(direction);
-  flex-wrap: wrap;
-  gap: 10px;
-  width: 100%;
-}
-</style>
 <template>
   <div class="gallery" :key="version" v-bind="$attrs">
-    <template v-for="(item, i) in items" :key="i">
-      <ImageUploader
-        v-if="item"
-        :accept="accept"
-        :aspect-ratio="aspectRatio"
-        :crop="crop"
-        :height="height"
-        :section="section"
-        :width="width"
-        :url="item"
-        :gallery="i"
-        @add="touch"
-        @image="update"
-        @done="blur"
-        @remove="() => remove(i)"
-        @view="view"
-      ></ImageUploader>
-    </template>
     <template v-if="!max || (max && items.length < max)">
       <ImageUploader
         :accept="accept"
@@ -116,7 +109,60 @@ const view = (index: number) => {
         @add="touch"
         @image="update"
         @done="blur"
+        class="add-item"
       ></ImageUploader>
     </template>
+    <Sortable
+      :list="items"
+      item-key="url"
+      class="inner"
+      @update="updated"
+      :options="options"
+    >
+      <template #item="{ element, index }">
+        <div>
+          <ImageUploader
+            v-if="element"
+            :accept="accept"
+            :aspect-ratio="aspectRatio"
+            :crop="crop"
+            :height="height"
+            :section="section"
+            :width="width"
+            :url="element"
+            :gallery="index"
+            @add="touch"
+            @image="update"
+            @done="blur"
+            @remove="() => remove(index)"
+            @view="view(index)"
+          ></ImageUploader>
+        </div>
+      </template>
+    </Sortable>
   </div>
 </template>
+<style lang="scss">
+.gallery {
+  display: flex;
+  flex-direction: v-bind(direction);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  .add-item {
+    .add-btn {
+      height: 50px;
+    }
+  }
+  .inner {
+    display: inline-flex;
+    flex-direction: v-bind(direction);
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    user-select: none;
+  }
+}
+</style>

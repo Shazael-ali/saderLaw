@@ -43,6 +43,8 @@
     "mitt": "^3.0.1",
     "outdent": "^0.8.0",
     "pinia": "^2.1.6",
+    "sortablejs": "^1.15.0",
+    "sortablejs-vue3": "^1.2.9",
     "tinycrop": "^1.7.0",
     "vue": "^3.3.4",
     "vue-debounce": "^4.0.0",

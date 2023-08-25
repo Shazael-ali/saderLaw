@@ -13,6 +13,10 @@ import { mdiCrop, mdiDelete, mdiEye, mdiPlusThick } from "@mdi/js";
 
 type Accept = "image/jpeg" | "image/png" | "image/webp";
 
+defineOptions({
+  inheritAttrs: false,
+})
+
 interface Props {
   section?: string;
   crop?: boolean;
@@ -280,7 +284,7 @@ defineExpose({ image: () => image.value });
 </script>
 <template>
   <template v-if="image">
-    <div class="image" :class="{ [image.extension]: true }">
+    <div class="image" :class="{ [image.extension]: true }" v-bind="$attrs">
       <img :src="image?.url ?? image" loading="lazy" class="img-fluid" />
       <div v-if="uploading" class="uploading">
         <div
@@ -307,6 +311,7 @@ defineExpose({ image: () => image.value });
       @dragover="handleDragOver"
       @dragleave="handleDragLeave"
       @drop="handleDrop"
+      v-bind="$attrs"
     >
       <template v-if="dragOver">
         <div class="drop-zone">Drop an image to upload</div>
