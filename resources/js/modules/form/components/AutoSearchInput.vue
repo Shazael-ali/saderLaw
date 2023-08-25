@@ -2,6 +2,7 @@
 import { Field } from "../lib/field";
 import FieldWrapper, { GroupSlots } from "./base/FieldWrapper.vue";
 import { nextTick, ref } from "vue";
+import { vHighlight } from "@/directives/highlight";
 
 defineOptions({
   inheritAttrs: false,
