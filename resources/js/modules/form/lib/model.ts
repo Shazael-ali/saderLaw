@@ -12,8 +12,8 @@ type RelationsErrorType = {
 };
 
 type Events = {
-  beforeValidate: EventDispatcher<{sender: Model, field?: Field}>;
-  afterValidate: EventDispatcher<{sender: Model, field?: Field}>;
+  beforeValidate: EventDispatcher<{ sender: Model; field?: Field }>;
+  afterValidate: EventDispatcher<{ sender: Model; field?: Field }>;
   beforeUpdate: EventDispatcher;
   afterUpdate: EventDispatcher;
 };
@@ -281,9 +281,9 @@ export abstract class Model extends Base<Events> implements Iterable<Field> {
         models[name] = {
           factory,
           model: metadata()
-            ?.languages?.map?.((item: any, i) =>
-              factory(this.initData[name]?.[i] ?? { language: item.value })
-            )
+            ?.languages?.map?.((item: any) => factory(
+              this.initData[name]?.find((record: any) => record.language === item.value) ?? { language: item.value }
+            ))
             ?.map?.((model: Model) => {
               model.parent = this;
               return model;
@@ -420,7 +420,7 @@ export abstract class Model extends Base<Events> implements Iterable<Field> {
           if (Object.hasOwn(flds, name)) {
             const errors = catchedErr.xhr.responseJSON.details[name];
             flds[name].addError(...errors);
-			flds[name].forceUpdate();
+            flds[name].forceUpdate();
           }
         }
       );
