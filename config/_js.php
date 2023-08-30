@@ -9,6 +9,11 @@ return function (Tier $tier) {
         $admin['cms'] = (require __DIR__ . '/_cms.php')();
         $admin['settings'] = require __DIR__ . '/settings/settings.php';
     }
+    $messagesfile = alias("@resources/messages/".language()."/app.php");
+    $messages = [];
+    if(is_file($messagesfile)){
+        $messages = require $messagesfile;
+    }
     return [
         'id' => $tier->id,
         'name' => app()->name,
@@ -28,7 +33,7 @@ return function (Tier $tier) {
                 'relative' => Url::base(),
             ],
         ],
-        'translations' => [],
+        'translations' => $messages,
         'permissions' => [],
         'isMobile' => isMobile(),
         'isTablet' => isTablet(),

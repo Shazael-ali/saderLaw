@@ -44,6 +44,9 @@ return [
     'POST media/image' => '/media/upload-image',
     'POST media/file' => '/media/upload-file',
 
+    // Statistics
+    'GET statistic' => '/statistic/numbers',
+
     // settings
     'GET settings/references' => '/setting/references',
     'POST settings/references' => '/setting/save-reference',
