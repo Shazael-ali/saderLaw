@@ -88,6 +88,7 @@ class PageLoader extends Widget
         background-color: var(--bg);
         font-size: calc(16px + (20 - 16) * (100vw - 320px) / (1280 - 320));
         z-index: 99999;
+        transform: translateY(0);
       }
 
       .page-loader.open {
