@@ -51,7 +51,7 @@ fetchNumbers();
       flex-direction: row;
       gap: 15px;
       min-width: 20%;
-      padding: 20px;
+      padding: 10px 20px;
       background: rgba($black, 0.16);
       border: 1px solid $black;
       user-select: none;
