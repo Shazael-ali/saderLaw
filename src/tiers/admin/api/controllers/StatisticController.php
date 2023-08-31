@@ -16,8 +16,6 @@ class StatisticController extends SController
     {
         $data = [];
 
-        $data[] = $this->admins();
-
         $cmsTypes = param('cms_type');
         foreach($cmsTypes as $type){
             $name = $type['name'];
@@ -26,6 +24,8 @@ class StatisticController extends SController
             }
             $data[] = $this->contents($name, Inflector::id2camel($type['label']));
         }
+
+        $data[] = $this->admins();
 
         $select = [];
         $from = [];
