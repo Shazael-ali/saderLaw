@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, Teleport } from 'vue';
+import { ref, onMounted, onUnmounted, Teleport, nextTick } from "vue";
 import CloseButton from "./CloseButton.vue";
 import { OffcanavsPlacement, OffcanavsResponsive } from "../types";
 import Offcanvas from "bootstrap/js/src/offcanvas";
@@ -38,9 +38,9 @@ const {
 const offcanvasRef = ref<any>(null);
 const offcanvas = ref<any>(null);
 
-const component = ref<any>(native?'div':Teleport);
+const component = ref<any>(native ? "div" : Teleport);
 
-type Emits = {
+export type Emits = {
   close: any;
   closed: any;
   prevented: any;
@@ -70,6 +70,7 @@ const onOpened = (e) => {
 };
 
 const create = () => {
+  console.log(offcanvasRef.value.cloneNode())
   offcanvas.value = new Offcanvas(offcanvasRef.value, {
     backdrop,
     keyboard,
@@ -77,7 +78,10 @@ const create = () => {
   });
   offcanvasRef.value.addEventListener("hide.bs.offcanvas", onClose);
   offcanvasRef.value.addEventListener("hidden.bs.offcanvas", onClosed);
-  offcanvasRef.value.addEventListener("hidePrevented.bs.offcanvas", onPrevented);
+  offcanvasRef.value.addEventListener(
+    "hidePrevented.bs.offcanvas",
+    onPrevented
+  );
   offcanvasRef.value.addEventListener("show.bs.offcanvas", onOpen);
   offcanvasRef.value.addEventListener("shown.bs.offcanvas", onOpened);
 };
