@@ -9,7 +9,8 @@ export const THEME_AUTO = 2;
 
 export const themes = ["light", "dark", "auto"];
 
-export const getStoredTheme = () => localStorage.getItem(`theme-${metadata?.()?.tier}`);
+export const getStoredTheme = () =>
+  localStorage.getItem(`theme-${metadata?.()?.tier}`);
 export const setStoredTheme = (theme) => {
   localStorage.setItem(`theme-${metadata?.()?.tier}`, theme);
 };
@@ -76,6 +77,11 @@ export const useThemeStore = defineStore("theme", () => {
 export function isDark() {
   const themeStore = useThemeStore();
   return themeStore.isDarkTheme;
+}
+
+export function theme() {
+  const themeStore = useThemeStore();
+  return themeStore.theme;
 }
 
 window

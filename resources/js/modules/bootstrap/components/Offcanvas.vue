@@ -1,8 +1,12 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from "vue";
+import { ref, onMounted, onUnmounted, Teleport } from 'vue';
 import CloseButton from "./CloseButton.vue";
 import { OffcanavsPlacement, OffcanavsResponsive } from "../types";
 import Offcanvas from "bootstrap/js/src/offcanvas";
+
+defineOptions({
+  inheritAttrs: false,
+});
 
 type Slots = {
   default: any;
@@ -18,6 +22,7 @@ type Props = {
   keyboard?: boolean;
   scroll?: boolean;
   noHeader?: boolean;
+  native?: boolean;
 };
 const {
   title = "",
@@ -27,10 +32,13 @@ const {
   keyboard = false,
   scroll = false,
   noHeader = false,
+  native = false,
 } = defineProps<Props>();
 
 const offcanvasRef = ref<any>(null);
 const offcanvas = ref<any>(null);
+
+const component = ref<any>(native?'div':Teleport);
 
 type Emits = {
   close: any;
@@ -89,18 +97,18 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-  offcanvasRef.value.removeEventListener("hide.bs.offcanvas", onClose);
-  offcanvasRef.value.removeEventListener("hidden.bs.offcanvas", onClosed);
-  offcanvasRef.value.removeEventListener(
+  offcanvasRef.value?.removeEventListener?.("hide.bs.offcanvas", onClose);
+  offcanvasRef.value?.removeEventListener?.("hidden.bs.offcanvas", onClosed);
+  offcanvasRef.value?.removeEventListener?.(
     "hidePrevented.bs.offcanvas",
     onPrevented
   );
-  offcanvasRef.value.removeEventListener("show.bs.offcanvas", onOpen);
-  offcanvasRef.value.removeEventListener("shown.bs.offcanvas", onOpened);
+  offcanvasRef.value?.removeEventListener?.("show.bs.offcanvas", onOpen);
+  offcanvasRef.value?.removeEventListener?.("shown.bs.offcanvas", onOpened);
 });
 </script>
 <template>
-  <Teleport to="body">
+  <component :is="component" to="body">
     <div
       ref="offcanvasRef"
       :class="{
@@ -113,16 +121,16 @@ onUnmounted(() => {
       v-bind="$attrs"
     >
       <div v-if="!noHeader" class="offcanvas-header">
-        <div class="offcanvas-title">
+        <div v-if="$slots.title || title" class="offcanvas-title">
           <slot name="title">
             <h5>{{ title }}</h5>
           </slot>
         </div>
-        <CloseButton @click.prevent.stop="close" />
+        <CloseButton @click.prevent.stop="close" class="ms-auto" />
       </div>
       <div class="offcanvas-body">
         <slot></slot>
       </div>
     </div>
-  </Teleport>
+  </component>
 </template>

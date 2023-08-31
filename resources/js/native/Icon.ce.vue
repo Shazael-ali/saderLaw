@@ -2,7 +2,7 @@
 import type { Props } from "@/components/Icon.vue";
 import * as Icons from "@mdi/js";
 import Icon from "@/components/Icon.vue";
-import { computed, onMounted } from 'vue';
+import { computed } from 'vue';
 
 const props = defineProps<Props>();
 const path = Icons[props.path] ?? props.path;

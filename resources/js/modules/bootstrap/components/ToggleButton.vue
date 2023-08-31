@@ -8,9 +8,15 @@ defineOptions({
 
 type Slots = {
   default: any;
-  content(props: { element: (el: any) => void, closed: () => void }): any;
+  content(props: { element: (el: any) => void; closed: () => void }): any;
 };
 defineSlots<Slots>();
+
+type Emits = {
+  open: any;
+  close: any;
+};
+const emit = defineEmits<Emits>();
 
 const elementRef = ref<any>(null);
 const opened = ref<boolean>(false);
@@ -21,7 +27,10 @@ const open = () => {
     elementRef.value?.open?.();
     nextTick(() => {
       elementRef.value?.update?.();
-    })
+      nextTick(() => {
+        emit("open");
+      });
+    });
   });
 };
 
@@ -30,8 +39,9 @@ const elementRefHandler = (el: any) => {
 };
 
 const closed = () => {
-    opened.value = false;
-}
+  opened.value = false;
+  emit("close");
+};
 
 onMounted(() => {});
 </script>

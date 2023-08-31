@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { api } from "@/lib/api";
+import Offcanvas from "@/modules/bootstrap/components/Offcanvas.vue";
+import ToggleButton from "@/modules/bootstrap/components/ToggleButton.vue";
 import { isDark } from "@/modules/theme";
 import { ref } from "vue";
 
@@ -22,6 +24,16 @@ fetchNumbers();
 </script>
 <template>
   <div :class="{ dashboard: true, dark: isDark() }">
+    <ToggleButton>
+      <span>Open</span>
+      <template #content="{element, closed}">
+        <Offcanvas :ref="element" @closed="closed">
+          <p>sdsa dhasdhasdasd sad sa</p>
+          <p>sdsa dhasdhasdasd sad sadf dsfdsfsd</p>
+          <p>sdsa dhasdhasdasd  f d dsf dsf sdf sd</p>
+        </Offcanvas>
+      </template>
+    </ToggleButton>
     <div v-if="numbers" class="numbers">
       <template v-for="item in numbers" :key="item.name">
         <div class="item" :data-name="item.name">
