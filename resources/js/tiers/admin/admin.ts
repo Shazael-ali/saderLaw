@@ -12,17 +12,14 @@ import "@scss/tiers/admin/admin.scss";
 import "@/native";
 
 (() => {
+  function main() {
+    // TODO...
+  }
 
-	function main()
-	{
-		// TODO...
-	}
-
-	document.addEventListener("readystatechange", async (event: any) => {
-		if (event.target.readyState === 'complete') {
-			(await import("@/modules/theme"))?.initTheme?.()
-			main()
-		}
-	})
-
-})()
+  document.addEventListener("readystatechange", async (event: any) => {
+    if (event.target.readyState === "complete") {
+      (await import("@/modules/theme"))?.initTheme?.();
+      main();
+    }
+  });
+})();

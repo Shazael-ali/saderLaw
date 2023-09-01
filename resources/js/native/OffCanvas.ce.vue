@@ -16,9 +16,15 @@ defineSlots<Slots>();
 
 const emit = defineEmits<Emits>();
 
-const instance = getCurrentInstance();
+const instance: any = getCurrentInstance();
 
 const theme = ref<any>(null);
+const toggleButton = ref<any>(null);
+const offCanvas = ref<any>(null);
+
+const setOffCanvas = (el: any) => {
+  offCanvas.value = el;
+};
 
 const onClose = (e) => {
   emit("close", e);
@@ -40,29 +46,50 @@ const onOpened = (e) => {
   emit("opened", e);
 };
 
+const open = () => {
+  toggleButton.value?.open?.();
+};
+
+const close = () => {
+  offCanvas.value?.close?.();
+};
+
+defineExpose({ open, close });
 
 onMounted(() => {
   theme.value = document.documentElement.dataset.bsTheme;
+  instance!.vnode!.el!.parentNode.host.open = open;
+  instance!.vnode!.el!.parentNode.host.close = close;
   instance!.vnode!.el!.parentNode.host.shadowRoot.appendChild(
     document.querySelector("#main-css")?.cloneNode()
   );
 });
 </script>
 <template>
-  <ToggleButton>
+  <ToggleButton ref="toggleButton">
     <template #default>
       <slot name="button"></slot>
     </template>
     <template #content="{ element, closed }">
       <Offcanvas
-        :ref="element"
+        :ref="
+          (el) => {
+            element(el);
+            setOffCanvas(el);
+          }
+        "
         v-bind="$attrs"
         native
         :class="{
-          'dark': theme === 'dark',
+          dark: theme === 'dark',
         }"
         @close="onClose"
-        @closed="(e) => { closed(); onClosed(e); }"
+        @closed="
+          (e) => {
+            closed();
+            onClosed(e);
+          }
+        "
         @prevented="onPrevented"
         @open="onOpen"
         @opened="onOpened"

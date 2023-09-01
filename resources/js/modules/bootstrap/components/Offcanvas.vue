@@ -70,7 +70,6 @@ const onOpened = (e) => {
 };
 
 const create = () => {
-  console.log(offcanvasRef.value.cloneNode())
   offcanvas.value = new Offcanvas(offcanvasRef.value, {
     backdrop,
     keyboard,

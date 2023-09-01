@@ -43,7 +43,7 @@ const closed = () => {
   emit("close");
 };
 
-onMounted(() => {});
+defineExpose({ open });
 </script>
 <template>
   <Button @click="open" v-bind="$attrs">
