@@ -73,7 +73,27 @@ class ContentsNode extends Node
             $compileExpression($compiler, $options["category"]);
             $compiler->write(']);');
         }
+
         $compiler->write('
+            $maxQuery = clone $query;
+        ');
+
+        if ($options["category"]) {
+            $compiler->write('
+                $maxQuery->select("MAX(content.updated_at,categories.updated_at)");
+            ');
+        }else{
+            $compiler->write('
+                $maxQuery->select("MAX(content.updated_at)");
+            ');
+        }
+
+        $compiler->write('
+            $dependency = createObject([
+                "class" => "yii\caching\DbDependency",
+                "sql" => sql($maxQuery),
+            ]);
+            $query->cache(true, $dependency);
             $context["sql"] = sql($query);
             $context["contents"] = $query->all();
         ');

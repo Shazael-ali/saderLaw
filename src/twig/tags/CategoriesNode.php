@@ -69,8 +69,17 @@ class CategoriesNode extends Node
             $compiler->write('$query->andWhere(["category.parent_id" => NULL]);');
         }
 
+        $compiler->write('
+            $maxQuery = clone $query;
+            $maxQuery->select("MAX(content.updated_at)");
+        ');
 
         $compiler->write('
+            $dependency = createObject([
+                "class" => "yii\caching\DbDependency",
+                "sql" => sql($maxQuery),
+            ]);
+            $query->cache(true, $dependency);
             $context["sql"] = sql($query);
             $context["categories"] = $query->all();
         ');
