@@ -6,12 +6,12 @@
 	<div class="row">
 		<div class="col-md-5">
 			<web-icon path="mdiAccount" color="warning"></web-icon>
-			<p>{{ content.model.local.excerpt | nl2br }}</p>
+			<p>{{ content.local.excerpt | nl2br }}</p>
 		</div>
 		<div
 			class="col-md-7">
 			{#{ content.html | raw }#}
-			<web-view blocks="{{ content.model.local.blocks | json }}"></web-view>
+			<web-view blocks="{{ content.local.blocks | json }}"></web-view>
 		</div>
 	</div>
 	{% endcontent %}
