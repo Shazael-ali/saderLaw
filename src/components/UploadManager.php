@@ -101,7 +101,7 @@ class UploadManager extends Component
         if (file_put_contents($path . '/' . $filename, file_get_contents($base64))) {
             return [
                 'name' => $originalName,
-                'url' => \baseUrl() . '/uploads/' . $section . '/' . date('Y/m/d') . '/' . $filename,
+                'url' => \baseAssetUrl() . '/uploads/' . $section . '/' . date('Y/m/d') . '/' . $filename,
                 'path' => $aliasPath . '/' . $filename,
                 'size' => sizeFormat(\filesize($path . '/' . $filename)),
                 'mime' => mime_content_type($path . '/' . $filename),
