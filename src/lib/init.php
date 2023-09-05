@@ -117,7 +117,7 @@ function initJavascriptData(Tier $tier)
     response()->headers->set('Content-Type', 'application/javascript');
     $fct = include alias('@config/_js.php');
     $rand = rand(1000, 5000);
-    $values = str_split(base64_encode(Json::encode($fct($tier))));
+    $values = str_split(base64_encode(json_encode($fct($tier))));
     $data = Json::encode(array_reduce($values, function ($list, $value) use ($rand) {
         $list[] = $rand - ord($value);
         return $list;
