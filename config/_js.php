@@ -25,6 +25,7 @@ return function (Tier $tier) {
         'token' => app()->has('user') ? session()->get('token') : null,
         'isGuest' => isGuest(),
         'isAuth' => isAuth(),
+        'route' => route(),
         'url' => [
             'self' =>  Url::base(true),
             'api' =>  Url::base(true) . $tier->api,

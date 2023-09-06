@@ -50,6 +50,7 @@ export type Metadata = {
   user?: null | any;
   isAuth?: boolean;
   isGuest?: boolean;
+  route?: string;
   translations?: { [msg: string]: string };
   permissions?: any;
   url?: Url;
@@ -156,4 +157,8 @@ export function cms(): Cms | null {
 
 export function settings(): Settings | null {
   return metadata()?.settings ?? null;
+}
+
+export function route(): string {
+  return metadata()?.route ?? "";
 }
