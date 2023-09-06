@@ -33,9 +33,8 @@ class PageLoader extends Widget
   private function _canLoad()
   {
     if ($this->once) {
-      $cookies = response()->cookies;
-      if (!$cookies->has("page-loader")) {
-        $cookies->add(new \yii\web\Cookie([
+      if (!request()->cookies->has("page-loader")) {
+        response()->cookies->add(new \yii\web\Cookie([
           'name' => 'page-loader',
           'value' => 'loaded',
           'expire' => 60 * 60 * 24 * 366 * 100,
