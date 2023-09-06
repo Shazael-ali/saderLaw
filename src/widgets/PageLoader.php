@@ -75,9 +75,7 @@ class PageLoader extends Widget
     $js = <<< JS
         document.addEventListener("readystatechange", async (event) => {
             if (event.target.readyState === "complete") {
-              setTimeout(() => {
-                document.querySelector(".page-loader")?.classList?.add("loaded");
-              }, 500);
+              document.querySelector(".page-loader")?.classList?.add("loaded");
             }
         });
         addEventListener("beforeunload",  () => {
