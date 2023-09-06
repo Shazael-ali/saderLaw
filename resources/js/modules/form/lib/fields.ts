@@ -12,6 +12,7 @@ import ToggleInput from '@/modules/form/components/ToggleInput.vue';
 import GalleryInput from '@/modules/upload/components/form/GalleryInput.vue';
 import TagsInput from '@/modules/form/components/TagsInput.vue';
 import EditorInput from '@/modules/editor/components/EditorInput.vue';
+import PhoneInput from "@/modules/phone/components/PhoneInput.vue";
 
 export const fields: {[name: string]: any} = {
     string: StringInput,
@@ -28,4 +29,5 @@ export const fields: {[name: string]: any} = {
     tags: TagsInput,
     editor: EditorInput,
     repeater: RepeaterInput,
+    phone: PhoneInput,
   }
