@@ -3,9 +3,8 @@ import intlTelInput from "intl-tel-input";
 import { GroupSlots } from "@/modules/form/components/base/FieldWrapper.vue";
 import { Field } from "@/modules/form/lib/field";
 import StringInput from "@/modules/form/components/StringInput.vue";
-import { ref, onMounted, computed, watch, onUnmounted } from "vue";
+import { ref, onMounted, computed, onUnmounted } from "vue";
 import { isDark } from "@/modules/theme";
-import { language } from "@/lib/metadata";
 
 defineOptions({
   inheritAttrs: false,
