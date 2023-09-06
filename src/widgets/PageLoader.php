@@ -9,15 +9,42 @@ use yii\web\View;
 class PageLoader extends Widget
 {
 
+  public bool $once = false;
+
+  protected bool $canLoad = false;
+
   public function init()
   {
     parent::init();
-    $this->_loadCss();
+    $this->canLoad = $this->_canLoad();
+    if ($this->canLoad) {
+      $this->_loadCss();
+    }
   }
 
   public function run()
   {
-    return $this->_minifierHtml($this->render("page-loader.twig"));
+    if ($this->canLoad) {
+      return $this->_minifierHtml($this->render("page-loader.twig"));
+    }
+    return "";
+  }
+
+  private function _canLoad()
+  {
+    if ($this->once) {
+      $cookies = response()->cookies;
+      if (!$cookies->has("page-loader")) {
+        $cookies->add(new \yii\web\Cookie([
+          'name' => 'page-loader',
+          'value' => 'loaded',
+          'expire' => 60 * 60 * 24 * 366 * 100,
+        ]));
+        return true;
+      }
+      return false;
+    }
+    return true;
   }
 
   private function _minifierHtml($code)
