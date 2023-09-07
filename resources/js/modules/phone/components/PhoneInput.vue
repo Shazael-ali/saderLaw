@@ -36,6 +36,12 @@ const onChange = (e: any) => {
   field.update(instance.value.getNumber());
 };
 
+const setCountry = (countryCode: string) => {
+    instance.value.setCountry(countryCode);
+    field.update(instance.value.getNumber());
+}
+defineExpose({ setCountry });
+
 onMounted(() => {
   instance.value = intlTelInput(input.value, {
     utilsScript:
