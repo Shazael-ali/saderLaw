@@ -281,9 +281,13 @@ export abstract class Model extends Base<Events> implements Iterable<Field> {
         models[name] = {
           factory,
           model: metadata()
-            ?.languages?.map?.((item: any) => factory(
-              this.initData[name]?.find((record: any) => record.language === item.value) ?? { language: item.value }
-            ))
+            ?.languages?.map?.((item: any) =>
+              factory(
+                this.initData[name]?.find(
+                  (record: any) => record.language === item.value
+                ) ?? { language: item.value }
+              )
+            )
             ?.map?.((model: Model) => {
               model.parent = this;
               return model;
@@ -425,5 +429,9 @@ export abstract class Model extends Base<Events> implements Iterable<Field> {
         }
       );
     }
+  }
+
+  getField(name: string): Field {
+    return this[name] ?? null;
   }
 }
