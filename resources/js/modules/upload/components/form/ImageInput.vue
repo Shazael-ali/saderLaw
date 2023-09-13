@@ -5,7 +5,7 @@ import FieldWrapper, {
 } from "@/modules/form/components/base/FieldWrapper.vue";
 import ImageUploader from "../ImageUploader.vue";
 
-type Accept = "image/jpeg" | "image/png" | "image/webp";
+type Accept = "image/jpeg" | "image/png" | "image/x-png" | "image/webp" | "image/svg+xml";
 
 defineOptions({
   inheritAttrs: false,

@@ -11,7 +11,7 @@ import { Fancybox } from "@/lib/fancybox";
 import Icon from "@/components/Icon.vue";
 import { mdiCrop, mdiDelete, mdiEye, mdiPlusThick } from "@mdi/js";
 
-type Accept = "image/jpeg" | "image/png" | "image/webp";
+type Accept = "image/jpeg" | "image/png" | "image/x-png" | "image/webp" | "image/svg+xml";
 
 defineOptions({
   inheritAttrs: false,
