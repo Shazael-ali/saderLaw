@@ -137,11 +137,11 @@ export class Field extends Base<Events> {
     return this.errors.length > 0;
   }
 
-  touch(e) {
+  touch(e: any = null) {
     setTouch(this, true);
   }
 
-  blur(e) {
+  blur(e: any) {
     if (e.target.value) {
       setBlur(this, true);
     }

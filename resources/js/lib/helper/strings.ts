@@ -1,5 +1,6 @@
 import { Color } from "@/modules/bootstrap/types";
 import { random } from "./numbers";
+import { parsePhoneNumber } from "libphonenumber-js";
 
 export const autoId = (prefix: string = "id") => {
   return `${prefix}-${random(1000, 9999)}-${random(100000, 999999)}-${random(
@@ -289,3 +290,9 @@ export const sortHexColors = (colors: Array<string>) => {
 
   return sortColorsByLuma(objs);
 };
+
+export function displayPhone(phone: string) {
+  const phoneNumber = parsePhoneNumber(phone);
+  return phoneNumber.format("INTERNATIONAL");
+}
+

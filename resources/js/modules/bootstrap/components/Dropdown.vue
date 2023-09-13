@@ -219,4 +219,12 @@ onUnmounted(() => {
     }
   }
 }
+
+.dropdown-menu {
+  max-height: 300px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  content-visibility: auto;
+  contain-intrinsic-size: 0 300px;
+}
 </style>
