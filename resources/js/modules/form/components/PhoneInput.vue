@@ -33,7 +33,7 @@ field.parent.validationRules.push(PhoneRule.assign(field));
 const phoneNumber = ref<any>(parsePhoneNumber(field.value))
 const keyword = ref<string>('')
 
-const code = computed(() => phoneNumber.value?.country ?? null)
+const code = computed(() => phoneNumber.value?.country ?? "XX")
 const countryCallingCode = computed(() => phoneNumber.value?.countryCallingCode ?? null)
 const nationalNumber = computed(() => phoneNumber.value?.nationalNumber ?? null)
 const number = computed(() => phoneNumber.value?.number ?? null)
