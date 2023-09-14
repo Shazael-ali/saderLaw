@@ -50,6 +50,7 @@ return function (Tier $tier) {
             'measurementId' => env('FIREBASE_MEASUREMENT_ID'),
             'vapidKey' => env('FIREBASE_VAPID_KEY'),
         ],
+        'recaptchaSiteKey' => env('RECAPTCHA_SITE_KEY'),
         ...$admin,
     ];
 };

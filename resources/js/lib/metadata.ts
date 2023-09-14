@@ -61,6 +61,7 @@ export type Metadata = {
   settings?: Settings;
   balancesGroups?: string[][];
   currenciesSort?: string[];
+  recaptchaSiteKey?: string;
 };
 
 function decodeData(): any {

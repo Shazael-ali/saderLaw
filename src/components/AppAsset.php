@@ -26,5 +26,14 @@ class AppAsset extends AssetBundle
             'onload' => "this.onload=null;this.rel='stylesheet';document.getElementById('coverage')?.remove()",
             'id' => 'main-css',
         ]);
+        view()->registerLinkTag([
+            'rel' => 'preconnect',
+            'href' => 'https://www.google.com',
+        ]);
+        view()->registerLinkTag([
+            'rel' => 'preconnect',
+            'href' => 'https://www.gstatic.com',
+            'crossorigin' => true,
+        ]);
     }
 }

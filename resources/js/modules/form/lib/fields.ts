@@ -13,6 +13,7 @@ import GalleryInput from "@/modules/upload/components/form/GalleryInput.vue";
 import TagsInput from "@/modules/form/components/TagsInput.vue";
 import EditorInput from "@/modules/editor/components/EditorInput.vue";
 import PhoneInput from "@/modules/form/components/PhoneInput.vue";
+import RecaptchaInput from "../components/RecaptchaInput.vue";
 
 export const fields: { [name: string]: any } = {
   string: StringInput,
@@ -30,4 +31,5 @@ export const fields: { [name: string]: any } = {
   editor: EditorInput,
   repeater: RepeaterInput,
   phone: PhoneInput,
+  recaptcha: RecaptchaInput,
 };
