@@ -22,9 +22,11 @@ type Props = {
   fields: Fields<S>;
   fetch: FetchCallback<T>;
   keyName?: string;
+  theme?: false | 'light' | 'dark';
+  orderBy?: false | string;
 };
 
-const { fields, fetch, keyName = "id" } = defineProps<Props>();
+const { fields, fetch, keyName = "id", theme = false, orderBy = false } = defineProps<Props>();
 
 const columns = computed<Fields<S>>(() => fields);
 
@@ -68,8 +70,8 @@ const data = shallowRef<T[]>([]);
 const page = ref<number>(1);
 const perPage = ref<number>(5);
 const keyword = ref<any>("");
-const sortName = ref<string>(keyName);
-const sortAsc = ref<boolean>(true);
+const sortName = ref<string>(orderBy || keyName);
+const sortAsc = ref<boolean>(orderBy ? orderBy.startsWith('-') ? false : true : true);
 const total = ref(0);
 const pages = ref(0);
 const pagesButtons = ref(5);
@@ -99,7 +101,7 @@ const load = async () => {
       emit("empty");
     }
     version.value++;
-  } catch (e: any) {}
+  } catch (e: any) { }
   refresher.value?.stop?.();
 };
 
@@ -169,14 +171,8 @@ defineExpose({ refresh, length: () => length.value, data: () => data.value });
     <div class="row">
       <div class="col-md-5">
         <div class="d-flex flex-horizontal gap-3">
-          <Button
-            color="primary"
-            @click="refresh"
-            ref="refresher"
-            spinner-small
-            spinner-color="light"
-            style="min-width: 50px"
-          >
+          <Button color="primary" @click="refresh" ref="refresher" spinner-small spinner-color="light"
+            style="min-width: 50px">
             <Icon :path="mdiRefresh" />
           </Button>
           <Search v-model="keyword" @clear="clear" @search="search">
@@ -203,27 +199,19 @@ defineExpose({ refresh, length: () => length.value, data: () => data.value });
     </div>
     <slot name="before"></slot>
     <div class="table-responsive">
-      <table
-        class="table table-bordered table-striped table-hover m-0"
-        :class="{ 'table-dark': isDarkTheme }"
-      >
+      <table class="table table-bordered table-striped table-hover m-0"
+        :class="{ 'table-dark': (!theme && isDarkTheme) || (theme && theme === 'dark') }">
         <thead>
           <tr>
             <th v-if="$slots.details" class="fitable no-select">&nbsp;</th>
             <th class="fitable no-select">#</th>
-            <template
-              v-for="(field, index) in columns"
-              :key="`${field.name}-${index}`"
-            >
-              <th
-                v-if="isVisible(field)"
-                :class="{
-                  fitable: field.fitable,
-                  'no-select': true,
-                  pointer: field.sortable,
-                  'table-active': field.sortable && sortName === field.name,
-                }"
-              >
+            <template v-for="(field, index) in columns" :key="`${field.name}-${index}`">
+              <th v-if="isVisible(field)" :class="{
+                fitable: field.fitable,
+                'no-select': true,
+                pointer: field.sortable,
+                'table-active': field.sortable && sortName === field.name,
+              }">
                 <div class="d-flex gap-2" @click.prevent.stop="loadSort(field)">
                   <span>
                     <slot :name="`${field.name}Header`" :field="field">
@@ -231,11 +219,8 @@ defineExpose({ refresh, length: () => length.value, data: () => data.value });
                     </slot>
                   </span>
                   <template v-if="field.sortable && sortName === field.name">
-                    <Icon
-                      :path="sortAsc ? mdiSortAscending : mdiSortDescending"
-                      :class="{ 'ms-auto': true }"
-                      :color="isDark() ? 'info' : 'primary'"
-                    />
+                    <Icon :path="sortAsc ? mdiSortAscending : mdiSortDescending" :class="{ 'ms-auto': true }"
+                      :color="isDark() ? 'info' : 'primary'" />
                   </template>
                   <template v-else>
                     <Icon :path="mdiSort" class="ms-auto text-muted" />
@@ -244,10 +229,7 @@ defineExpose({ refresh, length: () => length.value, data: () => data.value });
               </th>
             </template>
             <template v-if="$slots.moreActions || $slots.actions">
-              <th
-                :colspan="$slots.moreActions && $slots.actions ? 2 : 1"
-                class="fitable no-select"
-              >
+              <th :colspan="$slots.moreActions && $slots.actions ? 2 : 1" class="fitable no-select">
                 Actions
               </th>
             </template>
@@ -257,34 +239,19 @@ defineExpose({ refresh, length: () => length.value, data: () => data.value });
           <template v-for="(item, r) in data" :key="item[keyName]">
             <tr>
               <td v-if="$slots.details" class="fitable no-select align-middle">
-                <Icon
-                  :path="
-                    inDetailsMode(item) ? mdiMinusBoxOutline : mdiPlusBoxOutline
-                  "
-                  @click="toggleDetails(item)"
-                  class="pointer"
-                />
+                <Icon :path="inDetailsMode(item) ? mdiMinusBoxOutline : mdiPlusBoxOutline
+                  " @click="toggleDetails(item)" class="pointer" />
               </td>
               <td class="fitable no-select align-middle">{{ r + 1 }}</td>
-              <template
-                v-for="(field, c) in columns"
-                :key="`${field.name}-${c}`"
-              >
-                <td
-                  v-if="isVisible(field)"
-                  :class="{
-                    fitable: field.fitable,
-                    'select-all': true,
-                    'table-active': field.sortable && sortName === field.name,
-                    border: field.sortable && sortName === field.name,
-                    'align-middle': true,
-                  }"
-                >
-                  <slot
-                    :name="`${field.name}Value`"
-                    :field="field"
-                    :item="item"
-                  >
+              <template v-for="(field, c) in columns" :key="`${field.name}-${c}`">
+                <td v-if="isVisible(field)" :class="{
+                  fitable: field.fitable,
+                  'select-all': true,
+                  'table-active': field.sortable && sortName === field.name,
+                  border: field.sortable && sortName === field.name,
+                  'align-middle': true,
+                }">
+                  <slot :name="`${field.name}Value`" :field="field" :item="item">
                     {{ item[field.name as string] }}
                   </slot>
                 </td>
@@ -319,13 +286,8 @@ defineExpose({ refresh, length: () => length.value, data: () => data.value });
       </table>
     </div>
     <slot name="after"></slot>
-    <Pagination
-      v-model:page="page"
-      v-model:per-page="perPage"
-      v-model:total="total"
-      v-model:buttons="pagesButtons"
-      @change="changePage"
-    >
+    <Pagination v-model:page="page" v-model:per-page="perPage" v-model:total="total" v-model:buttons="pagesButtons"
+      @change="changePage">
     </Pagination>
     <slot name="end"></slot>
   </div>
@@ -337,17 +299,21 @@ defineExpose({ refresh, length: () => length.value, data: () => data.value });
   flex-direction: column;
   gap: 20px;
 }
+
 .fitable {
   text-align: center;
   white-space: nowrap;
   width: 1%;
 }
+
 .no-select {
   user-select: none;
 }
+
 .select-all {
   user-select: all;
 }
+
 .pointer {
   cursor: pointer;
 }
