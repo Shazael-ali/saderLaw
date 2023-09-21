@@ -31,8 +31,14 @@ const { fields, fetch, keyName = "id", theme = false, orderBy = false } = define
 const columns = computed<Fields<S>>(() => fields);
 
 type GlobalSlots = {
+  start: any;
+  end: any;
   before: any;
   after: any;
+  startSearch: any;
+  beforeSearch: any;
+  afterSearch: any;
+  endSearch: any;
   topActions: any;
   actions: (props: { item: T }) => any;
   moreActions: (props: { item: T }) => any;
@@ -176,17 +182,17 @@ defineExpose({ refresh, length: () => length.value, data: () => data.value });
             <Icon :path="mdiRefresh" />
           </Button>
           <Search v-model="keyword" @clear="clear" @search="search">
-            <template v-if="$slots['start-search']" #start-search>
-              <slot name="start-search"> </slot>
+            <template v-if="$slots['startSearch']" #start-search>
+              <slot name="startSearch"> </slot>
             </template>
-            <template v-if="$slots['before-search']" #before-search>
-              <slot name="before-search"> </slot>
+            <template v-if="$slots['beforeSearch']" #before-search>
+              <slot name="beforeSearch"> </slot>
             </template>
-            <template v-if="$slots['after-search']" #after-search>
-              <slot name="after-search"> </slot>
+            <template v-if="$slots['aftersearch']" #after-search>
+              <slot name="afterSearch"> </slot>
             </template>
-            <template v-if="$slots['end-search']" #end-search>
-              <slot name="end-search"> </slot>
+            <template v-if="$slots['endSearch']" #end-search>
+              <slot name="endSearch"> </slot>
             </template>
           </Search>
         </div>

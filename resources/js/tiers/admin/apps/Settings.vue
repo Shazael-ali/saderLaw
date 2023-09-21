@@ -75,7 +75,6 @@ onMounted(() => {
 });
 </script>
 <template>
-  <pre>{{ typeof list }}</pre>
   <ContentLoader v-if="Array.isArray(setting)" ref="loader" title="Settings">
     <div class="row">
       <div class="col-md-3">
