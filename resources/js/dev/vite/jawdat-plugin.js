@@ -2,13 +2,22 @@ import chalk from "chalk";
 import { scanAppComponents } from "../lib/pre-vue";
 const fs = require("fs");
 
-export function jawdatPlugin({ rootPath, tier, env = {} }) {
+export function jawdatPlugin({
+  rootPath,
+  tier,
+  mode,
+  env = {},
+  extraInputs = {},
+}) {
   const ids = [];
 
   return {
     name: "jawdatPlugin",
     config: async (config, { command }) => {
-      const entries = await scanAppComponents(rootPath, [tier], env);
+      const entries = {
+        ...(await scanAppComponents(rootPath, [tier], env)),
+        ...extraInputs,
+      };
 
       console.log("\n", chalk.greenBright.bold("Entries Files"), " : \n");
       const keys = Object.keys(entries);
@@ -61,7 +70,6 @@ export function jawdatPlugin({ rootPath, tier, env = {} }) {
     },
     buildEnd(error) {},
     closeBundle() {
-      const mode = env.YII_ENV;
       const filename = `${rootPath}/public/${mode}/${tier}/main.css`;
       let css = fs.readFileSync(filename, { encoding: "utf8", flag: "r" });
       css = css.replace(
