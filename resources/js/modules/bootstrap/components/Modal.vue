@@ -180,6 +180,7 @@ onUnmounted(() => {
                 data-bs-dismiss="modal"
                 aria-label="Close"
                 @click="dismiss"
+                class="align-self-start"
               />
             </template>
           </div>
