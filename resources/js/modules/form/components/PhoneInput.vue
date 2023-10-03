@@ -30,7 +30,7 @@ const { field, noLabel = false, placeholder = props.field.label, allowedCountrie
 
 field.parent.validationRules.push(PhoneRule.assign(field));
 
-const phoneNumber = ref<any>(parsePhoneNumber(field.value))
+const phoneNumber = ref<any>(parsePhoneNumber(field.value ? field.value : ""))
 const keyword = ref<string>('')
 
 const code = computed(() => phoneNumber.value?.country ?? "XX")
@@ -39,7 +39,7 @@ const nationalNumber = computed(() => phoneNumber.value?.nationalNumber ?? null)
 const number = computed(() => phoneNumber.value?.number ?? null)
 
 field.events.afterUpdate.listen(() => {
-    phoneNumber.value = parsePhoneNumber(field.value);
+    phoneNumber.value = parsePhoneNumber(field.value ? field.value : "");
 })
 
 const formatNational = () => phoneNumber.value.formatNational()
@@ -142,7 +142,7 @@ defineExpose({ code: () => code.value, countryCallingCode: () => countryCallingC
         </template>
         <template #="{ id }">
             <input :id="id" class="form-control" :class="{ 'is-invalid': field.hasErrors }"
-                :value="field.value.replace(`+${countryCallingCode}`, '')" v-bind="$attrs" @input="update" @focus="touch"
+                :value="field.value?field.value.replace(`+${countryCallingCode}`, ''):''" v-bind="$attrs" @input="update" @focus="touch"
                 @blur="blur" autocomplete="off" spellcheck="false" :placeholder="placeholder" />
         </template>
     </FieldWrapper>

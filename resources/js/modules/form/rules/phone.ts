@@ -7,7 +7,10 @@ export class PhoneRule extends Rule {
   }
   validate(): Promise<boolean> {
     return new Promise((resolve) => {
-      resolve(isValidPhoneNumber(this.field.value));
+      if (this.field.value === "+null") {
+        this.field.update("");
+      }
+      resolve(!this.field.value || isValidPhoneNumber(this.field.value));
     });
   }
 }
