@@ -12,6 +12,11 @@ class Setting
         return $this->_categories[] = $category;
     }
 
+    public function repeater(string $name): SettingCategory | null
+    {
+        return new SettingCategory("repeater_$name");
+    }
+
     public function toArray(): array
     {
         return array_map(function ($category) {

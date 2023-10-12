@@ -97,17 +97,6 @@ onMounted(() => {
                           :attributes="fld.attributes"
                           :props="fld.props"
                         />
-                        <!--<input
-                          :id="id"
-                          class="form-control"
-                          v-model="value[col]"
-                          @input="update"
-                          @focus="touch"
-                          @blur="blur"
-                          autocomplete="off"
-                          spellcheck="false"
-                          :placeholder="col"
-                        />-->
                       </div>
                     </template>
                   </div>
@@ -132,3 +121,8 @@ onMounted(() => {
     </template>
   </FieldWrapper>
 </template>
+<style scoped lang="scss">
+.repeater-layout {
+  flex: auto;
+}
+</style>
