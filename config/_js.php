@@ -29,6 +29,7 @@ return function (Tier $tier) {
         'url' => [
             'self' =>  Url::base(true),
             'api' =>  Url::base(true) . $tier->api,
+            'public' => baseAssetUrl(),
             'base' => [
                 'absolute' => Url::base(true),
                 'relative' => Url::base(),

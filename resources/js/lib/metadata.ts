@@ -3,6 +3,7 @@ let _initData: any = null;
 export type Url = {
   api: string;
   self: string;
+  public: string;
   base: {
     absolute: string;
     relative: string;
