@@ -2,7 +2,7 @@
 
 return function () {
     $friendlyRules = [];
-    if(tier()->id == "website" && is_file(dirname(__DIR__) . "/runtime/friendly-url.php")){
+    if(tier()->id == env('DEFAULT_TIER') && is_file(dirname(__DIR__) . "/runtime/friendly-url.php")){
         $friendlyRules = require_once dirname(__DIR__) . "/runtime/friendly-url.php";
     }
 
