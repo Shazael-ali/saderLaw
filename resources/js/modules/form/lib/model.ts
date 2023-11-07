@@ -259,7 +259,7 @@ export abstract class Model extends Base<Events> implements Iterable<Field> {
           factory,
           model: new Array(initCount)
             .fill(null)
-            .map(() => factory(this.initData[name] ?? {}))
+            .map((_, i: number) => factory(this.initData[name][i] ?? {}))
             .map((model: Model) => {
               model.parent = this;
               return model;
