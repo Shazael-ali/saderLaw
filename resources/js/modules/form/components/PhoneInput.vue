@@ -23,18 +23,20 @@ type Props = {
     allowedCountries?: Array<CountryCode>;
     ignoredCountries?: Array<CountryCode>;
     preferredCountries?: Array<CountryCode>;
+    defaultCountry?: string | false;
+    defaultCallingCode?: string | false;
 };
 const props = defineProps<Props>();
 
-const { field, noLabel = false, placeholder = props.field.label, allowedCountries = [], ignoredCountries = [], preferredCountries = [] } = props;
+const { field, noLabel = false, placeholder = props.field.label, allowedCountries = [], ignoredCountries = [], preferredCountries = [], defaultCountry = false, defaultCallingCode = false } = props;
 
 field.parent.validationRules.push(PhoneRule.assign(field));
 
 const phoneNumber = ref<any>(parsePhoneNumber(field.value ? field.value : ""))
 const keyword = ref<string>('')
 
-const code = computed(() => phoneNumber.value?.country ?? "XX")
-const countryCallingCode = computed(() => phoneNumber.value?.countryCallingCode ?? null)
+const code = computed(() => defaultCountry? defaultCountry : (phoneNumber.value?.country ?? "XX"))
+const countryCallingCode = computed(() => defaultCallingCode ? defaultCallingCode : (phoneNumber.value?.countryCallingCode ?? null))
 const nationalNumber = computed(() => phoneNumber.value?.nationalNumber ?? null)
 const number = computed(() => phoneNumber.value?.number ?? null)
 
@@ -115,7 +117,7 @@ defineExpose({ code: () => code.value, countryCallingCode: () => countryCallingC
             <slot :name="slot" v-bind="{ ...scope }" />
         </template>
         <template #buttonBefore>
-            <Dropdown div @opened="focus" @closed="clear">
+            <Dropdown div auto-close @opened="focus" @closed="clear">
                 <template #button>
                     <span :class="{ fi: true, [`fi-${code?.toLowerCase?.()}`]: true }"></span> {{
                         countryCallingCode ? `+${countryCallingCode}` : "--" }}
