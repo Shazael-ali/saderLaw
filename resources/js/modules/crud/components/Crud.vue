@@ -11,7 +11,7 @@ import {
   mdiSortAscending,
   mdiSortDescending,
 } from "@mdi/js";
-import { shallowRef, ref, computed, getCurrentInstance, onMounted } from "vue";
+import { shallowRef, ref, computed, getCurrentInstance, onMounted, nextTick } from 'vue';
 import { storeToRefs } from "pinia";
 import Pagination from "@/components/Pagination.vue";
 import Search from "@/components/Search.vue";
@@ -64,6 +64,8 @@ defineSlots<Slots>();
 type Emits = {
   empty: any;
   noEmpty: any;
+  openDetails: [item: T];
+  closeDetails: [item: T];
 };
 const emit = defineEmits<Emits>();
 
@@ -76,7 +78,7 @@ const data = shallowRef<T[]>([]);
 const page = ref<number>(1);
 const perPage = ref<number>(5);
 const keyword = ref<any>("");
-const sortName = ref<string>((orderBy || keyName).replace('-',''));
+const sortName = ref<string>((orderBy || keyName).replace('-', ''));
 const sortAsc = ref<boolean>(orderBy ? orderBy.startsWith('-') ? false : true : true);
 const total = ref(0);
 const pages = ref(0);
@@ -85,7 +87,7 @@ const details = ref<any>({});
 const refresher = ref<any>(null);
 const version = ref<number>(0);
 
-const load = async () => {
+const load = async (callback: (params: {data: Array<T>, total: number, page: number, perPage: number, pages: number}) => void = () => { }) => {
   refresher.value?.start?.();
   try {
     const response = await fetch({
@@ -107,6 +109,9 @@ const load = async () => {
       emit("empty");
     }
     version.value++;
+    nextTick(() => {
+      callback({data: data.value, total: total.value, page: page.value, perPage: perPage.value, pages: pages.value});
+    })
   } catch (e: any) { }
   refresher.value?.stop?.();
 };
@@ -135,8 +140,8 @@ const clear = () => {
   load();
 };
 
-const refresh = () => {
-  load();
+const refresh = (callback: (params: {data: Array<T>, total: number, page: number, perPage: number, pages: number}) => void = () => { }) => {
+  load(callback);
 };
 
 const isVisible = (field: Field) => {
@@ -154,7 +159,13 @@ const colsCount = computed(() => {
 });
 
 const toggleDetails = (item: T) => {
-  details.value = { ...details.value, [item[keyName]]: !inDetailsMode(item) };
+  const opened = !inDetailsMode(item);
+  details.value = { ...details.value, [item[keyName]]: opened };
+  if (opened) {
+    emit('openDetails', item);
+  } else {
+    emit('closeDetails', item);
+  }
 };
 
 const inDetailsMode = (item: T) => {
@@ -169,7 +180,7 @@ onMounted(() => {
   load();
 });
 
-defineExpose({ refresh, length: () => length.value, data: () => data.value });
+defineExpose({ refresh, length: () => length.value, data: () => data.value, toggleDetails });
 </script>
 <template>
   <div class="crud-component" :key="`crud-${version}`">
@@ -226,7 +237,7 @@ defineExpose({ refresh, length: () => length.value, data: () => data.value });
                   </span>
                   <template v-if="field.sortable && sortName === field.name">
                     <Icon :path="sortAsc ? mdiSortAscending : mdiSortDescending" :class="{ 'ms-auto': true }"
-                      :color="isDark() ? 'info' : 'primary'" />
+                      color="primary" />
                   </template>
                   <template v-else>
                     <Icon :path="mdiSort" class="ms-auto text-muted" />
