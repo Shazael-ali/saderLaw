@@ -35,8 +35,11 @@ field.parent.validationRules.push(PhoneRule.assign(field));
 const phoneNumber = ref<any>(parsePhoneNumber(field.value ? field.value : ""))
 const keyword = ref<string>('')
 
-const code = computed(() => defaultCountry? defaultCountry : (phoneNumber.value?.country ?? "XX"))
-const countryCallingCode = computed(() => defaultCallingCode ? defaultCallingCode : (phoneNumber.value?.countryCallingCode ?? null))
+const userDefaultCountry = ref<string | false>(defaultCountry)
+const userDefaultCallingCode = ref<string | false>(defaultCallingCode)
+
+const code = computed(() => userDefaultCountry.value? userDefaultCountry.value : (phoneNumber.value?.country ?? "XX"))
+const countryCallingCode = computed(() => userDefaultCallingCode.value ? userDefaultCallingCode.value : (phoneNumber.value?.countryCallingCode ?? null))
 const nationalNumber = computed(() => phoneNumber.value?.nationalNumber ?? null)
 const number = computed(() => phoneNumber.value?.number ?? null)
 
@@ -79,6 +82,8 @@ const countries = computed(() => {
 
 const changeCountry = (country: any) => {
     field.touch();
+    userDefaultCountry.value = false;
+    userDefaultCallingCode.value = false;
     field.update(`+${country.callingCode}${field.value.replace(`+${countryCallingCode.value}`, '')}`)
 }
 
