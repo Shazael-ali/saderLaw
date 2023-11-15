@@ -11,10 +11,11 @@ defineSlots<GroupSlots>();
 type Props = {
   field: Field;
   noLabel?: boolean;
+  placeholder?: string;
 };
 const props = defineProps<Props>();
 
-const { field, noLabel = false } = props;
+const { field, noLabel = false, placeholder = props.field.label } = props;
 
 const update = (e) => {
   field.update(e.target.value);
@@ -45,6 +46,7 @@ const blur = (e) => {
         autocomplete="off"
         spellcheck="false"
         style="resize: none"
+        :placeholder="placeholder"
         >{{ field.value }}</textarea
       >
     </template>

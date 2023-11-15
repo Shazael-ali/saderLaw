@@ -1,8 +1,9 @@
 <script lang="ts" setup>
 import { Field } from "../lib/field";
 import FieldWrapper, { GroupSlots } from "./base/FieldWrapper.vue";
-import { nextTick, ref } from "vue";
+import { nextTick, ref, computed } from 'vue';
 import { vHighlight } from "@/directives/highlight";
+import { vDebounce } from "@/directives/debounce";
 
 defineOptions({
   inheritAttrs: false,
@@ -41,15 +42,12 @@ type Emits = {
 };
 const emit = defineEmits<Emits>();
 
-const list: any = ref(null);
-
-const menuRef = ref(null);
-
-const queryInput: any = ref(null);
-
-const loading: any = ref(false);
-
-const call: any = ref(0);
+const list = ref<any>(null);
+const menuRef = ref<any>(null);
+const queryInput = ref<any>(null);
+const selectedElement = ref<any>(null);
+const loading = ref<boolean>(false);
+const call = ref<number>(0);
 
 const search = (value: string, event: any) => {
   const newQuery = `${value}`;
@@ -58,7 +56,7 @@ const search = (value: string, event: any) => {
     const nextJob = () => {
       loading.value = false;
       selectionIndex.value = 0;
-      if (!list.value.length) {
+      if (!(list.value?.length ?? false)) {
         emit("empty", value);
       }
       call.value++;
@@ -104,6 +102,12 @@ const hide = () => {
 
 const selectionIndex = ref(0);
 
+const selectElement = (el, index) => {
+  if (index === selectionIndex.value) {
+    selectedElement.value = el;
+  }
+}
+
 const selectPrev = (e) => {
   if (
     Array.isArray(list.value) &&
@@ -111,6 +115,13 @@ const selectPrev = (e) => {
     selectionIndex.value > 0
   ) {
     selectionIndex.value--;
+    nextTick(() => {
+      selectedElement.value?.scrollIntoView?.({
+        behavior: 'smooth',
+        block: 'start',
+        inline: 'nearest'
+      })
+    })
   }
 };
 
@@ -121,8 +132,19 @@ const selectNext = (e) => {
     selectionIndex.value < list.value.length - 1
   ) {
     selectionIndex.value++;
+    nextTick(() => {
+      selectedElement.value?.scrollIntoView?.({
+        behavior: 'smooth',
+        block: 'end',
+        inline: 'nearest'
+      })
+    })
   }
 };
+
+const inputHeight = computed(() => {
+  return `${queryInput.value?.offsetHeight ?? 0}px`;
+})
 
 defineExpose({ search, close });
 </script>
@@ -133,40 +155,20 @@ defineExpose({ search, close });
     </template>
     <template #="{ id }">
       <div class="input-wrapper">
-        <input
-          class="form-control"
-          v-bind="$attrs"
-          v-model="query"
-          autocomplete="off"
-          @focus="search(query, $event)"
-          @blur="hide"
-          list="autocompleteOff"
-          @keyup.up.prevent="selectPrev"
-          @keyup.down.prevent="selectNext"
-          @keyup.enter.prevent="select(list[selectionIndex])"
-          ref="queryInput"
-          v-debounce:300ms="search"
-        />
+        <input class="form-control" v-bind="$attrs" v-model="query" autocomplete="off" @focus="search(query, $event)"
+          @blur="hide" list="autocompleteOff" @keyup.up.prevent="selectPrev" @keyup.down.prevent="selectNext"
+          @keyup.enter.prevent.stop="select(list[selectionIndex])" @keydown.enter.prevent.stop ref="queryInput" v-debounce:300ms="search" />
         <div class="loader">
-          <div
-            v-if="loading"
-            class="spinner-grow spinner-grow-sm text-primary"
-            role="status"
-          >
+          <div v-if="loading" class="spinner-grow spinner-grow-sm text-primary" role="status">
             <span class="visually-hidden">Loading...</span>
           </div>
         </div>
       </div>
       <template v-if="Array.isArray(list)">
         <div v-if="list.length > 0" class="options" ref="menuRef">
-          <template
-            v-for="(item, i) in list"
-            :key="`${query}-${item.value}-${call}`"
-          >
-            <div
-              :class="{ item: true, selected: selectionIndex === i }"
-              @click="select(item)"
-            >
+          <template v-for="(item, i) in list" :key="`${query}-${item.value}-${call}`">
+            <div :class="{ item: true, selected: selectionIndex === i }" @click="select(item)"
+              :ref="(el) => selectElement(el, i)">
               <div v-highlight="{ query, text: `${item.label}` }">
                 {{ item.label }}
               </div>
@@ -183,9 +185,7 @@ defineExpose({ search, close });
   </FieldWrapper>
 </template>
 <style scoped lang="scss">
-@import "@scss/config/config";
-@import "@scss/mixins/local";
-@import "@scss/mixins/font-size";
+@import "@scss/bootstrap";
 
 .input-wrapper {
   position: relative;
@@ -194,6 +194,10 @@ defineExpose({ search, close });
     position: relative;
     z-index: 1;
     border: 1px solid $gray-2;
+
+    @include dark {
+      border-color: $gray-8;
+    }
   }
 
   .loader {
@@ -229,8 +233,12 @@ defineExpose({ search, close });
   overflow-x: hidden;
   overflow-y: auto;
   padding: 10px 0;
-  transform: translateY(10px);
+  transform: translateY(calc(v-bind(inputHeight) + 10px));
   z-index: 99;
+
+  @include dark {
+    background: $gray-9;
+  }
 
   .item {
     border-bottom: 1px solid $gray-2;
@@ -241,7 +249,7 @@ defineExpose({ search, close });
     padding: 0 25px;
     cursor: pointer;
     user-select: none;
-    gap: 2px;
+    gap: 4px;
     flex: auto;
     white-space: normal;
     @include font-size(0.8);
@@ -257,11 +265,19 @@ defineExpose({ search, close });
 
     &:hover {
       background: $gray-1;
+
+      @include dark {
+        background: $gray-8;
+      }
     }
 
     &.selected {
       background: lighten($black, 25%);
       color: $white;
+
+      @include dark {
+        background: $black;
+      }
     }
   }
 }
