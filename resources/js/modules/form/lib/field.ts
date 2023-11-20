@@ -10,6 +10,7 @@ const [name, setName] = createPrivateField<Field, string>("");
 const [label, setLabel] = createPrivateField<Field, string>("");
 const [value, setValue] = createPrivateField<Field, any>(null);
 const [hint, setHint] = createPrivateField<Field, string>("");
+const [extra, setExtra] = createPrivateField<Field, {[name: string]: any}>({});
 const [errors, setErrors] = createPrivateField<Field, string[]>([]);
 const [rules, setRules] = createPrivateField<Field, Rule[]>([]);
 const [touch, setTouch] = createPrivateField<Field, boolean>(false);
@@ -63,6 +64,7 @@ export class Field extends Base<Events> {
     setLabel(this, label);
     setValue(this, value);
     setHint(this, hint);
+    setExtra(this, {});
   }
 
   update(value: any | ((value: any) => void)): void {
@@ -92,6 +94,14 @@ export class Field extends Base<Events> {
 
   public get hint(): string {
     return hint(this);
+  }
+
+  public setExtra(callback: (value: any) => {[name: string]: any}){
+    setExtra(this, callback(extra(this)));
+  }
+
+  public get extra(): any{
+    return extra(this);
   }
 
   get htmlLabel(): string {

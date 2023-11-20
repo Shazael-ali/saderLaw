@@ -4,7 +4,7 @@ import { Field } from '../lib/field';
 import FieldWrapper from './base/FieldWrapper.vue';
 import { GroupSlots } from './base/FieldWrapper.vue';
 import parsePhoneNumber, { getCountries, getCountryCallingCode, CountryCode } from 'libphonenumber-js'
-import { computed, ref } from 'vue';
+import { computed, ref, onMounted } from 'vue';
 import { language } from '@/lib/metadata';
 import DropdownItem from '@/modules/bootstrap/components/DropdownItem.vue';
 import DropdownDivider from '@/modules/bootstrap/components/DropdownDivider.vue';
@@ -37,14 +37,20 @@ const keyword = ref<string>('')
 
 const userDefaultCountry = ref<string | false>(defaultCountry)
 const userDefaultCallingCode = ref<string | false>(defaultCallingCode)
+const selectedCode = ref<string | false>(false)
+const selectedCallingCode = ref<string | false>(false)
 
-const code = computed(() => userDefaultCountry.value? userDefaultCountry.value : (phoneNumber.value?.country ?? "XX"))
+const code = computed(() => userDefaultCountry.value ? userDefaultCountry.value : (phoneNumber.value?.country ?? selectedCode.value))
 const countryCallingCode = computed(() => userDefaultCallingCode.value ? userDefaultCallingCode.value : (phoneNumber.value?.countryCallingCode ?? null))
 const nationalNumber = computed(() => phoneNumber.value?.nationalNumber ?? null)
 const number = computed(() => phoneNumber.value?.number ?? null)
 
 field.events.afterUpdate.listen(() => {
-    phoneNumber.value = parsePhoneNumber(field.value ? field.value : "");
+    phoneNumber.value = parsePhoneNumber(field.value)
+    if (!phoneNumber.value) {
+        const value = selectedCallingCode.value ? (field.value.startsWith(`+${selectedCallingCode.value}`) ? field.value : `+${selectedCallingCode.value}${field.value}`) : field.value
+        phoneNumber.value = parsePhoneNumber(value);
+    }
 })
 
 const formatNational = () => phoneNumber.value.formatNational()
@@ -84,6 +90,11 @@ const changeCountry = (country: any) => {
     field.touch();
     userDefaultCountry.value = false;
     userDefaultCallingCode.value = false;
+    selectedCode.value = country.code;
+    selectedCallingCode.value = country.callingCode;
+    field.setExtra((extra) => {
+        return { ...extra, code: selectedCode.value, callingCode: selectedCallingCode.value }
+    })
     field.update(`+${country.callingCode}${field.value.replace(`+${countryCallingCode.value}`, '')}`)
 }
 
@@ -99,10 +110,20 @@ const clear = (e: any) => {
 }
 
 const update = (e) => {
-    if (e.target.value.startsWith('+')) {
-        field.update(e.target.value);
+    const value = e.target.value.replace(/\s+/g, '').split('').filter((letter: string, i: number) => ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].includes(letter) || (letter === '+' && !i)).join('')
+    if (userDefaultCallingCode.value && value && value.startsWith('+') && !value.startsWith(`+${userDefaultCallingCode.value}`)) {
+        userDefaultCountry.value = false;
+        userDefaultCallingCode.value = false;
+    }
+    if (value.startsWith('+')) {
+        field.update(value);
     } else {
-        field.update(`+${countryCallingCode.value}${e.target.value}`);
+        if (!field.extra.callingCode) {
+            field.setExtra((extra) => {
+                return { ...extra, code: code.value, callingCode: countryCallingCode.value }
+            })
+        }
+        field.update(`+${countryCallingCode.value}${value}`);
     }
 };
 
@@ -114,6 +135,12 @@ const blur = (e) => {
     field.blur(e);
 };
 
+onMounted(() => {
+    if (field.value) {
+        update({ target: { value: field.value } })
+    }
+})
+
 defineExpose({ code: () => code.value, countryCallingCode: () => countryCallingCode.value, nationalNumber: () => nationalNumber.value, number: () => number.value, formatNational, formatInternational })
 </script>
 <template>
@@ -124,8 +151,11 @@ defineExpose({ code: () => code.value, countryCallingCode: () => countryCallingC
         <template #buttonBefore>
             <Dropdown div auto-close @opened="focus" @closed="clear">
                 <template #button>
-                    <span :class="{ fi: true, [`fi-${code?.toLowerCase?.()}`]: true }"></span> {{
-                        countryCallingCode ? `+${countryCallingCode}` : "--" }}
+                    <span
+                        :class="{ fi: true, [`fi-${code?.toLowerCase?.() ?? (selectedCode && selectedCode?.toLowerCase?.())}`]: true }"></span>
+                    {{
+                        countryCallingCode ? `+${countryCallingCode}` : selectedCallingCode ? `+${selectedCallingCode}` : "--"
+                    }}
                 </template>
                 <input type="search" v-model="keyword" class="form-control border-0 rounded-0 search-input mb-2"
                     placeholder="Search...">
@@ -135,7 +165,7 @@ defineExpose({ code: () => code.value, countryCallingCode: () => countryCallingC
                     </template>
                     <template v-else>
                         <DropdownItem @click="changeCountry(country)"
-                            :class="{ 'country-item': true, active: country.code?.toLowerCase?.() === code?.toLowerCase?.() }">
+                            :class="{ 'country-item': true, active: country.code?.toLowerCase?.() === code?.toLowerCase?.() || country.code?.toLowerCase?.() === selectedCode }">
                             <div class="d-flex gap-3">
                                 <span :class="{ fi: true, [`fi-${country.code?.toLowerCase?.()}`]: true }"></span>
                                 <span class="country">{{ country.name }}</span>
@@ -149,8 +179,9 @@ defineExpose({ code: () => code.value, countryCallingCode: () => countryCallingC
         </template>
         <template #="{ id }">
             <input :id="id" class="form-control" :class="{ 'is-invalid': field.hasErrors }"
-                :value="field.value?field.value.replace(`+${countryCallingCode}`, ''):''" v-bind="$attrs" @input="update" @focus="touch"
-                @blur="blur" autocomplete="off" spellcheck="false" :placeholder="placeholder" />
+                :value="field.value ? field.value.replace(`+${countryCallingCode}`, '') : ''" v-bind="$attrs"
+                @input="update" @focus="touch" @blur="blur" autocomplete="off" spellcheck="false"
+                :placeholder="placeholder" />
         </template>
     </FieldWrapper>
 </template>

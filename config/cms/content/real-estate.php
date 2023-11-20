@@ -5,7 +5,7 @@ use app\lib\cms\ContentType;
 $setting = new ContentType();
 
 $setting->linked();
-$setting->col1()->field("phone")->label("Phone Number")->type("phone")->defaultValue(null);
+$setting->col1()->field("phone")->label("Phone Number")->type("phone")->defaultValue(null)->prop("defaultCountry", "SA")->prop("defaultCallingCode", "966");
 $setting->col1()->field("date")->label("Date")->type("date")->defaultValue(null)->prop("cleanable", true);
 $setting->col1()->field("available_until")->label("Available Until")->type("date")->defaultValue(null)->prop("cleanable", true)->prop("popover", true);
 
