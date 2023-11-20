@@ -3,7 +3,7 @@ import Dropdown from '@/modules/bootstrap/components/Dropdown.vue';
 import { Field } from '../lib/field';
 import FieldWrapper from './base/FieldWrapper.vue';
 import { GroupSlots } from './base/FieldWrapper.vue';
-import parsePhoneNumber, { getCountries, getCountryCallingCode, CountryCode } from 'libphonenumber-js'
+import parsePhoneNumber, { getCountries, getCountryCallingCode, CountryCode, validatePhoneNumberLength } from 'libphonenumber-js'
 import { computed, ref, onMounted } from 'vue';
 import { language } from '@/lib/metadata';
 import DropdownItem from '@/modules/bootstrap/components/DropdownItem.vue';
@@ -37,8 +37,8 @@ const keyword = ref<string>('')
 
 const userDefaultCountry = ref<string | false>(defaultCountry)
 const userDefaultCallingCode = ref<string | false>(defaultCallingCode)
-const selectedCode = ref<string | false>(false)
-const selectedCallingCode = ref<string | false>(false)
+const selectedCode = ref<string | false>(phoneNumber.value?.country ?? false)
+const selectedCallingCode = ref<string | false>(phoneNumber.value?.countryCallingCode ?? false)
 
 const code = computed(() => userDefaultCountry.value ? userDefaultCountry.value : (phoneNumber.value?.country ?? selectedCode.value))
 const countryCallingCode = computed(() => userDefaultCallingCode.value ? userDefaultCallingCode.value : (phoneNumber.value?.countryCallingCode ?? null))
@@ -50,6 +50,12 @@ field.events.afterUpdate.listen(() => {
     if (!phoneNumber.value) {
         const value = selectedCallingCode.value ? (field.value.startsWith(`+${selectedCallingCode.value}`) ? field.value : `+${selectedCallingCode.value}${field.value}`) : field.value
         phoneNumber.value = parsePhoneNumber(value);
+    }
+    const code = selectedCode.value || userDefaultCountry.value
+    if (code) {
+        if (validatePhoneNumberLength(field.value, `${code}` as CountryCode) === 'TOO_LONG') {
+            field.update(field.value.slice(0, field.value.length - 1))
+        }
     }
 })
 
