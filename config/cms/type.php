@@ -6,8 +6,8 @@ return [
         'label' => 'Real Estate',
     ],
     [
-        'name' => 'news',
-        'label' => 'News',
+        'name' => 'csr',
+        'label' => 'CSR',
     ],
     [
         'name' => 'events',

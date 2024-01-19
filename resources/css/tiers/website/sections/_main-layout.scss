@@ -1,170 +1,293 @@
 @import "@scss/mixins/font-size";
+@import "@scss/config/vars";
 
 .main-layout {
-    .header-wrapper {
-        position: sticky;
-        top: 0;
-        z-index: 3;
-        min-height: 100px;
-        background: $gray-3;
+	.header-wrapper {
+		position: absolute;
+		top: 0;
+		z-index: 3;
+		left: 0;
+		right: 0;
+		margin: auto;
+		.container {
+			padding: 1.5rem 0;
+			border-bottom: 1px solid $primary;
+			.row {
+				align-items: center;
+				justify-content: space-between;
+				.logo-holder {
+					padding: 0;
+					.logo {
+						img {
+							width: 100%;
+						}
+					}
+					@include max-screen(575px) {
+						width: 50%;
+					}
+				}
 
-        .logo {
-            position: relative;
-            display: block;
-            height: 100px;
-            background: url("#{$imagesPath}/logo.svg") no-repeat left center;
-            background-size: auto 80%;
-        }
+				.menu-holder {
+					padding: 0;
+					width: fit-content;
+					.menu {
+						position: relative;
+						display: flex;
+						flex-direction: row;
 
-        .menu {
-            position: relative;
-            display: flex;
-            flex-direction: row;
-            gap: 15px;
-            height: 100px;
+						> a {
+							position: relative;
+							color: $primary;
+							@include font-size(1.3);
+							transition: all 0.25s ease;
+							font-family: $roboto;
+							font-weight: 500;
+							padding: 0.5rem 1rem;
+							@include max-screen(1399px) {
+								@include font-size(1);
+							}
+							@include max-screen(1199px) {
+								padding: 0.5rem 0.5rem;
+							}
+							&::before {
+								content: "";
+								position: absolute;
+								width: 100%;
+								height: 2px;
+								border-radius: 2px;
+								background-color: $primary;
+								bottom: 0;
+								left: 0;
+								transform-origin: right;
+								transform: scaleX(0);
+								transition: transform 0.3s ease-in-out;
+							}
 
-            > a {
-                flex: auto;
-                position: relative;
-                display: flex;
-                flex-direction: row;
-                justify-content: center;
-                align-items: center;
-                text-decoration: none;
-                color: $primary;
-                @include font-size(1.7);
-                transition: all 0.25s ease;
-                font-weight: bold;
+							&.active {
+								&::before {
+									transform-origin: left;
+									transform: scaleX(1);
+								}
+							}
+							&:hover {
+								&::before {
+									transform-origin: left;
+									transform: scaleX(1);
+								}
+							}
+						}
+					}
+					@include max-screen(991px) {
+						display: none;
+					}
+				}
+				.header-end {
+					display: flex;
+					align-items: center;
+					justify-content: space-between;
+					width: 30rem;
+					@include max-screen(1399px) {
+						width: 20rem;
+					}
+					.search-holder {
+						width: 65%;
+						@include max-screen(1399px) {
+							width: 55%;
+						}
+						#Search {
+							.search-input-group {
+								position: relative;
+								.form-control {
+									color: $primary;
+									border: none;
+									border: 1px solid $primary;
+									border-radius: 100vh;
+									width: 100%;
+									padding: 0.5rem;
+									background: transparent;
+									&::placeholder {
+										color: $primary;
+									}
+									&:focus {
+										box-shadow: none;
+									}
+								}
+								.btn-search {
+									position: absolute;
+									right: 0;
+									background: none;
+									border: none;
+									z-index: 5;
+								}
+							}
+						}
+					}
+					.contact-holder {
+						a {
+							padding: 0.5rem 2rem;
+							color: $primary;
+							@include font-size(1.3);
+							transition: all 0.25s ease;
+							font-family: $roboto;
+							font-weight: 500;
+							border: 1px solid $primary;
+							transition: all 200ms;
+							@include max-screen(1399px) {
+								@include font-size(1);
+							}
+							&:hover {
+								background: $primary;
+								color: $white;
+								transition: all 200ms;
+							}
+						}
+					}
+					@include max-screen(991px) {
+						display: none;
+					}
+				}
+				.offcanvas-holder {
+					display: none;
+					#Offcanvas {
+						.btn-side {
+							display: block;
+							background: none;
+							border: none;
+							img {
+								width: 2rem;
+								height: 2rem;
+							}
+						}
+					}
 
-                &:hover {
-                    color: $info;
-                }
-
-                &.active {
-                    color: $orange;
-                    background: white;
-                    &:before {
-                        content: "";
-                        display: block;
-                        position: absolute;
-                        top: 0;
-                        left: 0;
-                        height: 6px;
-                        width: 100%;
-                        background: $blue;
-                    }
-                }
-            }
-        }
-
-        .socials {
-            position: relative;
-            display: flex;
-            flex-direction: row;
-            gap: 5px;
-            height: 100px;
-
-            > a {
-                flex: auto;
-                position: relative;
-                display: flex;
-                flex-direction: row;
-                justify-content: center;
-                align-items: center;
-                text-decoration: none;
-                color: $gray-5;
-                @include font-size(1);
-                transition: all 0.25s ease;
-
-                &:hover {
-                    color: $primary;
-                    scale: 1.2;
-                }
-            }
-        }
-    }
-    .body-wrapper {
-        position: relative;
-        z-index: 2;
-        flex: auto;
-    }
-    .footer-wrapper {
-        position: sticky;
-        bottom: 0;
-        z-index: 3;
-        margin-top: auto;
-        min-height: 50px;
-        background: $gray-3;
-        user-select: none;
-
-        .rights {
-            position: relative;
-            height: 50px;
-            line-height: 50px;
-            display: flex;
-            flex-direction: row;
-            gap: 5px;
-
-            .name {
-                font-weight: bold;
-                color: $primary;
-            }
-
-            .year {
-                color: $primary;
-            }
-        }
-
-        .power {
-            position: relative;
-            height: 50px;
-            line-height: 50px;
-            text-align: right;
-
-            @include ar {
-                text-align: left;
-            }
-
-            a {
-                text-decoration: none;
-                font-weight: bold;
-                transition: all 0.25s ease;
-                color: $black;
-
-                &:hover {
-                    color: $primary;
-                }
-            }
-        }
-
-        .languages {
-            position: relative;
-            height: 50px;
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            justify-content: center;
-
-            .language {
-                position: relative;
-                display: flex;
-                flex-direction: row;
-                min-height: 100%;
-                align-items: center;
-                padding: 0 20px;
-                &.link {
-                    text-decoration: none;
-                    transition: all 0.25s ease;
-                    &:hover {
-                        color: $primary;
-                        background: $gray-1;
-                    }
-                }
-                &.active {
-                    background: $primary;
-                    color: $white;
-                }
-            }
-        }
-    }
+					@include max-screen(991px) {
+						display: block;
+					}
+					@include max-screen(575px) {
+						width: fit-content;
+					}
+				}
+			}
+		}
+	}
+	.body-wrapper {
+		position: relative;
+		z-index: 2;
+		flex: auto;
+	}
+	.footer-wrapper {
+		.footer-location {
+			background: url("#{$imagesPath}/globalmap.jpg");
+			background-repeat: no-repeat;
+			background-position: center;
+			background-size: cover;
+			.location-container {
+				padding: 2rem 0;
+				.row {
+					margin-top: 2rem;
+					.country {
+						font-size: 1.3rem;
+						color: $black;
+						margin-bottom: 1rem;
+						font-family: $roboto;
+						font-weight: 500;
+					}
+					a {
+						display: flex;
+						align-items: center;
+						&::before {
+							content: "";
+							width: 20px;
+							height: 20px;
+							display: block;
+							background: url("#{$imagesPath}/location.svg");
+							background-repeat: no-repeat;
+							background-position: center;
+							background-size: contain;
+							margin-right: 0.5rem;
+						}
+					}
+					p {
+						display: flex;
+						align-items: center;
+						&::before {
+							content: "";
+							width: 15px;
+							height: 15px;
+							display: block;
+							background: url("#{$imagesPath}/disk.svg");
+							background-repeat: no-repeat;
+							background-position: center;
+							background-size: contain;
+							margin-right: 0.5rem;
+						}
+					}
+				}
+			}
+		}
+		.footer-menu {
+			.footer-menu-container {
+				padding: 2rem 0;
+				.footer-menu-row {
+					align-items: center;
+					justify-content: space-between;
+					.menu-holder {
+						.menu {
+							display: flex;
+							flex-direction: row;
+							justify-content: center;
+							gap: 2rem;
+							align-items: center;
+							a {
+								color: $primary;
+								@include font-size(1.1);
+								transition: all 0.25s ease;
+								font-family: $roboto;
+								font-weight: 500;
+							}
+						}
+					}
+					.social {
+						display: flex;
+						flex-direction: row;
+						justify-content: end;
+						gap: 1rem;
+						align-items: center;
+					}
+				}
+			}
+		}
+		.footer-rights {
+			padding: 1rem 0;
+			.footer-rights-container {
+				.footer-rights-row {
+					display: flex;
+					flex-direction: row;
+					align-items: center;
+					justify-content: space-between;
+					.rights,
+					.power,
+					.policies {
+						width: fit-content;
+						font-size: 1rem;
+						a {
+							font-weight: 500;
+							color: $black;
+						}
+					}
+					.policies {
+						a {
+							color: $primary;
+							@include font-size(1.1);
+							font-family: $roboto;
+							font-weight: 400;
+							&:not(:first-child) {
+								margin-left: 1rem;
+							}
+						}
+					}
+				}
+			}
+		}
+	}
 }

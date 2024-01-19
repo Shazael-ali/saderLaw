@@ -1,69 +1,182 @@
 @import "@scss/bootstrap";
 
 @layer bootstrap {
+	// Layout & components
+	@import "bootstrap/scss/root";
+	@import "bootstrap/scss/reboot";
+	@import "bootstrap/scss/type";
 
-    // Layout & components
-    @import "bootstrap/scss/root";
-    @import "bootstrap/scss/reboot";
-    @import "bootstrap/scss/type";
+	@import "@scss/bootstrap/components/images";
+	@import "@scss/bootstrap/components/containers";
+	@import "@scss/bootstrap/components/grid";
+	@import "@scss/bootstrap/components/tables";
+	@import "@scss/bootstrap/components/forms";
+	@import "@scss/bootstrap/components/placeholders";
+	@import "@scss/bootstrap/components/card";
+	@import "@scss/bootstrap/components/pagination";
 
-    @import "@scss/bootstrap/components/images";
-    @import "@scss/bootstrap/components/containers";
-    @import "@scss/bootstrap/components/grid";
-    @import "@scss/bootstrap/components/tables";
-    @import "@scss/bootstrap/components/forms";
-    @import "@scss/bootstrap/components/placeholders";
-    @import "@scss/bootstrap/components/card";
-    @import "@scss/bootstrap/components/pagination";
+	@import "@scss/bootstrap/components/alert";
+	@import "@scss/bootstrap/components/badge";
+	@import "@scss/bootstrap/components/buttons";
+	@import "@scss/bootstrap/components/button-group";
+	@import "@scss/bootstrap/components/close";
+	@import "@scss/bootstrap/components/dropdown";
+	@import "@scss/bootstrap/components/list-group";
+	@import "@scss/bootstrap/components/modal";
+	@import "@scss/bootstrap/components/offcanvas";
+	@import "@scss/bootstrap/components/progress";
+	@import "@scss/bootstrap/components/spinners";
+	@import "@scss/bootstrap/components/toasts";
+	@import "@scss/bootstrap/components/nav";
+	@import "@scss/bootstrap/components/popover";
+	@import "@scss/bootstrap/components/tooltip";
+	@import "@scss/bootstrap/components/carousel";
 
-    @import "@scss/bootstrap/components/alert";
-    @import "@scss/bootstrap/components/badge";
-    @import "@scss/bootstrap/components/buttons";
-    @import "@scss/bootstrap/components/button-group";
-    @import "@scss/bootstrap/components/close";
-    @import "@scss/bootstrap/components/dropdown";
-    @import "@scss/bootstrap/components/list-group";
-    @import "@scss/bootstrap/components/modal";
-    @import "@scss/bootstrap/components/offcanvas";
-    @import "@scss/bootstrap/components/progress";
-    @import "@scss/bootstrap/components/spinners";
-    @import "@scss/bootstrap/components/toasts";
-    @import "@scss/bootstrap/components/nav";
-    @import "@scss/bootstrap/components/popover";
-    @import "@scss/bootstrap/components/tooltip";
-    @import "@scss/bootstrap/components/carousel";
+	@import "@scss/bootstrap/helpers";
 
-    @import "@scss/bootstrap/helpers";
-
-    @import "@scss/sections/grid";
-    @import "@scss/sections/flags";
+	@import "@scss/sections/grid";
+	@import "@scss/sections/flags";
 }
 
 @layer preLayout {
-    html {
-        height: 100%;
-        width: 100%;
-    }
-    body {
-        width: 100%;
-        min-height: 100%;
-        overflow-x: hidden;
-        overflow-y: auto;
-        display: flex;
-        flex-direction: column;
-    }
-    *::selection {
-        background: $primary;
-        color: $white;
-        -webkit-text-stroke: 1px transparent;
-    }
+	html {
+		height: 100%;
+		width: 100%;
+	}
+	body {
+		width: 100%;
+		min-height: 100%;
+		overflow-x: hidden;
+		overflow-y: auto;
+		display: flex;
+		flex-direction: column;
 
-    .pointer {
-        cursor: pointer;
-        user-select: none;
-    }
+		font-size: 9px;
+		height: 100%;
+		// zoom: 90%;
+
+		@include xxl() {
+			font-size: 8.5px;
+		}
+
+		@include lg() {
+			font-size: 8px;
+		}
+
+		@include md() {
+			font-size: 7px;
+		}
+
+		@include xs() {
+			font-size: 6px;
+		}
+		a {
+			text-decoration: none;
+		}
+		p,
+		h1,
+		h2,
+		h3 {
+			margin: 0;
+		}
+
+		ul {
+			padding: 0;
+			margin: 0;
+			list-style: none;
+
+			li {
+				margin: 0;
+			}
+		}
+		.row {
+			margin: 0%;
+			width: 100%;
+		}
+		.row > *,
+		.container,
+		.container-fluid {
+			padding: 0%;
+		}
+		.container {
+			@include min-screen(1600px) {
+				max-width: 1600px;
+			}
+			@include min-screen(1400px) {
+				max-width: 1400px;
+			}
+			@include max-screen(575px) {
+				padding: 0 5% !important;
+			}
+		}
+		.site-button {
+			background: $primary;
+			padding: 0.5rem 2rem;
+			border: none;
+			border-radius: 10px;
+			display: block;
+			width: fit-content;
+			p {
+				color: $white;
+				font-size: 1rem;
+				font-family: $roboto;
+				font-weight: 400;
+			}
+		}
+		.site-title {
+			font-family: "Roboto Condensed", sans-serif;
+			color: $black;
+			font-size: 3rem;
+			font-weight: 700;
+			width: 100%;
+			border-top: 1px solid $black;
+			border-bottom: 1px solid $black;
+		}
+		.bold-text {
+			font-size: 1.5rem;
+			font-family: $roboto;
+			font-weight: 600;
+			@include max-screen(1399px) {
+				font-size: 1.1rem;
+			}
+			@include max-screen(991px) {
+				margin-top: 1rem;
+			}
+		}
+		.thin-text {
+			font-size: 1.1rem;
+			font-family: $roboto;
+			font-weight: 300;
+			margin: 1rem 0;
+			@include max-screen(1399px) {
+				font-size: 1rem;
+			}
+		}
+		.section-spacing-small {
+			margin-top: 3rem;
+		}
+		.section-spacing {
+			margin-top: 5rem;
+			@include max-screen(575px) {
+				margin-top: 3rem;
+			}
+		}
+		.section-spacing-large {
+			margin-top: 10rem;
+		}
+	}
+	*::selection {
+		background: $primary;
+		color: $white;
+		-webkit-text-stroke: 1px transparent;
+	}
+
+	.pointer {
+		cursor: pointer;
+		user-select: none;
+	}
 }
 
 @layer end {
-    @import "@scss/sections/fancybox";
+	@import "@scss/sections/fancybox";
 }

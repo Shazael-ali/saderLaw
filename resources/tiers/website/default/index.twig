@@ -1,36 +1,160 @@
 {{ "Home" | title }}
 {{ seo('home-' ~ language(), this.title, "", [], true) }}
 
-<div class="container py-5">
-	{% content "cms.contents.default.about" %}
-	<div class="row">
-		<div class="col-md-5">
-			<web-icon path="mdiAccount" color="warning"></web-icon>
-			<p>{{ content.local.excerpt | nl2br }}</p>
-		</div>
-		<div
-			class="col-md-7">
-			<web-view blocks="{{ content.local.blocks | json }}"></web-view>
-		</div>
-	</div>
-	{% endcontent %} 
-    {% contents type="real-estate" sort="-position,local.title" limit="3" category="1" %}
-    {% for content in contents %}
-        <h2>{{ content.local.title | nl2br }}</h2> 
-		<web-image meta="{{ content.attrs.image | json }}" fancybox></web-image>
-		{% for image in content.attrs.gallery %}
-			<web-image meta="{{ image | json }}" fancybox="gallery"></web-image>
-		{% endfor %}
-        <web-view blocks="{{ content.local.blocks | json }}"></web-view>
-    {% endfor %}
-    {% endcontents %}
-	{% categories type="real-estate" sort="local.title" limit="100" %}
-		{% for category in categories %}
-			<h3>{{ category.local.title }}</h3>
-		{% endfor %}
-	{% endcategories %}
-	{% category 1 %} 
-		<h4>{{ category.id }} -.. {{ category.local.title }}</h4>
-	{% endcategory %} 
-</div> 
 
+<div class="main">
+	{% content "cms.contents.default.home" %}
+	<section class="banner-section">
+		<div class="banner-container">
+			<div class="banner-image">
+				<div class="layer-overlay"></div>
+				{{'Homebanner' | vue({content})}}
+			</div>
+			<div class='floating-divs-holder'>
+				<div class='floating-divs-container container'>
+					{% set datas = content.attrs.floatDivs %}
+					{% for data in datas %}
+						<div class='floating-div'>
+							<div class='floating-image'>
+								<img src={{data.image.url }} alt="">
+							</div>
+							<div class='floating-content'>
+								<div class='floating-title'>{{data.title }}</div>
+								<div class='floating-text'>{{data.excerpt }}</div>
+								<div class='floating-date'>{{data.date }}</div>
+							</div>
+						</div>
+					{% endfor %}
+				</div>
+			</div>
+		</div>
+	</section>
+	{% endcontent %}
+	<section class='section-aboutus section-spacing-large'>
+		<div class='section-aboutus-container container'>
+			<div class='section-aboutus-title site-title'>
+				<p>ABOUT US</p>
+			</div>
+
+			<div class='section-aboutus-row section-spacing row'>
+				{% content "cms.contents.default.about" %}
+				<div class='section-aboutus-image col-lg-6'>
+					<img src={{ content.local.homeimage.url }} alt="">
+				</div>
+				<div class='section-aboutus-content col-lg-6'>
+					<div class='bold-text'>{{ content.local.briefTitle }}</div>
+					<div class='thin-text'>{{ content.local.briefDescription }}</div>
+					<a class='site-button' href="http://">
+						<p>READ MORE</p>
+					</a>
+				</div>
+				{% endcontent %}
+			</div>
+		</div>
+	</section>
+
+	<section class='section-ourpeople section-spacing'>
+		<div class='section-ourpeople-container container'>
+			{% content "cms.contents.default.ourpeople" %}
+			<div class='section-ourpeople-title site-title'>
+				<p>OUR PEOPLE</p>
+			</div>
+			<div class='section-ourpeople-excerpt thin-text'>
+				<p>{{content.local.excerpt}}</p>
+			</div>
+			<div class='section-ourpeople-row section-spacing'>
+				{% set people = content.attrs.peoples %}
+				{{'Ourpeopleswiper' | vue({contents:people})}}
+			</div>
+			{% endcontent %}
+		</div>
+	</section>
+
+	<section class='section-practice section-spacing'>
+		<div class='section-practice-container container'>
+			{% content "cms.contents.default.practice" %}
+			<div class='site-title'>
+				<P>PRACTICE AREAS</P>
+			</div>
+
+			<div class='thin-text'>
+				<p>{{content.local.excerpt}}</p>
+			</div>
+			<div class='section-practice-row row'>
+				{% set practices = content.attrs.practices %}
+				{% for practice in practices %}
+					<div class='practice-card col-lg-3 col-md-4 col-sm-6'>
+						<div class='practice-title bold-text'>
+							<p>
+								{{ practice.title}}
+							</p>
+						</div>
+						<div class='parctice-image'>
+							<img src={{ practice.image.url }} alt="">
+						</div>
+						<div class='practice-description thin-text'>
+							<p>
+								{{ practice.description}}
+							</p>
+						</div>
+						<a href='#' class='read-more'>
+							READ MORE...
+						</a>
+					</div>
+				{% endfor %}
+			</div>
+			{% endcontent %}
+		</div>
+	</section>
+
+	<section class='csr-section section-spacing'>
+		<div class='csr-section-container container'>
+			<div class='site-title'>
+				<p>CSR</p>
+			</div>
+			<div class='scr-section-row'>
+				{{'Csrswiper' | vue({contents:csr})}}
+			</div>
+		</div>
+	</section>
+
+	<section class='resource-section section-spacing'>
+		<div class='resource-section-container container'>
+			<div class='site-title'>
+				<p>RESOURCES</p>
+			</div>
+			{% content "cms.contents.default.resources" %}
+			<div class='resource-section-row row'>
+				{% set resources = content.attrs.resources %}
+				{% for resource in resources %}
+					{% set firstItem = resources[0] %}
+					{% if firstItem %}
+						<div class='resource-content col-lg-5 col-md-5 col-sm-12'>
+							<div class='resource-excerpt bold-text'>
+								{{ resource.excerpt }}
+							</div>
+							<div class='resource-title bold-text'>
+								{{ resource.title }}
+							</div>
+							<div class='resource-description thin-text'>
+								{{ resource.description }}
+							</div>
+							<a class='site-button' href="http://">
+								<p>CHECK ALL</p>
+							</a>
+						</div>
+						<div class='resource-video col-lg-6 col-md-6 col-sm-12'>
+							<video id='home-video' width="100%" height="100%" class="tm-mb-40 video" muted="" playsinline>
+								<source class="video-source" src="{{ resource.file.url }}#t=0.001" type="video/mp4">
+							</video>
+							<div id='home-play-btn' class='play-btn'></div>
+						</div>
+					{% endif %}
+				{% endfor %}
+			</div>
+			{% endcontent %}
+		</div>
+	</section>
+
+
+</div>

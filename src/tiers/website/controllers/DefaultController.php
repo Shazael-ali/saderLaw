@@ -8,13 +8,29 @@ use app\enums\ContentStatus;
 use app\models\Category;
 use app\models\Content;
 use app\models\Setting;
-
+use yii\helpers\ArrayHelper;
 class DefaultController extends Controller
 {
 
     public function actionIndex()
     {
-        return $this->render("index.twig");
+        $csrs = Content::find()->alias('content');
+        $csrs->joinWith(
+            [
+                'local' => function ($query) {
+                    $query->alias('local');
+                },
+            ],
+            true,
+            'INNER JOIN'
+        );
+        $csrs->Where(["type" => "csr", "status" => "active"]);
+
+        $csr = array_values(ArrayHelper::map($csrs->all(), 'id', function ($model) {
+            return $model->toArray([], ['local']);
+        }));
+
+        return $this->render("index.twig", ['csr' => $csr]);
     }
 
     public function actionContent(string | int $id)

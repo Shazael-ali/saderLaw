@@ -81,6 +81,33 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
    * See https://goo.gl/S9QRab
    */
   workbox.precacheAndRoute([{
+    "url": "images/arrowleft.svg",
+    "revision": "b3053c6003de30013f33cf2d64e77545"
+  }, {
+    "url": "images/arrowright.svg",
+    "revision": "0ef0e03234ee78c8a5fcbb2a7206bcd4"
+  }, {
+    "url": "images/canvasicon.svg",
+    "revision": "e70cad5373cae2ebba7bc919a5041d05"
+  }, {
+    "url": "images/disk.svg",
+    "revision": "e623b5651f26c2e98ab266f4551943d8"
+  }, {
+    "url": "images/facebook.svg",
+    "revision": "a18ef22b5fb6c4ed4b991001f696eaf2"
+  }, {
+    "url": "images/globalmap.jpg",
+    "revision": "8667796268695619fb6e544e148622c3"
+  }, {
+    "url": "images/instagram.svg",
+    "revision": "86f80ca6dc458cd7408ac11b9663d043"
+  }, {
+    "url": "images/linkedin.svg",
+    "revision": "cae815b1b3412665fdba0976e6b0d239"
+  }, {
+    "url": "images/location.svg",
+    "revision": "212e43fe9bd56040dde7c1726b2aa3b3"
+  }, {
     "url": "images/logo-h.svg",
     "revision": "3257cee301a477714dbfefe5b421b282"
   }, {
@@ -88,7 +115,19 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "ac2f6b55dded594370e1bd64201f2500"
   }, {
     "url": "images/logo.svg",
-    "revision": "1b8ef1d1bed1c3313fb10b4622c48388"
+    "revision": "20a197340f130f03f2d91ed3f47b72a7"
+  }, {
+    "url": "images/play.svg",
+    "revision": "c3458490ea77936299c09b9be0cb76d4"
+  }, {
+    "url": "images/searchloop.svg",
+    "revision": "f250c17b889f805918e18e0d5c518a88"
+  }, {
+    "url": "images/twitter.svg",
+    "revision": "d989ee4ac4bac0410e3137ecbcfc49fa"
+  }, {
+    "url": "images/youtube.svg",
+    "revision": "1c85d8e10d94d418009680f0010afc97"
   }, {
     "url": "manifest.json",
     "revision": "9e00d3d643c8e73256f7fe3919d84c13"

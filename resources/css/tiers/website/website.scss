@@ -1,6 +1,8 @@
 @import "@scss/startup";
 
 @layer layout {
-    @import "sections/main-layout";
-    @import "sections/content-real-estate";
+	@import "pages/homepage";
+	@import "sections/main-layout";
+	@import "sections/banner-section";
+	@import "sections/content-real-estate";
 }
