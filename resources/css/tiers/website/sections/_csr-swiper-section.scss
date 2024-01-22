@@ -1,0 +1,93 @@
+.csr-section-row {
+	margin-top: 3rem;
+	#Csrswiper {
+		.csr-swiper-row {
+			.csrswiper-swiper {
+				.swiper-wrapper {
+					.swiper-slide {
+						display: flex !important;
+						align-items: center !important;
+						justify-content: space-between !important;
+						@include max-screen(767px) {
+							flex-direction: column !important;
+						}
+						.csr-image-holder {
+							width: 50%;
+							@include max-screen(767px) {
+								width: unset;
+							}
+							img {
+								width: 100%;
+							}
+						}
+						.csr-content {
+							width: 45%;
+							display: flex;
+							flex-direction: column;
+							justify-content: space-around;
+							align-items: start;
+							@include max-screen(767px) {
+								width: unset;
+							}
+						}
+					}
+				}
+			}
+			.csr-swiper-right {
+				display: flex;
+				flex-direction: column;
+				justify-content: space-around;
+				align-items: center;
+				@include max-screen(575px) {
+					width: 30%;
+					position: absolute;
+					top: 1rem;
+					right: 2rem;
+				}
+				.swiper-arrows-holder {
+					display: flex;
+					flex-direction: column;
+					justify-content: center;
+					align-items: center;
+					row-gap: 2rem;
+					@include max-screen(575px) {
+						flex-direction: row-reverse !important;
+						width: 100%;
+						justify-content: space-between;
+					}
+					.swiper-arrow {
+						position: unset !important;
+						margin: 0 !important;
+						display: block !important;
+						width: unset !important;
+						height: unset !important;
+					}
+					.csr-swiper-button-prev {
+						&::after {
+							content: "" !important;
+							display: block;
+							background: url("#{$imagesPath}/arrowleft.svg");
+							background-repeat: no-repeat;
+							background-position: center;
+							background-size: contain;
+							width: 3rem !important;
+							height: 3rem !important;
+						}
+					}
+					.csr-swiper-button-next {
+						&::after {
+							content: "" !important;
+							display: block;
+							background: url("#{$imagesPath}/arrowright.svg");
+							background-repeat: no-repeat;
+							background-position: center;
+							background-size: contain;
+							width: 3rem !important;
+							height: 3rem !important;
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -55,7 +55,7 @@
 					{% set countries = "general.country" | setting %}
 					{% set sortedArray = countries|sort((a, b) => a.position - b.position) %}
 					{% for country in sortedArray %}
-						<div class='country-holder col-md-3'>
+						<div class='country-holder col-lg-3 col-md-4 col-sm-4'>
 							{%  if country.link %}
 								<a class='country country-link' href={{ country.link }}>{{ country.country }}</a>
 							{% else %}

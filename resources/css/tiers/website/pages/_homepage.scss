@@ -188,6 +188,11 @@
 					}
 				}
 			}
+			.csr-section {
+				@include max-screen(575px) {
+					position: relative;
+				}
+			}
 			.resource-section {
 				margin-bottom: 5rem;
 				@include max-screen(575px) {

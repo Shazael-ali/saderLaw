@@ -1,10 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import Swiper from 'swiper';
-import { api } from "@/lib/api";
 import { Navigation, Autoplay } from 'swiper/modules';
-import { successToast } from "@/modules/bootstrap/lib/toast"
-import $ from 'jQuery';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -21,11 +18,11 @@ const ourPeopleSwiper = ref<any>(null);
 
 
 onMounted(() => {
-    console.log(contents)
     swiper.value = new Swiper(ourPeopleSwiper.value, {
         modules: [Navigation, Autoplay],
         slidesPerView: 4,
         spaceBetween: 10,
+        autoplay: true,
         loop: false,
         speed: 500,
         effect: 'fade',
