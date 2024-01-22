@@ -112,6 +112,12 @@
 											}
 										}
 									}
+									.site-button {
+										@include max-screen(575px) {
+											padding: 0.5rem 1rem;
+											margin-bottom: 1rem;
+										}
+									}
 								}
 							}
 						}
