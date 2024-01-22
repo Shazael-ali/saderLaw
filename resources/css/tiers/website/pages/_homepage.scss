@@ -240,6 +240,10 @@
 								border-radius: 100vh;
 								cursor: pointer;
 								transition: all 0.5s ease-in-out;
+								@include max-screen(575px) {
+									width: 3rem;
+									height: 3rem;
+								}
 								&::before {
 									content: "";
 									display: block;
@@ -255,6 +259,10 @@
 									left: 0;
 									right: 0;
 									margin: auto;
+									@include max-screen(575px) {
+										width: 30%;
+										height: 30%;
+									}
 								}
 							}
 							.btn-fade {
