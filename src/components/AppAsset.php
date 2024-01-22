@@ -20,7 +20,7 @@ class AppAsset extends AssetBundle
         $this->jsOptions = ['async' => true, 'defer' => true, 'type' => 'module',];
         $this->js[] = $mode . '/' . $mainSuffix . '/' . $mainSuffix . '.js?v=' . fileVersion('@webroot/' . $mode . '/' . $mainSuffix . '/' . $mainSuffix . '.js');
         view()->registerLinkTag([
-            'rel' => 'preload',
+            'rel' => 'stylesheet',
             'href' => './' . $mode . '/' . $mainSuffix . '/main.css?v=' . fileVersion('@webroot/' . $mode . '/' . $mainSuffix . '/main.css'),
             'as' => 'style',
             'onload' => "this.onload=null;this.rel='stylesheet';document.getElementById('coverage')?.remove()",
