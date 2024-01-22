@@ -250,6 +250,10 @@
 				.footer-menu-row {
 					align-items: center;
 					justify-content: space-between;
+					@include max-screen(575px) {
+						flex-direction: column;
+						row-gap: 1rem;
+					}
 					.logo-holder {
 						@include max-screen(575px) {
 							width: 50%;
@@ -303,6 +307,10 @@
 					flex-direction: row;
 					align-items: center;
 					justify-content: space-between;
+					@include max-screen(575px) {
+						flex-direction: column;
+						row-gap: 0.5rem;
+					}
 					.rights,
 					.power,
 					.policies {
