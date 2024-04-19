@@ -1,0 +1,112 @@
+.intellectual-image {
+	background: var(--url) no-repeat center;
+	background-size: cover;
+	height: 100vh;
+	position: relative;
+}
+
+.image-title {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	position: absolute;
+	justify-content: center;
+	flex-direction: column;
+	align-items: flex-end;
+	padding-right: 20px;
+	padding-top: 20px;
+	.title-position {
+		margin-right: 6rem;
+		text-align: left;
+		font-weight: 700;
+		font-size: 30px;
+	}
+}
+.innovation-image {
+	position: relative;
+	border-radius: 15px;
+	background-size: cover;
+	background-position: center;
+	height: 685px;
+	background-image: var(--url);
+
+	background-repeat: no-repeat;
+	.inside-innovation-image {
+		position: absolute;
+		width: 100%;
+		height: 100%;
+		background: linear-gradient(to right, #fff, rgb(255 255 255 / 0%));
+	}
+	.inside-innovation-text {
+		padding: 20px;
+	}
+	.inside-title {
+		font-weight: 700;
+		font-size: 30px;
+	}
+}
+
+.trademark-image {
+	background: var(--url) no-repeat;
+	background-size: contain;
+	height: 100%;
+	width: 100%;
+}
+.copyright-image {
+	background: var(--url) no-repeat;
+
+	background-size: cover;
+	height: 100%;
+	border-radius: 10px;
+}
+.patent-image {
+	background: var(--url) no-repeat;
+	background-size: contain;
+	height: 100%;
+	width: 100%;
+}
+.patent-text {
+	padding: 50px 0px;
+}
+.industrial-image {
+	background: var(--url) no-repeat;
+	background-size: contain;
+	height: 100%;
+	width: 100%;
+}
+
+@media only screen and (max-width: 767px) {
+	.innovation-image {
+		height: 134vh;
+		background-image: var(--url);
+	}
+
+	.trademark-image,
+	.copyright-image,
+	.patent-image,
+	.industrial-image {
+		height: 224px;
+	}
+	.patent-text {
+		padding: 20px 0px;
+	}
+}
+@media only screen and (max-width: 767px) {
+	.innovation-image {
+		height: 134vh;
+		background-image: var(--url);
+	}
+
+	.trademark-image,
+	.copyright-image,
+	.patent-image,
+	.industrial-image {
+		height: 224px;
+	}
+	.patent-text {
+		padding: 20px 0px;
+	}
+}
+
+@media only screen and (max-heigh: 490px) {
+}

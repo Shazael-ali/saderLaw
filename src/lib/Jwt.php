@@ -36,7 +36,7 @@ class Jwt extends BaseObject
 
         $secret = param('jwt.key.secret');
         $days = param('jwt.expiration.days', '30');
-        $expiration = Carbon::now()->addDays($days)->timestamp;
+        $expiration = Carbon::now()->addDays(intval($days))->timestamp;
 
         addLog("jwt_set_exp", ['seconds' => $expiration, 'expiration', Carbon::createFromTimestamp($expiration),]);
 

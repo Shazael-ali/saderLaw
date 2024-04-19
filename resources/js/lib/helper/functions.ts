@@ -82,3 +82,84 @@ export function setCaretPosition(field: any, pos: number) {
     new Caret(field).setPos(pos);
   }
 }
+
+export function gcd(a, b) {
+  if (b < 0.0000001) return a;
+  return gcd(b, Math.floor(a % b));
+}
+
+export function reverseAspectRatio(fraction) {
+  const len = fraction.toString().length - 2;
+  let denominator = Math.pow(10, len);
+  let numerator = fraction * denominator;
+
+  const divisor = gcd(numerator, denominator);
+
+  numerator /= divisor;
+  denominator /= divisor;
+  return Math.floor(denominator) / Math.floor(numerator);
+}
+
+export function meterToPixel(meter: number) {
+  const pixels = 3779.5275591;
+  return meter * pixels;
+}
+
+export function cutImage(
+  image: HTMLImageElement,
+  left: number,
+  top: number,
+  width: number,
+  height: number,
+  format: string = "image/png",
+  spaceLeft: number = 0,
+  spaceTop: number = 0
+) {
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = width;
+  canvas.height = height;
+  ctx?.drawImage?.(
+    image,
+    left,
+    top,
+    width,
+    height,
+    spaceLeft,
+    spaceTop,
+    width,
+    height
+  );
+  const base64 = canvas.toDataURL(format);
+  canvas.remove();
+  return base64;
+}
+
+export function zoomImage(
+  image: HTMLImageElement,
+  width: number,
+  height: number,
+  format: string = "image/png"
+) {
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  if (context) {
+    context.drawImage(
+      image,
+      0,
+      0,
+      image.naturalWidth,
+      image.naturalHeight,
+      0,
+      0,
+      canvas.width,
+      canvas.height
+    );
+    const base64 = canvas.toDataURL(format);
+    canvas.remove();
+    return base64;
+  }
+  return image.src;
+}

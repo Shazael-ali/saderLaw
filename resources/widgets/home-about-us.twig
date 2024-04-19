@@ -1,0 +1,54 @@
+<div class="container">
+
+	<div class="row ">
+		<div>
+			<div class="titleborder-black">
+
+
+				{{ content.attrs.section_title }}
+
+
+			</div>
+
+		</div>
+
+	</div>
+	<div class="row my-5">
+		<div class="col-md-5">
+
+
+			<div class="about-image ">
+				<img src="{{ content.attrs.home_image.url }}" class="" alt="Responsive image">
+
+			</div>
+
+
+		</div>
+		<div class="col-md-7">
+			<div class="p-section">
+				<div class="p-title">
+					<p>{{ content.attrs.image_title }}</p>
+
+
+				</div>
+				<div class="p-subtitle">
+					<p>
+
+						{{ content.attrs.image_text }}
+
+
+					</p>
+				</div>
+				<div class="small-button">
+
+
+					<a href="{{ content.url }}">RED MORE</a>
+
+
+				</div>
+
+
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,43 @@
+@import "layout/border-title.scss";
+
+.body-wrapper {
+	.background-golbal-section {
+		position: relative;
+		background-color: #dddddd69;
+		background-size: cover;
+		height: 345px;
+
+		.global-section {
+			background: url("#{$imagesPath}/map.svg");
+			background-size: cover;
+			position: absolute;
+			width: 100%;
+			height: 100%;
+		}
+		.map {
+			display: flex;
+			margin-bottom: 2rem;
+			.icon-location {
+				width: 18px;
+				margin-top: 4px;
+				margin-right: 8px;
+				background: url("#{$imagesPath}/location.png");
+				background-repeat: no-repeat;
+			}
+			.icon-remote {
+				width: 18px;
+				margin-top: 8px;
+
+				background: url("#{$imagesPath}/Subtract.jpg");
+				background-repeat: no-repeat;
+			}
+		}
+	}
+}
+@media only screen and (max-width: 767px) {
+	.body-wrapper {
+		.background-golbal-section {
+			height: 625px;
+		}
+	}
+}

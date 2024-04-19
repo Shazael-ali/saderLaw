@@ -53,10 +53,10 @@ export default defineConfig(async (args) => {
               if (tiers.includes(tierName)) {
                 names.splice(0, 1);
                 const name = names.join("_");
-                return `apps/${name}.js`;
+                return `apps/${name}.[hash].js`;
               }
             }
-            return "[name].js";
+            return "[name].[hash].js";
           },
           assetFileNames: (assetInfo) => {
             if (assetInfo.name === "style.css") {
@@ -73,7 +73,7 @@ export default defineConfig(async (args) => {
             );
           },
           chunkFileNames: (dataInfo) => {
-            return `chunk/${dataInfo.name}.js`;
+            return `chunk/${dataInfo.name}.[hash].js`;
           },
           manualChunks: (id) => {
             if (id.includes("node_modules")) {
@@ -85,7 +85,7 @@ export default defineConfig(async (args) => {
         },
       },
       target: "modules",
-      manifest: true,
+      manifest: '__meta.json',
       minify: "esbuild",
       outDir: `${resolve(__dirname, `./public/${directoryName}/${tier}`)}`,
       assetsDir: `${resolve(__dirname, `./public/${directoryName}/assets`)}`,

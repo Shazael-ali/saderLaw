@@ -2,24 +2,25 @@
 
 return [
     [
-        'name' => 'real-estate',
-        'label' => 'Real Estate',
+        'name' => 'navtap',
+        'label' => 'Taps',
     ],
     [
-        'name' => 'csr',
-        'label' => 'CSR',
+        'name' => 'people',
+        'label' => 'People',
     ],
     [
-        'name' => 'events',
-        'label' => 'Events',
+        'name' => 'news',
+        'label' => 'News',
     ],
     [
-        'name' => 'services',
-        'label' => 'Services',
+        'name' => 'insights',
+        'label' => 'Insights',
     ],
+
     [
-        'name' => 'products',
-        'label' => 'Products',
+        'name' => 'home-slider-news',
+        'label' => 'Content-slider',
     ],
     [
         'name' => 'default',

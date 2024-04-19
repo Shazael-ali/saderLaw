@@ -1,0 +1,24 @@
+<?php
+
+namespace app\widgets;
+
+use app\components\inherits\base\Widget;
+use app\models\Content;
+use app\enums\ContentStatus;
+
+
+class homePracticeAreas extends  Widget
+{
+
+
+    public function run()
+    {
+
+         $content = Content::find()->where(['type' => 'default.practice','status' => ContentStatus::ACTIVE->value])->one();
+
+        if ($content) {
+            return $this->render("home-practice-areas.twig", ['content' =>  $content]);
+        }
+
+    }
+}

@@ -1,0 +1,22 @@
+<div class="news-image" style="--url:url({{ latestNews.attrs.image.url }})"></div>
+
+
+<div class="news-sections">
+	<div>
+		<div class="news-title">
+			{{ latestNews.attrs.title}}</div>
+
+
+		<div class="details">{{ latestNews.text | nl2br    }}</div>
+
+
+	</div>
+
+
+	<div class="date">
+		{{ latestNews.attrs.date | date('d / m / Y') }}
+
+	</div>
+
+
+</div>

@@ -1,0 +1,32 @@
+.about-image {
+	height: 100%;
+	border-radius: 10px;
+	background: var(--image);
+	img {
+		max-width: 100%;
+		border-radius: 15px;
+		height: 299px;
+	}
+}
+.p-section {
+	margin: 6%;
+
+	.p-title {
+		font-size: 22px;
+		font-weight: 700;
+	}
+}
+
+@media only screen and (max-width: 767px) {
+	.p-section {
+		margin: 6%;
+
+		.p-title {
+			font-size: 19px;
+			font-weight: 700;
+		}
+		.p-subtitle {
+			font-size: 15px;
+		}
+	}
+}

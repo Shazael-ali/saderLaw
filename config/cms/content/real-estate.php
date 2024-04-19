@@ -16,13 +16,24 @@ $setting->col1()->field("schedule")->label("Schedule")->type("repeater")->defaul
         $schedule->field("close")->type("string")->label("Close")->defaultValue("")->toArray(),
     ],
     [
-        $schedule->field("image")->label("Image")->type("image")->prop("accept", "images/jpg")->prop("aspect-ratio", 4 / 3)->prop("crop", true)->toArray()
+        $schedule->field("image")->label("Image")->type("image")->prop("accept", ["image/jpg","image/jpeg"])->prop("aspect-ratio", 4 / 3)->prop("crop", true)->toArray()
     ],
     [
         $schedule->field("date")->label("Date")->type("date")->toArray(),
     ]
 ]);
-$setting->col2()->field("image")->label("Image")->type("image")->prop("accept", "images/jpg")->prop("aspect-ratio", 4 / 3)->prop("crop", true);
-$setting->col3()->field("gallery")->label("Gallery")->type("gallery")->prop("accept", "images/jpg")->prop("aspect-ratio", 4 / 3)->prop("crop", true);
+$setting->col2()->field("image")->label("Image")->type("image")->prop("accept", ["image/jpg","image/jpeg"])->prop("aspect-ratio", 4 / 3)->prop("crop", true);
+$setting->col3()->field("gallery")->label("Gallery")->type("gallery")->prop("accept", ["image/jpg","image/jpeg"])->prop("aspect-ratio", 4 / 3)->prop("crop", true);
 
 return $setting();
+
+// <?php
+
+// use app\lib\cms\ContentType;
+
+// $setting = new ContentType();
+
+// $setting->max(3);
+// $setting->col1()->field("tags")->label("Tags")->type("tags")->defaultValue([]);
+
+// return $setting();

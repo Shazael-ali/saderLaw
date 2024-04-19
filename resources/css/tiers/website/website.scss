@@ -1,9 +1,25 @@
 @import "@scss/startup";
 
 @layer layout {
-	@import "pages/homepage";
 	@import "sections/main-layout";
-	@import "sections/banner-section";
-	@import "sections/content-real-estate";
-	@import "sections/csr-swiper-section";
+	@import "sections/content-slider";
+	@import "sections/home-global-reach";
+	@import "sections/title-section";
+	@import "sections/default-crs.scss";
+	@import "sections/our-people.scss";
+	@import "sections/default.about";
+	@import "sections/default.mission-vision";
+	@import "sections/default.intellectual-property";
+	@import "sections/default.testimonials";
+	@import "sections/nav";
+	@import "sections/default.ourpeople";
+	@import "sections/Layout-bottom";
+	@import "sections/home-people";
+	@import "sections/home-about";
+	@import "sections/home-praticearea";
+	@import "sections/content-slider";
+	@import "sections/home-crs";
+	@import "sections/home-resoures";
+	@import "sections/layout/border-title";
+	@import "sections/top-image";
 }

@@ -2,12 +2,12 @@
 
 return function () {
     return [
-        '/sader-admin/api' => [
+        '/cnd-admin/api' => [
             'id' => 'admin_api',
             'target' => 'api',
             'namespace' => 'app\\tiers\\admin\\api\\controllers',
         ],
-        '/sader-admin' => [
+        '/cnd-admin' => [
             'id' => 'admin',
             'target' => 'web',
             'namespace' => 'app\\tiers\\admin\\controllers',

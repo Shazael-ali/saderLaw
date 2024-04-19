@@ -144,7 +144,7 @@ const realType = computed(() => `${id > 0 ? `[${id}]` : ``}${type}`);
       <Icon :path="mdiPlusThick" />Add New Category
     </Button>
     <FriendlyUrlModal
-      :target="`content:${realType}`"
+      :target="`category:${realType}`"
       :name="type"
       route="/default/categories"
       :params="{ type: realType }"

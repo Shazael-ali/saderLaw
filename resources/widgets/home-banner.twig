@@ -1,0 +1,49 @@
+{{ use('app/widgets/HomeInsights') }}
+{{ use('app/widgets/HomeNews') }}
+
+
+<div class="background-image" style=' --url:url({{ content.attrs.home_banner_1.url  }})'>
+
+
+	<div class="centered">
+		<div class="text center-content">
+			<div class="image-info ">
+				{{ content.attrs.main_title }}</div>
+
+			<div class="image-lead">
+				{{ content.attrs.main_text }}
+
+			</div>
+			<div class="image-lead">
+				{{ content.attrs.main_subtitle }}
+
+
+			</div>
+
+
+			<div>
+				<span class="dot active"></span>
+				<span class="dot"></span>
+				<span class="dot"></span>
+
+
+			</div>
+		</div>
+	</div>
+	<div class="bottom">
+		<div class="section">
+
+			<div class="background-section">
+				{{ home_insights_widget() }}
+
+			</div>
+			<div class="background-section">
+				{{ home_news_widget() }}
+
+			</div>
+
+		</div>
+
+
+	</div>
+</div>

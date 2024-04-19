@@ -1,0 +1,25 @@
+.news-sections {
+	display: flex;
+	flex-direction: column;
+	padding-left: 54px;
+	text-align: left;
+	padding: 0 54px;
+	justify-content: space-around;
+	.title {
+		color: #{$c-red};
+		font-weight: 700;
+	}
+	.title:before {
+		content: "";
+		display: block;
+		width: 18%;
+		background-color: #{$c-red};
+		height: 2px;
+	}
+	.details {
+		color: #{$black};
+		font-weight: 600;
+		font-size: 18px;
+		margin-top: 14px;
+	}
+}

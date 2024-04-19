@@ -5,7 +5,7 @@ $black: #141414;
 
 $primary: #8b2233;
 $info: #388ac8;
-$danger: #c21807;
+$danger: #8b2233;
 $success: #15c12f;
 $warning: #eaa03c;
 
@@ -14,9 +14,11 @@ $green: $success;
 $yellow: $warning;
 $red: $danger;
 $orange: #fc4f00;
-@import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap");
 
-$roboto: "Roboto Condensed", sans-serif;
+$c-black: #000000;
+$c-red: #8b2233;
+$c-gray: #f5f5f5;
+$c-darkGray: #dddddd;
 //  Gray
 //  ───────────────────────────────────
 

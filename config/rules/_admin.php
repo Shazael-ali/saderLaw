@@ -1,9 +1,9 @@
-<?php 
+<?php
 
 return [
     'Login' => '/default/login',
     'Logout' => '/default/logout',
-    
+
     // panel
     'Dashboard' => '/panel/index',
     'Administrators' => '/panel/admins',

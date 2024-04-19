@@ -1,10 +1,10 @@
 /**
  * Login.vue Startup File
  *
- * @project Sader Law
+ * @project SADER & ASSOCIATES
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
- * @since Monday, January 15, 2024 at 03:51 PM GMT+2
+ * @since Tuesday, April 2, 2024 at 09:46 AM GMT+3
  *
  */
 

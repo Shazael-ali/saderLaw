@@ -24,8 +24,6 @@ use yii\helpers\VarDumper;
 use yii\queue\Queue;
 use yii\web\View;
 
-require __DIR__ . '/menu.php';
-
 function inMaintenanceMode()
 {
     return YII_MAINTENANCE;

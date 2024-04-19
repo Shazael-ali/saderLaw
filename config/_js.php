@@ -7,6 +7,7 @@ return function (Tier $tier) {
     $admin = [];
     if ($tier->id === "admin") {
         $admin['cms'] = (require __DIR__ . '/_cms.php')();
+        addLog('cms', $admin['cms']);
         $admin['settings'] = require __DIR__ . '/settings/settings.php';
     }
     $messagesfile = alias("@resources/messages/".language()."/app.php");

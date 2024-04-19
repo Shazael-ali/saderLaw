@@ -1,0 +1,150 @@
+<div class="container">
+	<div class="row">
+		<div class="col-md-12">
+			<div class="back">
+				<div class="arrow-back">
+					<a href="/default/contents?type=people">
+						<web-icon path="mdiArrowLeft"></web-icon>
+						<div class="text">
+							Back
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-md-6">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="details-section">
+						<div class="image">
+							<div class="outer-circle">
+								<div class="avatar" style="--url:url({{model.attrs.image.url}})"></div>
+							</div>
+						</div>
+						<div class="name">
+							{{model.attrs.name}}
+							<div class="job-position">{{model.attrs.jobposition}}</div>
+						</div>
+						<div class="linkedin-media">
+							<div class="linked-in ">
+								<a href="{{ model.attrs.linked_in }}">
+									<div>
+										<web-icon path="mdiLinkedin"></web-icon>
+									</div>
+									<div class="profile">
+										Linkedin Profile
+									</div>
+									<div class="vector"></div>
+								</a>
+							</div>
+							<div class="email">{{model.attrs.email}}</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<div class="border-top my-3"></div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="paragrah">
+					<p>{{model.attrs.details |nl2br }}</p>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-6">
+			<div class="row">
+				<div class="col-md-12">
+					<div class="titlecolor-red">
+						PUBLICATIONS
+					</div>
+					<div class="text mt-2 mb-5">
+						{{ model.attrs.publications }}
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<div class="titlecolor-red">
+						EDUCATION
+					</div>
+					<div class="text mt-2 mb-5">
+						{{ model.attrs.education }}
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<div class="titlecolor-red">
+						CERTIFICATIONS
+					</div>
+					<div class="publication-text mt-2 mb-5">
+						<p>{{model.attrs.Certifications | nl2br }}</p>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<div class="titlecolor-red">
+						BAR ADMISSIONS
+					</div>
+					<div class="text mt-2 mb-5">
+						<p>{{model.attrs.Bar_admissons}}</p>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<div class="titlecolor-red">
+						AFFILIATIONS
+					</div>
+					<div class="text mt-2 mb-5">
+						{% for item in model.attrs.affiliations %}
+							<div>
+								<span style="font-size:10px">&#9679;</span>
+								{{ item.text }}
+							</div>
+						{% endfor %}
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<div class="titlecolor-red">
+						PRACTICE AREAS
+					</div>
+					<div class="text mt-2 mb-5">
+						{% for product in model.attrs.praticeAreas %}
+							<div>
+								{{ product.text }}
+							</div>
+						{% endfor %}
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<div class="titlecolor-red">
+						SPECIAl PROJECTS
+					</div>
+					<div class="text mt-2 mb-5">
+						{{ model.attrs.special_project }}
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<div class="titlecolor-red">
+						LANGUAGES
+					</div>
+					<div class="text mt-2 mb-5">
+						{{ model.attrs.languages }}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

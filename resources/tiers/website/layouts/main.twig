@@ -7,126 +7,163 @@
 {% block body %}
 	{{ 'main-layout' | layoutClass }}
 	{{ parent() }}
+
 {% endblock %}
+
+
 {% block content %}
+	{% set viewContent = content %}
 	<header class="header-wrapper">
-		<div class="container">
-			<div class="row">
-				<div class="logo-holder col-lg-2 col-md-4 col-sm-6">
-					<a href="{{ "/default/index" | url }}" class="logo">
-						<img src="{{ baseUrl()~'/public/images/logo.svg' }}" alt="">
-					</a>
-				</div>
-				<div class="menu-holder col-md-6">
-					<div class="menu">
-						{{ "Who We Are" | link("/default/index")}}
-						{{ "Our People" | link("/default/content", {id: 'cms.contents.default.about' | ref})}}
-						{{ "Practice Areas" | link("/default/contents", { type: 'real-estate' })}}
-						{{ "Resources" | link("/default/services")}}
-						{{ "Location" | link("/default/contact")}}
+
+		<div class="container-fluid header-border">
+
+			<div class="container">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="nav-container">
+
+							<div class="col-md-3 section-logo">
+
+
+								<a href="{{ "/default/index" | url }}" class="logo"></a>
+
+
+								<div class="toggle">
+									<a href="#">
+										<web-icon path="mdiMenu"></web-icon>
+
+
+									</a>
+
+
+								</div>
+
+							</div>
+							<div class="col-md-6">
+								<div class="menu-section">
+									<div class="menu">
+										<ul>
+
+											<li>{{ "Who We are" | link("/default/content", { id: 'cms.contents.default.about' })}}</li>
+
+
+											<li>{{ "Our People" | link("/default/contents", { type: 'people' })}}</li>
+
+
+											<li>Our practice Area</li>
+											<li>Our Resourses</li>
+											<li>Our location</li>
+										</ul>
+									</div>
+
+								</div>
+
+
+							</div>
+							<div class="col-md-4" style="">
+								<div class="section-search-contact">
+									<div class="search">
+										<div class="section-search">
+
+
+											<input type="text" class="input" placeholder="Search by keyword">
+
+
+											<div class="icon-search"></div>
+
+										</div>
+
+										<div class="contact">CONTACT US</div>
+									</div>
+
+
+								</div>
+
+
+							</div>
+
+
+						</div>
+
 					</div>
-				</div>
-				<div class="header-end">
-					<div class="search-holder">
-						{{'Search' | vue }}
-					</div>
-					<div class="contact-holder">
-						{{ "Contact Us"| link("/default/services")}}
-					</div>
-				</div>
-				<div class="offcanvas-holder col-md-1 col-sm-1">
-					{{'Offcanvas' | vue({list:navMenu()})}}
 				</div>
 
 			</div>
+
 		</div>
+		{% content "cms.contents.default.practice" %}
+
+		{{ 'popup' | vue({content})}}
+
+
+		{% endcontent %}
+
+		{% content "cms.contents.default.home-banner" %}
+		{{ 'banner' | vue({content}) }}
+
+		{% endcontent %}
+
 
 	</header>
-	<main class="body-wrapper">
-		{{ content | raw }}
-	</main>
+	{# {{ 'website/test' | vue({content:'shszaaaaaaaa'})}} #}
+
+
+	<main class="body-wrapper">{{ viewContent | raw }}</main>
+
 	<footer class="footer-wrapper">
-		<div class="footer-location">
-			<div class="location-container container">
-				<div class="location-title site-title">
-					<p>GLOBAL REACH</p>
+		<div class="container mt-3">
+			<div class="row border-bottom">
+				<div class="col-md-2 logo"></div>
+				<div class="col-md-8  section-menu">
+					<ul>
+						<li>Who We are</li>
+						<li>Our People</li>
+						<li>Pratcice Areas</li>
+						<li>Resources</li>
+						<li>Location</li>
+					</ul>
 				</div>
-				<div class="row">
-					{% set countries = "general.country" | setting %}
-					{% set sortedArray = countries|sort((a, b) => a.position - b.position) %}
-					{% for country in sortedArray %}
-						<div class='country-holder col-lg-3 col-md-4 col-sm-4'>
-							{%  if country.link %}
-								<a class='country country-link' href={{ country.link }}>{{ country.country }}</a>
-							{% else %}
-								<p class='country country-lable'>{{ country.country }}</p>
-							{% endif %}
-						</div>
-					{% endfor %}
-				</div>
-			</div>
-		</div>
-		<div class='footer-menu'>
-			<div class='footer-menu-container container'>
-				<div class='footer-menu-row row'>
-					<div class="logo-holder col-md-3">
-						<a href="{{ "/default/index" | url }}" class="logo">
-							<img src="{{ baseUrl()~'/public/images/logo.svg' }}" alt="">
-						</a>
-					</div>
-					<div class="menu-holder col-md-6">
-						<div class="menu">
-							{{ "Who We Are" | link("/default/index")}}
-							{{ "Our People" | link("/default/content", {id: 'cms.contents.default.about' | ref})}}
-							{{ "Practice Areas" | link("/default/contents", { type: 'real-estate' })}}
-							{{ "Resources" | link("/default/services")}}
-							{{ "Location" | link("/default/contact")}}
-						</div>
-					</div>
-					<div class='social col-md-3'>
-						<a href={{ "social.facebook" | setting }} class='social-holder'>
-							<img src="{{ baseUrl()~'/public/images/facebook.svg' }}" alt="">
-						</a>
-						<a href={{ "social.linkedin" | setting }} class='social-holder'>
-							<img src="{{ baseUrl()~'/public/images/linkedin.svg' }}" alt="">
-						</a>
-						<a href={{ "social.youtube" | setting }} class='social-holder'>
-							<img src="{{ baseUrl()~'/public/images/youtube.svg' }}" alt="">
-						</a>
-						<a href={{ "social.twitter" | setting }} class='social-holder'>
-							<img src="{{ baseUrl()~'/public/images/twitter.svg' }}" alt="">
-						</a>
-						<a href={{ "social.instagram" | setting }} class='social-holder'>
-							<img src="{{ baseUrl()~'/public/images/instagram.svg' }}" alt="">
-						</a>
-					</div>
+				<div class="col social-media">
+					<a href="{{ 'social.facebook'|setting('#') }}">
+						<web-icon path="mdiFacebook"></web-icon>
+					</a>
+					<a href="{{ 'social.linkedin' |setting('#')}}">
+						<web-icon path="mdiLinkedin"></web-icon>
+					</a>
+					<a href="{{ 'social.youtube' |setting('#')}}">
+						<web-icon path="mdiYoutube"></web-icon>
+					</a>{# <a href="{{ 'social.twitter' |setting('#')}}">
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																								<web-icon path="mdiTwitter "></web-icon>
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																						</a> #}<a href="{{ 'social.instagram' |setting('#')}}">
+						<web-icon path="mdiInstagram"></web-icon>
+					</a>
 				</div>
 			</div>
-		</div>
-		<div class='footer-rights'>
-			<div class="footer-rights-container container">
-				<div class="footer-rights-row row">
+			<div class="row">
+				<div class="col-md-4">
 					<div class="rights">
-						&copy;
-						{{ 'All rights reserved' | t }},
 						<span class="name">{{ app().name }}</span>
-						<span class="year">{{ "now" | date("Y") }}</span>
+						<span class="year">&copy;&nbsp;{{ "now" | date("Y") }},</span>
+						{{ 'All Rights Reserved' | t }}</div>
+				</div>
+				<div class="col-md-4">
+					<div class="col ">
+						<div class="section-terms">
+							<ul>
+								<li>Terms & Conditions</li>
+								<li>Privacy Policies</li>
+								<li>Cookies Policies</li>
+							</ul>
+						</div>
 					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="power">{{ 'Powerd by' | t }}
+						&nbsp;<a href="https://codendot.com" target="_blank">Codendot</a>
 
-					<div class="policies">
-						<a class="terms" href="http://">Terms & Conditions</a>
-						<a class="privacy" href="http://">Privacy Policies</a>
-						<a class="cookies" href="http://">Cookies Policies</a>
-					</div>
-
-					<div class="power">
-						{{ 'Powerd by' | t }}
-						<a href="https://codendot.com" target="_blank">Codendot</a>
 					</div>
 				</div>
 			</div>
-
 		</div>
-
 	</footer>
 {% endblock %}

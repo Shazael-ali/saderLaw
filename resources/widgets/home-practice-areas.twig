@@ -1,0 +1,63 @@
+<div class="background-practice-area">
+
+	<div class="container">
+
+		<div class="row ">
+			<div>
+				<div class="titleborder-black">
+
+
+					{{ content.attrs.Title}}
+
+				</div>
+
+			</div>
+
+		</div>
+		<div class="row">
+
+			<div class="col-12">
+
+				<p class="pratice-info">
+					{{ content.attrs.Paragrah}}
+
+
+				</p>
+
+
+			</div>
+		</div>
+		<div class="row">
+			<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-2">
+				{% for item in content.attrs['practice-Area'] %}
+					<div class="col">
+
+						<div class="paracties-section">
+
+							<div class="pratice-title">{{ item.text }}</div>
+
+
+							<div class="partice-image" style="--url:url({{ item.image.url }})"></div>
+
+							<div class="pratice-paragrah">{{ item.paragrah }}</div>
+
+
+							<div class="link">
+
+								<a href="{{ item.link }}">READ MORE...</a>
+							</div>
+
+
+						</div>
+					</div>
+
+
+				{% endfor %}
+
+
+			</div>
+
+		</div>
+
+	</div>
+</div>

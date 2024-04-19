@@ -1,0 +1,49 @@
+.body-wrapper {
+	.background-practice-area {
+		padding: 49px 0 60px;
+		background-color: #{$c-gray};
+		.pratice-info {
+			margin-top: 3rem !important;
+			font-size: 17px;
+		}
+		.paracties-section {
+			margin-bottom: 21px;
+			margin-right: 5px;
+			.pratice-title {
+				margin-left: 3px;
+				font-weight: bold;
+			}
+			.partice-image {
+				background: var(--url) no-repeat left center;
+				background-position: center;
+				background-size: contain;
+				height: 150px;
+				width: 100%;
+			}
+
+			.pratice-paragrah {
+				font-size: 15px;
+			}
+			.link {
+				margin-top: 8px !important;
+				font-size: 15px;
+				font-weight: bold;
+
+				> a {
+					text-decoration: none;
+					color: #{$c-red};
+				}
+			}
+		}
+	}
+}
+
+@media only screen and (max-width: 767px) {
+	.body-wrapper {
+		.background-practice-area {
+			.paracties-section {
+				text-align: center;
+			}
+		}
+	}
+}

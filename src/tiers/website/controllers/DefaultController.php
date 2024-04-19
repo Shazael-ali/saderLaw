@@ -8,29 +8,21 @@ use app\enums\ContentStatus;
 use app\models\Category;
 use app\models\Content;
 use app\models\Setting;
-use yii\helpers\ArrayHelper;
+
 class DefaultController extends Controller
 {
 
     public function actionIndex()
     {
-        $csrs = Content::find()->alias('content');
-        $csrs->joinWith(
-            [
-                'local' => function ($query) {
-                    $query->alias('local');
-                },
-            ],
-            true,
-            'INNER JOIN'
-        );
-        $csrs->Where(["type" => "csr", "status" => "active"]);
+        return $this->render("index.twig");
+    }
 
-        $csr = array_values(ArrayHelper::map($csrs->all(), 'id', function ($model) {
-            return $model->toArray([], ['local']);
-        }));
-
-        return $this->render("index.twig", ['csr' => $csr]);
+    public function actionCareers()
+    {
+        $careers= Content::find()->where(['type'=>"ourpeople",'status'=>ContentStatus::ACTIVE->value])->all();
+        return $this->render("careers.twig",[
+            'careers'=>$careers
+        ]);
     }
 
     public function actionContent(string | int $id)
@@ -58,6 +50,16 @@ class DefaultController extends Controller
         }
         $model = Category::find()->where(['id' => $id, 'status' => CategoryStatus::ACTIVE->value])->one();
         if (!$model) {
+
+
+
+
+
+
+
+
+
+
             flash("error", "No Category Found");
             return $this->redirect(['/default/index']);
         }

@@ -1,6 +1,7 @@
-<?php 
+<?php
 
 return [
+    // "batata"=>'/default/careers'
     // [
     //     "route" => "/default/content",
     //     "pattern" => "About",

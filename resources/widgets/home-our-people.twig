@@ -1,0 +1,82 @@
+<div class="container">
+
+	<div class="row ">
+		<div>
+			<div class="titleborder-black">
+
+
+				Our People
+
+
+			</div>
+
+		</div>
+
+	</div>
+	<div class="row mt-4">
+		<div class="col-12">
+			<div class="our-people-section">
+				<p>{{defaultContent.attrs.home_text}}</p>
+
+
+			</div>
+		</div>
+
+	</div>
+	<div class="row mt-3 mb-5">
+
+		<div class="col-md-12">
+			<div style="display:flex">
+				<div class="section-people">
+
+					{% for item in  content %}
+
+						{% if item.attrs.check =='1' %}
+
+							<a href="{{ item.url }}">
+
+								<div class="people ">
+
+
+									<div class="image " style="--url:url({{item.attrs.profile_image.url}})"></div>
+
+
+									<div class="our-people-name">
+
+										{{ item.attrs.name }}
+
+									</div>
+
+									<div class="our-pepole-info">{{item.attrs.jobposition}}</div>
+
+
+								</div>
+							</a>
+
+
+						{% endif %}
+					{% endfor %}
+
+
+				</div>
+				<div class="arrow-section arrow-people">
+
+
+					<div class="slide-left"></div>
+
+
+					<div class="slide-right"></div>
+					<div class="our-pepole-button">
+
+
+						SEE ALL</div>
+
+				</div>
+			</div>
+
+
+		</div>
+
+	</div>
+
+</div>

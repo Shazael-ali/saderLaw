@@ -1,6 +1,7 @@
 <?php
 
 use app\lib\core\Tier;
+use app\lib\JsFile;
 use Dotenv\Dotenv;
 use yii\base\Exception;
 use yii\helpers\Json;
@@ -103,13 +104,19 @@ function appJsFile($name)
 {
     $mode = envName();
     $version = 0;
-    $filename = alias('@public/' . $mode . '/' . tier()->id . '/apps/' . $name . '.js');
-    if (is_file($filename)) {
+    $fileChunkName = resolveJsFileName($mode, tier()->id, $name.'.js');
+    $filename = alias('@public/'.$mode.'/'.tier()->id.'/'.$fileChunkName);
+    if(is_string($filename) && is_file($filename)) {
         $version = filemtime($filename);
-        view()->registerJsFile('./' . $mode . '/' . tier()->id . '/apps/' . $name . '.js?v=' . $version, [
+        view()->registerJsFile('./'.$mode.'/'.tier()->id.'/'.$fileChunkName.'?v='.$version, [
             'async' => true, 'defer' => true, 'type' => 'module',
         ], $name);
     }
+}
+
+function resolveJsFileName(string $mode, string $tier, string $filename, $isMainFile = false)
+{
+    return JsFile::resolveName($mode, $tier, $filename, $isMainFile);
 }
 
 function initJavascriptData(Tier $tier)

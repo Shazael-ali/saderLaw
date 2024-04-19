@@ -3,20 +3,33 @@
 use app\lib\cms\ContentType;
 
 $setting = new ContentType();
-
 $setting->max(1);
-$practices = $setting->repeater("practices");
-$setting->col2()->field("practices")->label("Practice")->type("repeater")->defaultValue([])->prop("layout", [
+
+$setting->col1()->field("Title")->label("Title")->type("string");
+$setting->col1()->field("Paragrah")->label("Paragrah")->type("text");
+
+
+
+
+
+
+
+$practice = $setting->repeater("pratice");
+$setting->col2()->field("practice-Area")->label("Practices Area")->type("repeater")->defaultValue([])->prop("layout", [
     [
-        $practices->field("image")->label("Practice Image")->type("image")->prop("accept", "images/jpg")->toArray()
+        $practice->field("image")->label("value image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->toArray(),
+    ], [
+        $practice->field("text")->label("title")->type("string")->toArray(),
+    ], [
+        $practice->field("paragrah")->label("Paragrah")->type("text")->toArray(),
     ],
     [
-        $practices->field("title")->type("string")->label("Practice Title")->defaultValue("")->toArray(),
+        $practice->field("description")->label("Description")->type("string")->toArray(),
     ],
     [
-        $practices->field("description")->type("text")->label("Practice Description")->defaultValue("")->toArray(),
-    ],
+        $practice->field("link")->label("URL")->type("string")->toArray(),
+    ]
+
 
 ]);
-
 return $setting();

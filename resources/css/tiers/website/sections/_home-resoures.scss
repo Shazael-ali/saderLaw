@@ -1,0 +1,52 @@
+.body-wrapper {
+	.resources-text-section {
+		margin: 6% 0;
+		.type-section {
+			font-size: 30px;
+		}
+		.title-section {
+			font-weight: bold;
+			font-size: 40px;
+		}
+		.pargraph-section {
+			font-size: 18px;
+		}
+	}
+
+	.video-background {
+		position: relative;
+		img {
+			border-radius: 15px;
+			box-shadow: 0 17px 28px -15px rgba(0, 0, 0, 0.6);
+		}
+		.play-position {
+			position: absolute;
+			width: 100%;
+			height: 100%;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			.play-icon {
+				background: url("#{$imagesPath}/play.png") no-repeat;
+				background-size: cover;
+				width: 106px;
+				height: 106px;
+			}
+		}
+	}
+}
+@media only screen and (max-width: 767px) {
+	.body-wrapper {
+		.resources-text-section {
+			.type-section {
+				font-size: 23px;
+			}
+			.title-section {
+				font-size: 28px;
+			}
+			.pargraph-section {
+				font-size: 15px;
+			}
+		}
+	}
+}

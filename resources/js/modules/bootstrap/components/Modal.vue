@@ -42,6 +42,7 @@ export type Props = {
   closeText?: string;
   tag?: string;
   padding?: string;
+  noOverfow?: boolean;
 };
 const {
   title = null,
@@ -59,6 +60,7 @@ const {
   closeText = "Close",
   tag = "div",
   padding = "1rem",
+  noOverfow = false,
 } = defineProps<Props>();
 
 const modalRef = ref<any>(null);
@@ -71,6 +73,8 @@ type Emits = {
   open: any;
   opened: any;
   dismiss: any;
+  mounted: any;
+  unmounted: any;
 };
 const emit = defineEmits<Emits>();
 
@@ -139,10 +143,12 @@ defineExpose<Expose>({ open, close, dispose, update });
 
 onMounted(() => {
   create();
+  emit('mounted')
 });
 
 onUnmounted(() => {
   dispose();
+  emit('unmounted')
 });
 </script>
 <template>
@@ -187,7 +193,7 @@ onUnmounted(() => {
           <div
             v-if="$slots.default"
             class="modal-body"
-            :style="{ '--bs-modal-padding': padding }"
+            :style="{ '--bs-modal-padding': padding, overflow: noOverfow ? 'hidden' : 'auto' }"
           >
             <slot></slot>
           </div>

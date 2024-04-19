@@ -1,0 +1,15 @@
+@import "layout/border-title.scss";
+
+.titleborder-black {
+	@include border-black;
+}
+.titlecolor-red {
+	@include border-red;
+}
+.border-top {
+	@include border-top;
+}
+
+.border-bottom {
+	@include border-bottom;
+}

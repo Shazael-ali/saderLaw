@@ -1,0 +1,57 @@
+<div class="background-golbal-section">
+
+	<div class="global-section ">
+		<div class="container">
+			<div class="row">
+				<div>
+					<div class="titleborder-black mt-5 mb-3">
+						{{ content.attrs.section }}
+
+					</div>
+
+				</div>
+
+			</div>
+			<div class="row">
+				{% for item in content.attrs['locations'] %}
+
+					{% if item.check == '0' %}
+
+						<div class="col-md-3 global-width">
+							<div class="map">
+								<div class="icon-location"></div>
+								<div class="location">{{item.text}}</div>
+
+							</div>
+
+
+						</div>
+					{% else %}
+
+						<div class="col-md-3 global-width">
+
+							<div class="map">
+								<div class="icon-remote"></div>
+								<div class="location">{{item.text}}</div>
+
+
+							</div>
+
+
+						</div>
+
+
+					{% endif %}
+
+
+				{% endfor %}
+
+
+			</div>
+
+
+		</div>
+
+
+	</div>
+</div>

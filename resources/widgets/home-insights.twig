@@ -1,0 +1,19 @@
+<div class="news-image" style="--url:url({{ latestInsights.attrs.image.url }})"></div>
+
+
+<div class="news-sections">
+	<div>
+		<div class="news-title">{{ latestInsights.attrs.title}}</div>
+
+
+		<div class="details">{{ latestInsights.text | nl2br    }}</div>
+
+	</div>
+
+
+	<div class="date">
+		{{ latestInsights.attrs.date | date('d / m / Y') }}
+	</div>
+
+
+</div>

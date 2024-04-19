@@ -1,0 +1,20 @@
+.titles-nav {
+	display: flex;
+	justify-content: space-evenly;
+
+	border-top: 1px solid #{$black};
+	border-bottom: 1px solid#{$black};
+
+	.active {
+		border-bottom: 5px solid #{$c-red};
+	}
+}
+.titles-nav div {
+	font-size: 20px;
+	font-weight: bold;
+	padding: 20px;
+}
+.titles-nav div a {
+	color: #{$black};
+	text-decoration: none;
+}
