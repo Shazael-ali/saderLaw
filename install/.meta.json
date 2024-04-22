@@ -1,0 +1,11 @@
+{
+	"name": "Sader",
+	"logo": "/public/images/logo.png",
+	"composer": "/composer.json",
+	"package": "/package.json",
+	"color": "#6F69DE",
+	"backgroundSize": "auto 40%",
+	"paths": {
+		"/cnd-admin": "Administration"
+	}
+}

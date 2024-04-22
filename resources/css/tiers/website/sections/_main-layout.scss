@@ -45,6 +45,7 @@
 						margin: auto;
 					}
 					ul li {
+						cursor: pointer;
 						display: inline;
 						padding: 10px;
 						font-size: 14px;
@@ -121,7 +122,7 @@
 		transition: all 0.5s ease-in;
 		max-height: 100%;
 		overflow: hidden;
-		cursor: pointer;
+
 		.title-area {
 			font-size: 30px;
 			font-weight: 600;
