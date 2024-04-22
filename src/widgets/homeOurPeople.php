@@ -20,7 +20,7 @@ class HomeOurPeople extends  Widget
         if ($content) {
             return $this->render("home-our-people.twig", ['content' =>  $content ]);
         }
-
+        return null;
 
     }
 }
