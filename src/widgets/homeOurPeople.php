@@ -8,7 +8,7 @@ use app\enums\ContentStatus;
 
 
 
-class homeOurPeople extends  Widget
+class HomeOurPeople extends  Widget
 {
 
 
