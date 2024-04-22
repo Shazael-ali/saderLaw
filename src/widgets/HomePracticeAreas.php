@@ -7,7 +7,7 @@ use app\models\Content;
 use app\enums\ContentStatus;
 
 
-class homePracticeAreas extends  Widget
+class HomePracticeAreas extends  Widget
 {
 
 

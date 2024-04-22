@@ -7,7 +7,7 @@ use app\models\Content;
 use app\enums\ContentStatus;
 
 
-class  homeBanner extends  Widget
+class  HomeBanner extends  Widget
 {
 
 

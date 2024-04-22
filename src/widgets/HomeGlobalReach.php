@@ -7,7 +7,7 @@ use app\models\Content;
 use app\enums\ContentStatus;
 
 
-class homeGlobalReach extends  Widget
+class HomeGlobalReach extends  Widget
 {
 
 
