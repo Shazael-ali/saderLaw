@@ -91,7 +91,8 @@ class PageLoader extends Widget
       }
 
       html[data-bs-theme=dark]{
-        --color: var(--bs-orange);
+        --color: #8b2233;
+
         --bg: var(--bs-gray-900);
       }
 
