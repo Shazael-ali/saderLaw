@@ -13,6 +13,7 @@
 
 {% block content %}
 	{% set viewContent = content %}
+
 	<header class="header-wrapper">
 
 		<div class="container-fluid header-border">
@@ -50,7 +51,8 @@
 											<li>{{ "Our People" | link("/default/contents", { type: 'people' })}}</li>
 
 
-											<li>Our practice Area</li>
+											<li id="btn-show">Our practice Area</li>
+
 											<li>Our Resourses</li>
 											<li>Our location</li>
 										</ul>
@@ -91,17 +93,52 @@
 			</div>
 
 		</div>
-		{# {% content "cms.contents.default.practice" %}
-		
-				{{ 'popup' | vue({content})}}
-		
-		
-				{% endcontent %}
-		
-				{% content "cms.contents.default.home-banner" %}
-				{{ 'banner' | vue({content}) }}
-		
-				{% endcontent %} #}
+		{% content "cms.contents.default.practice" %}
+
+
+		<div class="popup hide" id='show'>
+
+
+			<div class="col-md-12">
+				<div class="container">
+					<div class="row">
+						<div class="col-8">
+							<div class="title-area">
+								{{ content.attrs.Title }}
+
+							</div>
+
+						</div>
+					</div>
+					<div class="row">
+						{% for item in content.attrs['practice-Area']  %}
+
+							<div class="col-md-4">
+								<a href="#">
+									<div class="pratice-section">
+										<div style="width:66%">
+
+											<div class=" title">{{ item.text }}</div>
+											<div class=" sub-title">{{ item.description }}</div>
+
+										</div>
+										<div class="arrow"></div>
+
+									</div>
+								</a>
+
+
+							</div>
+						{% endfor %}
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+		{% endcontent %}
 
 
 	</header>
@@ -133,8 +170,8 @@
 					<a href="{{ 'social.youtube' |setting('#')}}">
 						<web-icon path="mdiYoutube"></web-icon>
 					</a>{# <a href="{{ 'social.twitter' |setting('#')}}">
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																														<web-icon path="mdiTwitter "></web-icon>
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																												</a> #}<a href="{{ 'social.instagram' |setting('#')}}">
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																							<web-icon path="mdiTwitter "></web-icon>
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																					</a> #}<a href="{{ 'social.instagram' |setting('#')}}">
 						<web-icon path="mdiInstagram"></web-icon>
 					</a>
 				</div>
@@ -166,4 +203,6 @@
 			</div>
 		</div>
 	</footer>
+	<script src='main.js'></script>
+
 {% endblock %}
