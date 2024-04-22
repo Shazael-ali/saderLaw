@@ -86,7 +86,7 @@ class PageLoader extends Widget
 
     $css = <<< CSS
       :root{
-        --color: var(--bs-primary);
+        --color: #8b2233;
         --bg: var(--bs-gray-200);
       }
 

@@ -160,7 +160,7 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "ac2f6b55dded594370e1bd64201f2500"
   }, {
     "url": "images/logo.svg",
-    "revision": "99ce866012792169de7317a2385e2c62"
+    "revision": "20a197340f130f03f2d91ed3f47b72a7"
   }, {
     "url": "images/map.svg",
     "revision": "bd8ac3a93bbbca0da8cb909d1f0cacf2"
