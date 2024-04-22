@@ -2,6 +2,7 @@
 ~*
 !.gitignore
 !.vscode
+!.gitkeep
 
 # composer vendor dir
 /vendor
