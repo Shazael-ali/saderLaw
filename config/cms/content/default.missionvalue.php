@@ -3,7 +3,7 @@
 use app\lib\cms\ContentType;
 
 $setting = new ContentType();
-$setting->linked();
+//$setting->linked();
 
 $setting->max(1);
 
