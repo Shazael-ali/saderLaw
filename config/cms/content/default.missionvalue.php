@@ -11,17 +11,7 @@ $setting->max(1);
 $setting->col1()->field("main_image")->label("Main Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"]);
 $setting->col1()->field("mission_textimage")->label("Main Text")->type("text");
 
-$setting->col1()->field("Tap_1")->type("string");
-$setting->col1()->field("url_tap1")->type("string");
 
-$setting->col1()->field("Tap_2")->type("string");
-$setting->col1()->field("url_tap2")->label("url")->type("string");
-
-$setting->col1()->field("Tap_3")->type("string");
-$setting->col1()->field("url_tap3")->label("url")->type("string");
-
-$setting->col1()->field("Tap_4")->type("string");
-$setting->col1()->field("url_tap4")->label("url")->type("string");
 
 $setting->col2()->field("mission_title")->label("Vision title")->type("string");
 $setting->col2()->field("mission_image")->label("Mission image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"]);

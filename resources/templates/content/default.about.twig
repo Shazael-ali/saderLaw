@@ -68,7 +68,11 @@
 			<div class="col-md-6">
 
 
-				<div class="image-meeting"></div>
+				<div class="image-meeting">
+					<img src="{{ model.attrs.center_image.url }}" class="img-fluid" alt="Responsive image" style="width:100%;">
+
+
+				</div>
 
 
 			</div>
@@ -113,7 +117,11 @@
 
 			</div>
 			<div class="col-md-6">
-				<div class="image-contract" style="--url:url({{model.attrs.bottom_image.url}} )"></div>
+				<div class="image-contract">
+					<img src="{{model.attrs.bottom_image.url}} " class="img-fluid" alt="remove-image">
+
+
+				</div>
 
 
 			</div>
