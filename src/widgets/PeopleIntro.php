@@ -16,9 +16,9 @@ class PeopleIntro extends  Widget
     {
 
         $content = Content::find()->where(['type' => 'people', 'status' => ContentStatus::ACTIVE->value])->all();
-
+        $defaultcontent = Content::find()->where(['type' => 'default.people', 'status' => ContentStatus::ACTIVE->value])->one();
         if ($content) {
-            return $this->render("home-our-people.twig", ['content' =>  $content]);
+            return $this->render("home-our-people.twig", ['content' =>  $content,'defaultContent' => $defaultcontent]);
         }
         return null;
     }
