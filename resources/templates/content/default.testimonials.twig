@@ -1,63 +1,12 @@
 {{ 'header-top'| bodyClass }}
 
 <div>
+	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.main_image, 'text': model.attrs.testimonials_textimage })  | raw }}
 
-	<div class="top-image image-mission-src " style="--url:url({{ model.attrs.main_image.url }})">
-
-
-		<div class="image-title">
-
-			<div class="title-position">
-				{{ model.attrs.testimonials_textimage   | nl2br   }}
-
-
-			</div>
-
-
-		</div>
-	</div>
 
 	<div class="container">
 
-		<div class="row scrole">
 
-			<div class="col-md-12">
-				<div class="titles-nav ">
-
-					<div class="">
-						<a href="{{ model.attrs.url_tap1 }}">{{model.attrs.Tap_1}}</a>
-
-
-					</div>
-
-
-					<div class="">
-
-						<a href="{{ model.attrs.url_tap2 }}">{{model.attrs.Tap_2}}</a>
-
-
-					</div>
-					<div class="">
-
-						<a href="{{ model.attrs.url_tap3 }}">{{model.attrs.Tap_3}}</a>
-
-					</div>
-
-
-					<div class="active">
-
-						<a href="{{ model.attrs.url_tap4 }}">{{model.attrs.Tap_4}}</a>
-
-					</div>
-
-
-				</div>
-
-
-			</div>
-
-
-		</div>
 		<div class="row my-5">
 			<div class="col-md-12">
 				<div class="testimonials-section">
@@ -96,7 +45,8 @@
 		<div class="row my-5">
 
 			<div class="col-md-12">
-				<div class="bordertb-black">
+				<div class="titleborder-black">
+
 					{{ model.attrs.awards_title }}
 
 				</div>

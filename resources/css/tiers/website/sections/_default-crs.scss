@@ -6,33 +6,31 @@
 		background-size: cover;
 	}
 
-	.project {
-		.project-section {
-			margin: 6%;
-			.project-title {
-				font-weight: bold;
+	.project-section {
+		margin: 6%;
+		.project-title {
+			font-weight: bold;
 
-				font-size: 30px;
-			}
-			.project-paragrph {
-				margin-top: 10px;
-				font-size: 17px;
-				margin-bottom: 20px;
-			}
-			.project-button {
-				text-align: center;
-				padding: 12px;
-				width: 39%;
-				font-size: 12px;
-				font-weight: 700;
-				background: #{$c-red};
-				border-radius: 8px;
-				color: #{$white};
-			}
-			.project-button a {
-				text-decoration: none;
-				color: #{$white};
-			}
+			font-size: 30px;
+		}
+		.project-paragrph {
+			margin-top: 10px;
+			font-size: 17px;
+			margin-bottom: 20px;
+		}
+		.project-button {
+			text-align: center;
+			padding: 12px;
+			width: 39%;
+			font-size: 12px;
+			font-weight: 700;
+			background: #{$c-red};
+			border-radius: 8px;
+			color: #{$white};
+		}
+		.project-button a {
+			text-decoration: none;
+			color: #{$white};
 		}
 	}
 

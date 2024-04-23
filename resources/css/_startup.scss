@@ -50,8 +50,7 @@
 		overflow-y: auto;
 		display: flex;
 		flex-direction: column;
-		// font-family: Roboto Condensed, sans-serif;
-		// font-family: sans-serif;
+		font-family: $primary-font;
 	}
 	*::selection {
 		background: $primary;

@@ -1,9 +1,11 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap");
 $rootPath: "../..";
 $imagesPath: "#{$rootPath}/images";
 
 $flag-icons-path: "#{$imagesPath}/flags";
 $flag-icons-rect-path: "/4x3";
 $flag-icons-square-path: "/1x1";
+$primary-font: "Roboto Condensed", sans-serif;
 
 // bootstrap
 

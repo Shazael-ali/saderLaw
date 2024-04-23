@@ -1,73 +1,13 @@
-{# <div class="content-about">
-	<div class="title">
-		<h1>{{ model.local.title }}</h1>
-		<h1>{{ model.attrs.image.url }}</h1>
-
-	</div>
-	{# {{ "content" | vue({content: model.toArray([],['local', 'categories'])}) }}
-</div>
-
-    #}
+{{ 'header-top'| bodyClass }}
+{# {% set content = include('common/defaultpages.twig') %} #}
+{# {% include '@templates/common/defaultpages.twig' %} #}
 
 
-{{ 'header-top'|bodyClass }}
+	<div>
+	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.about_image, 'text': model.attrs.about_textimage })  | raw }}
 
 
-<div>
-
-	<div class="top-image image-about-src " style="--url:url({{ model.attrs.about_image.url }})">
-
-
-		<div class="image-title">
-
-			<div class="title-position">
-				{{ model.attrs.about_textimage   | nl2br   }}
-
-
-			</div>
-
-
-		</div>
-	</div>
-
-	<div class="container">
-		<div class="row">
-
-			<div class="col-md-12">
-				<div class="titles-nav ">
-
-					<div class="active">
-						<a href="{{ model.attrs.url_tap1 }}">{{model.attrs.Tap_1}}</a>
-
-
-					</div>
-
-
-					<div class="">
-						<a href="{{ model.attrs.url_tap2 }}">{{model.attrs.Tap_2}}</a>
-
-
-					</div>
-					<div class="">
-						<a href="{{ model.attrs.url_tap3 }}">{{model.attrs.Tap_3}}</a>
-
-
-					</div>
-
-					<div class="">
-						<a href="{{ model.attrs.url_tap4 }}">{{model.attrs.Tap_4}}</a>
-
-					</div>
-
-
-				</div>
-
-
-			</div>
-
-
-		</div>
-		<div class="row mt-5 g-3">
+		<div class="container"> <div class="row mt-5 g-3">
 			<div class="col-md-6">
 				<p>
 					{{model.attrs.info_1}}
@@ -148,7 +88,7 @@
 			</div>
 		</div>
 		<div class="row g-3">
-			<div class="title">{{model.attrs.bottom_title}}</div>
+			<div class="titleborder-black">{{model.attrs.bottom_title}}</div>
 
 
 		</div>

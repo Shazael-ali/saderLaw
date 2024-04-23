@@ -1,6 +1,7 @@
 // our people .page
 .image-ourpeople-src {
-	background: url("#{$imagesPath}/ourpeople.jpg") no-repeat center;
+	// background: url("#{$imagesPath}/ourpeople.jpg") no-repeat center;
+	background: var(--url) no-repeat center;
 	background-size: cover;
 	height: 100vh;
 	position: relative;
