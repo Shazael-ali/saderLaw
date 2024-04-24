@@ -25,9 +25,9 @@ $setting->col3()->field("value_subtitle")->label("Title")->type("text");
 
  $values = $setting->repeater("values");
  $setting->col3()->field("values")->label("Values")->type("repeater")->defaultValue([])->prop("layout", [
-     [
-         $values->field("value_image")->label("value image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->toArray(),
-     ],
+    //  [
+    //      $values->field("value_image")->label("value image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->toArray(),
+    //  ],
     //  [
 //             $values->field("text")->label("title")->type("string")->toArray(),
 //      ],[
