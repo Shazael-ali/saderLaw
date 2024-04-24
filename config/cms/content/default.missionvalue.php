@@ -38,15 +38,15 @@ $setting->col3()->field("value_subtitle")->label("Title")->type("text");
 
 //  ]);
 
-$valuesDetails = $setting->repeater("xxx");
-$setting->col3()->field("xxx")->label("Values")->type("repeater")->defaultValue([])->prop("layout", [
-    // [
-    //     $valuesDetails->field("value_image")->label("value image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->toArray(),
-    // ], [
-    //     $valuesDetails->field("text")->label("title")->type("string")->toArray(),
-    // ], [
-    //     $valuesDetails->field("paragrah")->label("Paragrah")->type("text")->toArray(),
-    // ]
+$valuesDetails = $setting->repeater("items");
+$setting->col3()->field("items")->label("Values")->type("repeater")->defaultValue([])->prop("layout", [
+    [
+        $valuesDetails->field("value_image")->label("value image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->toArray(),
+    ], [
+        $valuesDetails->field("text")->label("title")->type("string")->toArray(),
+    ], [
+        $valuesDetails->field("paragrah")->label("Paragrah")->type("text")->toArray(),
+    ]
 
 ]);
 return $setting();
