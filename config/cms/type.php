@@ -19,8 +19,8 @@ return [
     ],
 
     [
-        'name' => 'home-slider-news',
-        'label' => 'Content-slider',
+        'name' => 'home_slider',
+        'label' => 'Home Slider',
     ],
     [
         'name' => 'default',
