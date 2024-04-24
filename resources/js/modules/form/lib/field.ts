@@ -60,7 +60,6 @@ export class Field extends Base<Events> {
 
 	constructor(name: string, label: string, value: any, hint: string = "") {
 		super()
-		console.log(name, label, value, hint)
 		setName(this, name)
 		setLabel(this, label)
 		setValue(this, value)

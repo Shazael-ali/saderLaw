@@ -38,8 +38,8 @@ $setting->col3()->field("value_subtitle")->label("Title")->type("text");
 
 //  ]);
 
-$valuesDetails = $setting->repeater("values");
-$setting->col3()->field("values")->label("Values")->type("repeater")->defaultValue([])->prop("layout", [
+$valuesDetails = $setting->repeater("xxx");
+$setting->col3()->field("xxx")->label("Values")->type("repeater")->defaultValue([])->prop("layout", [
     // [
     //     $valuesDetails->field("value_image")->label("value image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->toArray(),
     // ], [
