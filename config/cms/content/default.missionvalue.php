@@ -7,7 +7,7 @@ $setting->max(1);
 
 
 $setting->col1()->field("main_image")->label("Main Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"]);
-// $setting->col1()->field("mission_textimage")->label("Main Text")->type("text");
+$setting->col1()->field("mission_textimage")->label("Main Text")->type("text");
 
 
 
