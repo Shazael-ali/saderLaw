@@ -23,18 +23,30 @@ $setting->col2()->field("vision_title")->label("Vision text")->type("text");
 $setting->col3()->field("value_title")->label("Title")->type("string");
 $setting->col3()->field("value_subtitle")->label("Title")->type("text");
 
- $values = $setting->repeater("values");
- $setting->col3()->field("values")->label("Values")->type("repeater")->defaultValue([])->prop("layout", [
-    //  [
-    //      $values->field("value_image")->label("value image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->toArray(),
-    //  ],
-    //  [
-//             $values->field("text")->label("title")->type("string")->toArray(),
-//      ],[
-//             $values->field("paragrah")->label("Paragrah")->type("text")->toArray(),
-//      ]
+//  $values = $setting->repeater("values");
+//  $setting->col3()->field("values")->label("Values")->type("repeater")->defaultValue([])->prop("layout", [
+//     //  [
+//     //      $values->field("value_image")->label("value image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->toArray(),
+//     //  ],
+//     //  [
+// //             $values->field("text")->label("title")->type("string")->toArray(),
+// //      ],[
+// //             $values->field("paragrah")->label("Paragrah")->type("text")->toArray(),
+// //      ]
 
 
 
- ]);
+//  ]);
+
+$valuesDetails = $setting->repeater("values");
+$setting->col3()->field("values")->label("Values")->type("repeater")->defaultValue([])->prop("layout", [
+    // [
+    //     $valuesDetails->field("value_image")->label("value image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->toArray(),
+    // ], [
+    //     $valuesDetails->field("text")->label("title")->type("string")->toArray(),
+    // ], [
+    //     $valuesDetails->field("paragrah")->label("Paragrah")->type("text")->toArray(),
+    // ]
+
+]);
 return $setting();
