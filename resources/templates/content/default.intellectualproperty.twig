@@ -43,7 +43,7 @@
 										{{model.attrs.poperty_titleimage}}
 									</div>
 
-									<p>{{model.attrs.poperty_text1}}</p>
+									<p class="mt-3">{{model.attrs.poperty_text1}}</p>
 
 									<p>{{model.attrs.poperty_text2}}</p>
 									<p>{{model.attrs.poperty_text3}}</p>
@@ -64,7 +64,7 @@
 
 		<div class="row mt-4">
 			<div class="col-md-12">
-				<div class="bordertb-black">
+				<div class="titleborder-black">
 					{{ model.attrs.trademark_title }}
 
 				</div>
@@ -93,7 +93,7 @@
 
 		<div class="row mt-4">
 			<div class="col-md-12">
-				<div class="bordertb-black">
+				<div class="titleborder-black">
 					{{ model.attrs.copyRight_title }}
 
 
@@ -112,134 +112,94 @@
 			</div>
 
 			<div class="col-md-5">
-				<p>
-					{{ model.attrs.copyRight_text1 }}
-
-
-				</p>
-				<p>{{ model.attrs.copyRight_text3 }}</p>
-
-				<p>
-					{{ model.attrs.copyRight_text3 }}
-
-				</p>
-				<p>
-					{{ model.attrs.copyRight_text4 }}</p>
-
-
-			</div>
-
-		</div>
-
-		<div class="row mt-4">
-			<div class="col-md-12">
-				<div class="bordertb-black">
-					{{ model.attrs.patent_title }}
-
-				</div>
-
-			</div>
-
-
-		</div>
-		<div class="row  mt-4">
-			<div class="col-md-6">
-				<div class="patent-text">
+				<div class="text-justify">
 					<p>
+						{{ model.attrs.copyRight_text1 }}
+					</p>
+					<p>{{ model.attrs.copyRight_text3 }}</p>
 
-						{{ model.attrs.patent_text1 }}
-
+					<p>
+						{{ model.attrs.copyRight_text3 }}
 
 					</p>
-					<p>
-						{{ model.attrs.patent_text2 }}
-
-					</p>
+					<p></p>
 
 				</div>
 
-
-			</div>
-			<div class="col-md-6 ">
-				<div class="patent-image" style=" --url:url({{ model.attrs.patent_image.url }})"></div>
-
-
-			</div>
-
-		</div>
-		<div class="row mt-4">
-			<div class="col-md-12">
-				<div class="bordertb-black">
-					INDUSTRIAL DESIGN
-				</div>
-
-			</div>
+				{{ model.attrs.copyRight_text4 }}</p>
 
 
 		</div>
-		<div class="row  mt-4 mb-2">
-			<div class="col-md-7 ">
-				<div class="industrial-image" style=" --url:url({{ model.attrs.industrial_image.url }})"></div>
-
-
-			</div>
-
-
-			<div class="col-md-5">
-				<div class="patent-text">
-					<p>
-						{{model.attrs.industrial_text1}}
-
-
-					</p>
-				</div>
-
-
-			</div>
-
-		</div>
-
 
 	</div>
 
-	<div class="row scrole">
-
+	<div class="row mt-4">
 		<div class="col-md-12">
-			<div class="titles-nav ">
-
-				<div class="item">
-					<a href="{{ model.attrs.url_tap1 }}">item1
-						{{model.attrs.Tap_1}}</a>
-
-
-				</div>
-
-
-				<div class="item active">
-
-					<a href="{{ model.attrs.url_tap2 }}">item2{{model.attrs.Tap_2}}</a>
-
-
-				</div>
-				<div class="item">
-					<a href="{{ model.attrs.url_tap3 }}">item3
-						{{model.attrs.Tap_3}}</a>
-
-				</div>
-
-
-				<div class="item">
-					<a href="{{ model.attrs.url_tap4 }}">item4{{model.attrs.Tap_4}}</a>
-
-				</div>
-
+			<div class="titleborder-black">
+				{{ model.attrs.patent_title }}
 
 			</div>
-
 
 		</div>
 
 
 	</div>
+	<div class="row  mt-4">
+		<div class="col-md-6">
+			<div class="patent-text">
+				<p>
 
-</div>
+					{{ model.attrs.patent_text1 }}
+
+
+				</p>
+				<p>
+					{{ model.attrs.patent_text2 }}
+
+				</p>
+
+			</div>
+
+
+		</div>
+		<div class="col-md-6 ">
+			<div class="patent-image" style=" --url:url({{ model.attrs.patent_image.url }})"></div>
+
+
+		</div>
+
+	</div>
+	<div class="row mt-4">
+		<div class="col-md-12">
+			<div class="titleborder-black">
+				INDUSTRIAL DESIGN
+			</div>
+
+		</div>
+
+
+	</div>
+	<div class="row position">
+		<div class="col-md-6">
+			<img src="{{ model.attrs.industrial_image.url }}" class="img-fluid" alt="Responsive image">
+
+
+		</div>
+
+
+		<div class="col-md-6">
+			<div class="patent-text">
+				<p>
+					{{model.attrs.industrial_text1}}
+
+
+				</p>
+			</div>
+
+
+		</div>
+
+	</div>
+
+
+</div></div>

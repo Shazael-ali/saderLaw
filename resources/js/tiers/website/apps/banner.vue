@@ -16,27 +16,87 @@ const { content } = defineProps<Props>();
 // console.log(content.attrs);
 
 </script>
-<style language="scss">
+<style lang="scss">
+@import "@scss/config";
+
+
+
 .carousel-dark .carousel-indicators [data-bs-target] {
-    background-color: #8b2233;
+    background-color: $primary;
 }
 
 .carousel-indicators [data-bs-target] {
-    width: 15px;
-    height: 15px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
+}
+
+.carousel-indicators {
+
+    bottom: 51%;
+
 }
 
 .carousel-item img {
     width: 100%;
+    object-fit: cover;
+    height: 900px;
+}
+
+.banner-section {
+    position: absolute;
+    top: 36%;
+    left: 50%;
+    display: flex;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    flex-direction: column;
+    align-items: center;
 }
 
 .banner-title {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    text-align: center;
-    transform: translate(-50%, -50%);
+    color: $primary;
+    font-weight: 700;
+}
+
+.banner-title,
+.banner-sub-title {
+    background-color: #fbfbfbd0;
+    padding: 0 10px;
+    border-radius: 10px;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+@media (max-width: 768px) {
+    .banner-section {
+        top: 21%;
+    }
+
+    .carousel-indicators {
+
+        top: 30%;
+        bottom: 0;
+
+    }
+
+    .banner-title,
+    .banner-sub-title {
+
+        font-size: 19px;
+
+    }
+}
+
+.news-sections {
+    // top: 60%;
+    // position: absolute;
+    // color: $primary;
+
+    .background-news {
+        background-color: #f5f5f5;
+
+    }
 }
 </style>
 <template>
@@ -50,16 +110,29 @@ const { content } = defineProps<Props>();
         :fade="false"
         :touch="false"
         wrap
-        emit
+        Emit
     >
         <template #slide="
             {
                 item
             }">
             <img :src="item.attrs.first_image.url">
-            <div class="banner-title">
-                <div>{{ item.attrs.string }}</div>
-                <div>{{ item.attrs.text }}</div>
+            <div style="">
+                <div class="banner-section">
+                    <div class="banner-title">{{ item.attrs.string }}</div>
+                    <div class="banner-sub-title">{{ item.attrs.text }}</div>
+                    <div class="banner-sub-title">{{ item.attrs.sub_text }}</div>
+
+
+
+                </div>
+
+            </div>
+            <div class="container d-flex justify-content-center">
+                <div class="news-sections">
+                    <div class="background-news">image 1</div>
+                    <div class="background-news">image 2</div>
+                </div>
             </div>
 
 
