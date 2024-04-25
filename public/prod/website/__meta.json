@@ -109,7 +109,7 @@
     "src": "resources/js/tiers/website/startup/Test.ts"
   },
   "resources/js/tiers/website/startup/banner.ts": {
-    "file": "apps/banner.e8df4a0b.js",
+    "file": "apps/banner.393e79b3.js",
     "imports": [
       "_app.5d589206.js",
       "_strings.bf0433fd.js",
