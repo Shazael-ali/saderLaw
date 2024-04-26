@@ -109,7 +109,7 @@
     "src": "resources/js/tiers/website/startup/Test.ts"
   },
   "resources/js/tiers/website/startup/banner.ts": {
-    "file": "apps/banner.393e79b3.js",
+    "file": "apps/banner.783a4efd.js",
     "imports": [
       "_app.5d589206.js",
       "_strings.bf0433fd.js",
@@ -124,6 +124,20 @@
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/banner.ts"
+  },
+  "resources/js/tiers/website/startup/news.ts": {
+    "file": "apps/news.e976577c.js",
+    "imports": [
+      "_app.5d589206.js",
+      "_m65f5fa544a1740a1.5a794c3e.js",
+      "_m6da39757f54588d4.7f61163d.js",
+      "_m894487a3c8d2fafa.ba09805d.js",
+      "_m3de319be7aade402.a53a9b03.js",
+      "_m70dbbcb1127c88ad.71ba0ef2.js",
+      "_mf9abf691f893f8d3.f0804200.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/website/startup/news.ts"
   },
   "resources/js/tiers/website/startup/popup.ts": {
     "file": "apps/popup.c26c59bb.js",
