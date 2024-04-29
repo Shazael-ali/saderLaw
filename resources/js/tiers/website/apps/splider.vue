@@ -101,6 +101,7 @@ const { content, news, insight } = defineProps<Props>()
         display: flex;
 
         @include xs {
+            top: 48%;
             flex-direction: column;
         }
     }
