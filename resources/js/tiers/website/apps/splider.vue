@@ -11,23 +11,27 @@ type Props = {
     news: any
     insight: any
 }
-const splideOptions = {
-    type: "loop", // Loop through the slides
-    perPage: 1, // Display one slide at a time
-    autoplay: true, // Auto-play the slides
-    interval: 1000, // Time interval between slides in milliseconds
-}
+
 const { content, news, insight } = defineProps<Props>()
 
-console.log(content)
-console.log(news)
-console.log(insight)
 </script>
 <style lang="scss">
 @import "@scss/bootstrap";
 
-.splide__slide img {
-    width: 100%;
+.splide__slide {
+    img {
+        width: 100%;
+    }
+
+    @include xs {
+        .home-banner {
+            height: 900px;
+            object-fit: cover;
+        }
+
+    }
+
+
 }
 
 .splide__pagination {
@@ -116,6 +120,10 @@ console.log(insight)
             justify-content: space-between;
             padding: 2rem;
 
+            @include xs {
+                padding: 22px !important;
+            }
+
             .title {
                 font-weight: 700;
                 color: $primary;
@@ -138,48 +146,13 @@ console.log(insight)
                 color: $primary;
             }
         }
-    }
-}
 
-// Mobile version
-@media only screen and (max-width: 725px) {
-    .splide__slide .home-banner {
-        height: 900px;
-        object-fit: cover;
-    }
-
-
-
-
-
-    .bottom {
-        // .news-section {
-        //     flex-direction: column;
-        // }
-
-        .news-background {
+        @include xs {
             .image-width {
                 width: 50%;
             }
-
-            .details-news {
-                padding: 22px !important;
-            }
         }
     }
-
-    // .bottom {
-
-    //     .news-section {
-    //         flex-direction: column;
-
-    //         .news-background {
-    //             .image-width {
-    //                 width: 50%;
-    //             }
-    //         }
-    //     }
-    // }
 }
 </style>
 
@@ -203,40 +176,42 @@ console.log(insight)
                 </div>
             </div>
 
-            <div class="bottom">
-                <div class="news-section">
-                    <div class="news-background">
-                        <img
-                            :src="insight.attrs.image.url"
-                            class="image-width"
-                            alt="Responsive image"
-                        />
 
-                        <div class="details-news">
-                            <div>
-                                <div class="title">{{ insight.attrs.title }}</div>
-                                <div class="description">{{ insight.attrs.text }}</div>
-                            </div>
-                            <div class="date">{{ insight.attrs.date }}</div>
-                        </div>
-                    </div>
-                    <div class="news-background">
-                        <img
-                            :src="news.attrs.image.url"
-                            class="image-width"
-                            alt="Responsive image"
-                        />
+        </SplideSlide>
 
-                        <div class="details-news">
-                            <div>
-                                <div class="title">{{ news.attrs.title }}</div>
-                                <div class="description">{{ news.attrs.text }}</div>
-                            </div>
-                            <div class="date">{{ news.attrs.date }}</div>
-                        </div>
+    </Splide>
+    <div class="bottom">
+        <div class="news-section">
+            <div class="news-background">
+                <img
+                    :src="insight.attrs.image.url"
+                    class="image-width"
+                    alt="Responsive image"
+                />
+
+                <div class="details-news">
+                    <div>
+                        <div class="title">{{ insight.attrs.title }}</div>
+                        <div class="description">{{ insight.attrs.text }}</div>
                     </div>
+                    <div class="date">{{ insight.attrs.date }}</div>
                 </div>
             </div>
-        </SplideSlide>
-    </Splide>
+            <div class="news-background">
+                <img
+                    :src="news.attrs.image.url"
+                    class="image-width"
+                    alt="Responsive image"
+                />
+
+                <div class="details-news">
+                    <div>
+                        <div class="title">{{ news.attrs.title }}</div>
+                        <div class="description">{{ news.attrs.text }}</div>
+                    </div>
+                    <div class="date">{{ news.attrs.date }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
 </template>

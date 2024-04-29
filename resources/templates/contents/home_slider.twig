@@ -2,10 +2,10 @@
 
 {# {{ contents | debug}} #}
 
-<div
-	class="conatiner">
+<div class="conatiner">
 	{# {{ 'banner' | vue({content: contents}) }} #}
-	{{ 'splider' |vue({content: contents ,news:latestNews ,insight:latestInsights})}}
+	{# {{ 'splider' |vue({content: contents ,news:latestNews ,insight:latestInsights})}} #}
+{{ 'people' | vue ({  content: contents}) }}
 
 
 	{# {{ 'swiper' | vue({content: contents}) }} #}
