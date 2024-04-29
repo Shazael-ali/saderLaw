@@ -100,6 +100,7 @@ const { content, news, insight } = defineProps<Props>()
         display: flex;
 
         @include xs {
+            top: 44%;
             flex-direction: column;
         }
     }
@@ -178,40 +179,41 @@ const { content, news, insight } = defineProps<Props>()
                 </div>
             </div>
 
-            <div class="bottom">
-                <div class="news-section">
-                    <div class="news-background">
-                        <img
-                            :src="insight.attrs.image.url"
-                            class="image-width"
-                            alt="Responsive image"
-                        />
 
-                        <div class="details-news">
-                            <div>
-                                <div class="title">{{ insight.attrs.title }}</div>
-                                <div class="description">{{ insight.attrs.text }}</div>
-                            </div>
-                            <div class="date">{{ insight.attrs.date }}</div>
-                        </div>
-                    </div>
-                    <div class="news-background">
-                        <img
-                            :src="news.attrs.image.url"
-                            class="image-width"
-                            alt="Responsive image"
-                        />
-
-                        <div class="details-news">
-                            <div>
-                                <div class="title">{{ news.attrs.title }}</div>
-                                <div class="description">{{ news.attrs.text }}</div>
-                            </div>
-                            <div class="date">{{ news.attrs.date }}</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </SplideSlide>
     </Splide>
+    <div class="bottom">
+        <div class="news-section">
+            <div class="news-background">
+                <img
+                    :src="insight.attrs.image.url"
+                    class="image-width"
+                    alt="Responsive image"
+                />
+
+                <div class="details-news">
+                    <div>
+                        <div class="title">{{ insight.attrs.title }}</div>
+                        <div class="description">{{ insight.attrs.text }}</div>
+                    </div>
+                    <div class="date">{{ insight.attrs.date }}</div>
+                </div>
+            </div>
+            <div class="news-background">
+                <img
+                    :src="news.attrs.image.url"
+                    class="image-width"
+                    alt="Responsive image"
+                />
+
+                <div class="details-news">
+                    <div>
+                        <div class="title">{{ news.attrs.title }}</div>
+                        <div class="description">{{ news.attrs.text }}</div>
+                    </div>
+                    <div class="date">{{ news.attrs.date }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
 </template>

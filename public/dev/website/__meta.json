@@ -200,7 +200,7 @@
     "src": "resources/js/tiers/website/startup/popup.ts"
   },
   "resources/js/tiers/website/startup/splider.ts": {
-    "file": "apps/splider.a7cb5497.js",
+    "file": "apps/splider.b12dc60b.js",
     "imports": [
       "_app.e5b1ad56.js",
       "_m23e235cfe56c2f41.6e7334e9.js",
