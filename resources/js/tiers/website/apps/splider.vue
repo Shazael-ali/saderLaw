@@ -1,0 +1,242 @@
+<script
+    setup
+    lang="ts"
+>
+import { Splide, SplideSlide } from "@splidejs/vue-splide"
+import "@splidejs/vue-splide/css"
+import "@splidejs/vue-splide/css/core"
+
+type Props = {
+    content: any[]
+    news: any
+    insight: any
+}
+const splideOptions = {
+    type: "loop", // Loop through the slides
+    perPage: 1, // Display one slide at a time
+    autoplay: true, // Auto-play the slides
+    interval: 1000, // Time interval between slides in milliseconds
+}
+const { content, news, insight } = defineProps<Props>()
+
+console.log(content)
+console.log(news)
+console.log(insight)
+</script>
+<style lang="scss">
+@import "@scss/bootstrap";
+
+.splide__slide img {
+    width: 100%;
+}
+
+.splide__pagination {
+    bottom: 50%;
+
+    @include xs {
+        top: 20%;
+    }
+}
+
+.splide__pagination__page {
+    background: $info;
+}
+
+.splide__pagination__page.is-active {
+    background: $primary;
+}
+
+//text image
+.banner-section {
+    position: absolute;
+    top: 36%;
+    left: 50%;
+    display: flex;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    flex-direction: column;
+    align-items: center;
+
+    @include xs {
+        top: 22%;
+    }
+
+    .banner-title {
+        color: $primary;
+        font-weight: 700;
+
+
+    }
+
+    .banner-title,
+    .banner-sub-title {
+        background-color: #fbfbfbd0;
+        padding: 0 10px;
+        border-radius: 10px;
+        font-size: 28px;
+        margin-bottom: 5px;
+
+        @include xs {
+            font-size: 19px;
+        }
+    }
+
+}
+
+
+
+// bottom
+.bottom {
+    display: flex;
+    justify-content: center;
+
+    //inside bottom in scss
+    .news-section {
+        position: absolute;
+        bottom: 5%;
+        display: flex;
+
+        @include xs {
+            flex-direction: column;
+        }
+    }
+
+    .news-background {
+        max-width: 500px;
+        background-color: #f5f5f5;
+        border-radius: 15px;
+        margin: 10px;
+        display: flex;
+        margin-right: 10px;
+        box-shadow: 5px 5px #88888830;
+
+        .details-news {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem;
+
+            .title {
+                font-weight: 700;
+                color: $primary;
+            }
+
+            .title:before {
+                content: "";
+                display: block;
+                width: 21%;
+                background-color: $primary;
+                height: 1px;
+            }
+
+            .description {
+                font-weight: 600;
+                margin-top: 5px;
+            }
+
+            .date {
+                color: $primary;
+            }
+        }
+    }
+}
+
+// Mobile version
+@media only screen and (max-width: 725px) {
+    .splide__slide .home-banner {
+        height: 900px;
+        object-fit: cover;
+    }
+
+
+
+
+
+    .bottom {
+        // .news-section {
+        //     flex-direction: column;
+        // }
+
+        .news-background {
+            .image-width {
+                width: 50%;
+            }
+
+            .details-news {
+                padding: 22px !important;
+            }
+        }
+    }
+
+    // .bottom {
+
+    //     .news-section {
+    //         flex-direction: column;
+
+    //         .news-background {
+    //             .image-width {
+    //                 width: 50%;
+    //             }
+    //         }
+    //     }
+    // }
+}
+</style>
+
+<template>
+    <Splide data-splide='{"type":"loop","perPage":1
+        ,"autoplay":true
+        ,"interval":
+        5000  , "arrows": false ,
+        "pauseOnHover": false,  "disableOnInteraction": false}'>
+        <SplideSlide v-for="item in content">
+            <img
+                :src="item.attrs.first_image.url"
+                alt="coursel image"
+                class="home-banner"
+            />
+            <div style="">
+                <div class="banner-section">
+                    <div class="banner-title">{{ item.attrs.string }}</div>
+                    <div class="banner-sub-title">{{ item.attrs.text }}</div>
+                    <div class="banner-sub-title">{{ item.attrs.sub_text }}</div>
+                </div>
+            </div>
+
+            <div class="bottom">
+                <div class="news-section">
+                    <div class="news-background">
+                        <img
+                            :src="insight.attrs.image.url"
+                            class="image-width"
+                            alt="Responsive image"
+                        />
+
+                        <div class="details-news">
+                            <div>
+                                <div class="title">{{ insight.attrs.title }}</div>
+                                <div class="description">{{ insight.attrs.text }}</div>
+                            </div>
+                            <div class="date">{{ insight.attrs.date }}</div>
+                        </div>
+                    </div>
+                    <div class="news-background">
+                        <img
+                            :src="news.attrs.image.url"
+                            class="image-width"
+                            alt="Responsive image"
+                        />
+
+                        <div class="details-news">
+                            <div>
+                                <div class="title">{{ news.attrs.title }}</div>
+                                <div class="description">{{ news.attrs.text }}</div>
+                            </div>
+                            <div class="date">{{ news.attrs.date }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </SplideSlide>
+    </Splide>
+</template>

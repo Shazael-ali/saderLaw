@@ -3,14 +3,14 @@
     lang="ts"
 >
 import Carousel from '@/modules/bootstrap/components/Carousel.vue';
-
+// import { Splide, SplideSlide } from '@splidejs/vue-splide';
 
 
 
 type Props = {
-    content: any[];
-    news: any[];
-    insight: any[];
+    content: any;
+    news: any;
+    insight: any;
 };
 const { content, news, insight } = defineProps<Props>();
 
@@ -20,7 +20,7 @@ console.log(news.attrs);
 console.log(insight.attrs);
 
 </script>
-<style lang="scss">
+<!-- <style lang="scss">
 @import "@scss/config";
 @import "@scss/mixins/responsive";
 
@@ -92,19 +92,22 @@ console.log(insight.attrs);
         font-size: 19px;
 
     }
-    .bottom{
-        .news-section {
-                flex-direction: column;
-             }
-             .news-background {
-                .image-width{
-                  width:50%;
-                  }
-                      .details-news{
-padding: 22px !important;
 
-  }
-             }
+    .bottom {
+        .news-section {
+            flex-direction: column;
+        }
+
+        .news-background {
+            .image-width {
+                width: 50%;
+            }
+
+            .details-news {
+                padding: 22px !important;
+
+            }
+        }
     }
 }
 
@@ -115,62 +118,61 @@ padding: 22px !important;
     //inside bottom in scss
     .news-section {
         position: absolute;
-           bottom: 5%;
+        bottom: 5%;
         display: flex;
 
     }
 
     .news-background {
-        max-width:500px;
+        max-width: 500px;
         background-color: #f5f5f5;
         border-radius: 15px;
         margin: 10px;
         display: flex;
         margin-right: 10px;
         box-shadow: 5px 5px #88888830;
-        .details-news{
 
-                display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 2rem;
-    .title{
-            font-weight: 700;
-    color: $primary;
+        .details-news {
 
-    }
-    .title:before {
-    content: "";
-    display: block;
-    width: 21%;
-    background-color: $primary;
-    height: 1px;
-}
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem;
 
-             .description{
-font-weight: 600;
-    margin-top: 5px;
-             }
-             .date{
-                color:$primary;
-             }
-}
+            .title {
+                font-weight: 700;
+                color: $primary;
+
+            }
+
+            .title:before {
+                content: "";
+                display: block;
+                width: 21%;
+                background-color: $primary;
+                height: 1px;
+            }
+
+            .description {
+                font-weight: 600;
+                margin-top: 5px;
+            }
+
+            .date {
+                color: $primary;
+            }
         }
-
-
     }
 
 
-
-
-
-
-</style>
+}
+</style> -->
 <template>
 
     <Carousel
         :list="content"
         :interval="3000"
+        pause="hover"
         no-animation
         indicators
         :controls="false"
@@ -210,11 +212,11 @@ font-weight: 600;
                         >
 
                         <div class="details-news">
-                                <div>
-                              <div class="title">{{ insight.attrs.title }}</div>
-                              <div class="description">{{ insight.attrs.text }}</div>
+                            <div>
+                                <div class="title">{{ insight.attrs.title }}</div>
+                                <div class="description">{{ insight.attrs.text }}</div>
 
-</div>
+                            </div>
                             <div class="date">{{ insight.attrs.date }}</div>
 
                         </div>
@@ -228,9 +230,9 @@ font-weight: 600;
                         >
 
                         <div class="details-news">
-                           <div>
-                              <div class="title">{{ news.attrs.title }}</div>
-                              <div class="description">{{ news.attrs.text }}</div>
+                            <div>
+                                <div class="title">{{ news.attrs.title }}</div>
+                                <div class="description">{{ news.attrs.text }}</div>
                             </div>
                             <div class="date">{{ news.attrs.date }}</div>
 

@@ -2,8 +2,14 @@
 
 {# {{ contents | debug}} #}
 
-<div class="conatiner">
-	{{ 'banner' | vue({content: contents}) }}
+<div
+	class="conatiner">
+	{# {{ 'banner' | vue({content: contents}) }} #}
+	{{ 'splider' |vue({content: contents ,news:latestNews ,insight:latestInsights})}}
+
+
+	{# {{ 'swiper' | vue({content: contents}) }} #}
+
 
 </div>
 {% endcontents %}

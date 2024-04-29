@@ -2,7 +2,8 @@
 {{ use('app/widgets/HomeNews') }}
 
 
-{{ 'banner' | vue({content: content,news:latestNews ,insight:latestInsights}) }}
+{# {{ 'banner' | vue({content: content,news:latestNews ,insight:latestInsights}) }} #}
+{{ 'splider' |vue({content: content ,news:latestNews ,insight:latestInsights})}}
 
 
 {# <div class="background-image" style=' --url:url({{ content.attrs.home_banner_1.url  }})'>
