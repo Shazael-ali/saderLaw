@@ -31,14 +31,11 @@ const { content, news, insight } = defineProps<Props>()
                 alt="coursel image"
                 class="home-banner"
             />
-            <div style="">
-                <div class="banner-section">
-                    <div class="banner-title">{{ item.attrs.string }}</div>
-                    <div class="banner-sub-title">{{ item.attrs.text }}</div>
-                    <div class="banner-sub-title">{{ item.attrs.sub_text }}</div>
-                </div>
-            </div>
+
+
 
         </SplideSlide>
+
     </Splide>
+
 </template>

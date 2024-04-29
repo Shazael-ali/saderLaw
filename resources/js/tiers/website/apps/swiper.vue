@@ -32,10 +32,15 @@ console.log(content);
 @import "@scss/config";
 @import "@scss/mixins/responsive";
 
+
+
+
 .swiper {
-    width: 400px;
-    height: 400px;
+    width: 25%;
+    height: 25%;
     overflow: visible;
+    margin-left: 0;
+    margin-right: 0;
 }
 
 .swiper-slide img {
@@ -45,12 +50,18 @@ console.log(content);
 </style>
 
 <template>
-    <Swiper>
+    <Swiper :space-between="10">
         <SwiperSlide v-for="item in content">
-            <img
-                :src="item.attrs.first_image.url"
-                alt=""
-            >
+
+            <div class="">
+                <img
+                    :src="item.attrs.profile_image.url"
+                    alt=""
+                >
+            </div>
+
+
+
         </SwiperSlide>
     </Swiper>
 
