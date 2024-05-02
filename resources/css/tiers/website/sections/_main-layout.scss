@@ -1,4 +1,5 @@
 @import "@scss/mixins/font-size";
+@import "@scss/mixins/media-queries";
 @import "@scss/mixins/responsive";
 
 .main-layout {
@@ -18,7 +19,11 @@
 					background: url("#{$imagesPath}/SA-Logo-Grey.svg") no-repeat left
 						center;
 					background-size: auto 80%;
-					@include xs {
+					// @include xs {
+					// 	width: 100%;
+					// 	background-size: auto 80%;
+					// }
+					@include max-screen(1400px) {
 						width: 100%;
 						background-size: auto 80%;
 					}
@@ -26,7 +31,8 @@
 				.toggle {
 					display: none;
 				}
-				@include xs {
+
+				@include max-screen(1400px) {
 					width: 100%;
 					display: flex;
 					.toggle {
@@ -58,9 +64,12 @@
 							text-decoration: none;
 						}
 					}
-					@include xs {
+					@include max-screen(1400px) {
 						display: none;
 					}
+				}
+				@include max-screen(1400px) {
+					display: none;
 				}
 			}
 		}
@@ -77,6 +86,11 @@
 		font-size: 13px;
 		color: #{$c-red};
 		font-style: italic;
+	}
+	.section-search-contact {
+		@include max-screen(1400px) {
+			display: none;
+		}
 	}
 	.section-search {
 		margin-right: 10px;
@@ -267,33 +281,6 @@
 	}
 
 	@media only screen and (max-width: 767px) {
-		/// new for top contact
-		// .main-layout {
-		// 	.header-wrapper {
-		// 		.header-border {
-		// 			.nav-container {
-		// 				.section-logo {
-		// 					width: 100%;
-		// 					display: flex;
-		// 					.logo {
-		// 						width: 100%;
-
-		// 						background-size: auto 80%;
-		// 					}
-		// 					// .menu {
-		// 					// 	margin: auto;
-		// 					// 	> a {
-		// 					// 		color: #{$c-red};
-		// 					// 	}
-		// 					// }
-		// 				}
-		// 			}
-		// 		}
-		// 	}
-		// }
-
-		//////////////////////////
-
 		.global-width {
 			width: 50%;
 			text-align: center;
@@ -347,6 +334,8 @@
 		}
 	}
 
+	@media only screen and (max-width: 1400px) {
+	}
 	@media only screen and (min-width: 1025px) {
 		.main-layout {
 			.header-wrapper {

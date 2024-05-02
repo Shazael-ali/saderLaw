@@ -21,17 +21,60 @@ const { content, news, insight } = defineProps<Props>()
 .splide__slide {
     img {
         width: 100%;
+        transition: transform 0.3s ease;
+
+        background-size: cover;
+    }
+
+
+
+
+
+    @-webkit-keyframes zoomin {
+        0% {
+
+            transform: scale(1);
+        }
+
+        100% {
+
+            transform: scale(1.2);
+        }
+    }
+
+    @include max-screen(1400px) {
+        .home-banner {
+            height: 600px;
+            object-fit: cover;
+
+        }
+
+    }
+
+    @include max-screen(975px) {
+        .home-banner {
+            height: 1083px;
+            object-fit: cover;
+
+        }
+
     }
 
     @include xs {
         .home-banner {
-            height: 900px;
+            height: 950px;
             object-fit: cover;
 
         }
+
     }
 
+    &.is-active {
+        img {
+            animation: zoomin 10s linear;
+        }
 
+    }
 }
 
 .splide__pagination {
@@ -103,6 +146,10 @@ const { content, news, insight } = defineProps<Props>()
 
         @include xs {
             // top: 44%;
+            flex-direction: column;
+        }
+
+        @include max-screen(948px) {
             flex-direction: column;
         }
     }
