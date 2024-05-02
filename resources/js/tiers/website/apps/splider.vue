@@ -19,9 +19,11 @@ const { content, news, insight } = defineProps<Props>()
 @import "@scss/bootstrap";
 
 .splide__slide {
+    overflow: hidden;
+
     img {
         width: 100%;
-        transition: transform 0.3s ease;
+        // transition: transform 0.3s ease;
 
         background-size: cover;
     }
@@ -30,17 +32,17 @@ const { content, news, insight } = defineProps<Props>()
 
 
 
-    @-webkit-keyframes zoomin {
-        0% {
+    // @-webkit-keyframes zoomin {
+    //     0% {
 
-            transform: scale(1);
-        }
+    //         transform: scale(1);
+    //     }
 
-        100% {
+    //     100% {
 
-            transform: scale(1.2);
-        }
-    }
+    //         transform: scale(1.2);
+    //     }
+    // }
 
     @include max-screen(1400px) {
         .home-banner {
@@ -71,7 +73,17 @@ const { content, news, insight } = defineProps<Props>()
 
     &.is-active {
         img {
-            animation: zoomin 10s linear;
+            //animation: zoomin 10s linear;
+
+            @include inline-animation(10s, $timing :linear) {
+                0% {
+                    transform: scale(1);
+                }
+
+                100% {
+                    transform: scale(1.2);
+                }
+            }
         }
 
     }
