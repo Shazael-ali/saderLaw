@@ -61,8 +61,8 @@
   "_m70dbbcb1127c88ad.71ba0ef2.js": {
     "file": "chunk/m70dbbcb1127c88ad.71ba0ef2.js"
   },
-  "_m86a9a22708c6fd55.5593ab58.js": {
-    "file": "chunk/m86a9a22708c6fd55.5593ab58.js",
+  "_m86a9a22708c6fd55.a6cba111.js": {
+    "file": "chunk/m86a9a22708c6fd55.a6cba111.js",
     "imports": [
       "_m65f5fa544a1740a1.f64c7c8a.js",
       "_m6da39757f54588d4.7f61163d.js"
@@ -167,18 +167,18 @@
     "src": "resources/js/tiers/website/startup/news.ts"
   },
   "resources/js/tiers/website/startup/people.ts": {
-    "file": "apps/people.e4b10af1.js",
+    "file": "apps/people.caa9b470.js",
     "imports": [
       "_app.e5b1ad56.js",
       "_m23e235cfe56c2f41.6e7334e9.js",
       "_m65f5fa544a1740a1.f64c7c8a.js",
       "_m6da39757f54588d4.7f61163d.js",
+      "_m894487a3c8d2fafa.ba09805d.js",
       "__plugin-vue_export-helper.c27b6911.js",
       "_m3de319be7aade402.85801f44.js",
       "_m70dbbcb1127c88ad.71ba0ef2.js",
       "_mf8968d6d9044cb78.3971ca39.js",
-      "_mf9abf691f893f8d3.78563583.js",
-      "_m894487a3c8d2fafa.ba09805d.js"
+      "_mf9abf691f893f8d3.78563583.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/people.ts"
@@ -217,10 +217,27 @@
     "src": "resources/js/tiers/website/startup/splider.ts"
   },
   "resources/js/tiers/website/startup/swiper.ts": {
-    "file": "apps/swiper.989d86ac.js",
+    "file": "apps/swiper.c7d21b7c.js",
     "imports": [
       "_app.e5b1ad56.js",
-      "_m86a9a22708c6fd55.5593ab58.js",
+      "_m86a9a22708c6fd55.a6cba111.js",
+      "_m65f5fa544a1740a1.f64c7c8a.js",
+      "_m6da39757f54588d4.7f61163d.js",
+      "_m894487a3c8d2fafa.ba09805d.js",
+      "__plugin-vue_export-helper.c27b6911.js",
+      "_m3de319be7aade402.85801f44.js",
+      "_m70dbbcb1127c88ad.71ba0ef2.js",
+      "_mf8968d6d9044cb78.3971ca39.js",
+      "_mf9abf691f893f8d3.78563583.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/website/startup/swiper.ts"
+  },
+  "resources/js/tiers/website/startup/testing.ts": {
+    "file": "apps/testing.281a6a97.js",
+    "imports": [
+      "_app.e5b1ad56.js",
+      "_m23e235cfe56c2f41.6e7334e9.js",
       "_m65f5fa544a1740a1.f64c7c8a.js",
       "_m6da39757f54588d4.7f61163d.js",
       "__plugin-vue_export-helper.c27b6911.js",
@@ -231,7 +248,7 @@
       "_m894487a3c8d2fafa.ba09805d.js"
     ],
     "isEntry": true,
-    "src": "resources/js/tiers/website/startup/swiper.ts"
+    "src": "resources/js/tiers/website/startup/testing.ts"
   },
   "resources/js/tiers/website/website.ts": {
     "file": "website.9e7dec19.js",

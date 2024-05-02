@@ -33,6 +33,7 @@
     "@fancyapps/ui": "^5.0.20",
     "@mdi/js": "^7.2.96",
     "@popperjs/core": "^2.11.8",
+    "@splidejs/splide": "^4.1.4",
     "@splidejs/vue-splide": "^0.6.12",
     "bootstrap": "^5.3.1",
     "editorjs-alert": "^1.1.3",

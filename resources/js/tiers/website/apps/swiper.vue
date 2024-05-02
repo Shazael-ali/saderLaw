@@ -2,19 +2,20 @@
     setup
     lang="ts"
 >
+import { computed } from 'vue';
 
-// Import Swiper Vue.js components
 import { Swiper, SwiperSlide } from 'swiper/vue';
 
-// Import Swiper styles
+import { Navigation, Pagination } from 'swiper/modules';
+
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import 'swiper/css/scrollbar';
+
 
 
 type Props = {
-    content: any[];
+    content: any;
     news: any[];
     insight: any[];
 };
@@ -22,47 +23,64 @@ const { content, news, insight } = defineProps<Props>();
 
 
 console.log(content);
-// console.log(news.attrs);
-// console.log(insight.attrs);
+
+console.log('Content:', content); // Check if the content is correctly passed
+
+const filteredContent = computed(() => {
+    return content.filter(item => item.attrs.check === '1');
+});
+
+console.log('Filtered Content:', filteredContent.value);
 
 </script>
 <style lang="scss">
-@import "swiper/swiper-bundle.css";
 @import "swiper/css";
-@import "@scss/config";
-@import "@scss/mixins/responsive";
+
 
 
 
 
 .swiper {
-    width: 25%;
+    // width: 25%;
     height: 25%;
     overflow: visible;
-    margin-left: 0;
-    margin-right: 0;
+    //     margin-left: 0;
+    //     margin-right: 0;
+}
+
+.swiper-slide {
+    width: 300px !important;
 }
 
 .swiper-slide img {
     width: 100%;
-    height: 100%;
+    height: 50%;
 }
 </style>
 
 <template>
-    <Swiper :space-between="10">
-        <SwiperSlide v-for="item in content">
-
-            <div class="">
-                <img
-                    :src="item.attrs.profile_image.url"
-                    alt=""
-                >
-            </div>
 
 
 
+    <Swiper
+        :slides-per-view="3"
+        :loop="false"
+        :space-between="20"
+        :modules="[Navigation, Pagination]"
+        navigation
+    >
+        <SwiperSlide
+            v-for="item in filteredContent"
+            :key="item.id"
+        >
+            <img
+                :src="item.attrs.profile_image.url"
+                alt=""
+            >
+            <div>{{ item.attrs.name }}</div>
         </SwiperSlide>
     </Swiper>
+
+
 
 </template>

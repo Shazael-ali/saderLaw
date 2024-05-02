@@ -27,6 +27,7 @@ const { content, news, insight } = defineProps<Props>()
         .home-banner {
             height: 900px;
             object-fit: cover;
+
         }
     }
 
@@ -90,6 +91,7 @@ const { content, news, insight } = defineProps<Props>()
 
 // bottom
 .bottom {
+    position: relative;
     display: flex;
     justify-content: center;
 
@@ -100,7 +102,7 @@ const { content, news, insight } = defineProps<Props>()
         display: flex;
 
         @include xs {
-            top: 44%;
+            // top: 44%;
             flex-direction: column;
         }
     }

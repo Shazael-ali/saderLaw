@@ -26,50 +26,93 @@
 	<div class="row mt-3 mb-5">
 
 		<div class="col-md-12">
-			<div style="display:flex">
-				<div class="section-people">
+			<div style="display: flex;">
+				<div class="people-slider-container" style="width:85%">
+					<div
+						class="people-slider section-people">
 
-					{% for item in  content %}
+						{# <div class="section-people">
+						
+																																																																																																																																																																																																																																																																																					{% for item in  content %}
+						
+																																																																																																																																																																																																																																																																																						{% if item.attrs.check =='1' %}
+						
+																																																																																																																																																																																																																																																																																							<a href="{{ item.url }}">
+						
+																																																																																																																																																																																																																																																																																								<div class="people ">
+						
+						
+																																																																																																																																																																																																																																																																																									<div class="image " style="--url:url({{item.attrs.profile_image.url}})"></div>
+						
+						
+																																																																																																																																																																																																																																																																																									<div class="our-people-name">
+						
+																																																																																																																																																																																																																																																																																										{{ item.attrs.name }}
+						
+																																																																																																																																																																																																																																																																																									</div>
+						
+																																																																																																																																																																																																																																																																																									<div class="our-pepole-info">{{item.attrs.jobposition}}</div>
+						
+						
+																																																																																																																																																																																																																																																																																								</div>
+																																																																																																																																																																																																																																																																																							</a>
+						
+						
+																																																																																																																																																																																																																																																																																						{% endif %}
+																																																																																																																																																																																																																																																																																					{% endfor %}
+						
+						
+																																																																																																																																																																																																																																																																																				</div> #}
 
-						{% if item.attrs.check =='1' %}
-
-							<a href="{{ item.url }}">
-
-								<div class="people ">
+						{% for item in  content %}
+							{% if item.attrs.check =='1' %}
+								<a href="{{ item.url }}" class="people-slide">
 
 
-									<div class="image " style="--url:url({{item.attrs.profile_image.url}})"></div>
+									<div class="people ">
 
 
-									<div class="our-people-name">
+										<div class="image " style="--url:url({{item.attrs.profile_image.url}})"></div>
 
-										{{ item.attrs.name }}
+
+										<div class="our-people-name">
+
+											{{ item.attrs.name }}
+
+										</div>
+
+										<div class="our-pepole-info">{{item.attrs.jobposition}}</div>
+
 
 									</div>
-
-									<div class="our-pepole-info">{{item.attrs.jobposition}}</div>
-
-
-								</div>
-							</a>
+								</a>
 
 
-						{% endif %}
-					{% endfor %}
+							{% endif %}
+						{% endfor %}
 
-
+					</div>
 				</div>
-				<div class="arrow-section arrow-people">
+				<div class="mx-1">
+
+					<div class="people-arrow">
+
+						<div id="prev" class=" people-slide-left"></div>
 
 
-					<div class="slide-left"></div>
+						<div id="next" class="people-slide-right"></div>
 
 
-					<div class="slide-right"></div>
-					<div class="our-pepole-button">
+					</div>
+
+					<div class="small-button" style="width: 100%;">
 
 
-						SEE ALL</div>
+						{{ "SEE ALL" | link("/default/contents", { type: 'people' })}}
+
+
+					</div>
+
 
 				</div>
 			</div>
@@ -78,5 +121,4 @@
 		</div>
 
 	</div>
-
 </div>
