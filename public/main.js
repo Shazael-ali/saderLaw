@@ -2,23 +2,23 @@ console.log('shaza');
 
 
 
-            const buttonEl = document.getElementById("btn-show")
+        const buttonEl = document.getElementById("btn-show")
         const popupEls = document.querySelectorAll(".popup")
 
-				buttonEl.addEventListener("click", () => {
+				buttonEl.addEventListener("mouseover", () => {
 					popupEls.forEach((popupEl) => {
-                        popupEl.classList.toggle("hide");
-                        if (popupEl.classList.contains("hide")) {
-                               popupEl.style.padding = " 0"
-
-                        }
-                        else {
-                             popupEl.style.padding = "30px 0"
-                        }
-
-
+						popupEl.classList.toggle("hide")
+						if (popupEl.classList.contains("hide")) {
+							popupEl.style.padding = " 0"
+						} else {
+							popupEl.style.padding = "30px 0"
+						}
 					})
-				})
+                })
+//on mouse over
+
+//on mouse out
+
 console.log("hello shaza");
 
 document.addEventListener("DOMContentLoaded", function () {
