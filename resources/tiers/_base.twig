@@ -9,12 +9,16 @@
 			<meta http-equiv="Content-Type" content="text/html; charset={{ app.charset }}">
 			<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1">
+			<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+			<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
 			<title>{{ html.encode(this.title) }}
 				|
 				{{ env("APP_NAME") }}</title>
 			{{ html.csrfMetaTags | raw }}
 			<script>{{ initJavascriptData(tier()) }}</script>
 			{{ void(this.head) }}
+
 		</head>
 		{% block body %}
 			<body class="{{ isGuest() ? 'is-guest' : 'is-auth' }} route-{{ route() | replace({'/':'-'}) }} {{ this.blocks['bodyClass'] is defined ? this.blocks['bodyClass']: '' }} {{ this.blocks['layoutClass'] is defined ? this.blocks['layoutClass']: '' }}" {{ this.blocks['bodyData'] is defined ? this.blocks['bodyData']: '' }} style="{{ this.blocks['bodyStyle'] is defined ? this.blocks['bodyStyle']: '' }}">
@@ -29,4 +33,11 @@
 		{% endblock %}
 	</html>
 	{{ void(this.endPage()) }}
+
+
+	<script>
+		AOS.init();
+	</script>
+
+
 {% endblock %}

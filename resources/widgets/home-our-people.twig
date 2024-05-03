@@ -15,7 +15,8 @@
 	</div>
 	<div class="row mt-4">
 		<div class="col-12">
-			<div class="our-people-section">
+			<div class="our-people-section" data-aos="fade-left" data-aos-duration="2000">
+
 				<p>{{defaultContent.attrs.home_text}}</p>
 
 
@@ -33,36 +34,36 @@
 
 						{# <div class="section-people">
 						
-																																																																																																																																																																																																																																																																																					{% for item in  content %}
+																																																																																																																																																																																																																																																																																																													{% for item in  content %}
 						
-																																																																																																																																																																																																																																																																																						{% if item.attrs.check =='1' %}
+																																																																																																																																																																																																																																																																																																														{% if item.attrs.check =='1' %}
 						
-																																																																																																																																																																																																																																																																																							<a href="{{ item.url }}">
+																																																																																																																																																																																																																																																																																																															<a href="{{ item.url }}">
 						
-																																																																																																																																																																																																																																																																																								<div class="people ">
-						
-						
-																																																																																																																																																																																																																																																																																									<div class="image " style="--url:url({{item.attrs.profile_image.url}})"></div>
+																																																																																																																																																																																																																																																																																																																<div class="people ">
 						
 						
-																																																																																																																																																																																																																																																																																									<div class="our-people-name">
-						
-																																																																																																																																																																																																																																																																																										{{ item.attrs.name }}
-						
-																																																																																																																																																																																																																																																																																									</div>
-						
-																																																																																																																																																																																																																																																																																									<div class="our-pepole-info">{{item.attrs.jobposition}}</div>
+																																																																																																																																																																																																																																																																																																																	<div class="image " style="--url:url({{item.attrs.profile_image.url}})"></div>
 						
 						
-																																																																																																																																																																																																																																																																																								</div>
-																																																																																																																																																																																																																																																																																							</a>
+																																																																																																																																																																																																																																																																																																																	<div class="our-people-name">
+						
+																																																																																																																																																																																																																																																																																																																		{{ item.attrs.name }}
+						
+																																																																																																																																																																																																																																																																																																																	</div>
+						
+																																																																																																																																																																																																																																																																																																																	<div class="our-pepole-info">{{item.attrs.jobposition}}</div>
 						
 						
-																																																																																																																																																																																																																																																																																						{% endif %}
-																																																																																																																																																																																																																																																																																					{% endfor %}
+																																																																																																																																																																																																																																																																																																																</div>
+																																																																																																																																																																																																																																																																																																															</a>
 						
 						
-																																																																																																																																																																																																																																																																																				</div> #}
+																																																																																																																																																																																																																																																																																																														{% endif %}
+																																																																																																																																																																																																																																																																																																													{% endfor %}
+						
+						
+																																																																																																																																																																																																																																																																																																												</div> #}
 
 						{% for item in  content %}
 							{% if item.attrs.check =='1' %}

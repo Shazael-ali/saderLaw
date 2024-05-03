@@ -3,7 +3,10 @@
 
 
 {# {{ 'banner' | vue({content: content,news:latestNews ,insight:latestInsights}) }} #}
-{{ 'splider' |vue({content: content ,news:latestNews ,insight:latestInsights})}}
+<div>
+	{{ 'splider' |vue({content: content ,news:latestNews ,insight:latestInsights})}}
+
+</div>
 
 
 {# <div class="background-image" style=' --url:url({{ content.attrs.home_banner_1.url  }})'>

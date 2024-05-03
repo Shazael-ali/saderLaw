@@ -75,13 +75,16 @@ const { content, news, insight } = defineProps<Props>()
         img {
             //animation: zoomin 10s linear;
 
-            @include inline-animation(10s, $timing :linear) {
+            @include inline-animation(10s, infinite, ease-out, alternate, both) {
                 0% {
-                    transform: scale(1);
+                    transform: scale(1) translateY(0);
+                    transform-origin: 50% 16%;
                 }
 
                 100% {
-                    transform: scale(1.2);
+                    transform: scale(1.2) translateY(-15px);
+
+                    transform-origin: top;
                 }
             }
         }
