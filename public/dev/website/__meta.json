@@ -167,7 +167,7 @@
     "src": "resources/js/tiers/website/startup/news.ts"
   },
   "resources/js/tiers/website/startup/people.ts": {
-    "file": "apps/people.caa9b470.js",
+    "file": "apps/people.1b0285ab.js",
     "imports": [
       "_app.e5b1ad56.js",
       "_m23e235cfe56c2f41.6e7334e9.js",

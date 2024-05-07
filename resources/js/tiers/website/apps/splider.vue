@@ -21,28 +21,13 @@ const { content, news, insight } = defineProps<Props>()
 .splide__slide {
     overflow: hidden;
 
+
     img {
         width: 100%;
-        // transition: transform 0.3s ease;
-
         background-size: cover;
     }
 
 
-
-
-
-    // @-webkit-keyframes zoomin {
-    //     0% {
-
-    //         transform: scale(1);
-    //     }
-
-    //     100% {
-
-    //         transform: scale(1.2);
-    //     }
-    // }
 
     @include max-screen(1400px) {
         .home-banner {
@@ -72,7 +57,7 @@ const { content, news, insight } = defineProps<Props>()
     }
 
     &.is-active {
-        img {
+        .home-banner {
             //animation: zoomin 10s linear;
 
             @include inline-animation(10s, infinite, ease-out, alternate, both) {
@@ -94,6 +79,7 @@ const { content, news, insight } = defineProps<Props>()
 
 .splide__pagination {
     bottom: 50%;
+    z-index: 0;
 
     @include xs {
         top: 20%;

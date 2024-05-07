@@ -53,8 +53,9 @@
 					ul li {
 						cursor: pointer;
 						display: inline;
-
-						border: 5px solid transparent;
+						margin: 13px;
+						padding: 5px 13px;
+						border: 0;
 						@include font-size(1.24);
 						font-weight: bold;
 						text-align: center;
@@ -62,7 +63,7 @@
 						a {
 							color: #{$c-red};
 							text-decoration: none;
-							padding: 0 15px;
+							padding: 0 2px;
 						}
 					}
 					li:hover {
@@ -70,12 +71,13 @@
 						border-radius: 20px;
 						text-align: center;
 						font-weight: 500;
+						margin: 13px;
 						a {
-							padding: 0 15px;
+							// margin: 0 15px;
 							color: $white;
 						}
 						a:hover {
-							padding: 0 15px;
+							// margin: 0 15px;
 						}
 					}
 					@include max-screen(1400px) {

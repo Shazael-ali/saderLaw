@@ -5,11 +5,11 @@
 <div class="container">
 	{# {{ 'banner' | vue({content: contents}) }} #}
 	{# {{ 'splider' |vue({content: contents ,news:latestNews ,insight:latestInsights})}} #}
-	{# {{ 'people' | vue ({  content: contents}) }} #}
+{{ 'people' | vue ({  content: contents}) }}
 
-{{ 'testing' |  vue() }}
-	{# {{ contents | json }} #}
-	{# {{ 'swiper' | vue({content: contents}) }} #}
+	{# {{ 'testing' |  vue() }} #}
+	{# {{ contents | json }}
+		{{ 'swiper' | vue({content: contents}) }} #}
 
 
 </div>
