@@ -52,17 +52,6 @@ console.log('shaza');
 
 // })
 
-
-
-
-
-
-
-
-
-
-
-
 console.log("hello shaza");
 
 // document.addEventListener("DOMContentLoaded", function () {
@@ -165,3 +154,20 @@ console.log("hello shaza");
 //     nextBtn.addEventListener('click', nextSlide);
 //     prevBtn.addEventListener('click', prevSlide);
 // });
+
+let vid = document.getElementById("myVideo")
+let playIcon = document.getElementById("play-icon")
+vid.addEventListener("click", toggleVid)
+
+function toggleVid() {
+	if (vid.paused) {
+        vid.play();
+        playIcon.classList.add("disable-icon")
+        // $("#play-icon").addClass("disable-icon");
+
+
+	} else {
+        vid.pause()
+          playIcon.classList.remove("disable-icon")
+	}
+}
