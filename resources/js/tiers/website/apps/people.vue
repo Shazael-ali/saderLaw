@@ -9,11 +9,11 @@ import "@splidejs/vue-splide/css/core"
 
 type Props = {
     content: any
-    news: any
-    insight: any
+    url: any
+
 }
 
-const { content } = defineProps<Props>()
+const { content, url } = defineProps<Props>()
 
 console.log('Content:', content);
 
@@ -41,7 +41,7 @@ const slideRight = () => {
             data-splide='{"type":"loop","perPage":4
 
   , "arrows": false ,
-        "pauseOnHover": false,  "disableOnInteraction": false ,"pagination": false,"gap":10}'
+        "pauseOnHover": false,  "disableOnInteraction": false ,"pagination": false,"gap":8}'
             class="width-splide"
         >
 
@@ -71,9 +71,8 @@ const slideRight = () => {
 
         </Splide>
 
-
-        <div style="margin: auto;">
-            <div>
+        <div class="container-arrow">
+            <div class="arrow">
                 <div class="pagination">
                     <div
                         class="arrow-left"
@@ -85,11 +84,20 @@ const slideRight = () => {
                     ></div>
 
                 </div>
+
             </div>
-            <div>
-                <a href="#">SEE ALL</a>
+
+
+            <div class="small-button custom_button">
+
+
+                <a :href="url">SEE ALL</a>
+
+
             </div>
         </div>
+
+
 
 
 
@@ -108,47 +116,97 @@ const slideRight = () => {
     display: flex;
 
     .width-splide {
-        width: 90%;
+        width: 85%;
 
         .imageSlide {
+            transition: all .2s ease-out;
+            padding: 10px 5px;
+
             @include xs {
-                width: 100% !important;
+                width: 80% !important;
             }
+        }
+
+        .imageSlide:hover {
+            transform: scale(1.05);
+            z-index: 2;
+            padding: 10px 5px;
+
+
         }
 
         a {
-            text-decoration: none;
+            text-decoration: none !important;
+            transition: 1s;
 
             .jobposition {
-                font-size: 14px;
+
+                font-size: 12px;
                 font-weight: 300 !important;
             }
         }
+
+        @include xs {
+            width: 75%;
+        }
     }
 
-    .pagination {
+    .container-arrow {
+        width: 20%;
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        margin: auto;
+        justify-content: space-around;
+        margin-top: 10px;
 
-        .arrow-left {
-            background: url("#{$imagesPath}/slider-left.svg") no-repeat left center;
-            width: 40px;
-            margin-bottom: 15px;
-            height: 40px;
-            background-size: cover;
+        .arrow {
+            display: flex;
+            flex-direction: column;
+
+            .pagination {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                margin: auto;
+
+                .arrow-left {
+                    background: url("#{$imagesPath}/slider-left.svg") no-repeat left center;
+                    width: 40px;
+                    margin-bottom: 15px;
+                    height: 40px;
+                    background-size: cover;
+
+                }
+
+                .arrow-right {
+                    background: url("#{$imagesPath}/slider-right.svg") no-repeat left center;
+                    width: 40px;
+                    margin-bottom: 15px;
+                    height: 40px;
+                    background-size: cover;
+
+                }
+            }
+        }
+
+        .custom_button {
+            padding: 10px;
+            margin: 0 auto;
+            width: 70%;
+
+            @include xs {
+                margin: 10px;
+                width: 100%;
+            }
 
         }
 
-        .arrow-right {
-            background: url("#{$imagesPath}/slider-right.svg") no-repeat left center;
-            width: 40px;
-            margin-bottom: 15px;
-            height: 40px;
-            background-size: cover;
+
+        @include xs {
+            width: 24%;
+            margin-top: 0;
 
         }
     }
+
 }
 </style>
