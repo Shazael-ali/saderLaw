@@ -160,6 +160,7 @@ const slideRight = () => {
             }
 
             .details {
+
                 width: 50%;
                 margin: auto 40px;
 
@@ -195,6 +196,17 @@ const slideRight = () => {
                         font-size: 13px;
                     }
                 }
+
+                .meduim-button {
+                    margin: auto;
+                    font-size: 8px;
+                    font-size: .8rem;
+                    width: 50%;
+
+                    @include xs {
+                        width: 100% !important;
+                    }
+                }
             }
 
             @include xs {
@@ -206,6 +218,8 @@ const slideRight = () => {
         @include xs {
             width: 100%;
         }
+
+        @include xs {}
     }
 
     .container-arrow {
@@ -257,5 +271,7 @@ const slideRight = () => {
 
 
     }
+
+
 }
 </style>
