@@ -294,6 +294,23 @@
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/popup.ts"
   },
+  "resources/js/tiers/website/startup/projectSlider.ts": {
+    "file": "apps/projectslider.79a5205d.js",
+    "imports": [
+      "_app.28d4919c.js",
+      "_m23e235cfe56c2f41.99e77fd5.js",
+      "_m65f5fa544a1740a1.05f9dc3a.js",
+      "_m6da39757f54588d4.3eeb38f3.js",
+      "_m894487a3c8d2fafa.85e472e0.js",
+      "__plugin-vue_export-helper.c27b6911.js",
+      "_m3de319be7aade402.047191ac.js",
+      "_m70dbbcb1127c88ad.71ba0ef2.js",
+      "_mf8968d6d9044cb78.3971ca39.js",
+      "_mf9abf691f893f8d3.72c10e11.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/website/startup/projectSlider.ts"
+  },
   "resources/js/tiers/website/startup/splider.ts": {
     "file": "apps/splider.e96cd5a8.js",
     "imports": [

@@ -23,6 +23,10 @@ return [
         'label' => 'Home Slider',
     ],
     [
+        'name' => 'project',
+        'label' => 'Project',
+    ],
+    [
         'name' => 'default',
         'label' => 'Contents',
     ],

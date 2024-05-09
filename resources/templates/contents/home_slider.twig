@@ -2,19 +2,27 @@
 
 {# {{ contents | debug}} #}
 
-<div class="container">
-	{# {{ 'banner' | vue({content: contents}) }} #}
+<div class="container">{# {{ 'banner' | vue({content: contents}) }} #}
 	{# {{ 'splider' |vue({content: contents ,news:latestNews ,insight:latestInsights})}} #}
-{{ 'people' | vue ({  content: contents}) }}
+	{# {{ 'people' | vue ({  content: contents}) }} #}
 
 	{# {{ 'testing' |  vue() }} #}
 	{# {{ contents | json }}
-			{{ 'swiper' | vue({content: contents}) }} #}
+												{{ 'swiper' | vue({content: contents}) }} #}
 
 
 </div>
 {% endcontents %}
+<div
+	class="container">{# {{ 'video' | vue () }} #}
+
+</div>
 <div class="container">
-	{{ 'video' | vue () }}
+	{% contents type="project"%}
+	{# {{ contents | json}} #}
+	{{ 'projectSlider' | vue({content: contents}) }}
+
+
+	{% endcontents %}
 
 </div>

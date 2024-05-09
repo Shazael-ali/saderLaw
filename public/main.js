@@ -163,7 +163,7 @@ function toggleVid() {
 	if (vid.paused) {
         vid.play();
         playIcon.classList.add("disable-icon")
-        // $("#play-icon").addClass("disable-icon");
+
 
 
 	} else {

@@ -16,51 +16,14 @@
 	</div>
 
 
-	<div class="row my-5" style="position: relative;">
-		<div class="col-md-10">
-			<div class="slider">
-				<div class="slide-container">
-					{% for item in content.attrs['projects'] %}
-						<div class="slide">
-							<div class="row">
-								<div class="col-md-6">
-									<img src="{{ item.value_image.url }}" class="img-fluid" alt="...">
-								</div>
-								<div class="col-md-6 project">
-									<div class="project-section">
-										<div class="project-title">{{ item.text }}</div>
-										<p class="project-paragrph" data-aos="fade-right" data-aos-duration="2500">{{ item.paragrah }}</p>
+	<div class="row my-5">
 
-										<div class="meduim-button ">
+		{% contents type="project"%}
+
+		{{ 'projectSlider' | vue({content: contents}) }}
 
 
-											<a href="#">LERAN MORE</a>
-										</div>
-
-
-									</div>
-								</div>
-							</div>
-						</div>
-					{% endfor %}
-
-				</div>
-			</div>
-		</div>
-
-		<div class="col-md-2 arrow-section">
-
-
-			<div class="arrow slide-left"></div>
-
-
-			<div class=" arrow slide-right"></div>
-
-
-		</div>
-
-		{# <div class="arrow slide-left">&lt;</div>
-																													<div class="arrow slide-right">&gt;</div> #}
+		{% endcontents %}
 
 
 	</div>

@@ -27,9 +27,9 @@
 	}
 	.meduim-button {
 		text-align: center;
-		padding: 12px;
+		padding: 10px;
 		width: 39%;
-		@include font-size(1.2);
+		@include font-size(1);
 		font-weight: 700;
 		background: #{$c-red};
 		border-radius: 8px;
@@ -60,7 +60,7 @@
 			font-size: 13px;
 			width: 43%;
 			font-weight: 600;
-
+			@include font-size(0.8);
 			a {
 				text-decoration: none;
 				color: #{$white};
@@ -69,6 +69,7 @@
 
 		.meduim-button {
 			margin: auto;
+			@include font-size(0.8);
 			width: 50%;
 		}
 	}

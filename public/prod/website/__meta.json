@@ -277,6 +277,21 @@
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/popup.ts"
   },
+  "resources/js/tiers/website/startup/projectSlider.ts": {
+    "file": "apps/projectslider.dae5e08c.js",
+    "imports": [
+      "_app.88278d05.js",
+      "_m23e235cfe56c2f41.de0f5021.js",
+      "_m65f5fa544a1740a1.a494bd81.js",
+      "_m6da39757f54588d4.7501853e.js",
+      "_m894487a3c8d2fafa.85e472e0.js",
+      "_m3de319be7aade402.fc127b0d.js",
+      "_m70dbbcb1127c88ad.71ba0ef2.js",
+      "_mf9abf691f893f8d3.76b5ee5a.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/website/startup/projectSlider.ts"
+  },
   "resources/js/tiers/website/startup/splider.ts": {
     "file": "apps/splider.12380418.js",
     "imports": [
