@@ -378,3 +378,27 @@
 		}
 	}
 }
+.breadcrumb {
+	display: flex;
+	width: 100%;
+	margin-top: 20px;
+	ol,
+	li {
+		list-style-type: none;
+	}
+}
+ol {
+	padding-left: 0 !important;
+}
+.breadcrumb-item a {
+	color: $primary;
+	font-weight: 600;
+	text-decoration: none;
+}
+.breadcrumb-item + .breadcrumb-item::before {
+	display: inline-block;
+	padding-right: 0.3rem;
+	padding-left: 0.3rem;
+	color: #636c72;
+	content: "/";
+}

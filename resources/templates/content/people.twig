@@ -1,4 +1,27 @@
 <div class="container">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item">
+				<a href="{{ '/default/index' | url }}">{{ 'Home' | t }}</a>
+			</li>
+
+
+			<li class="breadcrumb-item">
+				<a href="{{ 'https://sader.local/default/contents?type=people' | url }}">{{ 'Our People' | t }}</a>
+
+
+			</li>
+			<li class="breadcrumb-item active" aria-current="page">{{model.attrs.name}}</li>
+
+
+			{# <li class="breadcrumb-item active" aria-current="page">{{ 'Shop Now' | t }}</li> #}
+
+		</ol>
+	</nav>
+
+</div>
+
+<div class="container">
 	<div class="row">
 		<div class="col-md-12">
 			<div class="back">

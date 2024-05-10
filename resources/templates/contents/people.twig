@@ -17,6 +17,20 @@
 {% endcontent %}
 
 <div class="container">
+	<div class="row">
+		<div class="row">
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a href="{{ '/default/index' | url }}">{{ 'Home' | t }}</a>
+					</li>
+					<li class="breadcrumb-item active" aria-current="page">Our People</li>
+				</ol>
+			</nav>
+
+		</div>
+
+	</div>
 	{% categories type="people"  %}
 
 

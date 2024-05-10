@@ -155,19 +155,19 @@ console.log("hello shaza");
 //     prevBtn.addEventListener('click', prevSlide);
 // });
 
-let vid = document.getElementById("myVideo")
-let playIcon = document.getElementById("play-icon")
-vid.addEventListener("click", toggleVid)
+// let vid = document.getElementById("myVideo")
+// let playIcon = document.getElementById("play-icon")
+// vid.addEventListener("click", toggleVid)
 
-function toggleVid() {
-	if (vid.paused) {
-        vid.play();
-        playIcon.classList.add("disable-icon")
+// function toggleVid() {
+// 	if (vid.paused) {
+//         vid.play();
+//         playIcon.classList.add("disable-icon")
 
 
 
-	} else {
-        vid.pause()
-          playIcon.classList.remove("disable-icon")
-	}
-}
+// 	} else {
+//         vid.pause()
+//           playIcon.classList.remove("disable-icon")
+// 	}
+// }

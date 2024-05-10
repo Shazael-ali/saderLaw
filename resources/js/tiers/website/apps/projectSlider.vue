@@ -198,10 +198,8 @@ const slideRight = () => {
                 }
 
                 .meduim-button {
-                    margin: auto;
-                    font-size: 8px;
                     font-size: .8rem;
-                    width: 50%;
+                    width: 36%;
 
                     @include xs {
                         width: 100% !important;
