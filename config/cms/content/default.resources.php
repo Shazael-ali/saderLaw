@@ -13,6 +13,7 @@ $setting->col1()->field("link")->label("button")->type("text");
 
 
 $setting->col2()->field("image")->label("Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"]);
+$setting->col2()->field("video")->label("Video ID")->type("string");
 
 
 

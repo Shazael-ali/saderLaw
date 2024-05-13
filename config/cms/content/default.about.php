@@ -3,16 +3,17 @@
 use app\lib\cms\ContentType;
 
 $setting = new ContentType();
-// $setting->linked();
+
 
 $setting->max(1);
 
 $setting->col1()->field("section_title")->label("Section Title")->type("string");
 $setting->col1()->field("home_image")->label("home About image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 8 / 4)->prop("crop", true);
+$setting->col1()->field("video")->label("Video ID")->type("string");
 
 $setting->col1()->field("image_title")->label("Pragragh")->type("text");
 $setting->col1()->field("image_text")->label("sub-Paragrah")->type("text");
-// $setting->col1()->field("url")->label("Link Page")->type("string");
+
 
 $setting->col1()->field("about_image") ->label("Main Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"]);
 $setting->col1()->field("about_textimage")->label("Main Text")->type("text");

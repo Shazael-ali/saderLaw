@@ -295,7 +295,7 @@
     "src": "resources/js/tiers/website/startup/popup.ts"
   },
   "resources/js/tiers/website/startup/projectSlider.ts": {
-    "file": "apps/projectslider.79a5205d.js",
+    "file": "apps/projectslider.c5b0b4bd.js",
     "imports": [
       "_app.28d4919c.js",
       "_m23e235cfe56c2f41.99e77fd5.js",

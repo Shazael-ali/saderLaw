@@ -58,11 +58,32 @@ const slideRight = () => {
                 <div class="project-container">
                     <div class="Project-image">
 
-                        <img
-                            :src="item.attrs.image.url"
-                            class="img-fluid"
-                            alt="Responsive image"
+
+
+
+
+
+                        <div v-if="item.attrs.image.url">
+                            <img
+                                :src="item.attrs.image.url"
+                                class="img-fluid"
+                                alt="Responsive image"
+                            >
+                        </div>
+                        <div
+                            v-else-if="item.attrs.video"
+                            class="video"
                         >
+                            <iframe
+                                :src="'https://www.youtube.com/embed/' + item.attrs.video"
+                                title="YouTube video"
+                                allowfullscreen
+                                style="width: 100%; height: 400px;"
+                            ></iframe>
+                        </div>
+
+
+
                     </div>
                     <div class="details">
                         <div class="project-title">{{ item.attrs.text }}</div>
@@ -156,6 +177,12 @@ const slideRight = () => {
 
                 @include xs {
                     width: 100%;
+                }
+
+                .video {
+                    border-radius: 29px;
+                    overflow: hidden;
+                    height: 400px;
                 }
             }
 

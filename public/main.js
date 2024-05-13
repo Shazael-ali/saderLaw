@@ -5,16 +5,80 @@ console.log('shaza');
         const buttonEl = document.getElementById("btn-show")
         const popupEls = document.querySelectorAll(".popup")
 
-				buttonEl.addEventListener("mouseover", () => {
-					popupEls.forEach((popupEl) => {
-						popupEl.classList.toggle("hide")
-						if (popupEl.classList.contains("hide")) {
-							popupEl.style.padding = "0"
-						} else {
-							popupEl.style.padding = "30px 0"
-						}
-					})
-                })
+				// buttonEl.addEventListener("mouseover", () => {
+				// 	popupEls.forEach((popupEl) => {
+				// 		popupEl.classList.toggle("hide")
+				// 		if (popupEl.classList.contains("hide")) {
+				// 			popupEl.style.padding = "0"
+				// 		} else {
+				// 			popupEl.style.padding = "30px 0"
+				// 		}
+				// 	})
+// })
+                  // Add event listener to button for mouseover event
+//   buttonEl.addEventListener("mouseover", () => {
+//     // Show popup elements and adjust padding
+//     popupEls.forEach((popupEl) => {
+//         popupEl.classList.add("show");
+//         popupEl.style.padding = "30px 0"
+//     });
+//   });
+
+//   // Add event listener to button for mouseout event
+//   buttonEl.addEventListener("mouseout", () => {
+//     // Hide popup elements and adjust padding
+//     popupEls.forEach((popupEl) => {
+//         popupEl.classList.remove("show");
+//         	popupEl.style.padding = "0"
+//     });
+//   });
+
+
+
+
+
+// // Get button element and popup elements
+//   const buttonEl = document.getElementById("btn-show");
+//   const popupEls = document.querySelectorAll(".popup");
+
+  // Function to show popups
+  function showPopups() {
+    popupEls.forEach((popupEl) => {
+        popupEl.classList.add("show");
+        popupEl.style.padding = "30px 0"
+          popupEl.style.maxHeight = "100%"
+
+    });
+  }
+
+  // Function to hide popups
+  function hidePopups() {
+    popupEls.forEach((popupEl) => {
+        popupEl.classList.remove("show");
+        console.log("it work")
+        popupEl.style.padding = "0"
+        popupEl.style.maxHeight = "0"
+
+
+    });
+  }
+
+buttonEl.addEventListener("mouseover", showPopups);
+  popupEls.forEach((popupEl) => {
+		popupEl.addEventListener("mouseleave", hidePopups)
+	})
+
+const link1 = document.getElementById("link1")
+link1.addEventListener("mouseover", hidePopups)
+
+const link2 = document.getElementById("link2")
+link2.addEventListener("mouseover", hidePopups)
+
+const link3 = document.getElementById("link3")
+link3.addEventListener("mouseover", hidePopups)
+
+const link4 = document.getElementById("link4")
+link4.addEventListener("mouseover", hidePopups)
 
 
 

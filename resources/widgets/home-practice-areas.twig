@@ -18,7 +18,8 @@
 
 			<div class="col-12">
 
-				<p class="pratice-info">
+				<p class="pratice-info" data-aos="flip-down">
+
 					{{ content.attrs.Paragrah}}
 
 
@@ -32,14 +33,15 @@
 				{% for item in content.attrs['practice-Area'] %}
 					<div class="col">
 
-						<div class="paracties-section">
+						<div class="paracties-section" data-aos="zoom-in-down" data-aos-duration="1500">
+
 
 							<div class="pratice-title">{{ item.text }}</div>
 
 
 							<div class="partice-image" style="--url:url({{ item.image.url }})"></div>
 
-							<div class="pratice-paragrah" data-aos="fade-right" data-aos-duration="2500">{{ item.paragrah }}</div>
+							<div class="pratice-paragrah">{{ item.paragrah }}</div>
 
 
 							<div class="link">

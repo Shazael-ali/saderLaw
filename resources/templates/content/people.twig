@@ -6,15 +6,15 @@
 			</li>
 
 
-			<li class="breadcrumb-item">
-				<a href="{{ 'https://sader.local/default/contents?type=people' | url }}">{{ 'Our People' | t }}</a>
+			<li
+				class="breadcrumb-item">
+				{# <a href="{{ 'https://sader.local/default/contents?type=people' | url }}">{{ 'Our People' | t }}</a> #}
+				{{ "Our People" 	| link("/default/contents", { type: 'people'  })}}
 
 
 			</li>
 			<li class="breadcrumb-item active" aria-current="page">{{model.attrs.name}}</li>
 
-
-			{# <li class="breadcrumb-item active" aria-current="page">{{ 'Shop Now' | t }}</li> #}
 
 		</ol>
 	</nav>
