@@ -138,12 +138,21 @@ const { content, news, insight } = defineProps<Props>()
     position: relative;
     display: flex;
     justify-content: center;
+    transition: all .2s ease-in-out;
+    z-index: 10;
 
     //inside bottom in scss
     .news-section {
         position: absolute;
         bottom: 5%;
         display: flex;
+
+
+        a {
+            text-decoration: none !important;
+            color: $black;
+        }
+
 
         @include xs {
             // top: 44%;
@@ -155,6 +164,10 @@ const { content, news, insight } = defineProps<Props>()
         }
     }
 
+
+
+
+
     .news-background {
         max-width: 500px;
         background-color: #f5f5f5;
@@ -162,6 +175,7 @@ const { content, news, insight } = defineProps<Props>()
         margin: 10px;
         display: flex;
         margin-right: 10px;
+
         box-shadow: 5px 5px #88888830;
 
         .details-news {
@@ -202,7 +216,29 @@ const { content, news, insight } = defineProps<Props>()
                 width: 50%;
             }
         }
+
+
     }
+
+
+
+}
+
+.insight {
+    transition: all .2s ease-in-out;
+}
+
+.insight:hover {
+    transform: scale(0.8);
+
+}
+
+.news {
+    transition: all .2s ease-in-out;
+}
+
+.news:hover {
+    transform: scale(0.8);
 }
 
 // Mobile version
@@ -234,7 +270,8 @@ const { content, news, insight } = defineProps<Props>()
     </Splide>
     <div class="bottom">
         <div class="news-section">
-            <div class="news-background">
+
+            <div class="news-background insight">
                 <img
                     :src="insight.attrs.image.url"
                     class="image-width"
@@ -248,8 +285,10 @@ const { content, news, insight } = defineProps<Props>()
                     </div>
                     <div class="date">{{ insight.attrs.date }}</div>
                 </div>
+
             </div>
-            <div class="news-background">
+
+            <div class="news-background news">
                 <img
                     :src="news.attrs.image.url"
                     class="image-width"
@@ -264,6 +303,7 @@ const { content, news, insight } = defineProps<Props>()
                     <div class="date">{{ news.attrs.date }}</div>
                 </div>
             </div>
+
         </div>
     </div>
 </template>

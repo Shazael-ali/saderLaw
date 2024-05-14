@@ -29,7 +29,8 @@
 								<a href="{{ "/default/index" | url }}" class="logo"></a>
 
 
-								<div class="toggle">
+								<div class="toggle" id='toggle'>
+
 									<a href="#">
 										<web-icon path="mdiMenu"></web-icon>
 
@@ -106,60 +107,80 @@
 			</div>
 
 		</div>
-		{% content "cms.contents.default.practice" %}
+
+		{# <div class='sidebar' style='float: right; height: 100%;'>
+																											<ul>
+																												<li>
+																													<a href="#">Home</a>
+																												</li>
+																												<li>
+																													<a href="#">About</a>
+																												</li>
+																												<li>
+																													<a href="#">Services</a>
+																												</li>
+																												<li>
+																													<a href="#">Contact</a>
+																												</li>
+																											</ul>
+		
+																											<div>search</div>
+																											<div>contact us</div>
+		
+																										</div> #}
+
+	</header>
+	{% content "cms.contents.default.practice" %}
+
+	<div class="popup hide" id='show' style='top:75px;z-index:20;'>
 
 
-		<div class="popup hide" id='show'>
-
-
-			<div class="col-md-12">
-				<div class="container">
-					<div class="row">
-						<div class="col-8">
-							<div class="title-area">
-								{{ content.attrs.Title }}
-
-							</div>
+		<div class="col-md-12">
+			<div class="container">
+				<div class="row">
+					<div class="col-8">
+						<div class="title-area">
+							{{ content.attrs.Title }}
 
 						</div>
+
 					</div>
-					<div class="row">
-						{% for item in content.attrs['practice-Area']  %}
+				</div>
+				<div class="row">
+					{% for item in content.attrs['practice-Area']  %}
 
-							<div class="col-md-4">
-								<a href="/default/content?id=cms.contents.default.intellectualproperty">
+						<div class="col-md-4">
+							<a href="/default/content?id=cms.contents.default.intellectualproperty">
 
-									<div style="width: 63%;  ">
+								<div style="width: 100%;  ">
 
 
-										<div class="pratice-section">
+									<div class="pratice-section">
 
-											<div class="title">{{ item.text }}</div>
+										<div class="title">{{ item.text }}</div>
 
-											<div class="sub-title">{{ item.description }}</div>
-
-										</div>
-										{# <div class="arrow"></div> #}
+										<div class="sub-title">{{ item.description }}</div>
 
 									</div>
-								</a>
+									{# <div class="arrow"></div> #}
+
+								</div>
+							</a>
 
 
-							</div>
-						{% endfor %}
-
-					</div>
+						</div>
+					{% endfor %}
 
 				</div>
 
 			</div>
 
 		</div>
-		{% endcontent %}
+
+	</div>
 
 
-	</header>
-	{# {{ 'website/test' | vue({content:'shszaaaaaaaa'})}} #}
+	{% endcontent %}
 
 
 	<main class="body-wrapper">{{ viewContent | raw }}</main>
@@ -188,8 +209,8 @@
 						<web-icon path="mdiYoutube"></web-icon>
 					</a>
 					{# <a href="{{ 'social.twitter' |setting('#')}}">
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																		<web-icon path="mdiTwitter "></web-icon>
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																</a> #}
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																						<web-icon path="mdiTwitter "></web-icon>
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																				</a> #}
 					<a href="{{ 'social.instagram' |setting('#')}}">
 						<web-icon path="mdiInstagram"></web-icon>
 					</a>

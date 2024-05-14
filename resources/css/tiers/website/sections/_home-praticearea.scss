@@ -9,6 +9,7 @@
 		.paracties-section {
 			margin-bottom: 21px;
 			margin-right: 5px;
+			transition: all 0.2s ease-in-out;
 			.pratice-title {
 				margin-left: 3px;
 				font-weight: bold;
@@ -34,6 +35,9 @@
 					color: #{$c-red};
 				}
 			}
+		}
+		.paracties-section:hover {
+			transform: scale(1.04);
 		}
 	}
 }

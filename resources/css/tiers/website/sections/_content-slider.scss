@@ -1,6 +1,12 @@
 @import "@scss/mixins/font-size";
 
 .body-wrapper {
+	.scalediv {
+		transition: all 0.2s ease-out;
+	}
+	.scalediv:hover {
+		transform: scale(1.05);
+	}
 	.background-image {
 		background: var(--url) no-repeat left center;
 		background-size: cover;
