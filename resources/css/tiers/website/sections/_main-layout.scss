@@ -214,18 +214,40 @@
 
 	.sidebar {
 		overflow: hidden;
-		transition: width 1s ease;
+		transition: width 0.4s ease;
 		background-color: #f9f9f9;
 
 		ul {
 			list-style-type: none;
 			padding: 0;
 			margin: 0;
-			text-align: right;
 
 			li {
 				padding: 10px;
 			}
+			li:hover {
+				color: $info;
+			}
+		}
+		.sub-el {
+			display: none;
+			li {
+				font-size: 17px;
+				font-weight: 500;
+				padding: 5px;
+				margin-left: 10px;
+			}
+		}
+
+		#praticeAreas:hover #btn {
+			display: block;
+		}
+
+		#btn:checked + .sub-el {
+			display: block;
+		}
+		input[type="checkbox"] {
+			display: none;
 		}
 	}
 	&.header-top {

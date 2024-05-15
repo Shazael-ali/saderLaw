@@ -45,12 +45,20 @@ const link4 = document.getElementById("link4")
 link4.addEventListener("mouseover", hidePopups)
 
 //side bar
- const toogleBtn = document.getElementById("toggle")
+const toogleBtn = document.getElementById("toggle")
+
+const closeEl=document.getElementById("close")
 var menu = document.querySelector(".sidebar")
+closeEl.addEventListener("click", () => {
+    menu.style.width = "0%";
+
+
+
+ });
 toogleBtn.addEventListener("click", () => {
-if (menu.style.width === "200px") {
-	menu.style.width = "0"
-} else {
-	menu.style.width = "200px"
-}
+
+    menu.style.width = "100%";
+
+
+
 });
