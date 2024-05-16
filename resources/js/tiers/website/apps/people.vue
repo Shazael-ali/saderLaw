@@ -119,18 +119,33 @@ const slideRight = () => {
         width: 85%;
 
         .imageSlide {
-            transition: all .2s ease-out;
+
             padding: 10px 5px;
 
             @include xs {
                 width: 80% !important;
             }
+
+            .people {
+
+                transition: transform .3s ease-in-out, filter .3s ease-in-out;
+                filter: brightness(70%);
+                transform: scale(1);
+                margin-bottom: 7px;
+            }
+
+            .people:hover {
+
+
+                filter: brightness(100%);
+                margin-bottom: 8px;
+            }
         }
 
         .imageSlide:hover {
-            transform: scale(1.05);
-            z-index: 2;
-            padding: 10px 5px;
+
+            // z-index: 2;
+            // padding: 10px 5px;
 
 
         }

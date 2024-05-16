@@ -42,7 +42,9 @@
 							<div class="pratice-title">{{ item.text }}</div>
 
 
-							<div class="partice-image" style="--url:url({{ item.image.url }})"></div>
+							{# <div class="partice-image" style="--url:url({{ item.image.url }})"></div> #}
+							<img src="{{ item.image.url }}" class="img-fluid" style="border-radius: 10px 10px 41px 10px">
+
 
 							<div class="pratice-paragrah">{{ item.paragrah }}</div>
 
@@ -55,6 +57,7 @@
 
 
 						</div>
+						<div></div>
 					</div>
 
 

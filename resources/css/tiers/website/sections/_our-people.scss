@@ -43,6 +43,16 @@
 		background: var(--url) no-repeat center;
 
 		background-size: contain;
+		transition: transform 0.3s ease-in-out, filter 0.3s ease-in-out;
+		filter: brightness(70%);
+		transform: scale(1);
+	}
+
+	.avatar:hover {
+		width: 250px;
+		height: 250px;
+		transform: scale(0.97);
+		filter: brightness(100%);
 	}
 }
 

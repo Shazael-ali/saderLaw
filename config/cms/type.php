@@ -2,8 +2,8 @@
 
 return [
     [
-        'name' => 'navtap',
-        'label' => 'Taps',
+        'name' => 'praticeareas',
+        'label' => 'Pratices Areas',
     ],
     [
         'name' => 'people',

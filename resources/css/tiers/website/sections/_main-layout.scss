@@ -46,16 +46,18 @@
 					position: relative;
 					display: flex;
 					flex-direction: row;
-					margin-top: 15px;
+
 					ul {
 						margin: auto;
+						padding: 10px;
 					}
 					ul li {
-						cursor: pointer;
+						// cursor: pointer;
 						display: inline;
-						margin: 13px;
-						padding: 5px 13px;
-						border: 0;
+						// margin: 13px;
+						// padding: 5px 13px;
+						padding: 13px;
+						// border: 5px solid transparent;
 						@include font-size(1.24);
 						font-weight: bold;
 						text-align: center;
@@ -63,22 +65,22 @@
 						a {
 							color: #{$c-red};
 							text-decoration: none;
-							padding: 0 2px;
+							padding: 10px;
+						}
+						a:hover {
+							background-color: $primary;
+							border-radius: 20px;
+							text-align: center;
+							font-weight: 500;
+							color: $white;
+							padding: 10px;
 						}
 					}
 					li:hover {
-						background-color: $primary;
+						background-color: transparent;
 						border-radius: 20px;
-						text-align: center;
-						font-weight: 500;
-						margin: 13px;
-						a {
-							// margin: 0 15px;
-							color: $white;
-						}
-						a:hover {
-							// margin: 0 15px;
-						}
+						color: $white;
+						border: 5px solid transparent;
 					}
 					@include max-screen(1400px) {
 						display: none;
