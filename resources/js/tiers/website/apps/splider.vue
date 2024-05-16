@@ -226,19 +226,22 @@ const { content, news, insight } = defineProps<Props>()
 
 .insight {
     transition: all .2s ease-in-out;
+    cursor: pointer;
+
 }
 
 .insight:hover {
-    transform: scale(0.8);
+    transform: scale(1.02);
 
 }
 
 .news {
     transition: all .2s ease-in-out;
+    cursor: pointer;
 }
 
 .news:hover {
-    transform: scale(0.8);
+    transform: scale(1.02);
 }
 
 // Mobile version
