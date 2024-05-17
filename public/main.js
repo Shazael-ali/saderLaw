@@ -28,21 +28,26 @@ const popupEls = document.querySelectorAll(".popup")
   }
 
 buttonEl.addEventListener("mouseover", showPopups);
+// buttonEl.addEventListener("mouseleave", hidePopups);
   popupEls.forEach((popupEl) => {
 		popupEl.addEventListener("mouseleave", hidePopups)
 	})
 
 const link1 = document.getElementById("link1")
 link1.addEventListener("mouseover", hidePopups)
+link1.addEventListener("mouseleave", hidePopups)
 
 const link2 = document.getElementById("link2")
 link2.addEventListener("mouseover", hidePopups)
+link2.addEventListener("mouseleave", hidePopups)
 
 const link3 = document.getElementById("link3")
 link3.addEventListener("mouseover", hidePopups)
+link3.addEventListener("mouseleave", hidePopups)
 
 const link4 = document.getElementById("link4")
 link4.addEventListener("mouseover", hidePopups)
+link4.addEventListener("mouseleave", hidePopups)
 
 //side bar
 const toogleBtn = document.getElementById("toggle")

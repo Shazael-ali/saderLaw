@@ -31,7 +31,8 @@
 
 								<div class="toggle" id='toggle'>
 
-									<a href="#">
+
+									<a>
 										<web-icon path="mdiMenu"></web-icon>
 
 
@@ -112,7 +113,7 @@
 	</header>
 	{% content "cms.contents.default.practice" %}
 
-	<div class="popup hide" id='show' style='top:75px;z-index:20;'>
+	<div class="popup hide" id='show'>
 
 
 		<div class="col-md-12">
@@ -132,7 +133,7 @@
 						<div class="col-md-4">
 							<a href="/default/content?id=cms.contents.default.intellectualproperty">
 
-								<div style="width: 100%;  ">
+								<div style="width: 100%;">
 
 
 									<div class="pratice-section">
@@ -142,7 +143,7 @@
 										<div class="sub-title">{{ item.description }}</div>
 
 									</div>
-									{# <div class="arrow"></div> #}
+
 
 								</div>
 							</a>
@@ -161,35 +162,19 @@
 
 
 	{% endcontent %}
-	<div class='sidebar' style='position: absolute;
-																																																																																																																																																																	    top: 0px;
-																																																																																																																																																																	    right: 0px;
-																																																																																																																																																																	    height: 100%;
-																																																																																																																																																																	    z-index: 30;
-																																																									                                                                                                            width:0;
-																																																																																																																											background-color: rgba(255, 255, 255, 0.95);'>
+	<div class='sidebar'>
 
 
-		<div id='close' style='position: absolute;
-																																																																																																																																																													    right: 6%;
-																																																																																																																																																													    top: 2.5;
-																																																																																																																																																													    color: #c1344b;
-																																																																																																																																																													    top: 2.5%;
-																																																																																																																																																													    font-size: 27px;'>&#10006;</div>
+		<div id='close'>&#10006;</div>
 
 
-		<div style='position:absolute; top:10% ;display: flex;
-				
-																																																																																																																																																																														    align-items: center;
-																																																																																																																																																																														    font-size: 24px;
-																																																																																																																																																																														    height: 80%;
-																																																																																																																																																																														    font-weight: 600;
-																																																																																																																																																																														    color: #8b2233;
-																																																																																																																																																												padding-left: 25px;'>
+		<div class="menu">
 
 			<ul>
-				<li>Who We Are</li>
-				<li>People</li>
+				<li>{{ "Who We are" | link("/default/content", { id: 'cms.contents.default.about'})}}</li>
+
+				<li>{{ "People" | link("/default/contents", { type: 'people'  })}}</li>
+
 				<li>
 
 
@@ -209,7 +194,10 @@
 						{% for item in content.attrs['practice-Area']  %}
 
 
-							<li>{{ item.text }}</li>
+							<li>
+								<a href="/default/content?id=cms.contents.default.intellectualproperty">{{ item.text }}</a>
+
+							</li>
 
 
 						{% endfor %}
@@ -219,8 +207,15 @@
 
 				</li>
 			</li>
-			<li>Resources</li>
-			<li>Locations</li>
+			<li>
+				<a href="#">Resources</a>
+			</li>
+
+			<li>
+				<a href="#">Locations</a>
+			</li>
+
+
 		</ul>
 	</div>
 
@@ -249,8 +244,8 @@
 				<web-icon path="mdiYoutube"></web-icon>
 			</a>
 			{# <a href="{{ 'social.twitter' |setting('#')}}">
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										<web-icon path="mdiTwitter "></web-icon>
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																								</a> #}
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																													<web-icon path="mdiTwitter "></web-icon>
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																											</a> #}
 			<a href="{{ 'social.instagram' |setting('#')}}">
 				<web-icon path="mdiInstagram"></web-icon>
 			</a>

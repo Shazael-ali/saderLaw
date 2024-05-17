@@ -19,10 +19,7 @@
 					background: url("#{$imagesPath}/SA-Logo-Grey.svg") no-repeat left
 						center;
 					background-size: auto 80%;
-					// @include xs {
-					// 	width: 100%;
-					// 	background-size: auto 80%;
-					// }
+
 					@include max-screen(1400px) {
 						width: 100%;
 						background-size: auto 80%;
@@ -30,6 +27,9 @@
 				}
 				.toggle {
 					display: none;
+					a {
+						color: $primary;
+					}
 				}
 
 				@include max-screen(1400px) {
@@ -38,52 +38,49 @@
 					.toggle {
 						display: block;
 						margin: auto;
+						a {
+							color: $primary;
+							margin: auto;
+						}
 					}
 				}
 			}
 			.menu-section {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				padding-top: 12px;
 				.menu {
-					position: relative;
-					display: flex;
-					flex-direction: row;
-
-					ul {
-						margin: auto;
-						padding: 10px;
+					@include max-screen(1400px) {
+						display: none;
 					}
 					ul li {
-						// cursor: pointer;
+						@include font-size(1.2);
+
 						display: inline;
-						// margin: 13px;
-						// padding: 5px 13px;
-						padding: 13px;
-						// border: 5px solid transparent;
-						@include font-size(1.24);
-						font-weight: bold;
-						text-align: center;
-						color: #{$c-red};
+						list-style: none;
+						padding: 6px 20px;
+						border-radius: 20px;
+
+						font-weight: 600;
+						margin: 0 10px;
+
 						a {
-							color: #{$c-red};
 							text-decoration: none;
-							padding: 10px;
+							color: $primary;
 						}
 						a:hover {
-							background-color: $primary;
-							border-radius: 20px;
-							text-align: center;
-							font-weight: 500;
 							color: $white;
-							padding: 10px;
 						}
 					}
 					li:hover {
-						background-color: transparent;
+						background-color: $primary;
 						border-radius: 20px;
 						color: $white;
-						border: 5px solid transparent;
-					}
-					@include max-screen(1400px) {
-						display: none;
+						font-weight: 600;
+						a {
+							color: $white;
+						}
 					}
 				}
 				@include max-screen(1400px) {
@@ -149,9 +146,11 @@
 		background-color: $primary;
 		position: absolute;
 		width: 100%;
-		color: white;
+		top: 85px;
+		z-index: 20;
+		color: $white;
 		z-index: 2;
-		transition: all 0.5s ease-in;
+		transition: all 0.8s ease-in;
 		max-height: 100%;
 		overflow: hidden;
 
@@ -218,6 +217,32 @@
 		overflow: hidden;
 		transition: width 0.4s ease;
 		background-color: #f9f9f9;
+		position: absolute;
+		top: 0px;
+		right: 0px;
+		height: 100%;
+		z-index: 30;
+		width: 0;
+		background-color: rgba(255, 255, 255, 0.95);
+		#close {
+			position: absolute;
+			right: 6%;
+			top: 2.5;
+			color: #c1344b;
+			top: 2.5%;
+			font-size: 27px;
+		}
+		.menu {
+			position: absolute;
+			top: 10%;
+			display: flex;
+			align-items: center;
+			font-size: 24px;
+			height: 80%;
+			font-weight: 600;
+			color: #8b2233;
+			padding-left: 25px;
+		}
 
 		ul {
 			list-style-type: none;
@@ -227,9 +252,12 @@
 			li {
 				padding: 10px;
 				cursor: pointer;
-			}
-			li:not(:nth-child(3)):hover {
-				color: $info;
+				a {
+					text-decoration: none;
+				}
+				a:hover {
+					color: $info;
+				}
 			}
 		}
 		.sub-el {
