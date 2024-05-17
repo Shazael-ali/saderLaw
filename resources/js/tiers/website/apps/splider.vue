@@ -159,7 +159,8 @@ const { content, news, insight } = defineProps<Props>()
         display: flex;
 
         @include xs {
-            bottom: 5%;
+            bottom: 0%;
+            top: 65%;
         }
 
         a {
