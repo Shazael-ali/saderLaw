@@ -66,7 +66,7 @@ const slideRight = () => {
                         <div v-if="item.attrs.image.url">
                             <img
                                 :src="item.attrs.image.url"
-                                class="img-fluid"
+                                class="img-fluid mb-2"
                                 alt="Responsive image"
                             >
                         </div>
@@ -195,6 +195,11 @@ const slideRight = () => {
                     margin-top: 10px;
                 }
 
+                @include max-screen(990px) {
+                    width: 100%;
+                    margin: auto;
+                }
+
                 .project-title {
                     font-weight: 700;
                     font-size: 30px;
@@ -255,13 +260,7 @@ const slideRight = () => {
         margin-top: 10px;
 
         @include max-screen(990px) {
-            position: absolute;
-            bottom: 15%;
-            right: 8%;
-        }
-
-        @include xs {
-            bottom: 20% !important;
+            display: none;
         }
 
         .arrow {

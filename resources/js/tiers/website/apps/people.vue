@@ -115,8 +115,16 @@ const slideRight = () => {
 .splide-conatiner {
     display: flex;
 
+    @include xs {
+        flex-direction: column;
+    }
+
     .width-splide {
         width: 85%;
+
+        @include xs {
+            width: 100%;
+        }
 
         .imageSlide {
 
@@ -142,13 +150,7 @@ const slideRight = () => {
             }
         }
 
-        .imageSlide:hover {
 
-            // z-index: 2;
-            // padding: 10px 5px;
-
-
-        }
 
         a {
             text-decoration: none !important;
@@ -161,9 +163,7 @@ const slideRight = () => {
             }
         }
 
-        @include xs {
-            width: 75%;
-        }
+
     }
 
     .container-arrow {
@@ -176,6 +176,10 @@ const slideRight = () => {
         .arrow {
             display: flex;
             flex-direction: column;
+
+            @include xs {
+                display: none;
+            }
 
             .pagination {
                 display: flex;
@@ -217,7 +221,7 @@ const slideRight = () => {
 
 
         @include xs {
-            width: 24%;
+            width: 50%;
             margin-top: 0;
 
         }
