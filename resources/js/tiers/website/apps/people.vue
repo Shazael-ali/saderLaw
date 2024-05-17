@@ -138,15 +138,14 @@ const slideRight = () => {
 
                 transition: transform .3s ease-in-out, filter .3s ease-in-out;
                 filter: brightness(70%);
-                transform: scale(1);
-                margin-bottom: 7px;
+
             }
 
             .people:hover {
 
 
                 filter: brightness(100%);
-                margin-bottom: 8px;
+
             }
         }
 

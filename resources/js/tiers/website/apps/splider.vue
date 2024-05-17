@@ -82,7 +82,9 @@ const { content, news, insight } = defineProps<Props>()
     z-index: 0;
 
     @include xs {
-        top: 20%;
+
+        top: 29%;
+
     }
 }
 
@@ -107,13 +109,17 @@ const { content, news, insight } = defineProps<Props>()
 
     @include xs {
         top: 22%;
+        width: 100%;
     }
 
     .banner-title {
         color: $primary;
         font-weight: 700;
 
+        @include xs {
 
+            font-size: 23px !important;
+        }
     }
 
     .banner-title,
@@ -125,6 +131,7 @@ const { content, news, insight } = defineProps<Props>()
         margin-bottom: 5px;
 
         @include xs {
+            background-color: transparent;
             font-size: 19px;
         }
     }
@@ -141,12 +148,19 @@ const { content, news, insight } = defineProps<Props>()
     transition: all .2s ease-in-out;
     z-index: 10;
 
+    @include xs {
+        position: static;
+    }
+
     //inside bottom in scss
     .news-section {
         position: absolute;
-        bottom: 5%;
+        bottom: 25%;
         display: flex;
 
+        @include xs {
+            bottom: 5%;
+        }
 
         a {
             text-decoration: none !important;
@@ -199,6 +213,10 @@ const { content, news, insight } = defineProps<Props>()
                 width: 21%;
                 background-color: $primary;
                 height: 1px;
+
+                @include xs {
+                    width: 9%;
+                }
             }
 
             .description {
@@ -213,7 +231,7 @@ const { content, news, insight } = defineProps<Props>()
 
         @include xs {
             .image-width {
-                width: 50%;
+                width: 0%;
             }
         }
 
