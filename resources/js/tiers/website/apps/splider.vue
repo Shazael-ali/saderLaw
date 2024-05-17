@@ -83,7 +83,7 @@ const { content, news, insight } = defineProps<Props>()
 
     @include xs {
 
-        top: 29%;
+        top: 45%;
 
     }
 }
@@ -108,7 +108,7 @@ const { content, news, insight } = defineProps<Props>()
     align-items: center;
 
     @include xs {
-        top: 22%;
+        top: 30%;
         width: 100%;
     }
 
