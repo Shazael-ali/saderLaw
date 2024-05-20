@@ -9,7 +9,8 @@
 
 
 		<div class="row mt-3 g-3">
-			<div class="col-md-6 text-font">
+			<div class="col-md-6 text-font" data-aos="fade-right" data-aos-duration="2000">
+
 				<p>
 					{{model.attrs.info_1}}
 
@@ -41,8 +42,10 @@
 			<div class="title-sections">
 
 				<div class="text-center">
+					<span data-aos="zoom-in" data-aos-duration="2500">
+						{{model.attrs.vision_title}}
 
-					{{model.attrs.vision_title}}
+					</span>
 
 
 				</div>
@@ -54,6 +57,7 @@
 		<div class="row">
 			<div class="col-md-12">
 				<div class="mission-title">
+
 					{{ model.attrs.value_title }}
 
 				</div>
@@ -64,7 +68,7 @@
 			<div class="container">
 				<div class="row">
 					<div class="col-md-12 ">
-						<div class="value-title">
+						<div class="value-title pt-5">
 							{{model.attrs.value_subtitle}}</div>
 
 
@@ -75,7 +79,7 @@
 					{% for item in model.attrs['items'] %}
 
 
-						<div class="col-md-4  mb-5">
+						<div class="col-md-4  mb-5" data-aos="fade-right" data-aos-easing="linear" data-aos-duration="1000">
 
 
 							<div class="value-image" style=" --image:url({{item.value_image.url}})"></div>

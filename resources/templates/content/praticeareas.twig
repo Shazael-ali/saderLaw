@@ -1,0 +1,192 @@
+{{ 'header-top'| bodyClass }}
+
+
+<div>
+	{% content "cms.contents.default.praticeareas" %}
+
+
+	{{ this.render('@resources/templates/common/_image.twig',{ 'image': model.attrs.main_image, 'text': content.attrs.title , 'type' : model.attrs.title })  | raw }}
+
+
+	<div class="container">
+		<div class="row mt-4">
+			<div class="col-md-12">
+				<div class="innovation-image" style=" --url:url({{ model.attrs.inner_image.url }})">
+
+
+					<div class="inside-innovation-image">
+
+						<div class="row">
+							<div class="col-md-6">
+								<div class="inside-innovation-text  py-5 ">
+
+
+									<div class="inside-title">
+										{{model.attrs.title_innerimage}}
+
+									</div>
+
+									<p class="mt-3">{{model.attrs.paragrah_inner_first}}</p>
+
+
+									<p>{{model.attrs.paragrah_inner_second}}</p>
+
+									<p>{{model.attrs.paragrah_inner_third}}</p>
+
+									<p>{{model.attrs.paragrah_inner_Fourth}}</p>
+
+
+								</div>
+
+							</div>
+						</div>
+
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+
+		<div class="row mt-4">
+			<div class="col-md-12">
+				<div class="titleborder-black">
+					{{ model.attrs.sectionone_title }}
+
+
+				</div>
+
+
+			</div>
+
+
+		</div>
+		<div class="row  mt-4">
+			<div class="col-md-6">
+				<p>{{ model.attrs.sectionone_paragrah_first}}</p>
+
+
+				<p>{{ model.attrs.sectionone_paragrah_second}}</p>
+
+
+			</div>
+			<div class="col-md-6  ">
+				<div class="trademark-image " style=" --url:url({{ model.attrs.sectionone_image.url }})"></div>
+
+
+			</div>
+
+
+		</div>
+
+		<div class="row mt-4">
+			<div class="col-md-12">
+				<div class="titleborder-black">
+					{{ model.attrs.sectiontwo_title }}
+
+
+				</div>
+
+			</div>
+
+
+		</div>
+		<div class="row  mt-4">
+			<div class="col-md-7  ">
+
+				<div class="copyright-image " style=" --url:url({{ model.attrs.sectiontwo_image.url }})"></div>
+
+
+			</div>
+
+			<div class="col-md-5">
+				<div class="text-justify">
+					<p>
+						{{ model.attrs.sectiontwo_paragrah_first }}
+
+					</p>
+					<p>{{ model.attrs.sectiontwo_paragrah_second}}</p>
+
+
+					<p>
+						{{ model.attrs.sectiontwo_paragrah_third }}
+
+
+					</p>
+					<p></p>
+
+				</div>
+
+				{{ model.attrs.sectiontwo_paragrah_fourth }}</p>
+
+
+		</div>
+	</div>
+	<div class="row mt-4">
+		<div class="col-md-12">
+			<div class="titleborder-black">
+				{{ model.attrs.sectionthree_title }}
+
+
+			</div>
+
+		</div>
+	</div>
+	<div class="row  mt-4">
+		<div class="col-md-6">
+			<div class="patent-text">
+				<p>
+
+					{{ model.attrs.sectionthree_paragrah_first }}
+
+
+				</p>
+				<p>
+					{{ model.attrs.sectionthree_paragrah_second }}
+
+
+				</p>
+
+			</div>
+
+
+		</div>
+		<div class="col-md-6 ">
+
+
+			<img src="{{ model.attrs.sectionthree_image.url }}" class="img-fluid" alt="">
+
+
+		</div>
+	</div>
+	<div class="row mt-4">
+		<div class="col-md-12">
+			<div class="titleborder-black">
+				{{ model.attrs.sectionfour_title }}
+
+			</div>
+
+		</div>
+	</div>
+	<div class="row position">
+		<div class="col-md-6">
+			<img src="{{ model.attrs.sectionfour_image.url }}" class="img-fluid" alt="Responsive image">
+
+
+		</div>
+
+
+		<div class="col-md-6">
+			<div class="patent-text">
+				<p>
+					{{model.attrs.sectionfour_paragrah}}
+
+
+				</p>
+			</div>
+
+
+		</div>
+	</div>
+
+</div></div>{% endcontent %}

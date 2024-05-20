@@ -16,7 +16,7 @@
 		</div>
 		<div class="row">
 
-			<div class="col-12" data-aos="fade-right" data-aos-easing="linear" data-aos-duration="1000">
+			<div class="col-12" data-aos="fade-right" data-aos-easing="linear" data-aos-duration="1500">
 
 
 				<p class="pratice-info">
@@ -32,36 +32,45 @@
 		<div class="row">
 			<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-2 ">
 
-				{% for item in content.attrs['practice-Area'] %}
-					<div class="col" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000">
+				{% contents type="praticeareas"  %}
 
 
-						<div class="paracties-section">
+				{% for pratice in contents %}
 
 
-							<div class="pratice-title">{{ item.text }}</div>
+					<div class="col" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2500">
+						<a href="{{ pratice.url }}" style="text-decoration:none;">
 
 
-							{# <div class="partice-image" style="--url:url({{ item.image.url }})"></div> #}
-							<img src="{{ item.image.url }}" class="img-fluid" style="border-radius: 10px 10px 41px 10px">
+							<div class="paracties-section">
 
 
-							<div class="pratice-paragrah mt-2">{{ item.paragrah }}</div>
+								<div class="pratice-title" style="color:black">{{ pratice.title }}</div>
 
 
-							<div class="link">
+								<img src="{{ pratice.outer_image.url }}" class="img-fluid" style="border-radius: 10px 10px 41px 10px">
 
-								<a href="{{ item.link }}">READ MORE...</a>
+
+								<div class="pratice-paragrah mt-2" style="color:black">{{ pratice.description }}</div>
+
+
+								<div class="link">
+
+									<a href="{{ pratice.url }}">READ MORE...</a>
+
+								</div>
+
 
 							</div>
+							<div></div>
+						</a>
 
-
-						</div>
-						<div></div>
 					</div>
 
 
 				{% endfor %}
+
+				{% endcontents %}
 
 
 			</div>

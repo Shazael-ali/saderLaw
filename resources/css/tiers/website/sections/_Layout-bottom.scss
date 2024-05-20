@@ -1,5 +1,6 @@
 .body-wrapper {
 	.small-button {
+		cursor: pointer;
 		background: #{$c-red};
 		color: #{$white};
 		text-align: center;
@@ -26,6 +27,7 @@
 		}
 	}
 	.meduim-button {
+		cursor: pointer;
 		text-align: center;
 		padding: 10px;
 		width: 39%;

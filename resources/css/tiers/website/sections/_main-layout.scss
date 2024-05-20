@@ -149,7 +149,7 @@
 		top: 85px;
 		z-index: 20;
 		color: $white;
-		z-index: 2;
+
 		transition: all 0.8s ease-in;
 		max-height: 100%;
 		overflow: hidden;
@@ -318,6 +318,13 @@
 			text-align: center;
 			color: #{$c-red};
 			padding: 10px;
+			cursor: pointer;
+			a {
+				text-decoration: none;
+			}
+			a:hover {
+				color: $info;
+			}
 		}
 
 		.rights {

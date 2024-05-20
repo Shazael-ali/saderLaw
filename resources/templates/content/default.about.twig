@@ -8,7 +8,10 @@
 
 
 		<div class="container"> <div class="row mt-5 g-3">
-			<div class="col-md-6">
+
+			<div class="col-md-6" data-aos="fade-right" data-aos-duration="1500">
+
+
 				<p>
 					{{model.attrs.info_1}}
 
@@ -20,16 +23,16 @@
 				<p class="fw-bold">{{model.attrs.title_info}}</p>
 
 
-				<div class="row  row-cols-lg-4 g-2" data-aos="zoom-in-down" data-aos-duration="1500">
+				<div class="row  row-cols-lg-4 g-2">
 
-					{% for item in model.attrs['practice_area'] %}
 
+					{% contents type="praticeareas"  %}
+
+
+					{% for pratice in contents %}
 						<div class="col">
 							<div class="practice-background">
-								<a href="/default/content?id=cms.contents.default.intellectualproperty">{{ item.text }}</a>
-
-
-								{# {{ "Corporate" | link("/default/content", { id: 'cms.contents.default.intellectualproperty' })}} #}
+								<a href="{{ pratice.url }}">{{ pratice.title }}</a>
 
 
 							</div>
@@ -38,6 +41,7 @@
 						</div>
 
 					{% endfor %}
+					{% endcontents %}
 
 
 				</div>
@@ -59,7 +63,10 @@
 
 				<div class="text-center">
 
-					{{model.attrs.bold_title}}
+					<span data-aos="zoom-in" data-aos-duration="2000">
+
+						{{model.attrs.bold_title}}
+					</span>
 
 
 				</div>
@@ -72,7 +79,9 @@
 			<div class="col-md-6">
 
 
-				<div class="image-meeting">
+				<div class="image-meeting" data-aos="zoom-in" data-aos-duration="2000">
+
+
 					<img src="{{ model.attrs.center_image.url }}" class="img-fluid" alt="Responsive image" style="width:100%;">
 
 
@@ -82,6 +91,7 @@
 			</div>
 			<div class="col-md-6 ">
 				<div class="text-meeting">
+
 
 					{{model.attrs.center_text_1}}
 					<span>
@@ -96,16 +106,20 @@
 			</div>
 		</div>
 		<div class="row mt-5">
+			<div>
+				<div class="titleborder-black">{{model.attrs.bottom_title}}</div>
 
-			<div class="titleborder-black">{{model.attrs.bottom_title}}</div>
+			</div>
 
 
 		</div>
 		<div class="row g-3  mt-5 mb-5">
 
 			<div class="col-md-6">
-				<div class="contact-text">
+				<div class="contact-text" data-aos="fade-right" data-aos-duration="2000">
+
 					<div class="contact-title">
+
 						{{model.attrs.bottom_paragrah}}
 
 

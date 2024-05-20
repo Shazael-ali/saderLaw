@@ -3,7 +3,7 @@
 .image-about-src {
 	background: var(--url) no-repeat left center;
 	background-size: cover;
-	height: 62vh;
+	height: 74vh;
 	position: relative;
 }
 
@@ -86,12 +86,13 @@
 }
 
 .practice-background {
-	height: 83px;
+	height: 91px;
 	font-weight: 600;
-	font-size: 16px;
-	padding: 20px;
+	font-size: 15px;
+	padding: 17px;
 	background-color: #{$c-darkGray};
 	color: #{$c-red};
+	line-height: 1.2;
 	border-radius: 10px 10px 50px;
 }
 .practice-background a {

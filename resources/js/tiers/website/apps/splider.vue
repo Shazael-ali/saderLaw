@@ -244,7 +244,7 @@ const { content, news, insight } = defineProps<Props>()
             }
 
             .details-news {
-                height: 200px;
+                // height: 200px;
             }
         }
 
