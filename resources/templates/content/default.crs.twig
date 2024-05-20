@@ -40,43 +40,12 @@
 			</div>
 		</div>
 		<div class="row my-5">
-			{% for item in model.attrs['projects'] %}
+			{% contents type="project"%}
 
-				<div class="col-md-5">
-					<img src="{{ item.value_image.url }}" class="img-fluid" alt="..."></div>
-
-				<div class="col-md-5">
-					<div class="project-section">
-						<div class="project-title">{{ item.text}}</div>
+			{{ 'projectSlider' | vue({content: contents}) }}
 
 
-						<p class="project-paragrph">{{ item.paragrah }}</p>
-
-
-						<div class="meduim-button ">
-
-
-							<a href="#">LERAN MORE</a>
-						</div>
-
-
-					</div>
-
-
-				</div>
-
-
-			{% endfor %}
-			<div class="col-md-2 arrow-section">
-
-
-				<div class="slide-left"></div>
-
-
-				<div class="slide-right"></div>
-
-
-			</div>
+			{% endcontents %}
 
 
 		</div>

@@ -20,7 +20,7 @@ const { content, news, insight } = defineProps<Props>()
 
 .splide__slide {
     overflow: hidden;
-
+    position: relative;
 
     img {
         width: 100%;
@@ -31,7 +31,7 @@ const { content, news, insight } = defineProps<Props>()
 
     @include max-screen(1400px) {
         .home-banner {
-            height: 600px;
+            height: 764px;
             object-fit: cover;
 
         }
@@ -40,7 +40,7 @@ const { content, news, insight } = defineProps<Props>()
 
     @include max-screen(975px) {
         .home-banner {
-            height: 1083px;
+            height: 789px;
             object-fit: cover;
 
         }
@@ -80,6 +80,10 @@ const { content, news, insight } = defineProps<Props>()
 .splide__pagination {
     bottom: 50%;
     z-index: 0;
+
+    @include max-screen(975px) {
+        top: 60%;
+    }
 
     @include xs {
 
@@ -130,8 +134,13 @@ const { content, news, insight } = defineProps<Props>()
         font-size: 28px;
         margin-bottom: 5px;
 
-        @include xs {
+        @include max-screen(975px) {
+
             background-color: transparent;
+            font-size: 25px;
+        }
+
+        @include xs {
             font-size: 19px;
         }
     }
@@ -149,7 +158,7 @@ const { content, news, insight } = defineProps<Props>()
     z-index: 10;
 
     @include xs {
-        position: static;
+        margin-bottom: 25px;
     }
 
     //inside bottom in scss
@@ -158,10 +167,7 @@ const { content, news, insight } = defineProps<Props>()
         bottom: 25%;
         display: flex;
 
-        @include xs {
-            bottom: 0%;
-            top: 65%;
-        }
+
 
         a {
             text-decoration: none !important;
@@ -170,12 +176,12 @@ const { content, news, insight } = defineProps<Props>()
 
 
         @include xs {
-            // top: 44%;
+
             flex-direction: column;
         }
 
         @include max-screen(948px) {
-            flex-direction: column;
+            // flex-direction: column;
         }
     }
 
@@ -199,6 +205,8 @@ const { content, news, insight } = defineProps<Props>()
             justify-content: space-between;
             padding: 2rem;
 
+
+
             @include xs {
                 padding: 22px !important;
             }
@@ -215,7 +223,7 @@ const { content, news, insight } = defineProps<Props>()
                 background-color: $primary;
                 height: 1px;
 
-                @include xs {
+                @include max-screen(948px) {
                     width: 9%;
                 }
             }
@@ -230,9 +238,13 @@ const { content, news, insight } = defineProps<Props>()
             }
         }
 
-        @include xs {
+        @include max-screen(948px) {
             .image-width {
                 width: 0%;
+            }
+
+            .details-news {
+                height: 200px;
             }
         }
 
