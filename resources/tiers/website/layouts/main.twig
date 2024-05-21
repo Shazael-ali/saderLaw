@@ -62,7 +62,8 @@
 											<li id='link3'>
 
 
-												<a href="#">Resourses</a>
+												<a href="#">Resources</a>
+
 
 											</li>
 											<li id='link4'>
@@ -124,7 +125,11 @@
 				<div class="row">
 					<div class="col-8">
 						<div class="title-area">
-							{{ content.attrs.Title }}
+							{% content "cms.contents.default.praticeareas" %}
+
+							{{ content.attrs.title }}
+							{% endcontent %}
+
 
 						</div>
 
@@ -138,7 +143,7 @@
 							<a href="{{ pratice.url }}">
 
 
-								<div style="width: 100%;">
+								<div style="width: 80%;">
 
 
 									<div class="pratice-section">
@@ -146,7 +151,7 @@
 										<div class="title">{{ pratice.title }}</div>
 
 
-										<div class="sub-title">{{ pratice.sub_title }}</div>
+										<div class="sub-title" style="width:80%">{{ pratice.sub_title }}</div>
 
 									</div>
 
@@ -216,7 +221,8 @@
 				</li>
 			</li>
 			<li>
-				<a href="#">Resources</a>
+				<a href="#">Resource</a>
+
 			</li>
 
 			<li>
@@ -256,8 +262,8 @@
 				<web-icon path="mdiYoutube"></web-icon>
 			</a>
 			{# <a href="{{ 'social.twitter' |setting('#')}}">
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																		<web-icon path="mdiTwitter "></web-icon>
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																</a> #}
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																						<web-icon path="mdiTwitter "></web-icon>
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																				</a> #}
 			<a href="{{ 'social.instagram' |setting('#')}}">
 				<web-icon path="mdiInstagram"></web-icon>
 			</a>

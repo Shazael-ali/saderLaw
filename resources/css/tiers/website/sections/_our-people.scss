@@ -26,8 +26,8 @@
 }
 
 .outer-circle {
-	width: 288px;
-	height: 288px;
+	width: 270px;
+	height: 270px;
 	border-radius: 50%;
 
 	display: flex;
@@ -37,8 +37,8 @@
 
 	background-size: cover;
 	.avatar {
-		width: 258px;
-		height: 258px;
+		width: 240px;
+		height: 240px;
 		border-radius: 50%;
 		background: var(--url) no-repeat center;
 
@@ -70,8 +70,8 @@
 		font-weight: 600;
 	}
 	.people-job {
-		font-weight: lighter;
-		font-size: 13px;
+		font-size: 17px;
+		font-weight: 300;
 		color: #{$c-red};
 	}
 	.people-profile {

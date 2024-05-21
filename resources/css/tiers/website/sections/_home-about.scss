@@ -14,24 +14,19 @@
 	}
 }
 .p-section {
-	margin: 6%;
+	margin: 4% 6%;
 
 	.p-title {
-		font-size: 22px;
+		@include font-size(1.375);
 		font-weight: 700;
-	}
-}
-
-@media only screen and (max-width: 767px) {
-	.p-section {
-		margin: 6%;
-
-		.p-title {
-			font-size: 19px;
-			font-weight: 700;
+		@include max-screen(767px) {
+			@include font-size(1.1875);
 		}
-		.p-subtitle {
-			font-size: 15px;
+	}
+	.p-subtitle {
+		@include font-size(1.0625);
+		@include max-screen(767px) {
+			@include font-size(0.9375);
 		}
 	}
 }

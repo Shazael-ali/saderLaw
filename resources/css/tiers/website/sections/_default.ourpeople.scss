@@ -3,10 +3,13 @@
 	display: flex;
 	color: #{$c-red};
 	.text {
-		padding-left: 5px;
+		font-size: 17px;
+		margin-bottom: 10px;
+		text-decoration: none;
 	}
 	a {
 		display: flex;
+		text-decoration: none;
 	}
 }
 
@@ -96,14 +99,14 @@
 	font-weight: 600;
 }
 
-.text {
-	font-size: 15px;
-	font-weight: lighter;
-}
 .title-color {
 	color: #{$c-red};
 }
-
+.people-sections {
+	font-size: 18px;
+	font-weight: 300;
+	text-align: justify;
+}
 @media only screen and (min-width: 1201px) and (max-width: 1400px) {
 	.details-section .linkedin-media {
 		width: 188px;

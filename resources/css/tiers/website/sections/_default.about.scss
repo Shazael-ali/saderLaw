@@ -18,6 +18,9 @@
 	padding-right: 20px;
 	padding-top: 20px;
 }
+.pratice-font {
+	@include font-size(1.0625);
+}
 
 .title-position {
 	margin-right: 6rem;
@@ -59,6 +62,7 @@
 }
 .text-meeting {
 	padding: 20px;
+	@include font-size(1.0625);
 }
 .text-meeting span {
 	background-color: #{$c-red};
@@ -69,11 +73,12 @@
 }
 .contact-title {
 	font-weight: 600;
-	font-size: 25px;
+
+	@include font-size(1.375);
 	margin-bottom: 20px;
 }
 .contact-paragrah {
-	font-size: 20px;
+	@include font-size(1.0625);
 }
 .button-link {
 	background-color: #{$c-red};
@@ -107,9 +112,7 @@
 		margin: 30px 0;
 		background-size: cover;
 	}
-	.image-meeting {
-		height: 142px;
-	}
+
 	.image-contract {
 		height: 200px;
 	}

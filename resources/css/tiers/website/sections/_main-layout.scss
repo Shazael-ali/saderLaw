@@ -165,7 +165,7 @@
 			text-decoration: none;
 			.pratice-section {
 				padding: 10px;
-				margin-top: 15px;
+				margin-top: 10px;
 				margin-right: 20px;
 				display: flex;
 				flex-direction: column;
@@ -241,10 +241,10 @@
 			top: 10%;
 			display: flex;
 			align-items: center;
-			font-size: 24px;
-			height: 80%;
-			font-weight: 600;
-			color: #8b2233;
+			font-size: 22px;
+			height: 77%;
+			font-weight: 500;
+			color: $primary;
 			padding-left: 25px;
 		}
 
@@ -254,7 +254,7 @@
 			margin: 0;
 
 			li {
-				padding: 10px;
+				padding: 6px;
 				cursor: pointer;
 				a {
 					text-decoration: none;

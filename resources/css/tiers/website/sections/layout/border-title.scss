@@ -8,8 +8,8 @@
 }
 @mixin border-red {
 	padding: 8px 0;
-	font-size: 30px;
-	font-weight: 600;
+	font-size: 21px;
+	font-weight: 500;
 	color: #{$c-red};
 	border-top: 1px solid #{$c-black};
 	border-bottom: 1px solid #{$c-black};
@@ -22,4 +22,8 @@
 
 @mixin border-bottom {
 	border-bottom: 1px solid #{$c-black};
+	padding: 8px 0;
+	font-size: 30px;
+	font-weight: 600;
+	text-transform: uppercase;
 }

@@ -73,7 +73,8 @@
 				</div>
 			</div>
 			<div class="row">
-				<div class="paragrah">
+				<div class="paragrah" data-aos="fade-right" data-aos-duration="1500">
+
 					<p>{{model.attrs.details |nl2br }}</p>
 				</div>
 			</div>
@@ -84,7 +85,9 @@
 					<div class="titlecolor-red">
 						PUBLICATIONS
 					</div>
-					<div class="text mt-2 mb-5">
+					<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
+
+
 						{{ model.attrs.publications }}
 					</div>
 				</div>
@@ -94,7 +97,8 @@
 					<div class="titlecolor-red">
 						EDUCATION
 					</div>
-					<div class="text mt-2 mb-5">
+					<div class="people-sections mt-2 mb-5">
+
 						{{ model.attrs.education }}
 					</div>
 				</div>
@@ -104,7 +108,8 @@
 					<div class="titlecolor-red">
 						CERTIFICATIONS
 					</div>
-					<div class="publication-text mt-2 mb-5">
+					<div class="people-sections mt-2 mb-5">
+
 						<p>{{model.attrs.Certifications | nl2br }}</p>
 					</div>
 				</div>
@@ -114,7 +119,8 @@
 					<div class="titlecolor-red">
 						BAR ADMISSIONS
 					</div>
-					<div class="text mt-2 mb-5">
+					<div class="people-sections mt-2 mb-5">
+
 						<p>{{model.attrs.Bar_admissons}}</p>
 					</div>
 				</div>
@@ -124,7 +130,8 @@
 					<div class="titlecolor-red">
 						AFFILIATIONS
 					</div>
-					<div class="text mt-2 mb-5">
+					<div class="people-sections mt-2 mb-5">
+
 						{% for item in model.attrs.affiliations %}
 							<div>
 								<span style="font-size:10px">&#9679;</span>
@@ -139,10 +146,13 @@
 					<div class="titlecolor-red">
 						PRACTICE AREAS
 					</div>
-					<div class="text mt-2 mb-5">
-						{% for product in model.attrs.praticeAreas %}
+					<div class="people-sections mt-2 mb-5">
+
+						{% for pratice in model.attrs.pratice_areas %}
+
 							<div>
-								{{ product.text }}
+								{{ pratice.text }}
+
 							</div>
 						{% endfor %}
 					</div>
@@ -153,7 +163,8 @@
 					<div class="titlecolor-red">
 						SPECIAl PROJECTS
 					</div>
-					<div class="text mt-2 mb-5">
+					<div class="people-sections mt-2 mb-5">
+
 						{{ model.attrs.special_project }}
 					</div>
 				</div>
@@ -163,7 +174,8 @@
 					<div class="titlecolor-red">
 						LANGUAGES
 					</div>
-					<div class="text mt-2 mb-5">
+					<div class="people-sections mt-2 mb-5">
+
 						{{ model.attrs.languages }}
 					</div>
 				</div>

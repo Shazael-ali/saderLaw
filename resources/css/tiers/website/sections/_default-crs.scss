@@ -85,6 +85,7 @@
 
 	.crs-paragrah {
 		padding: 33px 20px;
+		@include font-size(1.0625);
 	}
 	.project-section {
 		padding: 28px 0px;

@@ -21,19 +21,22 @@
 								<div class="inside-innovation-text  py-5 ">
 
 
-									<div class="inside-title">
+									<div class="inside-title" data-aos="fade-right" data-aos-duration="1500">
+
 										{{model.attrs.title_innerimage}}
 
 									</div>
 
-									<p class="mt-3">{{model.attrs.paragrah_inner_first}}</p>
+									<p class="mt-3" data-aos="fade-right" data-aos-duration="1500">{{model.attrs.paragrah_inner_first}}</p>
 
 
-									<p>{{model.attrs.paragrah_inner_second}}</p>
+									<p data-aos="fade-right" data-aos-duration="1500">{{model.attrs.paragrah_inner_second}}</p>
 
-									<p>{{model.attrs.paragrah_inner_third}}</p>
 
-									<p>{{model.attrs.paragrah_inner_Fourth}}</p>
+									<p data-aos="fade-right" data-aos-duration="1500">{{model.attrs.paragrah_inner_third}}</p>
+
+
+									<p data-aos="fade-right" data-aos-duration="1500">{{model.attrs.paragrah_inner_Fourth}}</p>
 
 
 								</div>
@@ -63,15 +66,16 @@
 		</div>
 		<div class="row  mt-4">
 			<div class="col-md-6">
-				<p>{{ model.attrs.sectionone_paragrah_first}}</p>
+
+				<p data-aos="fade-right" data-aos-duration="1500">{{ model.attrs.sectionone_paragrah_first}}</p>
 
 
-				<p>{{ model.attrs.sectionone_paragrah_second}}</p>
+				<p data-aos="fade-right" data-aos-duration="1500">{{ model.attrs.sectionone_paragrah_second}}</p>
 
 
 			</div>
 			<div class="col-md-6  ">
-				<div class="trademark-image " style=" --url:url({{ model.attrs.sectionone_image.url }})"></div>
+				<div class="trademark-image " data-aos="zoom-in" data-aos-duration="3000" style=" --url:url({{ model.attrs.sectionone_image.url }})"></div>
 
 
 			</div>
@@ -92,15 +96,16 @@
 
 		</div>
 		<div class="row  mt-4">
-			<div class="col-md-7  ">
+			<div class="col-md-6  ">
 
-				<div class="copyright-image " style=" --url:url({{ model.attrs.sectiontwo_image.url }})"></div>
+				<div class="copyright-image " data-aos="zoom-in" data-aos-duration="3000" style=" --url:url({{ model.attrs.sectiontwo_image.url }})"></div>
 
 
 			</div>
 
-			<div class="col-md-5">
-				<div class="text-justify">
+			<div class="col-md-6">
+				<div class="text-justify" data-aos="fade-right" data-aos-duration="1500">
+
 					<p>
 						{{ model.attrs.sectiontwo_paragrah_first }}
 
@@ -113,80 +118,85 @@
 
 
 					</p>
-					<p></p>
+					<p>
+						{{ model.attrs.sectiontwo_paragrah_fourth }}
+
+					</p>
 
 				</div>
 
-				{{ model.attrs.sectiontwo_paragrah_fourth }}</p>
-
-
-		</div>
-	</div>
-	<div class="row mt-4">
-		<div class="col-md-12">
-			<div class="titleborder-black">
-				{{ model.attrs.sectionthree_title }}
-
 
 			</div>
-
 		</div>
-	</div>
-	<div class="row  mt-4">
-		<div class="col-md-6">
-			<div class="patent-text">
-				<p>
+		<div class="row mt-4">
+			<div class="col-md-12">
+				<div class="titleborder-black">
+					{{ model.attrs.sectionthree_title }}
 
-					{{ model.attrs.sectionthree_paragrah_first }}
+
+				</div>
+
+			</div>
+		</div>
+		<div class="row  mt-4">
+			<div class="col-md-6">
+				<div class="patent-text">
+
+					<p data-aos="fade-right" data-aos-duration=" 1500">
+						{{ model.attrs.sectionthree_paragrah_first }}
+
+					</p>
 
 
 				</p>
-				<p>
+				<p data-aos="fade-right" data-aos-duration=" 1500">
 					{{ model.attrs.sectionthree_paragrah_second }}
 
-
 				</p>
 
-			</div>
 
-
-		</div>
-		<div class="col-md-6 ">
-
-
-			<img src="{{ model.attrs.sectionthree_image.url }}" class="img-fluid" alt="">
-
+			</p>
 
 		</div>
+
+
 	</div>
-	<div class="row mt-4">
-		<div class="col-md-12">
-			<div class="titleborder-black">
-				{{ model.attrs.sectionfour_title }}
+	<div class="col-md-6 ">
 
-			</div>
 
-		</div>
+		<img src="{{ model.attrs.sectionthree_image.url }}" data-aos="zoom-in" data-aos-duration="3000" class="img-fluid" alt="">
+
+
 	</div>
-	<div class="row position">
-		<div class="col-md-6">
-			<img src="{{ model.attrs.sectionfour_image.url }}" class="img-fluid" alt="Responsive image">
-
-
-		</div>
-
-
-		<div class="col-md-6">
-			<div class="patent-text">
-				<p>
-					{{model.attrs.sectionfour_paragrah}}
-
-
-				</p>
-			</div>
-
+</div>
+<div class="row mt-4">
+	<div class="col-md-12">
+		<div class="titleborder-black">
+			{{ model.attrs.sectionfour_title }}
 
 		</div>
+
+	</div>
+</div>
+<div class="row position">
+	<div class="col-md-6">
+		<img src="{{ model.attrs.sectionfour_image.url }}" data-aos="zoom-in" data-aos-duration="3000" class="img-fluid" alt="Responsive image">
+
+
 	</div>
 
-</div></div>{% endcontent %}
+
+	<div class="col-md-6">
+		<div class="patent-text">
+
+			<p data-aos="fade-right" data-aos-duration="1500">
+				{{model.attrs.sectionfour_paragrah}}
+
+			</p>
+
+
+		</div>
+
+
+	</div>
+</div></div></div>{% endcontent %}

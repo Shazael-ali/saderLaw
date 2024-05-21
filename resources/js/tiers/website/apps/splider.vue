@@ -67,7 +67,7 @@ const { content, news, insight } = defineProps<Props>()
                 }
 
                 100% {
-                    transform: scale(1.2) translateY(-15px);
+                    transform: scale(1.1) translateY(-15px);
 
                     transform-origin: top;
                 }
@@ -283,7 +283,7 @@ const { content, news, insight } = defineProps<Props>()
     <Splide data-splide='{"type":"loop","perPage":1
         ,"autoplay":true
         ,"interval":
-        5000  , "arrows": false ,
+        7000  , "arrows": false ,
         "pauseOnHover": false,  "disableOnInteraction": false}'>
         <SplideSlide v-for="item in content">
             <img

@@ -202,30 +202,36 @@ const slideRight = () => {
 
                 .project-title {
                     font-weight: 700;
-                    font-size: 30px;
+
+                    @include font-size(1.875);
 
                     @include max-screen(1200px) {
-                        font-size: 27px;
+
+                        @include font-size(1.6875);
                     }
 
                     @include xs {
-                        font-size: 24px;
+
+                        @include font-size(1.5);
                     }
                 }
 
                 .project-details {
                     margin-top: 10px;
-                    font-size: 17px;
+
+                    @include font-size(1.0625);
                     margin-bottom: 20px;
 
                     @include max-screen(1200px) {
-                        font-size: 15px;
+
+                        @include font-size(0.9375);
 
 
                     }
 
                     @include xs {
-                        font-size: 13px;
+
+                        @include font-size(0.8125);
                     }
                 }
 

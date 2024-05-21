@@ -4,16 +4,19 @@
 		background-color: #{$c-gray};
 		.pratice-info {
 			margin-top: 3rem !important;
-			font-size: 17px;
+			@include font-size(1.0625);
 		}
 		.paracties-section {
 			margin-bottom: 21px;
 			margin-right: 5px;
-			// transition: all 0.2s ease-in-out;
+			@include max-screen(767px) {
+				text-align: center;
+			}
 			cursor: pointer;
 			.pratice-title {
 				margin-left: 3px;
 				font-weight: bold;
+				text-transform: uppercase;
 			}
 			.partice-image {
 				background: var(--url) no-repeat left center;
@@ -24,30 +27,17 @@
 			}
 
 			.pratice-paragrah {
-				font-size: 15px;
+				@include font-size(0.9375);
 			}
 			.link {
 				margin-top: 8px !important;
-				font-size: 15px;
+				@include font-size(0.9375);
 				font-weight: bold;
 
 				> a {
 					text-decoration: none;
 					color: #{$c-red};
 				}
-			}
-		}
-		// .paracties-section:hover {
-		// 	transform: scale(1.04);
-		// }
-	}
-}
-
-@media only screen and (max-width: 767px) {
-	.body-wrapper {
-		.background-practice-area {
-			.paracties-section {
-				text-align: center;
 			}
 		}
 	}

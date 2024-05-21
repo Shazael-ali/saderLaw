@@ -29,7 +29,7 @@
 			<div class="col-md-6">
 
 
-				<div class=" image-mission" style=" --image:url({{ model.attrs.mission_image.url }})"></div>
+				<div class=" image-mission" data-aos="zoom-in" data-aos-duration="3000" style=" --image:url({{ model.attrs.mission_image.url }})"></div>
 
 
 			</div>
@@ -42,7 +42,7 @@
 			<div class="title-sections">
 
 				<div class="text-center">
-					<span data-aos="zoom-in" data-aos-duration="2500">
+					<span data-aos="zoom-in" data-aos-duration="3000">
 						{{model.attrs.vision_title}}
 
 					</span>
@@ -56,7 +56,8 @@
 		</div>
 		<div class="row">
 			<div class="col-md-12">
-				<div class="mission-title">
+				<div class="title-border-bottom">
+
 
 					{{ model.attrs.value_title }}
 
@@ -68,7 +69,7 @@
 			<div class="container">
 				<div class="row">
 					<div class="col-md-12 ">
-						<div class="value-title pt-5">
+						<div class="value-title pt-4">
 							{{model.attrs.value_subtitle}}</div>
 
 
@@ -79,7 +80,7 @@
 					{% for item in model.attrs['items'] %}
 
 
-						<div class="col-md-4  mb-5" data-aos="fade-right" data-aos-easing="linear" data-aos-duration="1000">
+						<div class="col-md-4  mb-5" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2500">
 
 
 							<div class="value-image" style=" --image:url({{item.value_image.url}})"></div>
@@ -87,21 +88,22 @@
 
 							<div class="value-subtitle">{{item.text}}</div>
 
-							<p>
-								{{item.paragrah}}
+							<p data-aos="fade-right" data-aos-easing="linear" data-aos-duration="1000"></p>
+
+							{{item.paragrah}}
 
 
-							</p>
+						</p>
 
 
-						</div>
+					</div>
 
-					{% endfor %}
+				{% endfor %}
 
 
-				</div>
 			</div>
 		</div>
-
-
 	</div>
+
+
+</div>

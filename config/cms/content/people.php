@@ -38,6 +38,15 @@ $setting->col3()->field("affiliations")->label("Affiliations")->type("repeater")
 
 ]);
 
+$praticeArea = $setting->repeater("praticeArea");
+$setting->col2()->field('pratice_areas')->Label('Pratice Area')->type("repeater")->defaultValue([])->prop("layout", [
+    [
+        $praticeArea->field("text")->label("")->type("text")->type("string")->toArray()
+    ]
+
+
+]);
+
 
 
 return $setting();

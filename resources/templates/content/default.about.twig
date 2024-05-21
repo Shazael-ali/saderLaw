@@ -11,17 +11,18 @@
 
 			<div class="col-md-6" data-aos="fade-right" data-aos-duration="1500">
 
+				<div class="pratice-font">
+					<p>
+						{{model.attrs.info_1}}
 
-				<p>
-					{{model.attrs.info_1}}
+					</p>
+					<p>
+						{{model.attrs.info_2}}
 
-				</p>
-				<p>
-					{{model.attrs.info_2}}
+					</p>
+					<p class="fw-bold">{{model.attrs.title_info}}</p>
 
-				</p>
-				<p class="fw-bold">{{model.attrs.title_info}}</p>
-
+				</div>
 
 				<div class="row  row-cols-lg-4 g-2">
 
@@ -30,7 +31,8 @@
 
 
 					{% for pratice in contents %}
-						<div class="col">
+						<div class="col" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2500">
+
 							<div class="practice-background">
 								<a href="{{ pratice.url }}">{{ pratice.title }}</a>
 
@@ -51,7 +53,7 @@
 			<div class="col-md-6">
 
 
-				<div class=" image-law" style=" --image:url({{ model.attrs.top_image.url }})"></div>
+				<div class=" image-law" data-aos="zoom-in" data-aos-duration="3000" style=" --image:url({{ model.attrs.top_image.url }})"></div>
 
 
 			</div>
@@ -79,10 +81,10 @@
 			<div class="col-md-6">
 
 
-				<div class="image-meeting" data-aos="zoom-in" data-aos-duration="2000">
+				<div class="image-meeting">
 
 
-					<img src="{{ model.attrs.center_image.url }}" class="img-fluid" alt="Responsive image" style="width:100%;">
+					<img src="{{ model.attrs.center_image.url }}" data-aos="zoom-in" data-aos-duration="3000" class="img-fluid" alt="Responsive image" style="width:100%;">
 
 
 				</div>
@@ -90,7 +92,7 @@
 
 			</div>
 			<div class="col-md-6 ">
-				<div class="text-meeting">
+				<div class="text-meeting" data-aos="fade-right" data-aos-duration="2000">
 
 
 					{{model.attrs.center_text_1}}
@@ -136,7 +138,7 @@
 			</div>
 			<div class="col-md-6">
 				<div class="image-contract">
-					<img src="{{model.attrs.bottom_image.url}} " class="img-fluid" alt="remove-image">
+					<img src="{{model.attrs.bottom_image.url}} " data-aos="zoom-in" data-aos-duration="3000" class="img-fluid" alt="remove-image">
 
 
 				</div>
