@@ -82,102 +82,142 @@
 		<div class="col-md-6">
 			<div class="row">
 				<div class="col-md-12">
-					<div class="titlecolor-red">
-						PUBLICATIONS
-					</div>
-					<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
+					{% if model.attrs.education != '' %}
 
+						<div class="titlecolor-red">
+							EDUCATION
+						</div>
+						<div class="people-sections mt-2 mb-5">
 
-						{{ model.attrs.publications }}
-					</div>
+							{{ model.attrs.education }}
+						</div>
+					{% endif %}
 				</div>
 			</div>
 			<div class="row">
 				<div class="col-md-12">
-					<div class="titlecolor-red">
-						EDUCATION
-					</div>
-					<div class="people-sections mt-2 mb-5">
+					{% if model.attrs.Certifications != '' %}
 
-						{{ model.attrs.education }}
-					</div>
+
+						<div class="titlecolor-red">
+							CERTIFICATIONS
+						</div>
+						<div class="people-sections mt-2 mb-5">
+
+							<p>{{model.attrs.Certifications | nl2br }}</p>
+						</div>
+					{% endif %}
 				</div>
+			</div>
+
+
+			<div class="row">
+				<div class="col-md-12">
+					{% if model.attrs.pratice_areas != '' %}
+
+
+						<div class="titlecolor-red">
+							PRACTICE AREAS
+						</div>
+						<div class="people-sections mt-2 mb-5">
+
+							{% for pratice in model.attrs.pratice_areas %}
+
+								<div>
+									{{ pratice.text }}
+
+								</div>
+							{% endfor %}
+						</div>
+					{% endif %}
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="col-md-12">
+					{% if model.attrs.publications != '' %}
+
+						<div class="titlecolor-red">
+							PUBLICATIONS
+						</div>
+						<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
+
+
+							{{ model.attrs.publications }}
+						</div>
+					{% endif %}
+
+				</div>
+
 			</div>
 			<div class="row">
 				<div class="col-md-12">
-					<div class="titlecolor-red">
-						CERTIFICATIONS
-					</div>
-					<div class="people-sections mt-2 mb-5">
 
-						<p>{{model.attrs.Certifications | nl2br }}</p>
-					</div>
+					{% if model.attrs.special_project != '' %}
+
+
+						<div class="titlecolor-red">
+							SPECIAl PROJECTS
+						</div>
+						<div class="people-sections mt-2 mb-5">
+
+							{{ model.attrs.special_project }}
+						</div>
+					{% endif %}
 				</div>
 			</div>
+
 			<div class="row">
 				<div class="col-md-12">
-					<div class="titlecolor-red">
-						BAR ADMISSIONS
-					</div>
-					<div class="people-sections mt-2 mb-5">
+					{% if model.attrs.Bar_admissons != '' %}
 
-						<p>{{model.attrs.Bar_admissons}}</p>
-					</div>
+
+						<div class="titlecolor-red">
+							BAR ADMISSIONS
+						</div>
+						<div class="people-sections mt-2 mb-5">
+
+							<p>{{model.attrs.Bar_admissons}}</p>
+						</div>
+					{% endif %}
 				</div>
 			</div>
+
+
 			<div class="row">
 				<div class="col-md-12">
-					<div class="titlecolor-red">
-						AFFILIATIONS
-					</div>
-					<div class="people-sections mt-2 mb-5">
 
-						{% for item in model.attrs.affiliations %}
-							<div>
-								<span style="font-size:10px">&#9679;</span>
-								{{ item.text }}
-							</div>
-						{% endfor %}
-					</div>
+					{% if model.attrs.affiliations != '' %}
+
+						<div class="titlecolor-red">
+							AFFILIATIONS
+						</div>
+						<div class="people-sections mt-2 mb-5">
+
+							{% for item in model.attrs.affiliations %}
+								<div>
+									<span style="font-size:10px">&#9679;</span>
+									{{ item.text }}
+								</div>
+							{% endfor %}
+						</div>
+					{% endif %}
 				</div>
 			</div>
+
 			<div class="row">
 				<div class="col-md-12">
-					<div class="titlecolor-red">
-						PRACTICE AREAS
-					</div>
-					<div class="people-sections mt-2 mb-5">
+					{% if model.attrs.languages != '' %}
 
-						{% for pratice in model.attrs.pratice_areas %}
 
-							<div>
-								{{ pratice.text }}
+						<div class="titlecolor-red">
+							LANGUAGES
+						</div>
+						<div class="people-sections mt-2 mb-5">
 
-							</div>
-						{% endfor %}
-					</div>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-md-12">
-					<div class="titlecolor-red">
-						SPECIAl PROJECTS
-					</div>
-					<div class="people-sections mt-2 mb-5">
-
-						{{ model.attrs.special_project }}
-					</div>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-md-12">
-					<div class="titlecolor-red">
-						LANGUAGES
-					</div>
-					<div class="people-sections mt-2 mb-5">
-
-						{{ model.attrs.languages }}
-					</div>
+							{{ model.attrs.languages }}
+						</div>
+					{% endif %}
 				</div>
 			</div>
 		</div>

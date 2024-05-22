@@ -96,6 +96,7 @@
 	}
 }
 .paragrah {
+	text-align: justify;
 	font-weight: 600;
 }
 
@@ -103,8 +104,8 @@
 	color: #{$c-red};
 }
 .people-sections {
-	font-size: 18px;
-	font-weight: 300;
+	font-size: 16px;
+
 	text-align: justify;
 }
 @media only screen and (min-width: 1201px) and (max-width: 1400px) {

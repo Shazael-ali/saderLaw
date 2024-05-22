@@ -19,6 +19,7 @@
 		<div class="container-fluid header-border">
 
 			<div class="container">
+
 				<div class="row">
 					<div class="col-md-12">
 						<div class="nav-container">
@@ -42,7 +43,8 @@
 								</div>
 
 							</div>
-							<div class="col-md-7 menu-section">
+							<div class="col-md-8 menu-section" style="width:70%">
+
 
 								<div class="">
 									<div class="menu">
@@ -70,6 +72,11 @@
 												<a href="#">locations</a>
 
 											</li>
+											<li>
+												<a href="#">
+													Contact Us</a>
+
+											</li>
 										</ul>
 									</div>
 
@@ -77,21 +84,25 @@
 
 
 							</div>
-							<div class="col-md-3 section-search-contact">
+							<div class="col-md-2 section-search-contact" style="width:11%">
 
-								<div class="">
+								<div class="" style="padding-top: 4px;">
 									<div class="search">
 										<div class="section-search">
 
 
-											<input type="text" class="input" placeholder="Search by keyword">
+											<input type="text" class="input" placeholder="Search">
 
 
-											<div class="icon-search"></div>
+											<div class="icon-search">
+												<web-icon path="mdiMagnify"></web-icon>
+
+
+											</div>
 
 										</div>
 
-										<div class="contact">CONTACT US</div>
+
 									</div>
 
 
@@ -183,119 +194,107 @@
 		<div class="menu">
 
 			<ul>
-				<li>{{ "Who We are" | link("/default/content", { id: 'cms.contents.default.about'})}}</li>
-
-				<li>{{ "People" | link("/default/contents", { type: 'people'  })}}</li>
-
-				<li>
-
-
-					<label for="btn">
-						Pratice Areas
-						<span>
-							<web-icon path="mdiMenuDown"></web-icon>
+				<li>{{ "Who We are" | link("/default/content", { id: 'cms.contents.default.about'}) }}</li>
+				<li>{{ "People" | link("/default/contents", { type: 'people' }) }}</li>
+				<li class="x">
+					Practice Areas
+					<span>
+						<web-icon path="mdiMenuDown"></web-icon>
+					</span>
 
 
-						</span>
-
-					</label>
-					<input type="checkbox" id='btn'>
-					<ul class='sub-el'>
-
-						{% contents type="praticeareas"  %}
+					<ul class="sub-el">
+						{% contents type="praticeareas" %}
 
 
-						{% for pratice in contents %}
+						{% for practice in contents %}
 							<li>
-								<a href="{{ pratice.url }}">{{ pratice.title }}</a>
-
-
+								<a href="{{ practice.url }}">{{ practice.title }}</a>
 							</li>
-
 						{% endfor %}
 						{% endcontents %}
 
 					</ul>
-
-
 				</li>
-			</li>
-			<li>
-				<a href="#">Resource</a>
-
-			</li>
-
-			<li>
-				<a href="#">Locations</a>
-			</li>
-
-
-		</ul>
-	</div>
-
-
-</div></div><main class="body-wrapper">{{ viewContent | raw }}</main><footer class="footer-wrapper">
-<div class="container mt-3">
-	<div class="row border-bottom">
-		<div class="col-md-2 logo"></div>
-		<div class="col-md-8  section-menu">
-			<ul>
-
-				<li>{{ "Who We are" | link("/default/content", { id: 'cms.contents.default.about'})}}</li>
-
-				<li>{{ "People" | link("/default/contents", { type: 'people'  })}}</li>
-
-
-				<li>Pratcice Areas</li>
-				<li>Resources</li>
-				<li>Location</li>
+				<li>
+					<a href="#">Resource</a>
+				</li>
+				<li>
+					<a href="#">Locations</a>
+				</li>
 			</ul>
+
+
 		</div>
-		<div class="col social-media">
-			<a href="{{ 'social.facebook'|setting('#') }}">
-				<web-icon path="mdiFacebook"></web-icon>
-			</a>
-			<a href="{{ 'social.linkedin' |setting('#')}}">
-				<web-icon path="mdiLinkedin"></web-icon>
-			</a>
-			<a href="{{ 'social.youtube' |setting('#')}}">
-				<web-icon path="mdiYoutube"></web-icon>
-			</a>
-			{# <a href="{{ 'social.twitter' |setting('#')}}">
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																						<web-icon path="mdiTwitter "></web-icon>
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																				</a> #}
-			<a href="{{ 'social.instagram' |setting('#')}}">
-				<web-icon path="mdiInstagram"></web-icon>
-			</a>
-		</div>
+
+
 	</div>
-	<div class="row">
-		<div class="col-md-4">
-			<div class="rights">
-				<span class="name">{{ app().name }}</span>
-				<span class="year">&copy;&nbsp;{{ "now" | date("Y") }},</span>
-				{{ 'All Rights Reserved' | t }}</div>
+</div>
+<main class="body-wrapper">{{ viewContent | raw }}</main>
+<footer class="footer-wrapper">
+	<div class="container mt-3">
+		<div class="row border-bottom">
+			<div class="col-md-2 logo"></div>
+			<div class="col-md-8  section-menu">
+				<ul>
+
+					<li>{{ "Who We are" | link("/default/content", { id: 'cms.contents.default.about'})}}</li>
+
+					<li>{{ "People" | link("/default/contents", { type: 'people'  })}}</li>
+
+
+					<li>Pratcice Areas</li>
+					<li>Resources</li>
+					<li>Location</li>
+				</ul>
+			</div>
+			<div class="col social-media">
+				<a href="{{ 'social.facebook'|setting('#') }}">
+					<web-icon path="mdiFacebook"></web-icon>
+				</a>
+				<a href="{{ 'social.linkedin' |setting('#')}}">
+					<web-icon path="mdiLinkedin"></web-icon>
+				</a>
+				<a href="{{ 'social.youtube' |setting('#')}}">
+					<web-icon path="mdiYoutube"></web-icon>
+				</a>
+				{# <a href="{{ 'social.twitter' |setting('#')}}">
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																											<web-icon path="mdiTwitter "></web-icon>
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																									</a> #}
+				<a href="{{ 'social.instagram' |setting('#')}}">
+					<web-icon path="mdiInstagram"></web-icon>
+				</a>
+			</div>
 		</div>
-		<div class="col-md-4">
-			<div class="col ">
-				<div class="section-terms">
-					<ul>
-						<li>Terms & Conditions</li>
-						<li>Privacy Policies</li>
-						<li>Cookies Policies</li>
-					</ul>
+		<div class="row">
+			<div class="col-md-4">
+				<div class="rights">
+					<span class="name">{{ app().name }}</span>
+					<span class="year">&copy;&nbsp;{{ "now" | date("Y") }},</span>
+					{{ 'All Rights Reserved' | t }}</div>
+			</div>
+			<div class="col-md-4">
+				<div class="col ">
+					<div class="section-terms">
+						<ul>
+							<li>Terms & Conditions</li>
+							<li>Privacy Policies</li>
+							<li>Cookies Policies</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4">
+				<div class="power">{{ 'Powerd by' | t }}
+					&nbsp;<a href="https://codendot.com" target="_blank">Codendot</a>
+
 				</div>
 			</div>
 		</div>
-		<div class="col-md-4">
-			<div class="power">{{ 'Powerd by' | t }}
-				&nbsp;<a href="https://codendot.com" target="_blank">Codendot</a>
-
-			</div>
-		</div>
 	</div>
-</div></footer><script type="text/javascript">
-var Tawk_API = Tawk_API || {},
+</footer>
+<script type="text/javascript">
+	var Tawk_API = Tawk_API || {},
 Tawk_LoadStart = new Date();
 (function () {
 var s1 = document.createElement("script"),
@@ -305,4 +304,6 @@ s1.src = 'https://embed.tawk.to/6645d6559a809f19fb317628/1hu0cqg9u';
 s1.charset = 'UTF-8';
 s1.setAttribute('crossorigin', '*');
 s0.parentNode.insertBefore(s1, s0);
-})();</script><script src='main.js'></script>{% endblock %}
+})();
+</script>
+<script src='main.js'></script>{% endblock %}

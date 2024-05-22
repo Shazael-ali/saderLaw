@@ -78,22 +78,35 @@ const { content, news, insight } = defineProps<Props>()
 }
 
 .splide__pagination {
-    bottom: 50%;
+    bottom: 9%;
     z-index: 0;
 
-    @include max-screen(975px) {
-        top: 60%;
-    }
 
-    @include xs {
+    // @include max-screen(975px) {
+    //     top: 60%;
+    // }
 
-        top: 45%;
+    // @include xs {
 
-    }
+    //     top: 45%;
+
+    // }
 }
 
 .splide__pagination__page {
     background: $info;
+
+
+    border: 0;
+    border-radius: 50%;
+    display: inline-block;
+    height: 12px;
+    margin: 5px;
+
+    padding: 0;
+    position: relative;
+    transition: transform .2s linear;
+    width: 12px;
 }
 
 .splide__pagination__page.is-active {
@@ -147,7 +160,19 @@ const { content, news, insight } = defineProps<Props>()
 
 }
 
+.text-vue {
+    background-color: #fbfbfbd0;
+    padding: 0 10px;
+    border-radius: 10px;
+    font-size: 28px;
+    margin-bottom: 5px;
+    width: fit-content;
+}
 
+.title-vue {
+    color: #8b2233;
+    font-weight: 600;
+}
 
 // bottom
 .bottom {
@@ -155,7 +180,8 @@ const { content, news, insight } = defineProps<Props>()
     display: flex;
     justify-content: center;
     transition: all .2s ease-in-out;
-    z-index: 10;
+    padding-bottom: 50px;
+
 
     @include xs {
         margin-bottom: 25px;
@@ -163,8 +189,8 @@ const { content, news, insight } = defineProps<Props>()
 
     //inside bottom in scss
     .news-section {
-        position: absolute;
-        bottom: 25%;
+        // position: absolute;
+        // bottom: 25%;
         display: flex;
 
 
@@ -255,6 +281,14 @@ const { content, news, insight } = defineProps<Props>()
 
 }
 
+.grid {
+    background: url(../../images/image-grid.svg);
+    background-size: cover;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
 .insight {
     transition: all .2s ease-in-out;
     cursor: pointer;
@@ -280,64 +314,40 @@ const { content, news, insight } = defineProps<Props>()
 </style>
 
 <template>
+
     <Splide data-splide='{"type":"loop","perPage":1
         ,"autoplay":true
         ,"interval":
-        7000  , "arrows": false ,
+        700000  , "arrows": false ,
         "pauseOnHover": false,  "disableOnInteraction": false}'>
         <SplideSlide v-for="item in content">
+
             <img
                 :src="item.attrs.first_image.url"
                 alt="coursel image"
                 class="home-banner"
             />
-            <div style="">
-                <div class="banner-section">
-                    <div class="banner-title">{{ item.attrs.string }}</div>
-                    <div class="banner-sub-title">{{ item.attrs.text }}</div>
-                    <div class="banner-sub-title">{{ item.attrs.sub_text }}</div>
+
+            <div class="container">
+                <div style="position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    flex-direction: column;
+    align-items: center;">
+
+                    <div class="text-vue title-vue">{{ item.attrs.string }}</div>
+                    <div class="text-vue">{{ item.attrs.text }}</div>
+                    <div class="text-vue">{{ item.attrs.sub_text }}</div>
+
                 </div>
             </div>
+
 
 
         </SplideSlide>
     </Splide>
-    <div class="bottom">
-        <div class="news-section">
 
-            <div class="news-background insight">
-                <img
-                    :src="insight.attrs.image.url"
-                    class="image-width"
-                    alt="Responsive image"
-                />
-
-                <div class="details-news">
-                    <div>
-                        <div class="title">{{ insight.attrs.title }}</div>
-                        <div class="description">{{ insight.attrs.text }}</div>
-                    </div>
-                    <div class="date">{{ insight.attrs.date }}</div>
-                </div>
-
-            </div>
-
-            <div class="news-background news">
-                <img
-                    :src="news.attrs.image.url"
-                    class="image-width"
-                    alt="Responsive image"
-                />
-
-                <div class="details-news">
-                    <div>
-                        <div class="title">{{ news.attrs.title }}</div>
-                        <div class="description">{{ news.attrs.text }}</div>
-                    </div>
-                    <div class="date">{{ news.attrs.date }}</div>
-                </div>
-            </div>
-
-        </div>
-    </div>
 </template>

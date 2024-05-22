@@ -1,2 +1,0 @@
-var e=n,i=Object.prototype.toString;function n(t){if(!t)return!1;var o=i.call(t);return o==="[object Function]"||typeof t=="function"&&o!=="[object RegExp]"||typeof window<"u"&&(t===window.setTimeout||t===window.alert||t===window.confirm||t===window.prompt)}export{e as i};
-//# sourceMappingURL=ma8aa081107bcb879.da9589a5.js.map
