@@ -227,7 +227,7 @@
     "src": "resources/js/tiers/website/startup/projects.ts"
   },
   "resources/js/tiers/website/startup/splider.ts": {
-    "file": "apps/splider.055ade9d.js",
+    "file": "apps/splider.5e3622ce.js",
     "imports": [
       "_app.98f05d70.js",
       "_m23e235cfe56c2f41.46245fd1.js",

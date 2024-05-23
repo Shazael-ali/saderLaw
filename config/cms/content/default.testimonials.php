@@ -12,15 +12,7 @@ $setting->col1()->field("testimonials_textimage")->label("Main Text")->type("tex
 
 
 
-$testimonials = $setting->repeater("testimonials");
-$setting->col2()->field("testimonials")->label("testimonials")->type("repeater")->defaultValue([])->prop("layout", [
- [
-        $testimonials->field("paragrah")->label("Paragrah")->type("text")->toArray(),
-    ], [
-        $testimonials->field("authors")->label("authors")->type("string")->toArray()
-    ]
 
-]);
 
 
 $setting->col3()->field("awards_title")->label("Title")->type("string");

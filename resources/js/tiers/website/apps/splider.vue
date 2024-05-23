@@ -100,13 +100,13 @@ const { content, news, insight } = defineProps<Props>()
     border: 0;
     border-radius: 50%;
     display: inline-block;
-    height: 12px;
-    margin: 5px;
+    height: 8px;
+    margin: 2px;
 
     padding: 0;
     position: relative;
     transition: transform .2s linear;
-    width: 12px;
+    width: 8px;
 }
 
 .splide__pagination__page.is-active {
@@ -116,7 +116,7 @@ const { content, news, insight } = defineProps<Props>()
 //text image
 .banner-section {
     position: absolute;
-    top: 36%;
+    top: 50%;
     left: 50%;
     display: flex;
     text-align: center;
@@ -124,49 +124,56 @@ const { content, news, insight } = defineProps<Props>()
     flex-direction: column;
     align-items: center;
 
-    @include xs {
-        top: 30%;
-        width: 100%;
+    // @include xs {
+    //     top: 30%;
+    //     width: 100%;
+    // }
+    @include max-screen(740px) {
+        width: 90%;
     }
 
     .banner-title {
         color: $primary;
-        font-weight: 700;
+        font-weight: 600;
+        font-size: 37px;
 
         @include xs {
 
-            font-size: 23px !important;
+            font-size: 25px !important;
         }
     }
 
     .banner-title,
     .banner-sub-title {
-        background-color: #fbfbfbd0;
+        background-color: #fbfbfb;
+        ;
         padding: 0 10px;
         border-radius: 10px;
-        font-size: 28px;
+        font-size: 32px;
         margin-bottom: 5px;
 
         @include max-screen(975px) {
 
-            background-color: transparent;
-            font-size: 25px;
+            // background-color: transparent;
+            font-size: 28px;
         }
 
         @include xs {
-            font-size: 19px;
+            font-size: 25px;
         }
     }
 
 }
 
 .text-vue {
-    background-color: #fbfbfbd0;
+    background-color: $white;
     padding: 0 10px;
     border-radius: 10px;
-    font-size: 28px;
+    font-size: 35px;
     margin-bottom: 5px;
     width: fit-content;
+
+
 }
 
 .title-vue {
@@ -180,7 +187,7 @@ const { content, news, insight } = defineProps<Props>()
     display: flex;
     justify-content: center;
     transition: all .2s ease-in-out;
-    padding-bottom: 50px;
+    padding: 20px 0;
 
 
     @include xs {
@@ -218,6 +225,7 @@ const { content, news, insight } = defineProps<Props>()
     .news-background {
         max-width: 500px;
         background-color: #f5f5f5;
+
         border-radius: 15px;
         margin: 10px;
         display: flex;
@@ -318,7 +326,7 @@ const { content, news, insight } = defineProps<Props>()
     <Splide data-splide='{"type":"loop","perPage":1
         ,"autoplay":true
         ,"interval":
-        700000  , "arrows": false ,
+        7000  , "arrows": false ,
         "pauseOnHover": false,  "disableOnInteraction": false}'>
         <SplideSlide v-for="item in content">
 
@@ -329,18 +337,11 @@ const { content, news, insight } = defineProps<Props>()
             />
 
             <div class="container">
-                <div style="position: absolute;
-    top: 50%;
-    left: 50%;
-    display: flex;
-    text-align: center;
-    transform: translate(-50%, -50%);
-    flex-direction: column;
-    align-items: center;">
+                <div class="banner-section ">
 
-                    <div class="text-vue title-vue">{{ item.attrs.string }}</div>
-                    <div class="text-vue">{{ item.attrs.text }}</div>
-                    <div class="text-vue">{{ item.attrs.sub_text }}</div>
+                    <div class="banner-title">{{ item.attrs.string }}</div>
+                    <div class="banner-sub-title">{{ item.attrs.text }}</div>
+                    <div class="banner-sub-title">{{ item.attrs.sub_text }}</div>
 
                 </div>
             </div>

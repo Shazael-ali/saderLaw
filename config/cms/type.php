@@ -17,6 +17,14 @@ return [
         'name' => 'insights',
         'label' => 'Insights',
     ],
+    [
+        'name' => 'testimonials',
+        'label' => 'Testimonials',
+    ],
+    [
+        'name' => 'awards',
+        'label' => 'Awards',
+    ],
 
     [
         'name' => 'home_slider',
