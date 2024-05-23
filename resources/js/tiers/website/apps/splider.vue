@@ -36,6 +36,8 @@ const { content, news, insight } = defineProps<Props>()
 
         }
 
+
+
     }
 
     @include max-screen(975px) {
@@ -77,12 +79,11 @@ const { content, news, insight } = defineProps<Props>()
     }
 }
 
+
+
 .splide__pagination {
     bottom: 9%;
-    z-index: 0;
-
-
-    // @include max-screen(975px) {
+    z-index: 20; // @include max-screen(975px) {
     //     top: 60%;
     // }
 

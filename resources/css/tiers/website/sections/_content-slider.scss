@@ -1,212 +1,29 @@
-@import "@scss/mixins/font-size";
-
-.body-wrapper {
-	.scalediv {
-		transition: all 0.2s ease-out;
-	}
-	.scalediv:hover {
-		transform: scale(1.05);
-	}
-	.background-image {
-		background: var(--url) no-repeat left center;
-		background-size: cover;
-		height: 1080px;
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		justify-content: space-between;
-		align-items: center;
-
-		.text {
-			.image-info {
-				color: #{$primary};
-				font-weight: 700;
-				margin-bottom: 10px;
-			}
-			.image-lead {
-				font-weight: 600;
-			}
-			.image-info,
-			.image-lead {
-				background-color: rgba(251, 251, 251, 0.817);
-				padding: 0 10px;
-				border-radius: 10px;
-				font-size: 28px;
-
-				margin-bottom: 5px;
-			}
-
-			.dot {
-				height: 10px;
-				width: 10px;
-				background-color: #{$primary};
-				opacity: 0.5;
-				border-radius: 50%;
-				display: inline-block;
-				margin: 10px 0;
-			}
-			.active {
-				background-color: #{$primary};
-				opacity: 1;
-			}
-		}
-		.centered {
-			width: 50%;
-			min-height: 30%;
-			margin-top: auto;
-			margin-bottom: 17px;
-
-			.center-content {
-				height: 100%;
-
-				display: flex;
-				flex-direction: column;
-				align-items: center;
-				justify-content: center;
-			}
-		}
-
-		.bottom {
-			width: 70%;
-			min-height: 30%;
-			margin-bottom: 35px;
-			.section {
-				display: flex;
-
-				.background-section {
-					background-color: #{$c-gray};
-					border-radius: 15px;
-					width: 50%;
-					display: flex;
-					margin-right: 10px;
-					box-shadow: 5px 5px #88888830;
-					.news-image {
-						background: var(--url) no-repeat;
-
-						background-size: cover;
-						width: 50%;
-						height: 278px;
-					}
-					.news-sections {
-						display: flex;
-						flex-direction: column;
-						padding-left: 54px;
-						text-align: left;
-						padding-left: 40px;
-						justify-content: space-around;
-						.news-title {
-							color: #{$primary};
-							font-weight: 700;
-						}
-						.news-title:before {
-							content: "";
-							display: block;
-							width: 18%;
-							background-color: #{$primary};
-							height: 2px;
-						}
-						.details {
-							color: #{$black};
-							font-weight: 600;
-							font-size: 16px;
-							margin-top: 14px;
-						}
-						.date {
-							color: #{$primary};
-						}
-					}
-				}
-			}
-		}
-	}
-
-	// end
-
-	.section-insightsNews {
-		display: flex;
-		align-items: flex-end;
-		justify-content: center;
-	}
-	.background-section {
-		background-color: #{$white};
-		border-radius: 15px;
-		box-shadow: 5px 5px #88888830;
-		margin: 10px;
-
-		.image-left {
-			background: url("#{$imagesPath}/insights.svg") no-repeat;
-			background-size: cover;
-
-			width: 300px;
-			height: 350px;
-		}
-		.image-right {
-			background: url("#{$imagesPath}/news.svg") no-repeat;
-			background-size: cover;
-
-			width: 300px;
-			height: 350px;
-		}
-		.text-display {
-			text-align: left;
-			display: flex;
-			padding: 0 55px;
-			flex-direction: column;
-			justify-content: space-around;
-			.insights-title:before {
-				content: "";
-				display: block;
-				width: 18%;
-				background-color: #{$primary};
-				height: 2px;
-			}
-			.insights-title {
-				color: #{$primary};
-				font-weight: bold;
-			}
-			.insights-details {
-				color: #{black};
-				font-weight: 600;
-				font-size: 18px;
-				margin-top: 14px;
-			}
-			.date {
-				margin-top: 20px;
-				color: #{$primary};
-			}
-		}
-	}
+.home-slider::before {
+	background: linear-gradient(
+		to bottom,
+		rgba(255, 255, 255, 0),
+		rgb(255, 255, 255)
+	);
+	content: " ";
+	position: absolute;
+	height: 40%;
+	width: 100%;
+	bottom: 0;
+	display: block;
+	z-index: 10;
 }
 
-@media only screen and (max-width: 767px) {
-	.body-wrapper {
-		.background-image {
-			.text {
-				.image-info,
-				.image-lead {
-					background-color: rgba(251, 251, 251, 0.817);
-					padding: 0 10px;
-					border-radius: 10px;
-					font-size: 21px;
-
-					margin-bottom: 5px;
-				}
-			}
-			.bottom {
-				width: 100%;
-				.section {
-					display: flex;
-					flex-direction: column;
-					text-align: center;
-					.background-section {
-						width: 95%;
-						.news-sections {
-							padding: 0 20px;
-							margin: 10px 0;
-						}
-					}
-				}
-			}
-		}
-	}
+.home-slider::after {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	width: 100%;
+	background: linear-gradient(
+		to top,
+		rgba(255, 255, 255, 0),
+		rgb(255, 255, 255)
+	);
+	height: 30%;
+	z-index: 10;
 }
