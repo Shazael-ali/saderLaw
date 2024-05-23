@@ -218,7 +218,7 @@ const slideRight = () => {
 
                 .project-details {
                     margin-top: 10px;
-
+                    font-weight: 400;
                     @include font-size(1.0625);
                     margin-bottom: 20px;
 

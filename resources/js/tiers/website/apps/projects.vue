@@ -218,6 +218,8 @@ const slideRight = () => {
                     font-size: 17px;
                     margin-bottom: 20px;
 
+                    font-weight: 400;
+
                     @include max-screen(1200px) {
                         font-size: 15px;
 
