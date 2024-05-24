@@ -9,24 +9,5 @@
 		</div>
 	</div>
 </div>
-<div class="container">
-	<div class="row">
-		<nav aria-label="breadcrumb">
-			<ol class="breadcrumb">
-				<li class="breadcrumb-item">
-					<a href="{{ '/default/index' | url }}">{{ 'Home' | t }}</a>
-				</li>
 
-				<li class="breadcrumb-item active" aria-current="page">Our Practice Areas</li>
-
-
-				<li class="breadcrumb-item active" aria-current="page">{{type}}</li>
-
-
-			</ol>
-		</nav>
-
-
-	</div>
-
-</div>
+{{ this.render('@resources/templates/common/_taps.twig',{ 'page': model.attrs.main_image })  | raw }}

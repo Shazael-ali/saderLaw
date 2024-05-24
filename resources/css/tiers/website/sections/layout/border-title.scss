@@ -5,7 +5,11 @@
 	border-top: 1px solid #{$c-black};
 	border-bottom: 1px solid #{$c-black};
 	text-transform: uppercase;
+	@include xs {
+		font-size: 24px;
+	}
 }
+
 @mixin border-red {
 	padding: 8px 0;
 	font-size: 18px;

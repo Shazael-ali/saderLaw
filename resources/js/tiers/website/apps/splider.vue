@@ -146,7 +146,7 @@ onMounted(() => {
 
         @include xs {
 
-            font-size: 25px !important;
+            font-size: 22px !important;
         }
     }
 
@@ -166,7 +166,7 @@ onMounted(() => {
         }
 
         @include xs {
-            font-size: 25px;
+            font-size: 18px;
         }
     }
 
