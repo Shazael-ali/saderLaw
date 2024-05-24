@@ -2,6 +2,7 @@
     setup
     lang="ts"
 >
+import { onMounted } from "vue"
 import { Splide, SplideSlide } from "@splidejs/vue-splide"
 import "@splidejs/vue-splide/css"
 import "@splidejs/vue-splide/css/core"
@@ -13,6 +14,11 @@ type Props = {
 }
 
 const { content, news, insight } = defineProps<Props>()
+import AOS from "aos";
+
+onMounted(() => {
+    AOS.init();
+})
 
 </script>
 <style lang="scss">

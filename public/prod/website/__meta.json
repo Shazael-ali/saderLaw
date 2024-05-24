@@ -34,6 +34,9 @@
       "_m65f5fa544a1740a1.7e48abb3.js"
     ]
   },
+  "_m3f4393ee064415a4.95496368.js": {
+    "file": "chunk/m3f4393ee064415a4.95496368.js"
+  },
   "_m4b0a411a2715d124.59c4217e.js": {
     "file": "chunk/m4b0a411a2715d124.59c4217e.js"
   },
@@ -176,10 +179,11 @@
     "src": "resources/js/tiers/website/startup/popup.ts"
   },
   "resources/js/tiers/website/startup/projectSlider.ts": {
-    "file": "apps/projectslider.c93c2ebf.js",
+    "file": "apps/projectslider.6864fb3e.js",
     "imports": [
       "_app.9562f98c.js",
       "_m23e235cfe56c2f41.4c6877c6.js",
+      "_m3f4393ee064415a4.95496368.js",
       "_m65f5fa544a1740a1.7e48abb3.js",
       "_m6da39757f54588d4.7f61163d.js",
       "_m894487a3c8d2fafa.ba09805d.js",
@@ -191,10 +195,11 @@
     "src": "resources/js/tiers/website/startup/projectSlider.ts"
   },
   "resources/js/tiers/website/startup/projects.ts": {
-    "file": "apps/projects.ab3104e8.js",
+    "file": "apps/projects.ff72820b.js",
     "imports": [
       "_app.9562f98c.js",
       "_m23e235cfe56c2f41.4c6877c6.js",
+      "_m3f4393ee064415a4.95496368.js",
       "_m65f5fa544a1740a1.7e48abb3.js",
       "_m6da39757f54588d4.7f61163d.js",
       "_m894487a3c8d2fafa.ba09805d.js",
@@ -206,10 +211,11 @@
     "src": "resources/js/tiers/website/startup/projects.ts"
   },
   "resources/js/tiers/website/startup/splider.ts": {
-    "file": "apps/splider.877be933.js",
+    "file": "apps/splider.03062a82.js",
     "imports": [
       "_app.9562f98c.js",
       "_m23e235cfe56c2f41.4c6877c6.js",
+      "_m3f4393ee064415a4.95496368.js",
       "_m65f5fa544a1740a1.7e48abb3.js",
       "_m6da39757f54588d4.7f61163d.js",
       "_m894487a3c8d2fafa.ba09805d.js",
@@ -219,6 +225,22 @@
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/splider.ts"
+  },
+  "resources/js/tiers/website/startup/testimonials.ts": {
+    "file": "apps/testimonials.7a95fb1f.js",
+    "imports": [
+      "_app.9562f98c.js",
+      "_m23e235cfe56c2f41.4c6877c6.js",
+      "_m3f4393ee064415a4.95496368.js",
+      "_m65f5fa544a1740a1.7e48abb3.js",
+      "_m6da39757f54588d4.7f61163d.js",
+      "_m894487a3c8d2fafa.ba09805d.js",
+      "_m3de319be7aade402.d2febbd6.js",
+      "_m70dbbcb1127c88ad.71ba0ef2.js",
+      "_mf9abf691f893f8d3.c121044d.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/website/startup/testimonials.ts"
   },
   "resources/js/tiers/website/startup/testing.ts": {
     "file": "apps/testing.4ba1bca3.js",

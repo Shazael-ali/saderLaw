@@ -7,39 +7,16 @@
 	<div class="container">
 
 
-		<div class="row my-5">
-			<div class="col-md-12">
-				<div class="testimonials-section">
-					<div class="double-quots"></div>
-					{% for content in model.attrs['testimonials'] %}
+		<div class="row  my-5">
 
-						<div class="section">
-
-							<p class="paragrah">{{content.paragrah}}</p>
-
-							<p class="author">{{content.authors}}</p>
+			{% contents type="testimonials"  %}
 
 
-						</div>
-					{% endfor %}
+			{{ 'testimonials' | vue({content :contents}) }}
+
+			{% endcontents %}
 
 
-					<div class="arrow" style="width: 30%;">
-
-
-						<div class="slide-left"></div>
-
-
-						<div class="slide-right"></div>
-
-
-					</div>
-
-
-				</div>
-
-
-			</div>
 		</div>
 
 		<div class="row my-5">

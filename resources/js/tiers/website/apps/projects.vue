@@ -2,10 +2,16 @@
     setup
     lang="ts"
 >
-import { computed, ref } from 'vue';
+import { onMounted, computed, ref } from 'vue';
 import { Splide, SplideSlide } from "@splidejs/vue-splide"
 import "@splidejs/vue-splide/css"
 import "@splidejs/vue-splide/css/core"
+
+import AOS from "aos";
+
+onMounted(() => {
+    AOS.init();
+})
 
 type Props = {
     content: any

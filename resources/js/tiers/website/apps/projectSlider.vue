@@ -2,10 +2,16 @@
     setup
     lang="ts"
 >
-import { computed, ref } from 'vue';
+import { onMounted, computed, ref } from 'vue';
 import { Splide, SplideSlide } from "@splidejs/vue-splide"
 import "@splidejs/vue-splide/css"
 import "@splidejs/vue-splide/css/core"
+
+import AOS from "aos";
+
+onMounted(() => {
+    AOS.init();
+})
 
 type Props = {
     content: any
@@ -56,7 +62,11 @@ const slideRight = () => {
 
 
                 <div class="project-container">
-                    <div class="Project-image">
+                    <div
+                        class="Project-image"
+                        data-aos="zoom-in"
+                        data-aos-duration="3000"
+                    >
 
 
 
@@ -87,11 +97,15 @@ const slideRight = () => {
                     </div>
                     <div class="details">
                         <div class="project-title">{{ item.attrs.text }}</div>
-                        <div class="project-details">{{ item.attrs.paragrah }}</div>
+                        <div
+                            class="project-details"
+                            data-aos="fade-right"
+                            data-aos-duration="1500"
+                        >{{ item.attrs.paragrah }}</div>
                         <div class="meduim-button ">
 
 
-                            <a :href="item.url">LERAN MORE</a>
+                            <a :href="item.url">LEARN MORE</a>
                         </div>
                     </div>
                 </div>

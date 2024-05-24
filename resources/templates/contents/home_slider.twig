@@ -1,4 +1,10 @@
 <div class="container">
-	{{ 'video'| vue () }}
+	{% contents type="testimonials"  %}
+
+
+	{{ 'testimonials' | vue({content :contents}) }}
+
+	{% endcontents %}
+
 
 </div>

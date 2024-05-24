@@ -46,6 +46,7 @@
     "jquery": "^3.7.0",
     "libphonenumber-js": "^1.10.44",
     "mitt": "^3.0.1",
+    "motion": "^10.17.0",
     "outdent": "^0.8.0",
     "pinia": "^2.1.6",
     "sortablejs": "^1.15.0",

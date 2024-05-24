@@ -3,8 +3,13 @@
 
 
 {# {{ 'banner' | vue({content: content,news:latestNews ,insight:latestInsights}) }} #}
+{% contents type="home_slider" sort="position"%}
 
-<div class="home-slider" style="min-height:692px; position: relative;">{{ 'splider' |vue({content: content ,news:latestNews ,insight:latestInsights})}}
+
+<div class="home-slider" style="min-height:692px; position: relative;">{{ 'splider' |vue({content: contents ,news:latestNews ,insight:latestInsights})}}
+
+
+	{% endcontents %}
 
 
 </div>

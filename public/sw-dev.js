@@ -201,6 +201,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/slider-right.svg",
     "revision": "0ef0e03234ee78c8a5fcbb2a7206bcd4"
   }, {
+    "url": "images/social-Icons.svg",
+    "revision": "d989ee4ac4bac0410e3137ecbcfc49fa"
+  }, {
     "url": "images/Subtract.jpg",
     "revision": "4a5026edfe330189497d8fa56030d2c9"
   }, {
