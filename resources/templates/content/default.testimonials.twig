@@ -32,74 +32,19 @@
 		</div>
 		<div class="row my-5">
 			<div class="container">
-				<div class="row">
-					<div class="col-md-12">
-						<div class="awards-section">
-
-							<div class="awards-contents" style="width:90%">
+				{% contents type="awards"  %}
 
 
-								{% for item in model.attrs['awards'] %}
-									<div><img src="{{ item.value_image.url }}" class="img-thumbnail  border-0" alt="..."></div>
+				{{ 'video' | vue({ content:contents}) }}
 
-
-									<div class="brand">Louis Vuitton Award</div>
-
-									<div class="brand-details">Lorem ipsum dolor sit amet consectetur. Volutpat diam in non id elementum tincidunt accumsan.</div>
-
-
-								{% endfor %}
-
-
-							</div>
-							<div class="arrow">
-
-
-								<div class="slide-left"></div>
-
-
-								<div class="slide-right"></div>
-
-
-							</div>
-
-
-						</div>
-
-					</div>
-
-				</div>
+				{% endcontents %}
 
 
 			</div>
 
 
 		</div>
-		<div class="row my-3">
-			<div class="col-md-12">
-				<div class="show-swiper">
-					{% for item in model.attrs['awards'] %}
 
-						<div class="item active"><img src="{{ item.value_image.url }}" class="img-thumbnail  border-0" alt="..."></div>
-
-
-					{% endfor %}
-
-					<div class="item "></div>
-					<div class="item"></div>
-
-					<div class="item"></div>
-
-					<div class="item"></div>
-
-					<div class="item"></div>
-
-					<div class="item"></div>
-
-
-				</div>
-			</div>
-		</div>
 
 	</div>
 </div>

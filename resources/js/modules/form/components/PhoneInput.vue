@@ -1,4 +1,7 @@
-<script setup lang="ts">
+<script
+    setup
+    lang="ts"
+>
 import Dropdown from '@/modules/bootstrap/components/Dropdown.vue';
 import { Field } from '../lib/field';
 import FieldWrapper from './base/FieldWrapper.vue';
@@ -150,28 +153,50 @@ onMounted(() => {
 defineExpose({ code: () => code.value, countryCallingCode: () => countryCallingCode.value, nationalNumber: () => nationalNumber.value, number: () => number.value, formatNational, formatInternational })
 </script>
 <template>
-    <FieldWrapper :field="field" :no-label="noLabel">
-        <template v-for="(_, slot) in $slots" v-slot:[slot]="scope">
-            <slot :name="slot" v-bind="{ ...scope }" />
+    <FieldWrapper
+        :field="field"
+        :no-label="noLabel"
+    >
+        <template
+            v-for="(_, slot) in $slots"
+            v-slot:[slot]="scope"
+        >
+            <slot
+                :name="slot"
+                v-bind="{ ...scope }"
+            />
         </template>
         <template #buttonBefore>
-            <Dropdown div auto-close @opened="focus" @closed="clear">
+            <Dropdown
+                div
+                auto-close
+                @opened="focus"
+                @closed="clear"
+            >
                 <template #button>
-                    <span
-                        :class="{ fi: true, [`fi-${code?.toLowerCase?.() ?? (selectedCode && selectedCode?.toLowerCase?.())}`]: true }"></span>
+                    <span :class="{ fi: true, [`fi-${code?.toLowerCase?.() ?? (selectedCode && selectedCode?.toLowerCase?.())}`]: true }"></span>
                     {{
-                        countryCallingCode ? `+${countryCallingCode}` : selectedCallingCode ? `+${selectedCallingCode}` : "--"
-                    }}
+            countryCallingCode ? `+${countryCallingCode}` : selectedCallingCode ? `+${selectedCallingCode}` : "--"
+        }}
                 </template>
-                <input type="search" v-model="keyword" class="form-control border-0 rounded-0 search-input mb-2"
-                    placeholder="Search...">
-                <template v-for="(country, index) in countries" :key="country?.code ?? index">
+                <input
+                    type="search"
+                    v-model="keyword"
+                    class="form-control border-0 rounded-0 search-input mb-2"
+                    placeholder="Search..."
+                >
+                <template
+                    v-for="(country, index) in countries"
+                    :key="country?.code ?? index"
+                >
                     <template v-if="country === '--'">
                         <DropdownDivider />
                     </template>
                     <template v-else>
-                        <DropdownItem @click="changeCountry(country)"
-                            :class="{ 'country-item': true, active: country.code?.toLowerCase?.() === code?.toLowerCase?.() || country.code?.toLowerCase?.() === selectedCode }">
+                        <DropdownItem
+                            @click="changeCountry(country)"
+                            :class="{ 'country-item': true, active: country.code?.toLowerCase?.() === code?.toLowerCase?.() || country.code?.toLowerCase?.() === selectedCode }"
+                        >
                             <div class="d-flex gap-3">
                                 <span :class="{ fi: true, [`fi-${country.code?.toLowerCase?.()}`]: true }"></span>
                                 <span class="country">{{ country.name }}</span>
@@ -184,14 +209,25 @@ defineExpose({ code: () => code.value, countryCallingCode: () => countryCallingC
             </Dropdown>
         </template>
         <template #="{ id }">
-            <input :id="id" class="form-control" :class="{ 'is-invalid': field.hasErrors }"
-                :value="field.value ? field.value.replace(`+${countryCallingCode}`, '') : ''" v-bind="$attrs"
-                @input="update" @focus="touch" @blur="blur" autocomplete="off" spellcheck="false"
-                :placeholder="placeholder" />
+            <input
+                :id="id"
+                class="form-control"
+                :class="{ 'is-invalid': field.hasErrors }"
+                :value="field.value ? field.value.replace(`+${countryCallingCode}`, '') : ''"
+                v-bind="$attrs"
+                @input="update"
+                @focus="touch"
+                @blur="blur"
+                autocomplete="off"
+                spellcheck="false"
+            />
         </template>
     </FieldWrapper>
 </template>
-<style scoped lang="scss">
+<style
+    scoped
+    lang="scss"
+>
 @import "@scss/bootstrap";
 
 .country-item {

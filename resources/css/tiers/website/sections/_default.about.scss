@@ -1,7 +1,14 @@
 @import "@scss/mixins/font-size";
 
 .image-about-src {
-	background: var(--url) no-repeat left center;
+	// background: var(--url) no-repeat left center;
+	background: linear-gradient(
+			to right,
+			rgba(255, 255, 255, 0),
+			rgb(255, 255, 255)
+		),
+		var(--url) no-repeat left center;
+	background-size: cover;
 	background-size: cover;
 	height: 74vh;
 	position: relative;

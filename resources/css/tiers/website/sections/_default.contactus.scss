@@ -1,0 +1,9 @@
+.contact-title {
+	margin-top: 2rem;
+	font-weight: 700;
+	font-size: 25px;
+	width: 78%;
+	@include max-screen(767px) {
+		width: 100%;
+	}
+}

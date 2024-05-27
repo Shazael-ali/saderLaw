@@ -9,5 +9,7 @@ $setting->col1()->field("first_image")->label("Image")->type("image")->prop("acc
 $setting->col1()->field("string")->label("Title")->type("string");
 $setting->col1()->field("text")->label("Paragrah")->type("string");
 $setting->col1()->field("sub_text")->label("")->type("string");
+$setting->col1()->field("title")->label("Title")->type('string');
+$setting->col1()->field("message")->label("Message")->type("string");
 
 return $setting();

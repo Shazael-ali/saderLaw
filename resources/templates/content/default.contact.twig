@@ -1,0 +1,25 @@
+{% content "cms.contents.default.contact" %}
+
+
+{{ this.render('@resources/templates/common/_imageOneTap.twig',{ 'image': model.attrs.first_image, 'text': content.attrs.text , 'type' : model.attrs.string })  | raw }}
+
+
+{% endcontent %}
+
+<div class="container">
+	<div class="titleborder-black">{{model.attrs.title}}</div>
+
+	<div class="row mb-5">
+		<div class="col-md-6">
+			<div class="contact-title">
+
+
+				{{ model.attrs.message }}
+			</div>
+
+		</div>
+
+		<div class="col-md-6">{{ 'form' | vue()}}</div>
+	</div>
+
+</div>

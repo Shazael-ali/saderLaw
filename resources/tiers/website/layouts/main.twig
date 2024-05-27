@@ -73,8 +73,8 @@
 
 											</li>
 											<li>
-												<a href="#">
-													Contact Us</a>
+												{{ "Contact Us" |link("/default/content" , {id:'cms.contents.default.contact'}) }}
+
 
 											</li>
 										</ul>
@@ -221,6 +221,11 @@
 				</li>
 				<li>
 					<a href="#">Locations</a>
+				</li>
+				<li>
+					{{ "Contact Us" |link("/default/content" , {id:'cms.contents.default.contact'}) }}
+
+
 				</li>
 			</ul>
 

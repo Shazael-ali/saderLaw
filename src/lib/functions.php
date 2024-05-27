@@ -93,7 +93,7 @@ function sendEmail(string|array $receiver, string $title, string $view, array $p
         'html' => '@resources/mail/' . $view . '/html.php',
     ], $params)
         ->setTo($receiver)
-        ->setFrom([param($sender . 'Email') => param($sender . 'Name')])
+        ->setFrom([param('senderEmail') => param('senderName')])
         ->setSubject($title)
         ->send();
 }

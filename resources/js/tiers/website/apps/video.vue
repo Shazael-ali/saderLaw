@@ -1,23 +1,98 @@
+<template>
+    <div>
+        <div
+            class="main-container"
+            style=""
+        >
+            <Splide
+                :options="mainOptions"
+                ref="mainSplide"
+            >
+                <SplideSlide
+                    v-for="(slide, index) in content"
+                    :key="index"
+                    class=""
+                >
+                    <div class="center-image">
+                        <img
+                            :src="slide.attrs.main_image.url"
+                            :alt="slide.alt"
+                            class="award-image"
+                        />
+                        <div class="award-title">{{ slide.attrs.awards_title }}</div>
+                        <div>{{ slide.attrs.awards_details }}</div>
+                        <div>{{ slide.attrs.awards_second_details }}</div>
+                    </div>
+                </SplideSlide>
+            </Splide>
+            <div class="container-arrow">
+                <div class="arrow">
+                    <div class="pagination">
+                        <div
+                            class="arrow-left"
+                            @click="slideLeft()"
+                        ></div>
+                        <div
+                            class="arrow-right"
+                            @click="slideRight()"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <Splide
+            :options="thumbnailOptions"
+            ref="thumbnailSplide"
+            @mounted="syncSlides"
+        >
+            <SplideSlide
+                v-for="(slide, index) in content"
+                :key="index"
+            >
+                <div class="awards-item">
+                    <img
+                        :src="slide.attrs.thumbnail_image.url"
+                        :alt="slide.alt"
+                    />
+                </div>
+            </SplideSlide>
+        </Splide>
+    </div>
+</template>
+
 <script
     setup
     lang="ts"
 >
 import { ref, onMounted } from 'vue';
-import { Splide, SplideSlide } from '@splidejs/vue-splide';
-import '@splidejs/vue-splide/css';
-import '@splidejs/vue-splide/css/core';
+import { Splide, SplideSlide, Options } from '@splidejs/vue-splide';
 
-interface Props {
-    content: {
-        attrs: {
-            first_image: { url: string };
-        };
-    }[];
+type Props = {
+    content: any
+    url: any
+
 }
+const { content, url } = defineProps<Props>();
 
-const props = defineProps<Props>();
+console.log('Content:', content);
 
-const thumbOptions = {
+
+
+const mainOptions: Options = {
+    type: 'fade',
+    heightRatio: 0.5,
+    pagination: false,
+    arrows: false,
+};
+
+const thumbnailOptions: Options = {
+    arrows: false,
     fixedWidth: 100,
     fixedHeight: 64,
     isNavigation: true,
@@ -33,36 +108,127 @@ const thumbOptions = {
     },
 };
 
-const thumbSplide = ref<any>(null);
+const mainSplide = ref<any>(null);
+const thumbnailSplide = ref<any>(null);
 
-onMounted(() => {
-    if (thumbSplide.value) {
-        // Additional configuration or synchronization if needed
+const syncSlides = () => {
+    if (mainSplide.value && thumbnailSplide.value) {
+        mainSplide.value.sync(thumbnailSplide.value.splide);
     }
+};
+
+const slideLeft = () => {
+    mainSplide.value.go('-1');
+    thumbnailSplide.value.go('-1');
+
+};
+const slideRight = () => {
+    mainSplide.value.go('+1');
+    thumbnailSplide.value.go('+1');
+
+};
+onMounted(() => {
+    syncSlides();
 });
 </script>
 
-
-<template>
-    <div>
-        <Splide
-            data-splide="thumbOptions"
-            ref="thumbSplide"
-        >
-            <SplideSlide>
-
-                <div>shaaza</div>
-            </SplideSlide>
-        </Splide>
-    </div>
-</template>
-
-
-
 <style lang="scss">
-.thumbnail {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+@import "@scss/bootstrap";
+
+.main-container {
+    display: flex;
+    justify-content: center;
+
+    .container-arrow {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        margin-top: 10px;
+
+        @include max-screen(990px) {
+            display: none;
+        }
+
+        .arrow {
+            display: flex;
+            flex-direction: column;
+
+            .pagination {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                margin: auto;
+
+                .arrow-left {
+                    background: url("#{$imagesPath}/slider-left.svg") no-repeat left center;
+                    width: 40px;
+                    margin-bottom: 15px;
+                    height: 40px;
+                    background-size: cover;
+
+                }
+
+                .arrow-right {
+                    background: url("#{$imagesPath}/slider-right.svg") no-repeat left center;
+                    width: 40px;
+                    margin-bottom: 15px;
+                    height: 40px;
+                    background-size: cover;
+
+                }
+            }
+        }
+
+
+    }
+}
+
+
+.splide__slide {
+    .awards-item {
+
+        box-shadow: 0 4px 8px #0000001a;
+        background-color: #f0f0f0;
+    }
+
+
+
+    .center-image {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+
+        .award-image {
+            max-width: 50%;
+            height: auto;
+        }
+
+        .award-title {
+            font-size: 22px;
+            font-weight: 600;
+        }
+    }
+
+
+
+
+
+
+
+}
+
+.splide__track--nav>.splide__list>.splide__slide.is-active {
+    border-bottom: 3px solid #8b2233 !important;
+    border-top: 3px solid transparent !important;
+    border-left: 3px solid transparent !important;
+    border-right: 3px solid transparent !important;
+}
+
+.splide__track--nav>.splide__list>.splide__slide {
+
+    margin-right: 10px !important;
+    width: 150px !important;
+    height: 108px !important;
 }
 </style>
