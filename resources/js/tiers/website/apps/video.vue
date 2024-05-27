@@ -1,9 +1,6 @@
 <template>
     <div>
-        <div
-            class="main-container"
-            style=""
-        >
+        <div class="main-container">
             <Splide
                 :options="mainOptions"
                 ref="mainSplide"
@@ -20,8 +17,8 @@
                             class="award-image"
                         />
                         <div class="award-title">{{ slide.attrs.awards_title }}</div>
-                        <div>{{ slide.attrs.awards_details }}</div>
-                        <div>{{ slide.attrs.awards_second_details }}</div>
+                        <div class="text-center">{{ slide.attrs.awards_details }}</div>
+                        <div class="text-center">{{ slide.attrs.awards_second_details }}</div>
                     </div>
                 </SplideSlide>
             </Splide>
@@ -138,6 +135,17 @@ onMounted(() => {
 .main-container {
     display: flex;
     justify-content: center;
+    min-height: 376px;
+
+    .splide__list {
+        .splide__slide {
+
+
+            height: 100% !important;
+
+        }
+    }
+
 
     .container-arrow {
         display: flex;

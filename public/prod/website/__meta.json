@@ -298,7 +298,7 @@
     "src": "resources/js/tiers/website/startup/testing.ts"
   },
   "resources/js/tiers/website/startup/video.ts": {
-    "file": "apps/video.98fd5c5c.js",
+    "file": "apps/video.0f8708d6.js",
     "imports": [
       "_app.3f42abbd.js",
       "_m23e235cfe56c2f41.e857d963.js",
