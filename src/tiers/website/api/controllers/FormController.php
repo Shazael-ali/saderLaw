@@ -3,16 +3,15 @@
 namespace app\tiers\website\api\controllers;
 
 use app\components\inherits\rest\Controller;
-use app\models\FormData;
+
 
 class FormController extends Controller
 {
     public function actionSendForm()
     {
         $data = post('formData');
-        $subject = 'InPower Form Message';
+        $subject = 'SaderLaw Form Message';
         sendEmail([param('senderEmail') => param('senderName')], $subject, 'contact-form', ['data' => $data]);
-        return $data;
         return 'success';
     }
     // public function actionFormcv()

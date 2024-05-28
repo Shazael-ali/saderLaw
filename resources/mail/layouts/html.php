@@ -53,7 +53,7 @@ try {
                             <td class="text-center">
                                 <a href="<?= $baseUrl ?>" style="text-decoration:none;">
                                     <img src="<?= $cid ?>" width="165" height="60" alt="Logo" class="logo text-center">
-                                    <div class="name text-center">InPower</div>
+                                    <div class="name text-center">SaderLaw</div>
                                 </a>
                             </td>
                         </tr>
@@ -102,7 +102,7 @@ try {
                     <tbody>
                         <tr>
                             <td>
-                                <p>&copy; InPower <?= date('Y') ?>, All rights reserved.</p>
+                                <p>&copy; SaderLaw <?= date('Y') ?>, All rights reserved.</p>
                             </td>
                         </tr>
                     </tbody>
