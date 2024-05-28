@@ -1,4 +1,6 @@
-<p>Name: <?= $data['name']; ?></p>
+<p>Name: <?= $data['name']." ".$data['surname'] ;?></p>
 <p>Email: <?= $data['email']; ?></p>
+<p>Mbile: <?= $data['mobile']; ?></p>
+
 <h2 style='line-height:1.2;'>Message:</h2>
 <p style='line-height:1.2;'><?= $data['message']; ?></p>

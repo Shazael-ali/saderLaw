@@ -11,7 +11,15 @@ class FormController extends Controller
     {
         $data = post('formData');
         $subject = 'SaderLaw Form Message';
-        sendEmail([param('senderEmail') => param('senderName')], $subject, 'contact-form', ['data' => $data]);
+        // sendEmail([param('senderEmail') => param('senderName')], $subject, 'contact-form', ['data' => $data]);
+        // $subject = param('senderName');
+        $message = mailer()->compose([
+            'html' => '@resources/mail/contact-form/html.php',
+        ], ['data' => $data])
+            ->setFrom([$data['email'] => $data['name'] . " " . $data['surname']])
+            ->setTo([param('senderEmail') => param('senderName')])
+            ->setSubject($subject);
+        $message->send();
         return 'success';
     }
     // public function actionFormcv()
