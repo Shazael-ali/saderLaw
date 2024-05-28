@@ -14,8 +14,12 @@ class FormController extends Controller
     public function actionForm()
     {
         $data = post('data');
+
         $subject = 'form message';
+
+
         sendEmail(['shaza.a@codendot.com' => 'Shaza AL ALI'], $subject, 'contact-form', ['data' => $data]);
+        return $subject;
         return 'success';
     }
 }
