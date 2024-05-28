@@ -18,7 +18,7 @@ import FileInput from "@/modules/upload/components/form/FileInput.vue";
 import { nextTick, onMounted, onUnmounted } from "vue";
 class email extends Model {
     get name (): Field {
-        return this.field('name', translate('Your Name'), this.initData?.name ?? "");
+        return this.field('name', translate('Name'), this.initData?.name ?? "");
     }
     get surname (): Field {
         return this.field('surname', translate('Surname'), this.initData?.name ?? "");
@@ -119,8 +119,10 @@ onUnmounted(() => {
             </div>
             <div class="row">
                 <div class="col-md-9">
-                    <span class="confirm">By submitting this form, i confirm that i have read the Sader & Associates</span>
-                    <span class="privacy">Privacy Statement</span>
+                    <div class="container-confirmation">
+                        <span class="confirm">By submitting this form, i confirm that i have read the Sader & Associates</span>
+                        <span class="privacy">Privacy Statement</span>
+                    </div>
                 </div>
                 <div class="col-md-3 ">
                     <div class="button">
@@ -156,18 +158,33 @@ onUnmounted(() => {
         height: 132px;
     }
 
-    .confirm {
-        font-weight: 300;
-        font-size: 14px;
-        line-height: 30px;
+    .container-confirmation {
+        @include xs {
+            text-align: center;
+        }
+
+        .confirm {
+            font-weight: 300;
+            font-size: 14px;
+            line-height: 30px;
+
+            @include xs {
+                line-height: 15px;
+            }
+
+        }
+
+        .privacy {
+            padding-left: 7px;
+            color: $primary;
+            font-size: 14px;
+            font-weight: 600;
+
+        }
+
+
     }
 
-    .privacy {
-        padding-left: 7px;
-        color: $primary;
-        font-size: 14px;
-        font-weight: 600;
-    }
 
     .button {
         display: flex;
@@ -188,7 +205,7 @@ onUnmounted(() => {
 
             @include max-screen(767px) {
                 margin: 10px auto;
-                width: 50%;
+
 
             }
         }

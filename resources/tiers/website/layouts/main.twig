@@ -69,7 +69,9 @@
 
 											</li>
 											<li id='link4'>
-												<a href="#">Locations</a>
+
+												{{ "Locations" |link("/default/content" , {id:'cms.contents.default.location'}) }}
+
 
 											</li>
 											<li>
@@ -220,7 +222,11 @@
 					<a href="#">Resource</a>
 				</li>
 				<li>
-					<a href="#">Locations</a>
+
+
+					{{ "Locations" |link("/default/content" , {id:'cms.contents.default.location'}) }}
+
+
 				</li>
 				<li>
 					{{ "Contact Us" |link("/default/content" , {id:'cms.contents.default.contact'}) }}

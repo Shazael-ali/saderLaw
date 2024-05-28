@@ -1,0 +1,100 @@
+{{ this.render('@resources/templates/common/_imageOneTap.twig',{ 'image': model.attrs.first_image, 'text': content.attrs.text , 'type' : model.attrs.string })  | raw }}
+
+
+<div class="container">
+	<div class="titleborder-black">{{model.attrs.title}}</div>
+
+</div>
+<div class="container">
+
+	<div class="row my-5">
+		<div
+			style="position:relative;">
+			{# <iframe src="https://maps.app.goo.gl/euHqsZUuTgHTedKY9" width="100%" height="100%" frameborder="0" ></iframe> #}
+			<iframe src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d1872189.1034916176!2d35.1790537794925!3d34.02162316851965!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2slb!4v1716896944384!5m2!1sfr!2slb" width="600" height="450" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="border:0; border-radius: 20px; height: 550px;width: 100%;"></iframe>
+
+			<div style="position: absolute;
+																																																																																																																																																																																													    background: white;
+																																																																																																																																																																																															    width: 40%;	 top: 2%;
+																																																																																																																																																																																																																									    bottom: 0%;
+																																																																																																																																																																																																																									    height: 96%;
+																																																																																																																																																																																																																									    left: 1.4%;
+																																																																																																																																																																																																																									    margin: -2px 0;
+																																																																																																																																																																																																																									    border-radius: 10px;
+																																																																																																																																																																																																																									    padding: 20px;">
+
+				<div>
+					<div class="location-title">LEBANON</div>
+
+					<div class="title " style="font-weight:600">Corporate Office</div>
+					<div style="font-weight: 400;line-height: 18px;font-size: 15px;">
+
+						<div class="addresse">3rd floor, SADER building,Dekwaneh, Beirut, Lebanon</div>
+						<div class="phone">+961 1 499 888</div>
+						<div class="email">sader@saderlaw.com</div>
+					</div>
+
+					<div class="mt-2">
+						<div class="button" style="background-color: #8b2233;
+																																																		    color: white;
+																																																		    padding: 5px 12px;
+																																																		    width: 72%;
+																																																		    text-align: center;
+																																																		    border-radius: 10px;
+																																																		    margin: 2rem 0;">
+
+							GET DIRECTIONS
+
+						</div>
+					</div>
+
+
+				</div>
+				<div>
+					<div class="location-title">Cyprus</div>
+
+
+					<div style="font-weight: 400;line-height: 18px;font-size: 15px;">
+
+						<div class="addresse">3rd floor, SADER building,Dekwaneh, Beirut, Lebanon</div>
+						<div class="phone">+961 1 499 888</div>
+						<div class="email">sader@saderlaw.com</div>
+					</div>
+
+					<div class="mt-2">
+						<div class="button" style="background-color: #8b2233;
+																																																						    color: white;
+																																																						    padding: 5px 12px;
+																																																						    width: 72%;
+																																																						    text-align: center;
+																																																						    border-radius: 10px;
+																																																						    margin: 2rem 0;">
+
+							GET DIRECTIONS
+
+						</div>
+					</div>
+
+
+				</div>
+
+
+			</div>
+		</div>
+
+
+	</div>
+</div>
+
+
+<div class="row mt-5">
+	{% content "cms.contents.default.location" %}
+
+
+	{{ this.render('@resources/templates/common/_globalReach.twig',{ 'content': content })  | raw }}
+
+
+	{% endcontent %}
+
+
+</div>

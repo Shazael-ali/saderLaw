@@ -24,6 +24,9 @@
 	align-items: flex-end;
 	padding-right: 20px;
 	padding-top: 20px;
+	@include xs {
+		align-items: flex-start !important;
+	}
 }
 .pratice-font {
 	@include font-size(1.0625);

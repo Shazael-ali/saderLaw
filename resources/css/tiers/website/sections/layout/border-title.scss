@@ -9,7 +9,14 @@
 		font-size: 24px;
 	}
 }
-
+@mixin mini-border {
+	padding: 3px 0;
+	font-size: 23px;
+	font-weight: 600;
+	border-top: 1px solid #000000;
+	border-bottom: 1px solid #000000;
+	text-transform: uppercase;
+}
 @mixin border-red {
 	padding: 8px 0;
 	font-size: 18px;
