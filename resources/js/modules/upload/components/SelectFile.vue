@@ -1,9 +1,12 @@
-<script setup lang="ts">
+<script
+    setup
+    lang="ts"
+>
 import { api } from '@/lib/api';
 import { confirm } from '@/modules/bootstrap/lib/confirm';
 import { dangerToast } from '@/modules/bootstrap/lib/toast';
 import Icon from '@/components/Icon.vue';
-import { mdiDelete, mdiEye, mdiPlusThick } from '@mdi/js';
+import { mdiDelete, mdiEye, mdiPlusThick } from '@/lib/icons';
 import { ref } from 'vue';
 
 interface Props {
@@ -82,9 +85,7 @@ const remove = () => {
 <template>
     <div class="select-file-component">
         <template v-if="file">
-            <div
-                class="file-output"
-            >
+            <div class="file-output">
                 <div :class="{ icon: true, [file.extension]: true }">
                     <div class="extension">{{ file.extension }}</div>
                     <div class="mime">{{ file.mime }}</div>
@@ -141,7 +142,10 @@ const remove = () => {
         </template>
     </div>
 </template>
-<style scoped lang="scss">
+<style
+    scoped
+    lang="scss"
+>
 @import "@scss/bootstrap";
 @import "@scss/mixins/font-size";
 

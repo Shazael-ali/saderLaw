@@ -9,6 +9,11 @@ return [
         'name' => 'people',
         'label' => 'People',
     ],
+       [
+        'name' => 'news-Insights',
+        'label' => 'News/Insights'
+    ],
+
     [
         'name' => 'news',
         'label' => 'News',

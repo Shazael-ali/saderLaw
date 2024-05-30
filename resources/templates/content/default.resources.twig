@@ -1,0 +1,53 @@
+{{ 'header-top'| bodyClass }}
+
+{{ this.render('@resources/templates/common/_resources-top.twig',{ 'image': model.attrs.first_image, 'text': model.attrs.text , 'type' : model.attrs.string })  | raw }}
+
+
+<div
+	class="container">
+
+
+	{# {% categories type="people"  %}
+	
+	
+																																											{% for category in categories %} #}
+	<div class="row  mt-4 mb-5">
+
+		{% categories type="news-Insights" sort=""  %}
+
+		{# {{ 'testing' | vue({content : categories}) }} #}
+
+
+		{% for category in categories %}
+
+
+			{% for item in category.contents %}
+				{# {{ 'testing' | vue({content : item}) }} #}
+
+
+				<div class="card" style="width:20.6rem;border: 0;">
+
+					<img class="card-img-top" src="{{ item.attrs.image.url }}" alt="Card image cap">
+
+					<div class="card-body" style="padding: 20px 3px;">
+
+						<div class="card-title mb-4" style="background-color: #2A2A2A;width: fit-content;color: white;padding: 4px 5px;font-weight: 300;">{{item.attrs.date}}</div>
+
+						<p class="card-text" style="height:150px;text-align: justify">{{item.attrs.text}}</p>
+
+
+						<a href="{{ item.url }}" class="btn btn-primary mt-5">RED MORE</a>
+
+					</div>
+				</div>
+
+
+			{% endfor %}
+		{% endfor %}
+
+
+		{% endcategories %}
+	</div>
+
+
+</div>

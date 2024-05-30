@@ -24,6 +24,12 @@ class DefaultController extends Controller
             'careers'=>$careers
         ]);
     }
+    public function actionNews(){
+        $news = Content::find()->where(['type' => "news-Insights", 'status' => ContentStatus::ACTIVE->value])->all();
+        return $this->render("news-Insights.twig", [
+            'news' => $news
+        ]);
+    }
 
     public function actionContent(string | int $id)
     {

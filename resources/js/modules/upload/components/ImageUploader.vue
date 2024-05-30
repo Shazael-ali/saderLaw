@@ -1,4 +1,7 @@
-<script setup lang="ts">
+<script
+    setup
+    lang="ts"
+>
 import Icon from '@/components/Icon.vue';
 import { api } from '@/lib/api';
 import { crop as CropApp } from '@/lib/crop';
@@ -6,7 +9,7 @@ import { chunk } from '@/lib/helper/array';
 import { confirm } from '@/modules/bootstrap/lib/confirm';
 import { dangerToast } from '@/modules/bootstrap/lib/toast';
 import { Fancybox } from '@fancyapps/ui';
-import { mdiDelete, mdiEye, mdiPlusThick } from '@mdi/js';
+import { mdiDelete, mdiEye, mdiPlusThick } from '@/lib/icons';
 import { ref, computed } from 'vue';
 
 type Accept = "image/jpeg" | "image/png" | "image/x-png" | "image/webp" | "image/svg+xml";
@@ -324,7 +327,10 @@ defineExpose({ image: () => image.value });
         </label>
     </template>
 </template>
-<style scoped lang="scss">
+<style
+    scoped
+    lang="scss"
+>
 @import "@scss/bootstrap";
 
 .image {

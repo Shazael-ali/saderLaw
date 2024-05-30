@@ -22,8 +22,23 @@ $setting->col1()->field("locations")->label("Locations")->type("repeater")->defa
 
 ],[
         $location->field("text")->label("Location")->type("string")->toArray(),
-]
-,[
+
+],
+    [
+        $location->field("directions")->label("Add Pin on map")->type("string")->toArray(),
+    ],
+[
+        $location->field("office")->label("Name office")->type("string")->toArray(),
+    ],
+    [
+        $location->field("address")->label("address")->type("string")->toArray(),
+    ], [
+        $location->field("phone")->label("phone")->type("string")->toArray(),
+    ],
+    [
+        $location->field("email")->label("email")->type("string")->toArray(),
+    ],
+[
       $location->field("check")->label('')->type("toggle")->prop("trueValue","1")->prop("falseValue","0")->toArray()
 ]
 

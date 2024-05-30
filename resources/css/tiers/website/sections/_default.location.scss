@@ -1,0 +1,27 @@
+.map-locations {
+	position: absolute;
+	background: white;
+	width: 20%;
+	top: 2%;
+	bottom: 0;
+	height: 96%;
+	left: 1.4%;
+	margin: -2px 0;
+	border-radius: 10px;
+	padding: 20px;
+	.button-direction {
+		padding: 10px 0;
+		background-color: #8b2233;
+		color: white;
+		margin: 2rem 0;
+		border-radius: 10px;
+		width: 70%;
+		text-align: center;
+
+		a {
+			color: white;
+			text-decoration: none;
+			padding: 0 10px;
+		}
+	}
+}

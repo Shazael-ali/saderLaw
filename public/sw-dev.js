@@ -102,6 +102,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/background.png",
     "revision": "20527e605adb16420b1cfa4bb7424800"
   }, {
+    "url": "images/calender.svg",
+    "revision": "5128113e22090ae7e0fc4680e2b7563b"
+  }, {
     "url": "images/circle.png",
     "revision": "d7bdffd2d5248f9aac975581d1b32313"
   }, {
@@ -176,6 +179,12 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/patricia.png",
     "revision": "d19cb31af0d793b88191dcf3dacb1eb6"
+  }, {
+    "url": "images/pen.svg",
+    "revision": "2a2e3755dae4b75a1892ee7ad80aab73"
+  }, {
+    "url": "images/pin-location.svg",
+    "revision": "df76ebdbe5565d33f8a8b369fd7a1768"
   }, {
     "url": "images/play.png",
     "revision": "f3e894859e33e2f3b8b496cd868cc9d2"

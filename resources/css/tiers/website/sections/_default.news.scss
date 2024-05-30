@@ -1,0 +1,51 @@
+.detailsNews-image {
+	border-radius: 20px;
+	width: 100%;
+}
+.location-news {
+	display: flex;
+	.company {
+		display: flex;
+		.pen {
+			width: 20px;
+			height: 20px;
+			background: url("#{$imagesPath}/pen.svg");
+			background-size: contain;
+			margin-right: 10px;
+			background-repeat: no-repeat;
+		}
+	}
+	.date {
+		display: flex;
+		margin: 0 20px;
+		.calender {
+			width: 20px;
+			height: 20px;
+			background: url("#{$imagesPath}/calender.svg");
+			background-size: contain;
+			margin: 0 10px;
+			background-repeat: no-repeat;
+		}
+	}
+	.location {
+		display: flex;
+		margin: 0 10px;
+		.pin {
+			width: 20px;
+			height: 20px;
+			background: url("#{$imagesPath}/pin-location.svg");
+			background-size: contain;
+			background-repeat: no-repeat;
+		}
+	}
+}
+.marks {
+	background-color: #8b2233;
+	color: white;
+	padding: 6px;
+	margin-right: 10px;
+	font-weight: 400;
+}
+.more-news {
+	display: flex;
+}

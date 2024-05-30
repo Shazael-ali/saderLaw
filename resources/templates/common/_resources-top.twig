@@ -1,7 +1,10 @@
 <div class="resources-top">
 	<div class="top-image image-about-src " style="--url:url({{ image.url }})">
 		<div class="image-title">
+
 			<div class="title-position">
+				<div>{{type}}</div>
+
 				{{ text   | nl2br   }}
 			</div>
 		</div>
@@ -13,7 +16,9 @@
 					<li class="breadcrumb-item">
 						<a href="{{ '/default/index' | url }}">{{ 'Home' | t }}</a>
 					</li>
-					<li class="breadcrumb-item active" aria-current="page">Our Resources</li>
+					<li class="breadcrumb-item active" aria-current="page">Our
+						{{type}}</li>
+
 
 				</ol>
 			</nav>
@@ -24,7 +29,7 @@
 				<div class="titles-nav ">
 					<div class="">
 
-						{{ "News/Insights" | link("/default/content", { id: '' })}}
+						{{ "News/Insights" | link("/default/content", { id: 'cms.contents.default.resources' })}}
 
 
 					</div>

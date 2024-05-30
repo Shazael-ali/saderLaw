@@ -30,5 +30,12 @@ return [
             "id" => "cms.contents.default.testimonials",
         ],
     ],
+    // [
+    //     "route" => "/default/content",
+    //     "pattern" => "resources",
+    //     "defaults" => [
+    //         "id" => "cms.contents.default.resources",
+    //     ],
+    // ],
     // 'Contents/<id:.+>' => '/default/content',
 ];
