@@ -137,8 +137,9 @@
 		background-size: contain;
 		height: 16px;
 		width: 16px;
+		margin-bottom: 8px;
+		margin-right: 4px;
 
-		margin-bottom: 6px;
 		color: $primary;
 	}
 	.contact {
@@ -192,7 +193,7 @@
 					// text-transform: lowercase;
 
 					font-weight: 600;
-					font-size: 19px;
+					font-size: 18px;
 				}
 				.sub-title {
 					font-weight: 100 !important;

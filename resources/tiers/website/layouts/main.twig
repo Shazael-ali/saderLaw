@@ -134,29 +134,30 @@
 
 
 		<div class="col-md-12">
-			<div class="container">
-				<div class="row">
-					<div class="col-8">
-						<div class="title-area">
-							{% content "cms.contents.default.praticeareas" %}
-
-							{{ content.attrs.title }}
-							{% endcontent %}
-
-
-						</div>
-
-					</div>
-				</div>
+			<div
+				class="container">
+				{# <div class="row">
+													<div class="col-8">
+														<div class="title-area">
+															{% content "cms.contents.default.praticeareas" %}
+				
+															{{ content.attrs.title }}
+															{% endcontent %}
+				
+				
+														</div>
+				
+													</div>
+												</div> #}
 				<div class="row">
 					{% for pratice in contents %}
 
 
-						<div class="col-md-4">
+						<div class="col-md-3">
 							<a href="{{ pratice.url }}">
 
 
-								<div style="width: 80%;">
+								<div style="width: 100%;">
 
 
 									<div class="pratice-section">

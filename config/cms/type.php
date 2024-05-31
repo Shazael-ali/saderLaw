@@ -36,6 +36,11 @@ return [
         'label' => 'Home Slider',
     ],
     [
+        'name'=> 'loaction-slider',
+        'label' => 'Location Slider'
+
+    ],
+    [
         'name' => 'project',
         'label' => 'Project',
     ],

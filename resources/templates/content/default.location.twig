@@ -1,6 +1,33 @@
 {{ 'header-top'| bodyClass }}
 
-{{ this.render('@resources/templates/common/_imageOneTap.twig',{ 'image': model.attrs.first_image, 'text': content.attrs.text , 'type' : model.attrs.string })  | raw }}
+{# {{ this.render('@resources/templates/common/_imageOneTap.twig',{ 'image': model.attrs.first_image, 'text': content.attrs.text , 'type' : model.attrs.string })  | raw }} #}
+<div class="location-slider">
+
+	{% contents type="loaction-slider" %}
+
+	{{ 'locationBanner' | vue({content: contents}) }}
+	{% endcontents %}
+</div>
+
+<div class="container">
+	<div class="row">
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item">
+					<a href="{{ '/default/index' | url }}">{{ 'Home' | t }}</a>
+				</li>
+
+
+				<li class="breadcrumb-item active" aria-current="page">{{ model.attrs.string}}</li>
+
+
+			</ol>
+		</nav>
+
+
+	</div>
+
+</div>
 
 
 <div class="container">
@@ -9,15 +36,10 @@
 </div>
 <div class="container">
 	<div class="row my-5">
-		<div
-			style="position:relative;">
+		<div style="position:relative;">
 
-			{# <iframe src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d1872189.1034916176!2d35.1790537794925!3d34.02162316851965!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2slb!4v1716896944384!5m2!1sfr!2slb" width="600" height="450" allowfullscreen=""
-						            loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="border:0; border-radius: 20px; height: 550px;width: 100%;"></iframe> #}
-			<gmp-map center="43.4142989,-124.2301242" zoom="4" map-id="DEMO_MAP_ID" style="height: 400px">
-				<gmp-advanced-marker position="37.4220656,-122.0840897" title="Mountain View, CA"></gmp-advanced-marker>
-				<gmp-advanced-marker position="47.648994,-122.3503845" title="Seattle, WA"></gmp-advanced-marker>
-			</gmp-map>
+			<iframe src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d1872189.1034916176!2d35.1790537794925!3d34.02162316851965!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2slb!4v1716896944384!5m2!1sfr!2slb" width="600" height="450" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="border:0; border-radius: 20px; height: 550px;width: 100%;"></iframe>
+
 
 			<div class="map-locations">
 
@@ -36,7 +58,6 @@
 					<a href="#">GET DIRECTIONS</a>
 
 				</div>
-				<gmp-map center="33.87396924096956, 35.544650016842404" zoom="10" map-id="DEMO_MAP_ID" style="height: 400px"></gmp-map>
 
 
 				<div class="location-title">Cyprus</div>
@@ -63,12 +84,3 @@
 		</div>
 	</div>
 </div>
-
-
-{% content "cms.contents.default.location" %}
-
-
-{{ this.render('@resources/templates/common/_globalReach.twig',{ 'content': content })  | raw }}
-
-
-{% endcontent %}

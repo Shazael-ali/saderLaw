@@ -25,3 +25,23 @@
 		}
 	}
 }
+
+.location-slider {
+	min-height: 692px;
+	position: relative;
+}
+
+.location-slider:after {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	width: 100%;
+	background: linear-gradient(
+		to top,
+		rgba(255, 255, 255, 0),
+		rgb(255, 255, 255)
+	);
+	height: 16%;
+	z-index: 10;
+}

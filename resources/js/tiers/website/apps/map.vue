@@ -1,6 +1,14 @@
 <script>
+import PhoneInput from "@/modules/form/components/PhoneInput.vue";
 import MapInput from "@/modules/form/components/MapInput.vue";
+
 </script>
 <template>
-    <MapInput :field="model.surname" />
+    <div>
+        <MapInput />
+
+    </div>
+
+
+
 </template>
