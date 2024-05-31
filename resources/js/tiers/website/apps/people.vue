@@ -2,7 +2,7 @@
     setup
     lang="ts"
 >
-import { computed, ref } from 'vue';
+import { computed, ref, onMounted } from 'vue';
 import { Splide, SplideSlide } from "@splidejs/vue-splide"
 import "@splidejs/vue-splide/css"
 import "@splidejs/vue-splide/css/core"
@@ -12,6 +12,11 @@ type Props = {
     url: any
 
 }
+import AOS from "aos";
+
+onMounted(() => {
+    AOS.init();
+})
 
 const { content, url } = defineProps<Props>()
 
@@ -43,6 +48,8 @@ const slideRight = () => {
   , "arrows": false ,
         "pauseOnHover": false,  "disableOnInteraction": false ,"pagination": false,"gap":8}'
             class="width-splide"
+            data-aos="fade-right"
+            data-aos-duration="3000"
         >
 
 

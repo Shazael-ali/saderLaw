@@ -103,15 +103,19 @@
 
 
 						<div class="row my-3">
+
+
 							<div class="col-md-6">
-								<div class="client-image">
+								<a href="{{ item.url }}">
+									<div class="client-image">
 
-									<div class="outer-circle ">
-										<div class="avatar" style='--url:url({{ item.attrs.image.url }})'></div>
+										<div class="outer-circle ">
+											<div class="avatar" style='--url:url({{ item.attrs.image.url }})'></div>
 
 
+										</div>
 									</div>
-								</div>
+								</a>
 
 							</div>
 							<div class="col-md-6">
@@ -147,7 +151,6 @@
 							</div>
 
 						</div>
-
 
 					</div>
 

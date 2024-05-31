@@ -96,13 +96,13 @@ const slideRight = () => {
 
 
                     </div>
-                    <div class="details">
+                    <div
+                        class="details"
+                        data-aos="fade-right"
+                        data-aos-duration="2000"
+                    >
                         <div class="project-title">{{ item.attrs.text }}</div>
-                        <div
-                            class="project-details"
-                            data-aos="fade-right"
-                            data-aos-duration="1500"
-                        >{{ item.attrs.paragrah }}</div>
+                        <div class="project-details">{{ item.attrs.paragrah }}</div>
                         <div class="meduim-button ">
 
 

@@ -230,7 +230,7 @@ onMounted(() => {
 
 
     .news-background {
-        max-width: 500px;
+        max-width: 50%;
         background-color: #f5f5f5;
 
         border-radius: 15px;
@@ -260,9 +260,10 @@ onMounted(() => {
             .title:before {
                 content: "";
                 display: block;
-                width: 21%;
+                width: 18%;
                 background-color: $primary;
                 height: 1px;
+                margin: 2px 0;
 
                 @include max-screen(948px) {
                     width: 9%;
