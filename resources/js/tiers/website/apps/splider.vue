@@ -122,14 +122,26 @@ onMounted(() => {
 
 //text image
 .banner-section {
+    // position: absolute;
+    // top: 50%;
+    // left: 50%;
+    // display: flex;
+    // text-align: center;
+    // transform: translate(-50%, -50%);
+    // flex-direction: column;
+    // align-items: center;
+
     position: absolute;
-    top: 50%;
+    width: 100%;
+    padding: 103px;
+    top: 78%;
     left: 50%;
     display: flex;
     text-align: center;
     transform: translate(-50%, -50%);
-    flex-direction: column;
-    align-items: center;
+    /* flex-direction: column; */
+    align-items: flex-start;
+
 
     // @include xs {
     //     top: 30%;
