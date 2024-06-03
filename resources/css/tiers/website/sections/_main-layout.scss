@@ -5,100 +5,106 @@
 .main-layout {
 	.header-border {
 		margin-top: 24px;
-		// border-bottom: 1px solid #{$c-red};
-		// position: fixed;
 		z-index: 100;
 		padding: 10px;
-
-		.nav-container {
-			display: flex;
-			.section-logo {
-				width: 19%;
-				@include max-screen(1400px) {
-					width: 22%;
-				}
-
-				.logo {
-					position: relative;
-					display: block;
-					height: 51px;
-					background: url("#{$imagesPath}/SA-Logo-Grey.svg") no-repeat left
-						center;
-					background-size: auto 80%;
-
-					@include max-screen(1399px) {
-						width: 100%;
-						background-size: auto 80%;
+		.header-container {
+			margin-right: 3rem;
+			margin-left: 3rem;
+			@include xs {
+				margin-right: 1rem;
+				margin-left: 1rem;
+			}
+			.nav-container {
+				display: flex;
+				.section-logo {
+					width: 19%;
+					@include max-screen(1400px) {
+						width: 22%;
 					}
-				}
-				.toggle {
-					display: none;
-					a {
-						color: $primary;
-					}
-				}
-				// now change
-				@include max-screen(1399px) {
-					width: 100%;
-					display: flex;
-					.toggle {
+
+					.logo {
+						position: relative;
 						display: block;
-						margin: auto;
+						height: 51px;
+						background: url("#{$imagesPath}/SA-Logo-Grey.svg") no-repeat left
+							center;
+						background-size: auto 80%;
+
+						@include max-screen(1399px) {
+							width: 100%;
+							background-size: auto 80%;
+						}
+					}
+					.toggle {
+						display: none;
 						a {
 							color: $primary;
+						}
+					}
+					// now change
+					@include max-screen(1399px) {
+						width: 100%;
+						display: flex;
+						.toggle {
+							display: block;
 							margin: auto;
+							a {
+								color: $primary;
+								margin: auto;
+							}
 						}
 					}
 				}
-			}
-			.menu-section {
-				display: flex;
-				flex-direction: column;
-				padding-top: 16px;
-				width: 70%;
-				@include max-screen(1401px) {
-					width: 61%;
-				}
-				.menu {
-					// now change
+				.menu-section {
+					display: flex;
+					flex-direction: column;
+					padding-top: 16px;
+					// width: 70%;
+					@include max-screen(1401px) {
+						// width: 61%;
+					}
+					.menu {
+						display: flex;
+						justify-content: center;
+						// now change
+						@include max-screen(1399px) {
+							display: none;
+						}
+						ul li {
+							@include font-size(1.2);
+
+							display: inline;
+							list-style: none;
+							padding: 5px 16px;
+							border-radius: 20px;
+
+							font-weight: 600;
+							margin: 0 21px;
+							@include max-screen(1624px) {
+								margin: 0 8px;
+							}
+							a {
+								text-decoration: none;
+								color: $primary;
+							}
+							a:hover {
+								color: $white;
+							}
+						}
+						li:hover {
+							background-color: $primary;
+							border-radius: 17px;
+							color: $white;
+							font-weight: 600;
+							a {
+								color: $white;
+							}
+						}
+					}
+					//now change
 					@include max-screen(1399px) {
 						display: none;
 					}
-					ul li {
-						@include font-size(1.2);
-
-						display: inline;
-						list-style: none;
-						padding: 5px 16px;
-						border-radius: 20px;
-
-						font-weight: 600;
-						margin: 0 10px;
-						@include max-screen(1400px) {
-							padding: 5px 12px;
-							margin: 0 5px;
-						}
-						a {
-							text-decoration: none;
-							color: $primary;
-						}
-						a:hover {
-							color: $white;
-						}
-					}
-					li:hover {
-						background-color: $primary;
-						border-radius: 17px;
-						color: $white;
-						font-weight: 600;
-						a {
-							color: $white;
-						}
-					}
-				}
-				//now change
-				@include max-screen(1399px) {
-					display: none;
 				}
 			}
 		}

@@ -18,92 +18,88 @@
 
 		<div class="container-fluid header-border">
 
-			<div class="container">
+			<div class="row header-container">
+				<div class="col-md-12">
+					<div class="nav-container">
 
-				<div class="row">
-					<div class="col-md-12">
-						<div class="nav-container">
-
-							<div class="col-md-3 section-logo">
+						<div class="col-md-3 section-logo">
 
 
-								<a href="{{ "/default/index" | url }}" class="logo"></a>
+							<a href="{{ "/default/index" | url }}" class="logo"></a>
 
 
-								<div class="toggle" id='toggle'>
+							<div class="toggle" id='toggle'>
 
 
-									<a>
-										<web-icon path="mdiMenu"></web-icon>
+								<a>
+									<web-icon path="mdiMenu"></web-icon>
 
 
-									</a>
-
-
-								</div>
-
-							</div>
-							<div class="col-md-8 menu-section">
-
-
-								<div class="">
-									<div class="menu">
-										<ul>
-
-											<li id='link1'>{{ "Who We are" | link("/default/content", { id: 'cms.contents.default.about'})}}</li>
-
-
-											<li id='link2'>{{ "People" | link("/default/contents", { type: 'people'  })}}</li>
-
-
-											<li id="btn-show">
-												<a>Practice Areas</a>
-
-											</li>
-
-											<li id='link3'>
-
-
-												{{ 'Resources' |link("/default/content",{id:'cms.contents.default.resources'}) }}
-
-
-											</li>
-											<li id='link4'>
-
-												{{ "Locations" |link("/default/content" , {id:'cms.contents.default.location'}) }}
-
-
-											</li>
-											<li>
-												{{ "Contact Us" |link("/default/content" , {id:'cms.contents.default.contact'}) }}
-
-
-											</li>
-										</ul>
-									</div>
-
-								</div>
+								</a>
 
 
 							</div>
-							<div class="col-md-2 section-search-contact" style="width:11%">
 
-								<div class="" style="padding-top: 4px;">
-									<div class="search">
-										<div class="section-search">
+						</div>
+						<div class="col-md-8 menu-section">
 
 
-											<input type="text" class="input" placeholder="Search">
+							<div class="">
+								<div class="menu">
+									<ul>
+
+										<li id='link1'>{{ "Who We are" | link("/default/content", { id: 'cms.contents.default.about'})}}</li>
 
 
-											<div class="icon-search">
-												<web-icon path="mdiMagnify"></web-icon>
+										<li id='link2'>{{ "People" | link("/default/contents", { type: 'people'  })}}</li>
 
 
-											</div>
+										<li id="btn-show">
+											<a>Practice Areas</a>
+
+										</li>
+
+										<li id='link3'>
+
+
+											{{ 'Resources' |link("/default/content",{id:'cms.contents.default.resources'}) }}
+
+
+										</li>
+										<li id='link4'>
+
+											{{ "Locations" |link("/default/content" , {id:'cms.contents.default.location'}) }}
+
+
+										</li>
+										<li>
+											{{ "Contact Us" |link("/default/content" , {id:'cms.contents.default.contact'}) }}
+
+
+										</li>
+									</ul>
+								</div>
+
+							</div>
+
+
+						</div>
+						<div class="col-md-2 section-search-contact" style="width:11%;  margin-left: 40px;">
+
+
+							<div class="" style="padding-top: 4px;">
+								<div class="search">
+									<div class="section-search">
+
+
+										<input type="text" class="input" placeholder="Search">
+
+
+										<div class="icon-search">
+											<web-icon path="mdiMagnify"></web-icon>
+
 
 										</div>
-
 
 									</div>
 
@@ -116,10 +112,12 @@
 
 						</div>
 
-					</div>
-				</div>
 
+					</div>
+
+				</div>
 			</div>
+
 
 		</div>
 
@@ -137,18 +135,18 @@
 			<div
 				class="container">
 				{# <div class="row">
-													<div class="col-8">
-														<div class="title-area">
-															{% content "cms.contents.default.praticeareas" %}
+																																																									<div class="col-8">
+																																																										<div class="title-area">
+																																																											{% content "cms.contents.default.praticeareas" %}
 				
-															{{ content.attrs.title }}
-															{% endcontent %}
+																																																											{{ content.attrs.title }}
+																																																											{% endcontent %}
 				
 				
-														</div>
+																																																										</div>
 				
-													</div>
-												</div> #}
+																																																									</div>
+																																																								</div> #}
 				<div class="row">
 					{% for pratice in contents %}
 
@@ -220,7 +218,7 @@
 					</ul>
 				</li>
 				<li>
-					<a href="#">Resource</a>
+					<a href="#">Resources</a>
 				</li>
 				<li>
 
@@ -256,8 +254,13 @@
 
 
 					<li>Pratcice Areas</li>
-					<li>Resources</li>
-					<li>Location</li>
+					<li>
+						{{ 'Resources' |link("/default/content",{id:'cms.contents.default.resources'}) }}</li>
+
+
+					<li>
+						{{ "Locations" |link("/default/content" , {id:'cms.contents.default.location'}) }}</li>
+
 				</ul>
 			</div>
 			<div class="col-md-1 social-media">

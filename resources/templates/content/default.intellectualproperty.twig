@@ -99,8 +99,11 @@
 
 
 			</div>
-			<div class="col-md-6  ">
-				<div class="trademark-image " style=" --url:url({{ model.attrs.trademark_image.url }})"></div>
+			<div
+				class="col-md-6  ">
+				{# <div class="trademark-image " style=" --url:url({{ model.attrs.trademark_image.url }})"></div> #}
+
+				{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image':  model.attrs.sectionone_image.url, 'video': model.attrs.sectionone_video , 'type' : content.section })  | raw }}
 
 
 			</div>

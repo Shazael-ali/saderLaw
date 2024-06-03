@@ -1,0 +1,15 @@
+{% if image is not empty %}
+
+
+	{# <img src="{{ content.attrs.image.url }}" class="img-fluid" alt="Responsive image"> #}
+	<img src="{{ image }}" alt="Responsive image">
+
+
+{% elseif video is not empty %}
+	<div class="video">
+		<iframe src="{{ 'https://www.youtube.com/embed/' ~ video }}" title="YouTube video" allowfullscreen style="width: 100%; height: 100%;"></iframe>
+
+	</div>
+
+
+{% endif %}

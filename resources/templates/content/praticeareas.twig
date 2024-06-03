@@ -27,16 +27,16 @@
 
 									</div>
 
-									<p class="mt-3" data-aos="fade-right" data-aos-duration="1500">{{model.attrs.paragrah_inner_first}}</p>
+									<p class="text-justify" class="mt-3" data-aos="fade-right" data-aos-duration="1500">{{model.attrs.paragrah_inner_first}}</p>
 
 
-									<p data-aos="fade-right" data-aos-duration="1500">{{model.attrs.paragrah_inner_second}}</p>
+									<p class="text-justify" data-aos="fade-right" data-aos-duration="1500">{{model.attrs.paragrah_inner_second}}</p>
 
 
-									<p data-aos="fade-right" data-aos-duration="1500">{{model.attrs.paragrah_inner_third}}</p>
+									<p class="text-justify" data-aos="fade-right" data-aos-duration="1500">{{model.attrs.paragrah_inner_third}}</p>
 
 
-									<p data-aos="fade-right" data-aos-duration="1500">{{model.attrs.paragrah_inner_Fourth}}</p>
+									<p class="text-justify" data-aos="fade-right" data-aos-duration="1500">{{model.attrs.paragrah_inner_Fourth}}</p>
 
 
 								</div>
@@ -67,15 +67,17 @@
 		<div class="row  mt-4">
 			<div class="col-md-6">
 
-				<p data-aos="fade-right" data-aos-duration="1500">{{ model.attrs.sectionone_paragrah_first}}</p>
+				<p class="text-justify" data-aos="fade-right" data-aos-duration="1500">{{ model.attrs.sectionone_paragrah_first}}</p>
 
 
-				<p data-aos="fade-right" data-aos-duration="1500">{{ model.attrs.sectionone_paragrah_second}}</p>
+				<p class="text-justify" data-aos="fade-right" data-aos-duration="1500">{{ model.attrs.sectionone_paragrah_second}}</p>
 
 
 			</div>
-			<div class="col-md-6  ">
-				<div class="trademark-image " data-aos="zoom-in" data-aos-duration="3000" style=" --url:url({{ model.attrs.sectionone_image.url }})"></div>
+			<div
+				class="col-md-6  ">
+				{# <div class="trademark-image " data-aos="zoom-in" data-aos-duration="3000" style=" --url:url({{ model.attrs.sectionone_image.url }})"></div> #}
+				{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image':  model.attrs.sectionone_image.url, 'video': model.attrs.sectionone_video , 'type' : content.section })  | raw }}
 
 
 			</div>
@@ -140,7 +142,8 @@
 		</div>
 		<div class="row  mt-4">
 			<div class="col-md-6">
-				<div class="patent-text">
+				<div class="patent-text text-justify">
+
 
 					<p data-aos="fade-right" data-aos-duration=" 1500">
 						{{ model.attrs.sectionthree_paragrah_first }}
@@ -189,14 +192,14 @@
 	<div class="col-md-6">
 		<div class="patent-text">
 
-			<p data-aos="fade-right" data-aos-duration="1500">
-				{{model.attrs.sectionfour_paragrah}}
+			<p class="text-justify" data-aos="fade-right" data-aos-duration="1500"></p>
 
-			</p>
+			{{model.attrs.sectionfour_paragrah}}
 
-
-		</div>
+		</p>
 
 
 	</div>
-</div></div></div>{% endcontent %}
+
+
+</div></div></div></div>{% endcontent %}

@@ -15,6 +15,7 @@ import { EmailRule } from "@/modules/form/rules/email";
 import { RequiredRule } from "@/modules/form/rules/required";
 import { StringRule } from "@/modules/form/rules/string";
 import FileInput from "@/modules/upload/components/form/FileInput.vue";
+import SelectFile from "@/modules/upload/components/SelectFile.vue";
 import { nextTick, onMounted, onUnmounted } from "vue";
 class email extends Model {
     get name (): Field {
@@ -32,6 +33,9 @@ class email extends Model {
     }
     get msg (): Field {
         return this.field('message', translate('How Can We Help You ?'), this.initData?.msg ?? "");
+    }
+    get file (): Field {
+        return this.field('file', translate('appload your file'), this.initData?.file ?? "");
     }
     get rules (): any[] {
         return [
@@ -137,7 +141,17 @@ onUnmounted(() => {
 
                 </div>
             </div>
+            <div class="row">
+                <div>
+                    <SelectFile
+                        :field="model.file"
+                        style="padding-top: 57px;"
+                    />
+                </div>
 
+
+
+            </div>
         </form>
 
 
