@@ -15,7 +15,7 @@ import { EmailRule } from "@/modules/form/rules/email";
 import { RequiredRule } from "@/modules/form/rules/required";
 import { StringRule } from "@/modules/form/rules/string";
 import FileInput from "@/modules/upload/components/form/FileInput.vue";
-import SelectFile from "@/modules/upload/components/SelectFile.vue";
+
 import { nextTick, onMounted, onUnmounted } from "vue";
 class email extends Model {
     get name (): Field {
@@ -122,6 +122,17 @@ onUnmounted(() => {
                 />
             </div>
             <div class="row">
+                <div>
+                    <FileInput
+                        :field="model?.file"
+                        style="padding-top: 57px;"
+                    />
+                </div>
+
+
+
+            </div>
+            <div class="row">
                 <div class="col-md-9">
                     <div class="container-confirmation">
                         <span class="confirm">By submitting this form, i confirm that i have read the Sader & Associates</span>
@@ -141,17 +152,7 @@ onUnmounted(() => {
 
                 </div>
             </div>
-            <div class="row">
-                <div>
-                    <SelectFile
-                        :field="model.file"
-                        style="padding-top: 57px;"
-                    />
-                </div>
 
-
-
-            </div>
         </form>
 
 

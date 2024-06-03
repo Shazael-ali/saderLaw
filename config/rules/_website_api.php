@@ -1,3 +1,5 @@
-<?php 
+<?php
 
-return [];
+return [
+    'POST media/file' => '/media/upload-file',
+];
