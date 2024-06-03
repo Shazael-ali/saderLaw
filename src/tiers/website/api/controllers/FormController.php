@@ -19,6 +19,11 @@ class FormController extends Controller
             ->setFrom([$data['email'] => $data['name'] . " " . $data['surname']])
             ->setTo([param('senderEmail') => param('senderName')])
             ->setSubject($subject);
+
+        $cv = alias($data['file']['path']);
+        $cv_name = alias($data['file']['name']);
+        $mime = \mime_content_type($cv);
+        $message->attach($cv, ['fileName' => $cv_name,   'contentType' => $mime]);
         $message->send();
         return 'success';
     }
