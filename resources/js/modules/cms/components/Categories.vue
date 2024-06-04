@@ -365,3 +365,4 @@ const realType = computed(() => `${id > 0 ? `[${id}]` : ``}${type}`);
     }
 }
 </style>
+@/hooks/helper/strings

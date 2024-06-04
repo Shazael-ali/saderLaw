@@ -1,0 +1,16 @@
+.container-pdf {
+	position: absolute;
+	bottom: 0;
+	right: 0;
+	background-color: #8b2233;
+	padding: 30px;
+	border-radius: 12px 0 012px;
+	color: white;
+	.pdf {
+		background: url("#{$imagesPath}/pdf.svg") no-repeat left center;
+		width: 39px;
+		height: 36px;
+		background-size: contain;
+		cursor: pointer;
+	}
+}

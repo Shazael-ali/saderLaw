@@ -41,6 +41,18 @@ return [
 
     ],
     [
+        'name' => 'articles',
+        'label' => 'Articles',
+    ],[
+        'name'=> 'publications',
+        'label'=> 'Publications',
+    ],
+    [
+        'name'=> 'highlights',
+        'label'=> 'Highlights',
+    ],
+
+    [
         'name' => 'project',
         'label' => 'Project',
     ],

@@ -283,3 +283,4 @@ defineExpose({ goTo, increment, decrement, changeSize });
     }
 }
 </style>
+@/hooks/helper/functions

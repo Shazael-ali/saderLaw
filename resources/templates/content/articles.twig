@@ -1,0 +1,115 @@
+{# {{ model.attrs |json }} #}
+<div class="container">
+	<div class="row">
+		<div class="col-md-12">
+			<div class="back">
+				<div class="arrow-back">
+					<a href="/default/content?id=cms.contents.default.resources">
+
+
+						<web-icon path="mdiArrowLeft"></web-icon>
+						<div class="text">
+							Back
+						</div>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="row mb-5">
+		<div class="col-md-4">
+
+			<img src="{{ model.attrs.article_Image.url }}" class="img-fluid detailsNews-image" alt="news">
+
+
+		</div>
+		<div class="col-md-8">
+			<div class="row mt-1">
+				<div class="location-news" style="display:flex">
+					<div class="company">
+						<div class="pen"></div>
+						<div class="mr-5">Sader Law Association</div>
+
+
+					</div>
+					<div class="date">
+						<div class="calender"></div>
+						<div>16 . 03 . 2024</div>
+					</div>
+
+					<div class="location">
+
+						<div class="pin"></div>
+						<span>Paris</span>
+
+					</div>
+				</div>
+			</div>
+			<div class="row mt-3 mb-5">
+				<div>
+					<span class="marks">Intellectual Property</span>
+
+					<span class="marks">UNIFAB Expert</span>
+
+
+					<span class="marks">Brand Protection</span>
+
+
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<p style="font-size:17px">SADER & Associates is delighted to announce that our founding partner, attorney Rany Sader, will be speaking on the second day of the UNIFAB forum, "The Perspective of UNIFAB Experts," on March 22, 2024, from 11:20 a.m. to 12:50 p.m. The event will take place at Pavillon Dauphine in Paris.</p>
+
+					<p style="font-size:17px">Rany Sader, as a Lebanese expert associated with UNIFAB, is a seasoned legal strategist specializing in intellectual property rights, brand protection, and new technologies. He will provide valuable insights during this session.
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																		    Stay connected with us on our social media channels for more updates!</p>
+
+
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div>
+			<div class="titleborder-black">
+				MORE Articles
+
+			</div>
+
+		</div>
+
+
+	</div>
+	<div class="row  mt-4 mb-5">
+		{% contents type="articles"  limit="3"  %}
+
+		{% for articles in contents %}
+			<div class="col-md-4">
+
+				<a href="{{ articles.url }}" style="color: black;">
+
+
+					<div class="row">
+						<div class="col-md-6">
+
+							<img src="{{ articles.attrs.article_Image.url }}" class="img-fluid" alt="Responsive image">
+
+
+						</div>
+						<div class="col-md-6">{{articles.attrs.article_details[:200] ~ '...'}}</div>
+
+
+					</div>
+
+				</a>
+
+			</div>
+
+		{% endfor %}
+		{% endcontents %}
+
+
+	</div>
+
+</div>

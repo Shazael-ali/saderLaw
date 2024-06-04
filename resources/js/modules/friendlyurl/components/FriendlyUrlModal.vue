@@ -116,3 +116,4 @@ const save = (model: FriendlyUrl, done: (onlyStop?: boolean) => void) => {
         </template>
     </ModalForm>
 </template>
+@/hooks/helper/strings

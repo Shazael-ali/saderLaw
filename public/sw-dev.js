@@ -180,6 +180,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/patricia.png",
     "revision": "d19cb31af0d793b88191dcf3dacb1eb6"
   }, {
+    "url": "images/pdf.svg",
+    "revision": "28b4682553c6be4ad5e464797a5761ac"
+  }, {
     "url": "images/pen.svg",
     "revision": "2a2e3755dae4b75a1892ee7ad80aab73"
   }, {
@@ -188,6 +191,12 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
   }, {
     "url": "images/play.png",
     "revision": "f3e894859e33e2f3b8b496cd868cc9d2"
+  }, {
+    "url": "images/publication-arrow-white.svg",
+    "revision": "0f3f18f19642c78a7abb671cd1133850"
+  }, {
+    "url": "images/publication-arrow.svg",
+    "revision": "ffeba7394a3236237812cb238fd483c8"
   }, {
     "url": "images/quots.png",
     "revision": "a6a057a3d8fd6cb3d01e607da3adb3d7"
