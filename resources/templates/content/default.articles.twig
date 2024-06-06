@@ -19,8 +19,10 @@
 
 			<div class="card" style="width:20.6rem;border: 0;">
 				<div style="position: relative;">
-					<img class="card-img-top" style="width:100%;height:330px;border-radius: 18px;
-																																					" src="{{ article.attrs.article_Image.url }}" alt="Card image cap">
+
+
+					{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image': article.attrs.article_Image.url, 'video': article.attrs.video , 'height' : '330px' , type: 'pdf' })  | raw }}
+
 
 					<a class="container-pdf" href="{{ article.attrs.articles_pdf.url}}" target="_blank">
 
@@ -42,8 +44,8 @@
 
 
 					<div style="display: flex;
-																																																																																																																																																																																																																				    align-items: center;
-																																																																																																																																																																																																																				    justify-content: space-between;">
+																																																																																																																																																																																																																																																																																																																																																																																																																																						    align-items: center;
+																																																																																																																																																																																																																																																																																																																																																																																																																																						    justify-content: space-between;">
 
 						<a href="{{ article.url }}" class="btn btn-primary mt-5">READ MORE</a>
 

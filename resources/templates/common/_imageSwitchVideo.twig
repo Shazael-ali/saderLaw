@@ -2,11 +2,14 @@
 
 
 	{# <img src="{{ content.attrs.image.url }}" class="img-fluid" alt="Responsive image"> #}
-	<img src="{{ image }}" alt="Responsive image">
+	<img src="{{ image }}" style="height: {{ height }}; width:100%;" alt=" responsive image">
 
 
 {% elseif video is not empty %}
-	<div class="video">
+	<div class="video" style="height: {{ height }} ;
+																				    overflow: hidden;
+																				    border-radius: 29px;">
+
 		<iframe src="{{ 'https://www.youtube.com/embed/' ~ video }}" title="YouTube video" allowfullscreen style="width: 100%; height: 100%;"></iframe>
 
 	</div>

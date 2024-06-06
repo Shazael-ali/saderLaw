@@ -2,10 +2,16 @@
 	border-radius: 20px;
 	width: 100%;
 }
-.location-news {
+.mark-details {
 	display: flex;
-	.company {
+	@include xs {
+		flex-direction: column;
+	}
+	.icon-container {
 		display: flex;
+		@include xs {
+			margin: 5px 0;
+		}
 		.pen {
 			width: 20px;
 			height: 20px;
@@ -14,28 +20,37 @@
 			margin-right: 10px;
 			background-repeat: no-repeat;
 		}
-	}
-	.date {
-		display: flex;
-		margin: 0 20px;
 		.calender {
 			width: 20px;
 			height: 20px;
 			background: url("#{$imagesPath}/calender.svg");
 			background-size: contain;
-			margin: 0 10px;
+			margin-right: 10px;
 			background-repeat: no-repeat;
 		}
-	}
-	.location {
-		display: flex;
-		margin: 0 10px;
-		.pin {
+		.marker {
 			width: 20px;
 			height: 20px;
 			background: url("#{$imagesPath}/pin-location.svg");
 			background-size: contain;
 			background-repeat: no-repeat;
+			margin-right: 10px;
+		}
+	}
+}
+.location-news {
+	display: flex;
+	.company {
+		display: flex;
+	}
+	.date {
+		display: flex;
+		margin: 0 20px;
+	}
+	.location {
+		display: flex;
+		margin: 0 10px;
+		.pin {
 		}
 	}
 }
@@ -43,7 +58,8 @@
 	background-color: #8b2233;
 	color: white;
 	padding: 6px;
-	margin-right: 10px;
+	margin: 5px 10px;
+	width: fit-content;
 	font-weight: 400;
 }
 .more-news {

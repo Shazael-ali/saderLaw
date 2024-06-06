@@ -13,6 +13,8 @@ $setting->col1()->field("article_details")->label("Details")->type("text");
 
 $setting->col1()->field('date')->type('date')->label('Date');
 
+$setting->col2()->field('video')->type('string')->label('Video ID ');
+
 
 
 
