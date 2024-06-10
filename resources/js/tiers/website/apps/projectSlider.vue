@@ -103,11 +103,7 @@ const slideRight = () => {
                     >
                         <div class="project-title">{{ item.attrs.text }}</div>
                         <div class="project-details">{{ item.attrs.paragrah }}</div>
-                        <div class="meduim-button ">
 
-
-                            <a :href="item.url">LEARN MORE</a>
-                        </div>
                     </div>
                 </div>
 

@@ -20,7 +20,8 @@
 	<div class="row mb-5">
 		<div class="col-md-4">
 
-			<img src="{{ model.attrs.article_Image.url }}" class="img-fluid detailsNews-image" alt="news">
+
+			{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image': model.attrs.article_Image.url, 'video': model.attrs.video , 'height' : '330px'  })  | raw }}
 
 
 		</div>
@@ -33,7 +34,9 @@
 
 						<div class="pen"></div>
 
-						sader Law Association
+
+						{{ model.attrs.writer }}
+
 					</div>
 					<div class='me-3 icon-container'>
 
@@ -41,7 +44,8 @@
 						<div class="calender"></div>
 
 
-						16.3.2024
+						{{ model.attrs.date | date("d. m .Y") }}
+
 
 					</div>
 
@@ -52,7 +56,7 @@
 						<div class="marker"></div>
 
 
-						locations
+						{{ model.attrs.location }}
 
 					</div>
 
@@ -63,21 +67,26 @@
 			</div>
 			<div class="row my-3">
 
-				<span class="marks">Intellectual Property</span>
+				{% for markers in model.attrs['Tags'] %}
 
-				<span class="marks">UNIFAB Expert</span>
+					<span class="marks">{{ markers.tag}}</span>
 
 
-				<span class="marks">Brand Protection</span>
+				{% endfor %}
 
 
 			</div>
 			<div class="row">
-				<div class="col-md-12">
-					<p style="font-size:17px">SADER & Associates is delighted to announce that our founding partner, attorney Rany Sader, will be speaking on the second day of the UNIFAB forum, "The Perspective of UNIFAB Experts," on March 22, 2024, from 11:20 a.m. to 12:50 p.m. The event will take place at Pavillon Dauphine in Paris.</p>
+				<div class="col-md-12 text-justify">
 
-					<p style="font-size:17px">Rany Sader, as a Lebanese expert associated with UNIFAB, is a seasoned legal strategist specializing in intellectual property rights, brand protection, and new technologies. He will provide valuable insights during this session.
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																								    Stay connected with us on our social media channels for more updates!</p>
+					<p style="font-size:17px">
+						{{ model.attrs.article_details }}
+
+					</p>
+
+
+					<p style="font-size:17px">
+						{{ model.attrs.article_inner }}</p>
 
 
 				</div>
@@ -97,28 +106,34 @@
 	</div>
 	<div class="row  mt-4 mb-5">
 		{% contents type="articles"  limit="3"  %}
-
 		{% for articles in contents %}
-			<div class="col-md-4">
+			{% if model.id !=  articles.id %}
+				<div class="col-md-4">
 
-				<a href="{{ articles.url }}" style="color: black;">
+
+					<a href="{{ articles.url }}" style="color: black;text-decoration:none">
 
 
-					<div class="row">
-						<div class="col-md-6">
+						<div class="row">
+							<div class="col-md-6">
 
-							<img src="{{ articles.attrs.article_Image.url }}" class="img-fluid" alt="Responsive image">
+
+								{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image': articles.attrs.article_Image.url, 'video': articles.attrs.video , 'height' : '200px'  })  | raw }}
+
+
+							</div>
+							<div class="col-md-6 text-justify">{{articles.attrs.article_details[:200] ~ '...'}}</div>
 
 
 						</div>
-						<div class="col-md-6">{{articles.attrs.article_details[:200] ~ '...'}}</div>
+
+					</a>
+
+				</div>
 
 
-					</div>
+			{% endif %}
 
-				</a>
-
-			</div>
 
 		{% endfor %}
 		{% endcontents %}

@@ -46,6 +46,7 @@
 		"editorjs-text-color-plugin": "^2.0.4",
 		"jquery": "^3.7.0",
 		"libphonenumber-js": "^1.10.44",
+		"mark-js": "^0.11.1",
 		"mitt": "^3.0.1",
 		"motion": "^10.17.0",
 		"outdent": "^0.8.0",
@@ -62,12 +63,14 @@
 		"vue3-google-map": "^0.20.0"
 	},
 	"devDependencies": {
+		"@types/google.maps": "^3.55.9",
 		"@vitejs/plugin-legacy": "^4.1.1",
 		"@vitejs/plugin-vue": "^4.2.3",
 		"chalk": "^4",
 		"chokidar": "^3.5.3",
 		"cli-box": "^6.0.10",
 		"dotenv": "^16.3.1",
+		"mark.js": "^8.11.1",
 		"md5js": "^1.0.7",
 		"midas": "^2.0.3",
 		"minimist": "^1.2.8",
@@ -78,7 +81,6 @@
 		"tslib": "^2.6.1",
 		"typescript": "^5.1.6",
 		"vite": "^4.4.7",
-		"vite-plugin-pwa": "^0.16.4",
-		"@types/google.maps": "^3.55.9"
+		"vite-plugin-pwa": "^0.16.4"
 	}
 }

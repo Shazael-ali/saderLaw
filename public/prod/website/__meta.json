@@ -1,11 +1,11 @@
 {
-  "_Button.a06b8239.js": {
-    "file": "chunk/Button.a06b8239.js",
+  "_Button.84c9bb16.js": {
+    "file": "chunk/Button.84c9bb16.js",
     "imports": [
       "_m65f5fa544a1740a1.214c6179.js",
       "_m6da39757f54588d4.7f61163d.js",
       "_Button.vue_vue_type_style_index_0_scoped_db4ab92b_lang.053b0993.js",
-      "_mf9abf691f893f8d3.21325e4e.js"
+      "_mf9abf691f893f8d3.c5451123.js"
     ]
   },
   "_Button.vue_vue_type_style_index_0_scoped_db4ab92b_lang.053b0993.js": {
@@ -17,10 +17,10 @@
       "_m65f5fa544a1740a1.214c6179.js"
     ]
   },
-  "_EditorView.vue_vue_type_style_index_0_lang.ee41b727.js": {
-    "file": "chunk/EditorView.vue_vue_type_style_index_0_lang.ee41b727.js",
+  "_EditorView.vue_vue_type_style_index_0_lang.38cbd92f.js": {
+    "file": "chunk/EditorView.vue_vue_type_style_index_0_lang.38cbd92f.js",
     "imports": [
-      "_mf9abf691f893f8d3.21325e4e.js",
+      "_mf9abf691f893f8d3.c5451123.js",
       "_strings.bf0433fd.js",
       "_m4b0a411a2715d124.38d19e1c.js",
       "_m65f5fa544a1740a1.214c6179.js",
@@ -30,24 +30,24 @@
   "_StringInput.vue_vue_type_style_index_0_lang.cd372fb8.js": {
     "file": "chunk/StringInput.vue_vue_type_style_index_0_lang.cd372fb8.js"
   },
-  "_api.3aaef5ff.js": {
-    "file": "chunk/api.3aaef5ff.js",
+  "_api.64a04d53.js": {
+    "file": "chunk/api.64a04d53.js",
     "imports": [
       "_mb65ad4d611c0eddb.2a6d6026.js",
       "_CloseButton.vue_vue_type_script_setup_true_lang.f2a25f6d.js",
       "_m65f5fa544a1740a1.214c6179.js",
       "_m6da39757f54588d4.7f61163d.js",
       "_m894487a3c8d2fafa.ba09805d.js",
-      "_mf9abf691f893f8d3.21325e4e.js",
+      "_mf9abf691f893f8d3.c5451123.js",
       "_m7ff43e3c2ceb3da7.106b9985.js",
       "_metadata.b8abafd4.js"
     ]
   },
-  "_app.b26498d4.js": {
-    "file": "chunk/app.b26498d4.js",
+  "_app.133bd826.js": {
+    "file": "chunk/app.133bd826.js",
     "imports": [
       "_m3de319be7aade402.1a2e4a92.js",
-      "_mf9abf691f893f8d3.21325e4e.js"
+      "_mf9abf691f893f8d3.c5451123.js"
     ]
   },
   "_m110db13e4dc1cf62.8746c87e.js": {
@@ -102,6 +102,12 @@
   "_m894487a3c8d2fafa.ba09805d.js": {
     "file": "chunk/m894487a3c8d2fafa.ba09805d.js"
   },
+  "_m94db36077e4c848d.a3a3aefb.js": {
+    "file": "chunk/m94db36077e4c848d.a3a3aefb.js",
+    "imports": [
+      "_m3f4393ee064415a4.0e32d821.js"
+    ]
+  },
   "_mb65ad4d611c0eddb.2a6d6026.js": {
     "file": "chunk/mb65ad4d611c0eddb.2a6d6026.js",
     "imports": [
@@ -123,8 +129,8 @@
   "_mf8968d6d9044cb78.cd372fb8.js": {
     "file": "chunk/mf8968d6d9044cb78.cd372fb8.js"
   },
-  "_mf9abf691f893f8d3.21325e4e.js": {
-    "file": "chunk/mf9abf691f893f8d3.21325e4e.js",
+  "_mf9abf691f893f8d3.c5451123.js": {
+    "file": "chunk/mf9abf691f893f8d3.c5451123.js",
     "imports": [
       "_m65f5fa544a1740a1.214c6179.js",
       "_m894487a3c8d2fafa.ba09805d.js"
@@ -134,16 +140,16 @@
     "file": "chunk/strings.bf0433fd.js"
   },
   "resources/js/tiers/website/startup/Content.ts": {
-    "file": "apps/content.cd1f0d6b.js",
+    "file": "apps/content.b0e2cd96.js",
     "imports": [
-      "_app.b26498d4.js",
-      "_EditorView.vue_vue_type_style_index_0_lang.ee41b727.js",
+      "_app.133bd826.js",
+      "_EditorView.vue_vue_type_style_index_0_lang.38cbd92f.js",
       "_m65f5fa544a1740a1.214c6179.js",
       "_m3de319be7aade402.1a2e4a92.js",
       "_m70dbbcb1127c88ad.71ba0ef2.js",
       "_m6da39757f54588d4.7f61163d.js",
       "_m894487a3c8d2fafa.ba09805d.js",
-      "_mf9abf691f893f8d3.21325e4e.js",
+      "_mf9abf691f893f8d3.c5451123.js",
       "_strings.bf0433fd.js",
       "_m4b0a411a2715d124.38d19e1c.js"
     ],
@@ -151,23 +157,23 @@
     "src": "resources/js/tiers/website/startup/Content.ts"
   },
   "resources/js/tiers/website/startup/Test.ts": {
-    "file": "apps/test.23c9f244.js",
+    "file": "apps/test.7d660289.js",
     "imports": [
-      "_app.b26498d4.js",
+      "_app.133bd826.js",
       "_m65f5fa544a1740a1.214c6179.js",
       "_m6da39757f54588d4.7f61163d.js",
       "_m894487a3c8d2fafa.ba09805d.js",
       "_m3de319be7aade402.1a2e4a92.js",
       "_m70dbbcb1127c88ad.71ba0ef2.js",
-      "_mf9abf691f893f8d3.21325e4e.js"
+      "_mf9abf691f893f8d3.c5451123.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/Test.ts"
   },
   "resources/js/tiers/website/startup/banner.ts": {
-    "file": "apps/banner.6dc0623f.js",
+    "file": "apps/banner.145fb884.js",
     "imports": [
-      "_app.b26498d4.js",
+      "_app.133bd826.js",
       "_strings.bf0433fd.js",
       "_metadata.b8abafd4.js",
       "_m3de319be7aade402.1a2e4a92.js",
@@ -175,7 +181,7 @@
       "_m65f5fa544a1740a1.214c6179.js",
       "_mb65ad4d611c0eddb.2a6d6026.js",
       "_m894487a3c8d2fafa.ba09805d.js",
-      "_mf9abf691f893f8d3.21325e4e.js",
+      "_mf9abf691f893f8d3.c5451123.js",
       "_m70dbbcb1127c88ad.71ba0ef2.js",
       "_m110db13e4dc1cf62.8746c87e.js"
     ],
@@ -183,13 +189,13 @@
     "src": "resources/js/tiers/website/startup/banner.ts"
   },
   "resources/js/tiers/website/startup/form.ts": {
-    "file": "apps/form.20bfd71a.js",
+    "file": "apps/form.872c081b.js",
     "imports": [
-      "_app.b26498d4.js",
-      "_mf9abf691f893f8d3.21325e4e.js",
-      "_api.3aaef5ff.js",
+      "_app.133bd826.js",
+      "_mf9abf691f893f8d3.c5451123.js",
+      "_api.64a04d53.js",
       "_metadata.b8abafd4.js",
-      "_Button.a06b8239.js",
+      "_Button.84c9bb16.js",
       "_mb65ad4d611c0eddb.2a6d6026.js",
       "_m65f5fa544a1740a1.214c6179.js",
       "_m894487a3c8d2fafa.ba09805d.js",
@@ -209,10 +215,31 @@
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/form.ts"
   },
-  "resources/js/tiers/website/startup/locationBanner.ts": {
-    "file": "apps/locationbanner.f969715b.js",
+  "resources/js/tiers/website/startup/latestNews.ts": {
+    "file": "apps/latestnews.6c65185d.js",
     "imports": [
-      "_app.b26498d4.js",
+      "_app.133bd826.js",
+      "_api.64a04d53.js",
+      "_m65f5fa544a1740a1.214c6179.js",
+      "_m6da39757f54588d4.7f61163d.js",
+      "_m894487a3c8d2fafa.ba09805d.js",
+      "_m3de319be7aade402.1a2e4a92.js",
+      "_m70dbbcb1127c88ad.71ba0ef2.js",
+      "_mf9abf691f893f8d3.c5451123.js",
+      "_mb65ad4d611c0eddb.2a6d6026.js",
+      "_m110db13e4dc1cf62.8746c87e.js",
+      "_CloseButton.vue_vue_type_script_setup_true_lang.f2a25f6d.js",
+      "_m7ff43e3c2ceb3da7.106b9985.js",
+      "_m3f4393ee064415a4.0e32d821.js",
+      "_metadata.b8abafd4.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/website/startup/latestNews.ts"
+  },
+  "resources/js/tiers/website/startup/locationBanner.ts": {
+    "file": "apps/locationbanner.7fb39271.js",
+    "imports": [
+      "_app.133bd826.js",
       "_m23e235cfe56c2f41.8b812be4.js",
       "_m3f4393ee064415a4.0e32d821.js",
       "_m65f5fa544a1740a1.214c6179.js",
@@ -220,15 +247,15 @@
       "_m894487a3c8d2fafa.ba09805d.js",
       "_m3de319be7aade402.1a2e4a92.js",
       "_m70dbbcb1127c88ad.71ba0ef2.js",
-      "_mf9abf691f893f8d3.21325e4e.js"
+      "_mf9abf691f893f8d3.c5451123.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/locationBanner.ts"
   },
   "resources/js/tiers/website/startup/map.ts": {
-    "file": "apps/map.b530a923.js",
+    "file": "apps/map.1e0e096a.js",
     "imports": [
-      "_app.b26498d4.js",
+      "_app.133bd826.js",
       "_Button.vue_vue_type_style_index_0_scoped_db4ab92b_lang.053b0993.js",
       "_mb65ad4d611c0eddb.2a6d6026.js",
       "_StringInput.vue_vue_type_style_index_0_lang.cd372fb8.js",
@@ -238,30 +265,30 @@
       "_m70dbbcb1127c88ad.71ba0ef2.js",
       "_m6da39757f54588d4.7f61163d.js",
       "_m894487a3c8d2fafa.ba09805d.js",
-      "_mf9abf691f893f8d3.21325e4e.js",
+      "_mf9abf691f893f8d3.c5451123.js",
       "_m110db13e4dc1cf62.8746c87e.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/map.ts"
   },
   "resources/js/tiers/website/startup/news.ts": {
-    "file": "apps/news.3a951434.js",
+    "file": "apps/news.5e02b0e4.js",
     "imports": [
-      "_app.b26498d4.js",
+      "_app.133bd826.js",
       "_m65f5fa544a1740a1.214c6179.js",
       "_m6da39757f54588d4.7f61163d.js",
       "_m894487a3c8d2fafa.ba09805d.js",
       "_m3de319be7aade402.1a2e4a92.js",
       "_m70dbbcb1127c88ad.71ba0ef2.js",
-      "_mf9abf691f893f8d3.21325e4e.js"
+      "_mf9abf691f893f8d3.c5451123.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/news.ts"
   },
   "resources/js/tiers/website/startup/people.ts": {
-    "file": "apps/people.a4c22a66.js",
+    "file": "apps/people.8096222d.js",
     "imports": [
-      "_app.b26498d4.js",
+      "_app.133bd826.js",
       "_m23e235cfe56c2f41.8b812be4.js",
       "_m3f4393ee064415a4.0e32d821.js",
       "_m65f5fa544a1740a1.214c6179.js",
@@ -269,29 +296,29 @@
       "_m894487a3c8d2fafa.ba09805d.js",
       "_m3de319be7aade402.1a2e4a92.js",
       "_m70dbbcb1127c88ad.71ba0ef2.js",
-      "_mf9abf691f893f8d3.21325e4e.js"
+      "_mf9abf691f893f8d3.c5451123.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/people.ts"
   },
   "resources/js/tiers/website/startup/popup.ts": {
-    "file": "apps/popup.806da9a0.js",
+    "file": "apps/popup.e10e58d7.js",
     "imports": [
-      "_app.b26498d4.js",
+      "_app.133bd826.js",
       "_m65f5fa544a1740a1.214c6179.js",
       "_m6da39757f54588d4.7f61163d.js",
       "_m894487a3c8d2fafa.ba09805d.js",
       "_m3de319be7aade402.1a2e4a92.js",
       "_m70dbbcb1127c88ad.71ba0ef2.js",
-      "_mf9abf691f893f8d3.21325e4e.js"
+      "_mf9abf691f893f8d3.c5451123.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/popup.ts"
   },
   "resources/js/tiers/website/startup/projectSlider.ts": {
-    "file": "apps/projectslider.050decd4.js",
+    "file": "apps/projectslider.7c65f4bc.js",
     "imports": [
-      "_app.b26498d4.js",
+      "_app.133bd826.js",
       "_m23e235cfe56c2f41.8b812be4.js",
       "_m3f4393ee064415a4.0e32d821.js",
       "_m65f5fa544a1740a1.214c6179.js",
@@ -299,15 +326,15 @@
       "_m894487a3c8d2fafa.ba09805d.js",
       "_m3de319be7aade402.1a2e4a92.js",
       "_m70dbbcb1127c88ad.71ba0ef2.js",
-      "_mf9abf691f893f8d3.21325e4e.js"
+      "_mf9abf691f893f8d3.c5451123.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/projectSlider.ts"
   },
   "resources/js/tiers/website/startup/projects.ts": {
-    "file": "apps/projects.ff2f5775.js",
+    "file": "apps/projects.f4547539.js",
     "imports": [
-      "_app.b26498d4.js",
+      "_app.133bd826.js",
       "_m23e235cfe56c2f41.8b812be4.js",
       "_m3f4393ee064415a4.0e32d821.js",
       "_m65f5fa544a1740a1.214c6179.js",
@@ -315,22 +342,22 @@
       "_m894487a3c8d2fafa.ba09805d.js",
       "_m3de319be7aade402.1a2e4a92.js",
       "_m70dbbcb1127c88ad.71ba0ef2.js",
-      "_mf9abf691f893f8d3.21325e4e.js"
+      "_mf9abf691f893f8d3.c5451123.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/projects.ts"
   },
   "resources/js/tiers/website/startup/publicationShow.ts": {
-    "file": "apps/publicationshow.e9736568.js",
+    "file": "apps/publicationshow.8bd15b0e.js",
     "imports": [
-      "_app.b26498d4.js",
-      "_api.3aaef5ff.js",
+      "_app.133bd826.js",
+      "_api.64a04d53.js",
       "_m65f5fa544a1740a1.214c6179.js",
       "_m6da39757f54588d4.7f61163d.js",
       "_m894487a3c8d2fafa.ba09805d.js",
       "_m3de319be7aade402.1a2e4a92.js",
       "_m70dbbcb1127c88ad.71ba0ef2.js",
-      "_mf9abf691f893f8d3.21325e4e.js",
+      "_mf9abf691f893f8d3.c5451123.js",
       "_mb65ad4d611c0eddb.2a6d6026.js",
       "_m110db13e4dc1cf62.8746c87e.js",
       "_CloseButton.vue_vue_type_script_setup_true_lang.f2a25f6d.js",
@@ -341,10 +368,10 @@
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/publicationShow.ts"
   },
-  "resources/js/tiers/website/startup/splider.ts": {
-    "file": "apps/splider.90d96a6b.js",
+  "resources/js/tiers/website/startup/resources.ts": {
+    "file": "apps/resources.dd2fc495.js",
     "imports": [
-      "_app.b26498d4.js",
+      "_app.133bd826.js",
       "_m23e235cfe56c2f41.8b812be4.js",
       "_m3f4393ee064415a4.0e32d821.js",
       "_m65f5fa544a1740a1.214c6179.js",
@@ -352,15 +379,45 @@
       "_m894487a3c8d2fafa.ba09805d.js",
       "_m3de319be7aade402.1a2e4a92.js",
       "_m70dbbcb1127c88ad.71ba0ef2.js",
-      "_mf9abf691f893f8d3.21325e4e.js"
+      "_mf9abf691f893f8d3.c5451123.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/website/startup/resources.ts"
+  },
+  "resources/js/tiers/website/startup/search.ts": {
+    "file": "apps/search.91b55930.js",
+    "imports": [
+      "_app.133bd826.js",
+      "_mf9abf691f893f8d3.c5451123.js",
+      "_m65f5fa544a1740a1.214c6179.js",
+      "_m6da39757f54588d4.7f61163d.js",
+      "_m894487a3c8d2fafa.ba09805d.js",
+      "_m3de319be7aade402.1a2e4a92.js",
+      "_m70dbbcb1127c88ad.71ba0ef2.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/website/startup/search.ts"
+  },
+  "resources/js/tiers/website/startup/splider.ts": {
+    "file": "apps/splider.8c4d7faf.js",
+    "imports": [
+      "_app.133bd826.js",
+      "_m23e235cfe56c2f41.8b812be4.js",
+      "_m3f4393ee064415a4.0e32d821.js",
+      "_m65f5fa544a1740a1.214c6179.js",
+      "_m6da39757f54588d4.7f61163d.js",
+      "_m894487a3c8d2fafa.ba09805d.js",
+      "_m3de319be7aade402.1a2e4a92.js",
+      "_m70dbbcb1127c88ad.71ba0ef2.js",
+      "_mf9abf691f893f8d3.c5451123.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/splider.ts"
   },
   "resources/js/tiers/website/startup/testimonials.ts": {
-    "file": "apps/testimonials.c6a44af7.js",
+    "file": "apps/testimonials.aee60c3e.js",
     "imports": [
-      "_app.b26498d4.js",
+      "_app.133bd826.js",
       "_m23e235cfe56c2f41.8b812be4.js",
       "_m3f4393ee064415a4.0e32d821.js",
       "_m65f5fa544a1740a1.214c6179.js",
@@ -368,15 +425,15 @@
       "_m894487a3c8d2fafa.ba09805d.js",
       "_m3de319be7aade402.1a2e4a92.js",
       "_m70dbbcb1127c88ad.71ba0ef2.js",
-      "_mf9abf691f893f8d3.21325e4e.js"
+      "_mf9abf691f893f8d3.c5451123.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/testimonials.ts"
   },
   "resources/js/tiers/website/startup/testing.ts": {
-    "file": "apps/testing.63e49d31.js",
+    "file": "apps/testing.27649443.js",
     "imports": [
-      "_app.b26498d4.js",
+      "_app.133bd826.js",
       "_m23e235cfe56c2f41.8b812be4.js",
       "_m3f4393ee064415a4.0e32d821.js",
       "_m65f5fa544a1740a1.214c6179.js",
@@ -384,42 +441,44 @@
       "_m70dbbcb1127c88ad.71ba0ef2.js",
       "_m6da39757f54588d4.7f61163d.js",
       "_m894487a3c8d2fafa.ba09805d.js",
-      "_mf9abf691f893f8d3.21325e4e.js"
+      "_mf9abf691f893f8d3.c5451123.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/testing.ts"
   },
   "resources/js/tiers/website/startup/video.ts": {
-    "file": "apps/video.9bfb37f0.js",
+    "file": "apps/video.61728837.js",
     "imports": [
-      "_app.b26498d4.js",
+      "_app.133bd826.js",
       "_m23e235cfe56c2f41.8b812be4.js",
       "_m65f5fa544a1740a1.214c6179.js",
       "_m6da39757f54588d4.7f61163d.js",
       "_m894487a3c8d2fafa.ba09805d.js",
       "_m3de319be7aade402.1a2e4a92.js",
       "_m70dbbcb1127c88ad.71ba0ef2.js",
-      "_mf9abf691f893f8d3.21325e4e.js"
+      "_mf9abf691f893f8d3.c5451123.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/video.ts"
   },
   "resources/js/tiers/website/website.ts": {
-    "file": "website.c37c6f4f.js",
+    "file": "website.71304947.js",
     "imports": [
-      "_mf9abf691f893f8d3.21325e4e.js",
+      "_mf9abf691f893f8d3.c5451123.js",
       "_m4b0a411a2715d124.38d19e1c.js",
-      "_Button.a06b8239.js",
+      "_Button.84c9bb16.js",
       "_m65f5fa544a1740a1.214c6179.js",
       "_m894487a3c8d2fafa.ba09805d.js",
       "_m6da39757f54588d4.7f61163d.js",
       "_Button.vue_vue_type_style_index_0_scoped_db4ab92b_lang.053b0993.js",
-      "_EditorView.vue_vue_type_style_index_0_lang.ee41b727.js",
+      "_EditorView.vue_vue_type_style_index_0_lang.38cbd92f.js",
       "_strings.bf0433fd.js",
       "_mb84a743f67a30773.fce5d1b8.js",
       "_CloseButton.vue_vue_type_script_setup_true_lang.f2a25f6d.js",
       "_mb65ad4d611c0eddb.2a6d6026.js",
-      "_m110db13e4dc1cf62.8746c87e.js"
+      "_m94db36077e4c848d.a3a3aefb.js",
+      "_m110db13e4dc1cf62.8746c87e.js",
+      "_m3f4393ee064415a4.0e32d821.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/website.ts"

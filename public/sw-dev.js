@@ -187,7 +187,7 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "revision": "2a2e3755dae4b75a1892ee7ad80aab73"
   }, {
     "url": "images/pin-location.svg",
-    "revision": "df76ebdbe5565d33f8a8b369fd7a1768"
+    "revision": "ec5e32b02717332a87284943ba580ed8"
   }, {
     "url": "images/play.png",
     "revision": "f3e894859e33e2f3b8b496cd868cc9d2"

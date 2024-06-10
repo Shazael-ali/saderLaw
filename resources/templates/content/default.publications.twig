@@ -8,38 +8,5 @@
 
 {% endcontent %}
 
-{# <div class="container highlight">
-
-	<div class="row my-5">
-		{% contents type="publications"  %}
-
-
-		{% for publication in contents %}
-			<a href="{{ publication.url }}">
-
-				<div class="col-md-12">
-
-					<div class="publication-container">
-						<div>
-							{{ publication.attrs.publications_title }}
-						</div>
-						<div class="arrow"></div>
-
-
-					</div>
-
-
-				</div>
-			</a>
-
-		{% endfor %}
-
-
-		{% endcontents %}
-
-
-	</div>
-
-</div> #}
 
 {{ 'publicationShow'  | vue()}}

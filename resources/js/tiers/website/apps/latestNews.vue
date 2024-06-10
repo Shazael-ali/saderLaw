@@ -1,0 +1,166 @@
+<script
+    setup
+    lang="ts"
+>
+import { onMounted, ref } from 'vue';
+import { api } from '../../../lib/api';
+
+
+
+const news = ref<any[]>([]);
+
+onMounted(() => {
+    api().get('/lastNews').then((res: any) => {
+        news.value = res.data;
+
+        console.log('data', res)
+    });
+});
+</script>
+
+
+<template>
+
+    <div class="news-container">
+
+        <div
+            v-for="(item, title, index) in news"
+            :key="index"
+        >
+
+            <a :href="item.url">
+
+                <div class="news-background insight">
+
+
+                    <img
+                        class="hidden"
+                        v-if="item.attrs.image"
+                        :src="item.attrs.image.url"
+                        alt="News Image"
+                        style="border-radius: 10px;"
+                    >
+                    <div
+                        class="hidden"
+                        v-else-if="item.attrs.video"
+                        style="border-radius: 15px;
+		                 overflow: hidden;"
+                    >
+                        <iframe
+                            :src="'https://www.youtube.com/embed/' + item.attrs.video"
+                            title="YouTube video"
+                            allowfullscreen
+                            style="width: 100%; height:  100%;"
+                        ></iframe>
+                    </div>
+
+
+                    <div class="details-news">
+                        <div>
+                            <div class="title"> {{ title }}</div>
+
+                            <div class="description"> {{ item.attrs.news }}</div>
+
+                        </div>
+                        <div class="date"> {{ item.attrs.date }}</div>
+
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</template>
+
+<style lang="scss">
+@import "@scss/bootstrap";
+
+.news-container {
+    display: flex;
+
+    @include max-screen(1000px) {
+        flex-direction: column;
+    }
+
+
+    .news-background {
+
+        background-color: #f5f5f5;
+        border-radius: 15px;
+        margin: 10px;
+        display: flex;
+        margin-right: 10px;
+        box-shadow: 5px 5px #88888830;
+        display: flex;
+        height: 334px;
+
+        @include max-screen(1450px) {
+            height: 260px;
+
+        }
+
+
+        .hidden {
+            @include max-screen(1450px) {
+                display: none;
+            }
+        }
+
+        .details-news {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem;
+            width: 50%;
+
+            @include max-screen(1450px) {
+                width: 100%;
+            }
+
+
+            @include xs {
+                padding: 22px !important;
+            }
+
+            .title {
+                font-weight: 700;
+                color: $primary;
+            }
+
+            .title:before {
+                content: "";
+                display: block;
+                width: 18%;
+                background-color: $primary;
+                height: 1px;
+                margin: 2px 0;
+
+                @include max-screen(948px) {
+                    width: 9%;
+                }
+            }
+
+            .description {
+                font-weight: 600;
+                margin-top: 5px;
+            }
+
+            .date {
+                color: $primary;
+            }
+        }
+
+        @include max-screen(948px) {
+            .image-width {
+                width: 0%;
+            }
+
+            .details-news {
+                // height: 200px;
+            }
+        }
+
+
+    }
+}
+</style>

@@ -14,63 +14,16 @@
 		</div>
 
 	</div>
+
+
 	<div class="row my-5">
+		{% contents type="articles"   %}
 
-		<div class="col-md-6 ">
-
-
-			<div class="resources-text-section" data-aos="fade-right" data-aos-easing="linear" data-aos-duration="1500">
+		{{ 'resources' |vue({content:contents}) }}
 
 
-				<div class="type-section">
-
-
-					{{ content.attrs.featured }}
-
-
-				</div>
-
-				<div class="title-section">
-
-					<p>
-						{{ content.attrs.title }}</p>
-
-
-				</div>
-				<div class="pargraph-section">
-
-
-					<p>{{ content.attrs.Paragrah }}</p>
-
-
-				</div>
-				<div class="meduim-button ">
-
-
-					CHECK ALL
-				</div>
-
-
-			</div>
-		</div>
-
-		<div class="col-md-6">
-			<div style="border-radius: 29px;height: 325px;overflow: hidden;" data-aos="zoom-in" data-aos-duration="3000">
-
-
-				{% if content.attrs.image is not empty %}
-					<img src="{{ content.attrs.image.url }}" class="img-fluid" alt="Responsive image">
-
-				{% elseif content.attrs.video is not empty %}
-					<iframe src="{{ 'https://www.youtube.com/embed/' ~ content.attrs.video }}" title="YouTube video" allowfullscreen style="width: 100%; height: 100%;"></iframe>
-
-				{% endif %}
-
-
-			</div>
-
-
-		</div>
+		{% endcontents %}
 
 	</div>
+
 </div>

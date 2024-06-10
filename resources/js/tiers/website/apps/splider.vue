@@ -241,81 +241,12 @@ onMounted(() => {
 
 
 
-    .news-background {
-        max-width: 50%;
-        background-color: #f5f5f5;
-
-        border-radius: 15px;
-        margin: 10px;
-        display: flex;
-        margin-right: 10px;
-
-        box-shadow: 5px 5px #88888830;
-
-        .details-news {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 2rem;
-
-
-
-            @include xs {
-                padding: 22px !important;
-            }
-
-            .title {
-                font-weight: 700;
-                color: $primary;
-            }
-
-            .title:before {
-                content: "";
-                display: block;
-                width: 18%;
-                background-color: $primary;
-                height: 1px;
-                margin: 2px 0;
-
-                @include max-screen(948px) {
-                    width: 9%;
-                }
-            }
-
-            .description {
-                font-weight: 600;
-                margin-top: 5px;
-            }
-
-            .date {
-                color: $primary;
-            }
-        }
-
-        @include max-screen(948px) {
-            .image-width {
-                width: 0%;
-            }
-
-            .details-news {
-                // height: 200px;
-            }
-        }
-
-
-    }
 
 
 
 }
 
-.grid {
-    background: url(../../images/image-grid.svg);
-    background-size: cover;
-    position: absolute;
-    width: 100%;
-    height: 100%;
-}
+
 
 .insight {
     transition: all .2s ease-in-out;

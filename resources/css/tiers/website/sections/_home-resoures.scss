@@ -8,9 +8,9 @@
 			}
 		}
 		.title-section {
-			font-weight: bold;
+			font-weight: 600;
 
-			@include font-size(2.1875);
+			@include font-size(1.6);
 			@include max-screen(767px) {
 				@include font-size(1.75);
 			}
@@ -21,30 +21,44 @@
 				@include font-size(0.9375);
 			}
 		}
+		a {
+			text-decoration: none;
+			padding: 14px;
+			background-color: $primary;
+			color: $white;
+			font-weight: 600;
+			border-radius: 9px;
+		}
+		a:hover {
+			border: 1px solid $primary;
+			color: $primary;
+			background-color: $white;
+		}
 	}
+}
 
-	// 	.video-background {
-	// 		position: relative;
-	// 		img {
-	// 			border-radius: 15px;
-	// 			box-shadow: 0 17px 28px -15px rgba(0, 0, 0, 0.6);
-	// 		}
-	// 		.play-position {
-	// 			position: absolute;
-	// 			width: 100%;
-	// 			height: 100%;
-	// 			display: flex;
-	// 			justify-content: center;
-	// 			align-items: center;
-	// 			.play-icon {
-	// 				background: url("#{$imagesPath}/play.png") no-repeat;
-	// 				background-size: cover;
-	// 				width: 106px;
-	// 				height: 106px;
-	// 			}
-	// 			.disable-icon {
-	// 				display: none;
-	// 			}
-	// 		}
-	// 	}
+.resourses-content {
+	display: flex;
+	@include xs {
+		flex-direction: column;
+	}
+	.resources-text-section {
+		width: 50%;
+		@include xs {
+			width: 100%;
+		}
+	}
+	.iframe-section {
+		width: 60%;
+
+		@include xs {
+			margin: 20px 0;
+			width: 100%;
+		}
+		&.video {
+			overflow: hidden;
+			border-radius: 29px;
+			height: 300px;
+		}
+	}
 }

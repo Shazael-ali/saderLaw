@@ -21,7 +21,7 @@
 				<div style="position: relative;">
 
 
-					{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image': article.attrs.article_Image.url, 'video': article.attrs.video , 'height' : '330px' , type: 'pdf' })  | raw }}
+					{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image': article.attrs.article_Image.url, 'video': article.attrs.video , 'height' : '330px'  })  | raw }}
 
 
 					<a class="container-pdf" href="{{ article.attrs.articles_pdf.url}}" target="_blank">
@@ -44,8 +44,8 @@
 
 
 					<div style="display: flex;
-																																																																																																																																																																																																																																																																																																																																																																																																																																						    align-items: center;
-																																																																																																																																																																																																																																																																																																																																																																																																																																						    justify-content: space-between;">
+																																																																																																																																																																																																																																																																																																																																																																																																																																													    align-items: center;
+																																																																																																																																																																																																																																																																																																																																																																																																																																													    justify-content: space-between;">
 
 						<a href="{{ article.url }}" class="btn btn-primary mt-5">READ MORE</a>
 
