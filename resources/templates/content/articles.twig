@@ -1,26 +1,28 @@
-{# {{ model.attrs |json }} #}
 <div class="container">
 	<div class="row">
-		<div class="col-md-12">
-			<div class="back">
-				<div class="arrow-back">
-					<a href="/default/content?id=cms.contents.default.resources">
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item">
+					<a href="{{ '/default/index' | url }}">{{ 'Home' | t }}</a>
+				</li>
+				<li class="breadcrumb-item">
 
 
-						<web-icon path="mdiArrowLeft"></web-icon>
-						<div class="text">
-							Back
-						</div>
-					</a>
-				</div>
-			</div>
-		</div>
+					<a href="{{ '/default/content?id=cms.contents.default.articles' | url }}">{{ 'Articles' | t }}</a>
+
+
+				</li>
+
+				<li class="breadcrumb-item active" aria-current="page">{{model.local.title}}</li>
+
+			</ol>
+		</nav>
+
 	</div>
+
 
 	<div class="row mb-5">
 		<div class="col-md-4">
-
-
 			{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image': model.attrs.article_Image.url, 'video': model.attrs.video , 'height' : '330px'  })  | raw }}
 
 
@@ -66,27 +68,28 @@
 
 			</div>
 			<div class="row my-3">
+				<div class="tags-list">
 
-				{% for markers in model.attrs['Tags'] %}
+					{% for markers in model.attrs['Tags'] %}
 
-					<span class="marks">{{ markers.tag}}</span>
+						<span class="marks" data-name="{{ markers.tag }}">{{ markers.tag}}</span>
 
 
-				{% endfor %}
+					{% endfor %}
+
+
+				</div>
 
 
 			</div>
 			<div class="row">
 				<div class="col-md-12 text-justify">
 
-					<p style="font-size:17px">
-						{{ model.attrs.article_details }}
+					<p class="content" style="font-size:17px">
+						{{ model.attrs.article_details | nl2br  }}
+
 
 					</p>
-
-
-					<p style="font-size:17px">
-						{{ model.attrs.article_inner }}</p>
 
 
 				</div>
@@ -108,24 +111,14 @@
 		{% contents type="articles"  limit="3"  %}
 		{% for articles in contents %}
 			{% if model.id !=  articles.id %}
-				<div class="col-md-4">
+				<div class="col-md-4 more">
 
 
-					<a href="{{ articles.url }}" style="color: black;text-decoration:none">
+					<a href="{{ articles.url }}" class="link-more">
 
 
-						<div class="row">
-							<div class="col-md-6">
+						<div class=" text-justify background">{{articles.attrs.article_details[:200] ~ '...'}}</div>
 
-
-								{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image': articles.attrs.article_Image.url, 'video': articles.attrs.video , 'height' : '200px'  })  | raw }}
-
-
-							</div>
-							<div class="col-md-6 text-justify">{{articles.attrs.article_details[:200] ~ '...'}}</div>
-
-
-						</div>
 
 					</a>
 

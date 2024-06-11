@@ -1,1 +1,0 @@
-import{d as t,b as s,i as o,B as n}from"./m65f5fa544a1740a1.214c6179.js";const c=t({inheritAttrs:!1,__name:"CloseButton",setup(a){return(e,r)=>(s(),o("button",n({type:"button",class:"btn-close","aria-label":"Close"},e.$attrs),null,16))}});export{c as _};

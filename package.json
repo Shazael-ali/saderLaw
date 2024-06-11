@@ -59,6 +59,7 @@
 		"vue": "^3.3.4",
 		"vue-debounce": "^4.0.0",
 		"vue-router": "^4.2.4",
+		"vue-truncate-collapsed": "^3.0.1",
 		"vue-video-player": "^6.0.0",
 		"vue3-google-map": "^0.20.0"
 	},

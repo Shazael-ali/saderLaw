@@ -40,12 +40,18 @@
 					<div class="card-title mb-4" style="background-color: #2A2A2A;width: fit-content;color: white;padding: 4px 5px;font-weight: 300;">{{article.attrs.date}}</div>
 
 
-					<p class="card-text" style="height:150px;text-align: justify">{{article.attrs.article_details}}</p>
+					<p
+						class="card-text" style="height:150px;text-align: justify">
+						{# {{article.attrs.article_details }} #}
+						{{article.attrs.article_details[:400] ~ '...' | nl2br }}
+
+
+					</p>
 
 
 					<div style="display: flex;
-																																																																																																																																																																																																																																																																																																																																																																																																																																													    align-items: center;
-																																																																																																																																																																																																																																																																																																																																																																																																																																													    justify-content: space-between;">
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																    align-items: center;
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																    justify-content: space-between;">
 
 						<a href="{{ article.url }}" class="btn btn-primary mt-5">READ MORE</a>
 

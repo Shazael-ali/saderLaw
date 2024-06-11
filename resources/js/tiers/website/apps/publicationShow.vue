@@ -20,11 +20,15 @@ const onMouseOver = (title: string) => {
     //  @mouseover="onMouseOver(`${title}`)"
     active.value = title;
 }
-
+const lastpublications = ref<any[]>([]);
 onMounted(() => {
     api().get('/publications').then((res: any) => {
         publications.value = res.data;
         console.log(publications.value)
+    });
+    api().get('/latestpublications').then((res: any) => {
+        lastpublications.value = res.data;
+        console.log(lastpublications.value);
     });
 });
 </script>

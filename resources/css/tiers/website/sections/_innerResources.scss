@@ -1,0 +1,13 @@
+.more {
+	.link-more {
+		text-decoration: none;
+		color: $black;
+		.background {
+			background-color: #f5f5f5;
+			padding: 30px;
+			border-radius: 15px;
+			height: 150px;
+			margin-bottom: 15px;
+		}
+	}
+}

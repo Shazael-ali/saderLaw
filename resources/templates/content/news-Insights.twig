@@ -1,26 +1,27 @@
 {# {{ model.attrs |json }} #}
 <div class="container">
 	<div class="row">
-		<div class="col-md-12">
-			<div class="back">
-				<div class="arrow-back">
-					<a href="/default/content?id=cms.contents.default.resources">
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item">
+					<a href="{{ '/default/index' | url }}">{{ 'Home' | t }}</a>
+				</li>
+				<li class="breadcrumb-item">
+					<a href="{{ '/default/content?id=cms.contents.default.resources' | url }}">{{ 'Resources' | t }}</a>
 
 
-						<web-icon path="mdiArrowLeft"></web-icon>
-						<div class="text">
-							Back
-						</div>
-					</a>
-				</div>
-			</div>
-		</div>
+				</li>
+
+				<li class="breadcrumb-item active" aria-current="page">{{model.local.title}}</li>
+
+			</ol>
+		</nav>
+
 	</div>
+
 
 	<div class="row mb-5">
 		<div class="col-md-4">
-
-
 			{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image': model.attrs.image.url, 'video': model.attrs.video , 'height' : '330px'  })  | raw }}
 
 
@@ -66,28 +67,30 @@
 
 			</div>
 			<div class="row my-3">
+				<div class="tags-list">
 
-				{% for markers in model.attrs['Tags'] %}
-
-					<span class="marks">{{ markers.tag}}</span>
+					{% for markers in model.attrs['Tags'] %}
 
 
-				{% endfor %}
+						<span class="marks" data-name="{{ markers.tag }}">{{ markers.tag}}</span>
+
+
+					{% endfor %}
+
+
+				</div>
 
 
 			</div>
+
 			<div class="row">
 				<div class="col-md-12 text-justify">
 
-					<p style="font-size:17px">
-						{{ model.attrs.news }}
+					<p class="content" style="font-size:17px">
+						{{ model.attrs.news | nl2br }}
 
 
 					</p>
-
-
-					<p style="font-size:17px">
-						{{ model.attrs.news_inner }}</p>
 
 
 				</div>
@@ -107,42 +110,36 @@
 	</div>
 	<div class="row  mt-4 mb-5">
 
-		{% categories type="news-Insights" sort=""  %}
-
+		{% categories type="news-Insights"  limit="3"  %}
 
 		{% for category in categories %}
-
-
 			{% for item in category.contents|slice(1,3)%}
 
+				{%  if model.id != item.id %}
 
-				<div class="col-md-4">
+					<div class="col-md-4 mb-3 more">
 
-					<a href="{{ item.url }}" style="text-decoration: none;
-																																																											    color: black;">
+						<a href="{{ item.url }}" class="link-more">
 
 
-						<div class="row">
-							<div class="col-md-6">
+							<div class="background">
 
-								<img src="{{ item.attrs.image.url }}" class="img-fluid" alt="Responsive image">
+
+								<div>{{item.attrs.news[:200] ~ '...'}}</div>
+
 
 							</div>
-							<div class="col-md-6">{{item.attrs.news[:200] ~ '...'}}</div>
 
+						</a>
+					</div>
 
-						</div>
-
-					</a>
-
-				</div>
+				{% endif %}
 
 
 			{% endfor %}
 		{% endfor %}
-
-
 		{% endcategories %}
-	</div>
 
+
+	</div>
 </div>

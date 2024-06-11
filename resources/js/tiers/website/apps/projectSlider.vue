@@ -24,7 +24,6 @@ const { content, url } = defineProps<Props>()
 console.log('Content:', content);
 
 
-
 const filteredContent = computed(() => {
     return content.filter(item => item.attrs.check === '1');
 });
@@ -103,6 +102,7 @@ const slideRight = () => {
                     >
                         <div class="project-title">{{ item.attrs.text }}</div>
                         <div class="project-details">{{ item.attrs.paragrah }}</div>
+
 
                     </div>
                 </div>

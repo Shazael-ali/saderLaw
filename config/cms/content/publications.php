@@ -10,7 +10,7 @@ $setting = new ContentType();
 $setting->col1()->field("publications_title")->label("Title")->type("string");
 
 $setting->col1()->field("image_publication")->label('Image')->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 2000 / 1500)->prop("crop", true);
-
+$setting->col1()->field("except")->Label("Except")->type("text");
 $setting->col1()->field('video')->label("Video ID")->type("string");
 
 
