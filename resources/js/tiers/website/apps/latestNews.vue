@@ -143,6 +143,7 @@ onMounted(() => {
 
             .description {
                 margin-top: 20px;
+                text-align: justify;
             }
 
             .date {
