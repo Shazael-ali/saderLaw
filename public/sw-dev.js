@@ -207,6 +207,9 @@ define(['./workbox-50944883'], (function (workbox) { 'use strict';
     "url": "images/SA-Logo-Grey.svg",
     "revision": "20a197340f130f03f2d91ed3f47b72a7"
   }, {
+    "url": "images/sader-loader.svg",
+    "revision": "12f637a0db282438a102d02d94dc3cb1"
+  }, {
     "url": "images/search-icon.png",
     "revision": "3113ecdb13c2826da49913bee75eb267"
   }, {

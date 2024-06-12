@@ -44,12 +44,10 @@ const search = () => {
         </template>
         <input
             type="text"
-            class="form-control"
             :placeholder="'Search...'"
             :value="modelValue"
             @input="changeValue($event)"
             @keydown.stop.enter="search"
-            @keydown.stop.esc="clear"
         />
         <template v-if="$slots['after-search']">
             <slot name="after-search"> </slot>
@@ -59,6 +57,7 @@ const search = () => {
             class="btn btn-primary"
             @click.prevent="search"
         >
+            search
             <!--<Icon :path="mdiSearchWeb" />-->
         </button>
         <template v-if="$slots['end-search']">
