@@ -189,7 +189,7 @@
     "src": "resources/js/tiers/website/startup/form.ts"
   },
   "resources/js/tiers/website/startup/latestNews.ts": {
-    "file": "apps/latestnews.f8ce3279.js",
+    "file": "apps/latestnews.58f87489.js",
     "imports": [
       "_app.7d23d444.js",
       "_api.aa836cc8.js",

@@ -60,7 +60,7 @@ onMounted(() => {
                         <div>
                             <div class="title"> {{ title }}</div>
 
-                            <div class="description"> {{ item.attrs.news }}</div>
+                            <div class="description"> {{ item.attrs.news.substring(0, 200) }}</div>
 
                         </div>
                         <div class="date"> {{ item.attrs.date }}</div>
@@ -142,8 +142,7 @@ onMounted(() => {
             }
 
             .description {
-                font-weight: 600;
-                margin-top: 5px;
+                margin-top: 20px;
             }
 
             .date {
