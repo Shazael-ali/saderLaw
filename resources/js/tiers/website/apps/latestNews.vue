@@ -24,8 +24,9 @@ onMounted(() => {
     <div class="news-container">
 
         <div
-            v-for="(item, title, index) in news"
+            v-for="(item, title, index) in  news "
             :key="index"
+            style="min-width: 500px;"
         >
 
             <a :href="item.url">

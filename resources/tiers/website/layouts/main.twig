@@ -10,7 +10,6 @@
 
 {% endblock %}
 
-
 {% block content %}
 	{% set viewContent = content %}
 
@@ -87,7 +86,7 @@
 						<div class="col-md-2 section-search-contact" style="width:11%;  margin-left: 40px;">
 
 
-							<div class="" style="padding-top: 4px;">
+							<div style="padding-top: 4px;">
 								<div class="search">
 									<div class="section-search">
 
@@ -126,43 +125,17 @@
 
 
 	{% contents type="praticeareas"  %}
-
-
 	<div class="popup hide" id='show'>
-
-
 		<div class="col-md-12">
-			<div
-				class="container">
-				{# <div class="row">
-																																																									<div class="col-8">
-																																																										<div class="title-area">
-																																																											{% content "cms.contents.default.praticeareas" %}
-				
-																																																											{{ content.attrs.title }}
-																																																											{% endcontent %}
-				
-				
-																																																										</div>
-				
-																																																									</div>
-																																																								</div> #}
+			<div class="container">
 				<div class="row">
 					{% for pratice in contents %}
-
-
 						<div class="col-md-3">
 							<a href="{{ pratice.url }}">
-
-
 								<div style="width: 100%;">
-
-
 									<div class="pratice-section">
 
 										<div class="title">{{ pratice.title }}</div>
-
-
 										<div class="sub-title" style="width:80%">{{ pratice.sub_title }}</div>
 
 									</div>
@@ -183,17 +156,10 @@
 		</div>
 
 	</div>
-
-
 	{% endcontents %}
 	<div class='sidebar'>
-
-
 		<div id='close'>&#10006;</div>
-
-
 		<div class="menu">
-
 			<ul>
 				<li>{{ "Who We are" | link("/default/content", { id: 'cms.contents.default.about'}) }}</li>
 				<li>{{ "People" | link("/default/contents", { type: 'people' }) }}</li>
@@ -240,14 +206,15 @@
 
 	</div>
 </div>
+
 <main class="body-wrapper">{{ viewContent | raw }}</main>
+
 <footer class="footer-wrapper">
 	<div class="container mt-3">
 		<div class="row border-bottom">
 			<div class="col-md-2 logo"></div>
 			<div class="col-md-8  section-menu">
 				<ul>
-
 					<li>{{ "Who We are" | link("/default/content", { id: 'cms.contents.default.about'})}}</li>
 
 					<li>{{ "People" | link("/default/contents", { type: 'people'  })}}</li>

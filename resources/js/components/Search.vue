@@ -27,20 +27,7 @@ const search = () => {
 </script>
 <template>
     <div class="input-group search-input-group">
-        <template v-if="$slots['start-search']">
-            <slot name="start-search"> </slot>
-        </template>
-        <button
-            v-if="modelValue !== ''"
-            type="button"
-            class="btn btn-primary"
-            @click="clear"
-        >
-            <Icon :path="mdiClose" />
-        </button>
-        <template v-if="$slots['before-search']">
-            <slot name="before-search"> </slot>
-        </template>
+
         <input
             type="text"
             class="form-control"

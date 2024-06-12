@@ -6,36 +6,16 @@
 			</li>
 
 
-			<li
-				class="breadcrumb-item">
-				{# <a href="{{ 'https://sader.local/default/contents?type=people' | url }}">{{ 'Our People' | t }}</a> #}
-				{{ "Our People" 	| link("/default/contents", { type: 'people'  })}}
-
-
+			<li class="breadcrumb-item">
+				{{ "People" 	| link("/default/contents", { type: 'people'  })}}
 			</li>
 			<li class="breadcrumb-item active" aria-current="page">{{model.attrs.name}}</li>
-
-
 		</ol>
 	</nav>
-
 </div>
 
 <div class="container">
-	<div class="row">
-		<div class="col-md-12">
-			<div class="back">
-				<div class="arrow-back">
-					<a href="/default/contents?type=people">
-						<web-icon path="mdiArrowLeft"></web-icon>
-						<div class="text">
-							Back
-						</div>
-					</a>
-				</div>
-			</div>
-		</div>
-	</div>
+
 	<div class="row">
 		<div class="col-md-6">
 			<div class="row">

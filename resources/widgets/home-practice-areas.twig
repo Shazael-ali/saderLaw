@@ -17,13 +17,8 @@
 		<div class="row">
 
 			<div class="col-12" data-aos="fade-right" data-aos-easing="linear" data-aos-duration="1200">
-
-
 				<p class="pratice-info">
-
 					{{ content.attrs.Paragrah}}
-
-
 				</p>
 
 
@@ -33,11 +28,7 @@
 			<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-2 ">
 
 				{% contents type="praticeareas"  %}
-
-
 				{% for pratice in contents %}
-
-
 					<div class="col" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000">
 						<a href="{{ pratice.url }}" style="text-decoration:none;">
 
@@ -47,13 +38,10 @@
 
 								<div class="pratice-title" style="color:black">{{ pratice.title }}</div>
 
-
-								<img src="{{ pratice.outer_image.url }}" class="img-fluid" style="border-radius: 10px 10px 41px 10px">
-
-
-								<div class="pratice-paragrah mt-2" style="color:black">{{ pratice.description }}</div>
-
-
+								<div style="height:119px">
+									<img src="{{ pratice.outer_image.url }}" class="img-fluid" style="border-radius: 10px 10px 41px 10px">
+								</div>
+								<div class="pratice-paragrah mt-2 text-justify" style="color:black;height: 71px;">{{ pratice.description[:200] ~ '..' }}</div>
 								<div class="link">
 
 									<a href="{{ pratice.url }}">READ MORE...</a>

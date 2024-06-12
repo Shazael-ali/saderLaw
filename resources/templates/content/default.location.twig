@@ -34,53 +34,5 @@
 	<div class="titleborder-black">{{model.attrs.title}}</div>
 
 </div>
-<div class="container">
-	<div class="row my-5">
-		<div style="position:relative;">
 
-			<iframe src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d1872189.1034916176!2d35.1790537794925!3d34.02162316851965!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2slb!4v1716896944384!5m2!1sfr!2slb" width="600" height="450" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="border:0; border-radius: 20px; height: 550px;width: 100%;"></iframe>
-
-
-			<div class="map-locations">
-
-				<div class="location-title">LEBANON</div>
-
-				<div class="title " style="font-weight:600">Corporate Office</div>
-				<div style="font-weight: 400;line-height: 18px;font-size: 15px;">
-
-					<div class="addresse">3rd floor, SADER building,Dekwaneh, Beirut, Lebanon</div>
-					<div class="phone">+961 1 499 888</div>
-					<div class="email">sader@saderlaw.com</div>
-				</div>
-				{# <div class="button-direction">
-				
-				
-									<a href="#">GET DIRECTIONS</a>
-				
-								</div> #}
-
-
-				<div class="location-title">Cyprus</div>
-
-
-				<div style="font-weight: 400;line-height: 18px;font-size: 15px;">
-
-					<div class="addresse">3rd floor, SADER building,Dekwaneh, Beirut, Lebanon</div>
-					<div class="phone">+961 1 499 888</div>
-					<div class="email">sader@saderlaw.com</div>
-				</div>
-
-				{# <div class="button-direction">
-				
-				
-									<a href="#">GET DIRECTIONS</a>
-				
-								</div> #}
-
-
-			</div>
-
-
-		</div>
-	</div>
-</div>
+{{ 'map' |vue() }}

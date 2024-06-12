@@ -2,15 +2,9 @@
 {{ use('app/widgets/HomeNews') }}
 
 
-{# {{ 'banner' | vue({content: content,news:latestNews ,insight:latestInsights}) }} #}
 {% contents type="home_slider" sort="position"%}
-
-
 <div class="home-slider" style="min-height:692px; position: relative;">{{ 'splider' |vue({content: contents ,news:latestNews ,insight:latestInsights})}}
-
-
 	{% endcontents %}
-
 
 </div>
 <div class="container mt-5">
@@ -18,7 +12,6 @@
 
 		<div class="col-md-12">
 			<div class="titleborder-black" data-aos="fade-right" data-aos-duration="1500">
-
 
 				LATEST NEWS & INSIGHTS
 			</div>
@@ -42,3 +35,7 @@
 
 
 </div>
+{# <div class="container">
+	{{ 'searchList' | vue() }}
+
+</div> #}

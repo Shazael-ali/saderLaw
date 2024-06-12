@@ -101,7 +101,8 @@ const slideRight = () => {
                         data-aos-duration="2000"
                     >
                         <div class="project-title">{{ item.attrs.text }}</div>
-                        <div class="project-details">{{ item.attrs.paragrah }}</div>
+                        <div class="project-details text-justify">{{ item.attrs.paragrah.substring(0, 400) + "..." }}</div>
+
 
 
                     </div>

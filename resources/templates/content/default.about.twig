@@ -11,7 +11,7 @@
 
 			<div class="col-md-6" data-aos="fade-right" data-aos-duration="1500">
 
-				<div class="pratice-font">
+				<div class="pratice-font text-justify">
 					<p>
 						{{model.attrs.info_1}}
 
@@ -28,16 +28,14 @@
 
 
 					{% contents type="praticeareas"  %}
-
-
 					{% for pratice in contents %}
 						<div class="col" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2500">
+							<a href="{{ pratice.url }} " style="text-decoration:none">
 
-							<div class="practice-background">
-								<a href="{{ pratice.url }}">{{ pratice.title }}</a>
-
-
-							</div>
+								<div class="practice-background">
+									{{ pratice.title }}
+								</div>
+							</a>
 
 
 						</div>
@@ -92,7 +90,7 @@
 
 			</div>
 			<div class="col-md-6 ">
-				<div class="text-meeting" data-aos="fade-right" data-aos-duration="2000">
+				<div class="text-meeting text-justify" data-aos="fade-right" data-aos-duration="2000">
 
 
 					{{model.attrs.center_text_1}}
@@ -126,7 +124,8 @@
 
 
 					</div>
-					<div class="contact-paragrah">
+					<div class="contact-paragrah text-justify">
+
 						{{model.attrs.bottom_subparagrah}}
 
 

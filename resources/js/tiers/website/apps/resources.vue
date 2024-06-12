@@ -70,9 +70,9 @@ const slideRight = () => {
 
 
 
-                                    <div class="title-section">
+                                    <div class="title-section ">
 
-                                        <p>
+                                        <p class="text-justify">
                                             {{ item.attrs.title }}
                                         </p>
 
@@ -81,13 +81,13 @@ const slideRight = () => {
                                     <div class="pargraph-section mb-4">
 
 
-                                        <p>{{ item.attrs.article_details }}</p>
+                                        <p class="text-justify">{{ item.attrs.article_details.substring(0, 400) + "..." }}</p>
 
 
                                     </div>
 
                                     <a
-                                        :href="content.url"
+                                        :href="item.url"
                                         class=""
                                     >CHECK ALL</a>
 
@@ -128,7 +128,7 @@ const slideRight = () => {
 
                                     <div class="title-section">
 
-                                        <p>
+                                        <p class="text-justify">
                                             {{ item.attrs.title }}
                                         </p>
 
@@ -137,7 +137,7 @@ const slideRight = () => {
                                     <div class="pargraph-section mb-4">
 
 
-                                        <p>{{ item.attrs.article_details }}</p>
+                                        <p class="text-justify">{{ item.attrs.article_details.substring(0, 250) + "..." }}</p>
 
 
                                     </div>
