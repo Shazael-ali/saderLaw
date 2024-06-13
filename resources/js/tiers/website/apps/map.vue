@@ -13,26 +13,38 @@ import { Loader } from '@googlemaps/js-api-loader';
 import { onMounted, ref } from 'vue';
 
 const mapElement = ref<HTMLDivElement | null>(null);
+const lat = ref(37.7749); // default latitude
+const lng = ref(-122.4194); // default longitude
+const zoom = ref(12); // default zoom level
+const mapId = ref('your-map-id'); // default map ID
+
+let map: any = null;
+let marker: any = null;
+
+const loader = new Loader({
+    apiKey: {
+        key: 'AIzaSyDjlyrBrUG5-MztXRK0WwL44HGBcBH4QA8',
+    },
+    version: 'weekly',
+});
 
 onMounted(() => {
-    const loader = new Loader({
-        apiKey: "AIzaSyDjlyrBrUG5-MztXRK0WwL44HGBcBH4QA8", // Replace with your Google Maps API key
-        version: "weekly",
-        libraries: ["places"], // Add other libraries if needed
-        language: "fr", // Set the desired language
-    });
+    const position = { lat: lat.value, lng: lng.value };
 
-    loader.load().then(() => {
-        if (mapElement.value) {
-            const map = new google.maps.Map(mapElement.value, {
-                center: { lat: 37.7749, lng: -122.4194 },
-                zoom: 8,
-            });
-        } else {
-            console.error("Failed to load Google Maps: map element not found");
-        }
-    }).catch(e => {
-        console.error("Failed to load Google Maps: ", e);
+    loader.importLibrary('maps').then(async ({ Map }) => {
+        const { AdvancedMarkerElement } = await loader.importLibrary('marker');
+        map = new Map(mapElement.value as HTMLElement, {
+            center: position,
+            zoom: zoom.value,
+            mapId: mapId.value, // Use mapId.value here
+        });
+
+        marker = new AdvancedMarkerElement({
+            map,
+            position,
+            title: 'Address',
+            gmpDraggable: true,
+        });
     });
 });
 </script>
