@@ -2,69 +2,196 @@
     setup
     lang="ts"
 >
-// import { translate } from "@/lib/metadata";
-// import Icon from "@/components/Icon.vue";
-// import { mdiClose, mdiSearchWeb } from "../lib/icons";
-
-import { ref } from "vue";
-
-type Props = {
-    modelValue: string;
+import Icon from "@/components/Icon.vue";
+import { vClickOutside } from "@/directives/click-outside";
+import { vDebounce } from "@/directives/debounce";
+import { api } from "@/lib/api";
+import { translate } from "@/lib/metadata";
+import { mdiMagnify } from "@/lib/icons";
+import { ref, shallowRef } from "vue";
+const xhrController = shallowRef<any>();
+const list = shallowRef<any>();
+const active = ref<boolean>(false);
+const search = (keyword) => {
+    if (keyword.length > 0) {
+        if (xhrController.value) {
+            xhrController.value.abort();
+        }
+        api()
+            .get(`/search?keyword=${keyword.replace(/\s+/g, "+")}`, {
+                request (xhr) {
+                    xhrController.value = xhr;
+                },
+            })
+            .then(({ data }: any) => {
+                list.value = data;
+                active.value = true;
+            })
+            .finally(() => {
+                xhrController.value = undefined;
+            });
+    } else {
+        list.value = undefined;
+        close();
+    }
 };
-
-const { modelValue } = defineProps<Props>();
-
-const emit = defineEmits(["update:modelValue", "clear", "search"]);
-
-const changeValue = (event) => {
-    emit("update:modelValue", event.target.value.trim());
+const activate = () => {
+    active.value = true;
 };
-const clear = () => {
-    emit("clear");
-};
-const search = () => {
-    emit("search");
+const close = () => {
+    active.value = false;
 };
 </script>
 <template>
-    <div class="input-group search-input-group">
-        <template v-if="$slots['start-search']">
-            <slot name="start-search"> </slot>
-        </template>
-        <!--<button
-            v-if="modelValue !== ''"
-            type="button"
-            class="btn btn-primary"
-            @click="clear"
+    <div
+        class="search-component"
+        v-click-outside="close"
+    >
+        <div
+            class="search-box"
+            role="button"
         >
-            <!-- <Icon :path="mdiClose" />
-        </button> -->
-        <template v-if="$slots['before-search']">
-            <slot name="before-search"> </slot>
-        </template>
-        <input
-            type="text"
-            :placeholder="'Search...'"
-            :value="modelValue"
-            @input="changeValue($event)"
-            @keydown.stop.enter="search"
-        />
-        <template v-if="$slots['after-search']">
-            <slot name="after-search"> </slot>
-        </template>
-        <button
-            type="button"
-            class="btn btn-primary"
-            @click.prevent="search"
-        >
-            search
-            <!--<Icon :path="mdiSearchWeb" />-->
-        </button>
-        <template v-if="$slots['end-search']">
-            <slot name="end-search"> </slot>
+            <input
+                :placeholder="translate('Search Item')"
+                v-debounce="search"
+                @focus="activate"
+            >
+            <Icon :path="mdiMagnify" />
+        </div>
+        <template v-if="active && Array.isArray(list)">
+            <div class="result-box">
+                <template v-if="list.length > 0">
+                    <div class="items">
+                        <template
+                            v-for="item in list"
+                            :key="item.id"
+                        >
+                            <a
+                                :href="item.url"
+                                class="item"
+                                :style="{ '--image': `url(${item.image})` }"
+                            >
+                                <div class="name">{{ item.name }}</div>
+                            </a>
+                        </template>
+                    </div>
+                </template>
+                <template v-else>
+                    <div class="text-muted p-3">{{ translate('No Search Result') }}</div>
+                </template>
+            </div>
         </template>
     </div>
 </template>
+<style
+    scoped
+    lang="scss"
+>
+@import "@scss/bootstrap";
+@import "@scss/mixins/placeholder";
+
+.search-component {
+    position: relative;
+
+    .search-box {
+        position: relative;
+        height: 40px;
+        width: 400px;
+        min-width: 400px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+        border-radius: 20px;
+        background: $gray;
+        overflow: hidden;
+        padding: 0 20px;
+
+        @include xs {
+            min-width: 340px;
+            width: 340px;
+        }
+
+        &,
+        * {
+            user-select: none;
+        }
+
+        input {
+            flex: auto;
+            background: transparent;
+            border: none;
+
+            @include placeholder {
+                /* color: $placeholder; */
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: normal;
+                text-transform: capitalize;
+            }
+
+            &:focus-visible {
+                outline: none;
+            }
+        }
+    }
+
+    .result-box {
+        position: absolute;
+        display: block;
+        top: 50px;
+        left: 50%;
+        width: 100%;
+        height: auto;
+        transform: translateX(-50%);
+        background: $white;
+        border-radius: 10px;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
+
+        .items {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+
+            .item {
+                text-decoration: none;
+                position: relative;
+                display: flex;
+                flex-direction: row;
+                min-height: 80px;
+                transition: all 0.25s ease;
+
+                &:before {
+                    content: "";
+                    display: block;
+                    width: 35%;
+                    min-height: 100%;
+                    background: var(--image) no-repeat center;
+                    background-size: 90% auto;
+                }
+
+                .name {
+                    flex: auto;
+                    position: relative;
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                    padding: 0 25px;
+                    font-size: 16px;
+                    color: $black;
+                }
+
+                &:hover {
+                    .name {
+                        color: $primary;
+                    }
+                }
+            }
+        }
+    }
+}
+</style>
 
 
 <!-- <script

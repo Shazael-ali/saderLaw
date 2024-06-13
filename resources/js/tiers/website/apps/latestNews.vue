@@ -26,7 +26,6 @@ onMounted(() => {
         <div
             v-for="(item, title, index) in  news "
             :key="index"
-            style="min-width: 500px;"
         >
 
             <a :href="item.url">
@@ -83,85 +82,94 @@ onMounted(() => {
         flex-direction: column;
     }
 
+    >div {
+        width: 50%;
 
-    .news-background {
-
-        background-color: #f5f5f5;
-        border-radius: 15px;
-        margin: 10px;
-        display: flex;
-        margin-right: 10px;
-        box-shadow: 5px 5px #88888830;
-        display: flex;
-        height: 334px;
-
-        @include max-screen(1450px) {
-            height: 260px;
-
+        @include max-screen(1000px) {
+            width: 100%;
         }
 
-
-        .hidden {
-            @include max-screen(1450px) {
-                display: none;
-            }
-        }
-
-        .details-news {
+        .news-background {
+            height: 261px;
+            background-color: #f5f5f5;
+            border-radius: 15px;
+            margin: 10px;
             display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 2rem;
-            width: 50%;
+            margin-right: 10px;
+            box-shadow: 5px 5px #88888830;
+            display: flex;
+
 
             @include max-screen(1450px) {
-                width: 100%;
+                height: 260px;
+
             }
 
 
-            @include xs {
-                padding: 22px !important;
-            }
-
-            .title {
-                font-weight: 700;
-                color: $primary;
-            }
-
-            .title:before {
-                content: "";
-                display: block;
-                width: 18%;
-                background-color: $primary;
-                height: 1px;
-                margin: 2px 0;
-
-                @include max-screen(948px) {
-                    width: 9%;
+            .hidden {
+                @include max-screen(1450px) {
+                    display: none;
                 }
             }
 
-            .description {
-                margin-top: 20px;
-                text-align: justify;
-            }
-
-            .date {
-                color: $primary;
-            }
-        }
-
-        @include max-screen(948px) {
-            .image-width {
-                width: 0%;
-            }
-
             .details-news {
-                // height: 200px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding: 2rem;
+                width: 50%;
+
+                @include max-screen(1450px) {
+                    width: 100%;
+                }
+
+
+                @include xs {
+                    padding: 22px !important;
+                }
+
+                .title {
+                    font-weight: 700;
+                    color: $primary;
+                }
+
+                .title:before {
+                    content: "";
+                    display: block;
+                    width: 18%;
+                    background-color: $primary;
+                    height: 1px;
+                    margin: 2px 0;
+
+                    @include max-screen(948px) {
+                        width: 9%;
+                    }
+                }
+
+                .description {
+                    margin: 5px 0;
+                    text-align: justify;
+                }
+
+                .date {
+                    margin-top: 5px;
+                    color: $primary;
+
+                }
             }
+
+            @include max-screen(948px) {
+                .image-width {
+                    width: 0%;
+                }
+
+                .details-news {
+                    // height: 200px;
+                }
+            }
+
+
         }
-
-
     }
 }
 </style>

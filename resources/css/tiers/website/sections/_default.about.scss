@@ -27,16 +27,16 @@
 	@include xs {
 		align-items: flex-start !important;
 	}
+	.title-position {
+		margin-right: 18rem;
+		font-weight: 700;
+		font-size: 30px;
+	}
 }
 .pratice-font {
 	@include font-size(1.0625);
 }
 
-.title-position {
-	margin-right: 6rem;
-	font-weight: 700;
-	font-size: 30px;
-}
 // nav title
 
 .title-sections {

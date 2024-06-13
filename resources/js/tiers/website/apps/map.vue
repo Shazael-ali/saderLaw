@@ -19,7 +19,7 @@ const flightPath = {
 
 <template>
     <GoogleMap
-        api-key="YOUR_GOOGLE_MAPS_API_KEY"
+        api-key="AIzaSyDjlyrBrUG5-MztXRK0WwL44HGBcBH4QA8"
         style="width: 100%; height: 500px"
         :center="center"
         :zoom="3"
