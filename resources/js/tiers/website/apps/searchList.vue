@@ -25,6 +25,7 @@ const search = (keyword) => {
             })
             .then(({ data }: any) => {
                 list.value = data;
+                console.log(list.value);
                 active.value = true;
             })
             .finally(() => {
