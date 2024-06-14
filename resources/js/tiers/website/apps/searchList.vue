@@ -42,6 +42,11 @@ const activate = () => {
 const close = () => {
     active.value = false;
 };
+const isVisible = ref(true);
+
+const hideDiv = () => {
+    isVisible.value = false;
+};
 </script>
 <template>
     <div
@@ -64,7 +69,7 @@ const close = () => {
                 <template v-if="list.length > 0">
                     <div class="items">
                         <template
-                            v-for="item in list"
+                            v-for=" item  in  list "
                             :key="item.id"
                         >
                             <a
@@ -73,7 +78,7 @@ const close = () => {
                             >
                                 <div
                                     class="name"
-                                    v-for="title in item.local"
+                                    v-for=" title  in  item.local "
                                 >
                                     {{ title }}
                                 </div>
@@ -100,17 +105,19 @@ const close = () => {
 
     .search-box {
         position: relative;
-        height: 40px;
+        height: 32px;
+        margin-top: 11px;
         display: flex;
         flex-direction: row;
         align-items: center;
         gap: 20px;
         border-radius: 20px;
-        background: $gray;
+        background: transparent;
         overflow: hidden;
-        padding: 0 20px;
+        padding: 0 12px;
+        border: 2px solid $primary;
 
-        @include xs {}
+
 
         &,
         * {
@@ -122,13 +129,18 @@ const close = () => {
             background: transparent;
             border: none;
             width: 100%;
+            color: $primary;
+            font-style: italic;
+            font-size: 13px;
+            font-weight: 500;
 
             @include placeholder {
                 /* color: $placeholder; */
-                font-size: 16px;
-                font-style: normal;
-                font-weight: 400;
+                font-size: 13px;
+                font-style: italic;
+                font-weight: 500;
                 line-height: normal;
+                color: $primary;
                 text-transform: capitalize;
             }
 
@@ -136,6 +148,11 @@ const close = () => {
                 outline: none;
             }
         }
+    }
+
+    .default-color {
+        color: $primary;
+        font-size: 15px;
     }
 
     .result-box {
@@ -154,21 +171,16 @@ const close = () => {
             position: relative;
             display: flex;
             flex-direction: column;
+            padding: 10px 0px;
 
             .item {
                 text-decoration: none;
                 position: relative;
-
                 min-height: 30px;
                 transition: all 0.25s ease;
 
-                &:before {
-                    content: "";
-                    display: block;
-                    width: 35%;
-                    min-height: 100%;
-                    background: var(--image) no-repeat center;
-                    background-size: 90% auto;
+                a {
+                    text-decoration: none;
                 }
 
                 .name {
@@ -179,12 +191,12 @@ const close = () => {
                     align-items: center;
                     padding: 0 25px;
                     font-size: 16px;
-                    color: $black;
+                    color: $primary;
                 }
 
                 &:hover {
                     .name {
-                        color: $primary;
+                        color: $info;
                     }
                 }
             }
