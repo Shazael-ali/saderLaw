@@ -1,7 +1,7 @@
 <template>
     <div
         ref="mapWrapper"
-        style="height: 500px; width: 100%;"
+        style="height: 500px; width: 100%; border-radius: 16px;"
     ></div>
 </template>
 
@@ -13,12 +13,17 @@ import { Loader } from '@googlemaps/js-api-loader';
 import { onMounted, ref, shallowRef } from 'vue';
 import { createIds } from '@/lib/helper/strings';
 
+
+
+const { positions } = defineProps<Props>();
+
 type Position = { lat: number, lng: number }
 
 type Props = {
     positions: Position[],
 }
-const { positions } = defineProps<Props>();
+
+
 
 const mapWrapper = ref<any>();
 const zoom = 7;

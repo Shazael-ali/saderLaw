@@ -18,7 +18,7 @@ const search = (keyword) => {
             xhrController.value.abort();
         }
         api()
-            .get(`/search?keyword=${keyword.replace(/\s+/g, "+")}`, {
+            .get(`/search?keyword=${keyword.replace(/\s+/g, "+")}&expand=local,url&fields=id,local.title,url`, {
                 request (xhr) {
                     xhrController.value = xhr;
                 },
@@ -70,9 +70,13 @@ const close = () => {
                             <a
                                 :href="item.url"
                                 class="item"
-                                :style="{ '--image': `url(${item.image})` }"
                             >
-                                <div class="name">{{ item.name }}</div>
+                                <div
+                                    class="name"
+                                    v-for="title in item.local"
+                                >
+                                    {{ title }}
+                                </div>
                             </a>
                         </template>
                     </div>
@@ -97,8 +101,6 @@ const close = () => {
     .search-box {
         position: relative;
         height: 40px;
-        width: 400px;
-        min-width: 400px;
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -108,10 +110,7 @@ const close = () => {
         overflow: hidden;
         padding: 0 20px;
 
-        @include xs {
-            min-width: 340px;
-            width: 340px;
-        }
+        @include xs {}
 
         &,
         * {
@@ -122,6 +121,7 @@ const close = () => {
             flex: auto;
             background: transparent;
             border: none;
+            width: 100%;
 
             @include placeholder {
                 /* color: $placeholder; */
@@ -158,9 +158,8 @@ const close = () => {
             .item {
                 text-decoration: none;
                 position: relative;
-                display: flex;
-                flex-direction: row;
-                min-height: 80px;
+
+                min-height: 30px;
                 transition: all 0.25s ease;
 
                 &:before {

@@ -26,5 +26,6 @@ TwigFilter::assign(\app\twig\filters\Language::class);
 TwigFilter::assign(\app\twig\filters\Cookies::class);
 TwigFilter::assign(\app\twig\filters\At::class);
 TwigFilter::assign(\app\twig\filters\Widget::class);
+TwigFilter::assign(\app\twig\filters\ToFloat::class);
 
 return TwigFilter::filters();
