@@ -16,11 +16,7 @@
 				<li class="breadcrumb-item">
 					<a href="{{ '/default/index' | url }}">{{ 'Home' | t }}</a>
 				</li>
-
-
 				<li class="breadcrumb-item active" aria-current="page">{{ model.attrs.string}}</li>
-
-
 			</ol>
 		</nav>
 	</div>
@@ -28,8 +24,19 @@
 <div class="container ">
 	<div class="titleborder-black">{{model.attrs.title}}</div>
 </div>
-<div class="container my-5">
+<div class="container my-5  position-relative">
 	{% contents type="locations"%}
 	<div>{{ 'map' |vue({positions: contents | map(c => {lat: c.latitude | float, lng: c.longitude | float})}) }}</div>
+	<div class="map-locations ">
+		{% for location in contents %}
+			<div class="mb-3">
+				<div class="location-title mb-3">{{location.attrs.locations}}</div>
+				<div>{{location.attrs.office}}</div>
+				<div>{{location.attrs.address}}</div>
+				<div>{{location.attrs.phone}}</div>
+				<div>{{location.attrs.email}}</div>
+			</div>
+		{% endfor %}
+	</div>
 	{% endcontents %}
 </div>
