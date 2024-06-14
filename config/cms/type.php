@@ -12,7 +12,11 @@ return [
        [
         'name' => 'news-Insights',
         'label' => 'News/Insights'
+    ],[
+        'name' => 'locations',
+        'label' => 'Locations'
     ],
+
 
     [
         'name' => 'news',
