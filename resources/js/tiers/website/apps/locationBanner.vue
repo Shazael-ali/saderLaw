@@ -196,7 +196,7 @@ onMounted(() => {
                 <div class="banner-section">
 
 
-                    <div class="splide-location">{{ item.attrs.string }}</div>
+                    <div class="splide-location">{{ item.attrs.locations }}</div>
 
                 </div>
             </div>

@@ -5,8 +5,13 @@
 	background-position: center;
 	height: 685px;
 	background-image: var(--url);
-
 	background-repeat: no-repeat;
+	@include max-screen(993px) {
+		height: 957px;
+	}
+	@include max-screen(767px) {
+		height: 94vh;
+	}
 	.inside-innovation-image {
 		position: absolute;
 		width: 100%;
@@ -18,8 +23,8 @@
 	}
 	.inside-title {
 		font-weight: 700;
-		font-size: 30px;
-
+		font-size: 27px;
+		line-height: 31px;
 		> p {
 			text-align: justify;
 		}
@@ -65,11 +70,6 @@
 }
 
 @media only screen and (max-width: 767px) {
-	.innovation-image {
-		height: 134vh;
-		background-image: var(--url);
-	}
-
 	.trademark-image,
 	.copyright-image,
 	.patent-image,
@@ -79,23 +79,4 @@
 	.patent-text {
 		padding: 20px 0px;
 	}
-}
-@media only screen and (max-width: 767px) {
-	.innovation-image {
-		height: 134vh;
-		background-image: var(--url);
-	}
-
-	.trademark-image,
-	.copyright-image,
-	.patent-image,
-	.industrial-image {
-		height: 224px;
-	}
-	.patent-text {
-		padding: 20px 0px;
-	}
-}
-
-@media only screen and (max-heigh: 490px) {
 }

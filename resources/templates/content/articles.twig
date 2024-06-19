@@ -6,11 +6,7 @@
 					<a href="{{ '/default/index' | url }}">{{ 'Home' | t }}</a>
 				</li>
 				<li class="breadcrumb-item">
-
-
 					<a href="{{ '/default/content?id=cms.contents.default.articles' | url }}">{{ 'Articles' | t }}</a>
-
-
 				</li>
 
 				<li class="breadcrumb-item active" aria-current="page">{{model.local.title}}</li>
@@ -24,8 +20,6 @@
 	<div class="row mb-5">
 		<div class="col-md-4">
 			{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image': model.attrs.article_Image.url, 'video': model.attrs.video , 'height' : '330px'  })  | raw }}
-
-
 		</div>
 		<div class="col-md-8">
 			<div class="row mt-1">

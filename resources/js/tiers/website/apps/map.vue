@@ -1,7 +1,7 @@
 <template>
     <div
         ref="mapWrapper"
-        style="height: 500px; width: 100%; border-radius: 16px;"
+        class="map-container"
     ></div>
 </template>
 
@@ -61,3 +61,19 @@ onMounted(() => {
     mountMap();
 });
 </script>
+<style lang="scss">
+@import "@scss/bootstrap";
+
+.map-container {
+    height: 500px;
+    width: 100%;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+
+    @include max-screen(1200px) {
+        height: 400px;
+
+    }
+}
+</style>

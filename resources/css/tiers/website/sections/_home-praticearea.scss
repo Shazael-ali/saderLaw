@@ -18,6 +18,13 @@
 				font-weight: bold;
 				text-transform: uppercase;
 			}
+			.image-container {
+				height: 130px !important;
+				@include max-screen(750px) {
+					height: 160px !important;
+				}
+			}
+
 			.partice-image {
 				background: var(--url) no-repeat left center;
 				background-position: center;
@@ -27,6 +34,13 @@
 			}
 
 			.pratice-paragrah {
+				color: $black;
+				height: 49px;
+
+				@include max-screen(750px) {
+					height: 71px;
+					margin: 17px;
+				}
 				@include font-size(0.9375);
 			}
 			.link {
@@ -40,5 +54,11 @@
 				}
 			}
 		}
+	}
+}
+.practice-card {
+	height: 130px !important;
+	@include max-screen(750px) {
+		height: 160px !important;
 	}
 }

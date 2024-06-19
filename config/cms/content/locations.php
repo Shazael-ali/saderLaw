@@ -2,6 +2,8 @@
 use app\lib\cms\ContentType;
 
 $setting = new ContentType();
+$setting->col1()->field("first_image")->label("Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 19200 / 9080)->prop("crop", true);
+
 $setting->col1()->field("locations")->label("Location")->type("string");
 
 $setting->col1()->field("latitude")->label("Latitude")->type("string");

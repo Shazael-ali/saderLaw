@@ -9,6 +9,10 @@
 	margin: -2px 0;
 	border-radius: 10px;
 	padding: 20px;
+	@include max-screen(1200px) {
+		position: relative;
+		width: 100%;
+	}
 	.button-direction {
 		padding: 10px 0;
 		background-color: #8b2233;
@@ -51,14 +55,17 @@
 	display: none !important;
 }
 .map-locations {
-	position: absolute;
-	top: 0%;
-	background-color: white;
-	left: 1%;
-	height: 99%;
-	width: 20%;
+	// position: absolute;
+	// top: 0%;
+	// background-color: white;
+	// left: 1%;
+	// height: 99%;
+	// width: 20%;
 
-	border-radius: 14px;
-	margin: 2px;
-	padding: 10px;
+	// border-radius: 14px;
+	// margin: 2px;
+	// padding: 10px;
+}
+.color-map-icon {
+	color: $primary;
 }

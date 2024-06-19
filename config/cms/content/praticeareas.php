@@ -14,9 +14,6 @@ $setting->col2()->field("inner_image")->label("Inner Image")->type("image")->pro
 
 $setting->col2()->field("title_innerimage")->label("inner Image Title")->type("text");
 $setting->col2()->field("paragrah_inner_first")->label("")->type("text");
-$setting->col2()->field("paragrah_inner_second")->label("")->type("text");
-$setting->col2()->field("paragrah_inner_third")->label("")->type("text");
-$setting->col2()->field("paragrah_inner_Fourth")->label("")->type("text");
 
 
 //section 1
@@ -24,7 +21,6 @@ $setting->col2()->field('sectionone_title')->label('Title')->type('string');
 $setting->col2()->field('sectionone_image')->label('Image')->type('image')->prop("accept", ["image/jpg","image/jpeg"])->prop("aspect-ratio", 820 / 325)->prop("crop", true);
 $setting->col2()->field("sectionone_video")->label("Video ID")->type("string");
 $setting->col2()->field('sectionone_paragrah_first')->label('')->type('text');
-$setting->col2()->field('sectionone_paragrah_second')->label('')->type('text');
 
 //section 2
 
@@ -32,9 +28,7 @@ $setting->col2()->field('sectiontwo_title')->label('Title')->type('string');
 $setting->col2()->field('sectiontwo_image')->label('Image')->type('image')->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 820 / 384)->prop("crop", true);
 $setting->col2()->field("sectiontwo_video")->label("Video ID")->type("string");
 $setting->col2()->field('sectiontwo_paragrah_first')->label('')->type('text');
-$setting->col2()->field('sectiontwo_paragrah_second')->label('')->type('text');
-$setting->col2()->field('sectiontwo_paragrah_third')->label('')->type('text');
-$setting->col2()->field('sectiontwo_paragrah_fourth')->label('')->type('text');
+
 
 //section 3
 
@@ -42,7 +36,7 @@ $setting->col3()->field('sectionthree_title')->label('Title')->type('string');
 $setting->col3()->field('sectionthree_image')->label('Image')->type('image')->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 820 / 325)->prop("crop", true);
 $setting->col3()->field("sectionthree_video")->label("Video ID")->type("string");
 $setting->col3()->field('sectionthree_paragrah_first')->label('')->type('text');
-$setting->col3()->field('sectionthree_paragrah_second')->label('')->type('text');
+
 
 
 //section 4
@@ -58,8 +52,5 @@ $setting->col3()->field('sectionfive_title')->label('Title')->type('string');
 $setting->col3()->field('sectionfive_image')->label('Image')->type('image')->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 820 / 325)->prop("crop", true);
 $setting->col3()->field("sectionfive_video")->label("Video ID")->type("string");
 $setting->col3()->field('sectionfive_paragrah')->label('')->type('text');
-
-
-
 
 return $setting();

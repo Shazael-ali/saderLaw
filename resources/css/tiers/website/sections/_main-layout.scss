@@ -288,6 +288,8 @@
 		}
 		.sub-el {
 			display: none;
+			overflow-y: scroll;
+			height: 115px;
 			li {
 				font-size: 17px;
 				font-weight: 500;

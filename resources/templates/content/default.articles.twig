@@ -1,32 +1,15 @@
 {{ 'header-top'| bodyClass }}
-
-
 {% content "cms.contents.default.resources" %}
-
 {{ this.render('@resources/templates/common/_resources-top.twig',{ 'image': content.attrs.first_image, 'text': content.attrs.text , 'type' : content.attrs.string })  | raw }}
-
 {% endcontent %}
-
 <div class="container">
 	<div class="row  mt-4 mb-5">
-
-
 		{% contents type="articles" %}
-
-
 		{% for article in contents %}
-
-
 			<div class="card" style="width:20.6rem;border: 0;">
 				<div style="position: relative;">
-
-
 					{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image': article.attrs.article_Image.url, 'video': article.attrs.video , 'height' : '330px'  })  | raw }}
-
-
 					<a class="container-pdf" href="{{ article.attrs.articles_pdf.url}}" target="_blank">
-
-
 						<div class="pdf"></div>
 
 
@@ -49,8 +32,8 @@
 					</p>
 
 					<div style="display: flex;
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																														    align-items: center;
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																														    justify-content: space-between;">
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																					    align-items: center;
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																					    justify-content: space-between;">
 
 						<a href="{{ article.url }}" class="btn btn-primary mt-5">READ MORE</a>
 

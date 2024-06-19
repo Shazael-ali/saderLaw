@@ -1,27 +1,18 @@
 <div class="background-practice-area">
-
 	<div class="container">
-
 		<div class="row ">
 			<div>
 				<div class="titleborder-black" data-aos="fade-right" data-aos-duration="1500">
-
-
-					{{ content.attrs.Title}}
+					{{ content.attrs.title}}
 
 				</div>
-
 			</div>
-
 		</div>
 		<div class="row">
-
 			<div class="col-12" data-aos="fade-right" data-aos-easing="linear" data-aos-duration="1200">
 				<p class="pratice-info">
-					{{ content.attrs.Paragrah}}
+					{{ content.attrs.paragrah}}
 				</p>
-
-
 			</div>
 		</div>
 		<div class="row">
@@ -38,13 +29,14 @@
 
 								<div class="pratice-title" style="color:black">{{ pratice.title }}</div>
 
-								<div style="height:119px">
+								<div class="image-container">
+
 									<img src="{{ pratice.outer_image.url }}" class="img-fluid" style="border-radius: 10px 10px 41px 10px">
 								</div>
 								<div class="pratice-paragrah mt-2 text-justify" style="color:black;height: 71px;">{{ pratice.description[:200] ~ '..' }}</div>
 								<div class="link">
 
-									<a href="{{ pratice.url }}">READ MORE...</a>
+									<a href="{{ pratice.url }}">READ MORE</a>
 
 								</div>
 
