@@ -12,8 +12,7 @@
 import { Loader } from '@googlemaps/js-api-loader';
 import { onMounted, ref, shallowRef } from 'vue';
 import { createIds } from '@/lib/helper/strings';
-
-
+import { metadata } from '../../../lib/metadata';
 
 const { positions } = defineProps<Props>();
 
@@ -23,7 +22,7 @@ type Props = {
     positions: Position[],
 }
 
-
+const apiKey = metadata()?.googleMapApiKey as string;
 
 const mapWrapper = ref<any>();
 const zoom = 7;
@@ -32,7 +31,8 @@ let map: any = null;
 let marker: any = null;
 
 const loader = new Loader({
-    apiKey: 'AIzaSyDjlyrBrUG5-MztXRK0WwL44HGBcBH4QA8',
+    apiKey: apiKey,
+    //'AIzaSyDjlyrBrUG5-MztXRK0WwL44HGBcBH4QA8',
     version: 'weekly',
 });
 
