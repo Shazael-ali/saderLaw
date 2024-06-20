@@ -14,38 +14,25 @@
 
 			</div>
 			<div class="row mt-4">
-				{% for item in content.attrs['locations'] %}
-
-					{% if item.check == '0' %}
-
+				{% contents type="locations"  %}
+				{% for item in contents %}
+					{% if item.attrs.check == '' %}
 						<div class="col-md-3 global-width">
 							<div class="map">
 								<div class="icon-location"></div>
-								<div class="location">{{item.text}}</div>
-
+								<div class="location">{{ item.attrs.locations  }}</div>
 							</div>
-
-
 						</div>
 					{% else %}
-
 						<div class="col-md-3 global-width">
-
 							<div class="map">
 								<div class="icon-remote"></div>
-								<div class="location">{{item.text}}</div>
-
-
+								<div class="location">{{ item.attrs.locations  }}</div>
 							</div>
-
-
 						</div>
-
-
 					{% endif %}
-
-
 				{% endfor %}
+				{% endcontents %}
 
 
 			</div>

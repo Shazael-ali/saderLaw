@@ -38,8 +38,8 @@
   "__plugin-vue_export-helper.c27b6911.js": {
     "file": "chunk/_plugin-vue_export-helper.c27b6911.js"
   },
-  "_api.56b25aa5.js": {
-    "file": "chunk/api.56b25aa5.js",
+  "_api.476b0cf7.js": {
+    "file": "chunk/api.476b0cf7.js",
     "imports": [
       "_mb65ad4d611c0eddb.733f722e.js",
       "_CloseButton.e1be6600.js",
@@ -48,7 +48,8 @@
       "_m894487a3c8d2fafa.ba09805d.js",
       "__plugin-vue_export-helper.c27b6911.js",
       "_mf9abf691f893f8d3.57fed07d.js",
-      "_m7ff43e3c2ceb3da7.6ab3bcc4.js"
+      "_m7ff43e3c2ceb3da7.6ab3bcc4.js",
+      "_metadata.b8abafd4.js"
     ]
   },
   "_app.8c629938.js": {
@@ -135,6 +136,9 @@
   "_mea7c17f54636b2eb.b4306fba.js": {
     "file": "chunk/mea7c17f54636b2eb.b4306fba.js"
   },
+  "_metadata.b8abafd4.js": {
+    "file": "chunk/metadata.b8abafd4.js"
+  },
   "_mf8968d6d9044cb78.3971ca39.js": {
     "file": "chunk/mf8968d6d9044cb78.3971ca39.js"
   },
@@ -184,11 +188,12 @@
     "src": "resources/js/tiers/website/startup/Test.ts"
   },
   "resources/js/tiers/website/startup/form.ts": {
-    "file": "apps/form.967a37ef.js",
+    "file": "apps/form.ad295b49.js",
     "imports": [
       "_app.8c629938.js",
       "_mf9abf691f893f8d3.57fed07d.js",
-      "_api.56b25aa5.js",
+      "_api.476b0cf7.js",
+      "_metadata.b8abafd4.js",
       "_Button.7b7c1acb.js",
       "_mb65ad4d611c0eddb.733f722e.js",
       "_m65f5fa544a1740a1.9d23adca.js",
@@ -211,10 +216,10 @@
     "src": "resources/js/tiers/website/startup/form.ts"
   },
   "resources/js/tiers/website/startup/latestNews.ts": {
-    "file": "apps/latestnews.1c8a52cf.js",
+    "file": "apps/latestnews.25a00aad.js",
     "imports": [
       "_app.8c629938.js",
-      "_api.56b25aa5.js",
+      "_api.476b0cf7.js",
       "_m65f5fa544a1740a1.9d23adca.js",
       "_m6da39757f54588d4.fa6afe57.js",
       "_m894487a3c8d2fafa.ba09805d.js",
@@ -227,13 +232,14 @@
       "_m110db13e4dc1cf62.8746c87e.js",
       "_CloseButton.e1be6600.js",
       "_m7ff43e3c2ceb3da7.6ab3bcc4.js",
-      "_m3f4393ee064415a4.0e32d821.js"
+      "_m3f4393ee064415a4.0e32d821.js",
+      "_metadata.b8abafd4.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/latestNews.ts"
   },
   "resources/js/tiers/website/startup/locationBanner.ts": {
-    "file": "apps/locationbanner.2b42717e.js",
+    "file": "apps/locationbanner.90b393d6.js",
     "imports": [
       "_app.8c629938.js",
       "_m23e235cfe56c2f41.f5a4cd4a.js",
@@ -251,11 +257,12 @@
     "src": "resources/js/tiers/website/startup/locationBanner.ts"
   },
   "resources/js/tiers/website/startup/map.ts": {
-    "file": "apps/map.3cb9068c.js",
+    "file": "apps/map.469f90d9.js",
     "imports": [
       "_app.8c629938.js",
       "_mea7c17f54636b2eb.b4306fba.js",
       "_strings.21296655.js",
+      "_metadata.b8abafd4.js",
       "_m65f5fa544a1740a1.9d23adca.js",
       "_m6da39757f54588d4.fa6afe57.js",
       "__plugin-vue_export-helper.c27b6911.js",
@@ -337,7 +344,7 @@
     "src": "resources/js/tiers/website/startup/projectSlider.ts"
   },
   "resources/js/tiers/website/startup/projects.ts": {
-    "file": "apps/projects.f76ab0aa.js",
+    "file": "apps/projects.8aebc41f.js",
     "imports": [
       "_app.8c629938.js",
       "_m23e235cfe56c2f41.f5a4cd4a.js",
@@ -355,10 +362,10 @@
     "src": "resources/js/tiers/website/startup/projects.ts"
   },
   "resources/js/tiers/website/startup/publicationShow.ts": {
-    "file": "apps/publicationshow.5d2f24ce.js",
+    "file": "apps/publicationshow.2df75560.js",
     "imports": [
       "_app.8c629938.js",
-      "_api.56b25aa5.js",
+      "_api.476b0cf7.js",
       "_m65f5fa544a1740a1.9d23adca.js",
       "_m6da39757f54588d4.fa6afe57.js",
       "_m894487a3c8d2fafa.ba09805d.js",
@@ -371,7 +378,8 @@
       "_m110db13e4dc1cf62.8746c87e.js",
       "_CloseButton.e1be6600.js",
       "_m7ff43e3c2ceb3da7.6ab3bcc4.js",
-      "_m3f4393ee064415a4.0e32d821.js"
+      "_m3f4393ee064415a4.0e32d821.js",
+      "_metadata.b8abafd4.js"
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/publicationShow.ts"
@@ -395,12 +403,13 @@
     "src": "resources/js/tiers/website/startup/resources.ts"
   },
   "resources/js/tiers/website/startup/searchList.ts": {
-    "file": "apps/searchlist.a4ea5082.js",
+    "file": "apps/searchlist.05554822.js",
     "imports": [
       "_app.8c629938.js",
       "_Icon.33e3e275.js",
       "_m0042cb22368a2038.50d3a68c.js",
-      "_api.56b25aa5.js",
+      "_api.476b0cf7.js",
+      "_metadata.b8abafd4.js",
       "_m4b0a411a2715d124.8afa77a0.js",
       "_m6da39757f54588d4.fa6afe57.js",
       "_m65f5fa544a1740a1.9d23adca.js",

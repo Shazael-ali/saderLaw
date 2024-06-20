@@ -25,7 +25,8 @@
 	<div>{{ 'map' |vue({positions: contents | map(c => {lat: c.latitude | float, lng: c.longitude | float})}) }}</div>
 	<div class="map-locations ">
 		{% for location in contents %}
-			{% if location.check == 0 %}
+			{% if location.attrs.check == "" %}
+
 				<div class="mb-3">
 					<div class="location-title mb-3">{{location.attrs.locations}}</div>
 					<div class="fw-bold">{{location.attrs.office}}</div>

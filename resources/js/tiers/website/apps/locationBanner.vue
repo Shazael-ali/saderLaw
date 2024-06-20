@@ -15,7 +15,7 @@ type Props = {
 
 const { content } = defineProps<Props>()
 const filteredContent = computed(() => {
-    return content.filter(item => item.attrs.check === '1');
+    return content.filter(item => item.attrs.check === '');
 });
 import AOS from "aos";
 
