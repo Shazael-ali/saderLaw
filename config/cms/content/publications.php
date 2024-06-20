@@ -13,7 +13,6 @@ $setting->col1()->field("image_publication")->label('Image')->type("image")->pro
 $setting->col1()->field("except")->Label("Except")->type("text");
 $setting->col1()->field('video')->label("Video ID")->type("string");
 
-
 $setting->col1()->field('date')->type('date')->label('Date');
 
 $setting->col2()->field('writer')->type('string')->label('Writer');

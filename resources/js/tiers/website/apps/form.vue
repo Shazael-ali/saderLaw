@@ -35,7 +35,7 @@ class email extends Model {
         return this.field('message', translate('How Can We Help You ?'), this.initData?.msg ?? "");
     }
     get file (): Field {
-        return this.field('file', translate('appload your file'), this.initData?.file ?? "");
+        return this.field('file', translate('Appload your file'), this.initData?.file ?? "");
     }
     get rules (): any[] {
         return [

@@ -58,7 +58,7 @@ const hideDiv = () => {
             role="button"
         >
             <input
-                :placeholder="translate('Search Item')"
+                :placeholder="translate('Search... ')"
                 v-debounce="search"
                 @focus="activate"
             >

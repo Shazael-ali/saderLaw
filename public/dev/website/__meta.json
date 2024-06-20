@@ -188,7 +188,7 @@
     "src": "resources/js/tiers/website/startup/Test.ts"
   },
   "resources/js/tiers/website/startup/form.ts": {
-    "file": "apps/form.ad295b49.js",
+    "file": "apps/form.00c20e03.js",
     "imports": [
       "_app.8c629938.js",
       "_mf9abf691f893f8d3.57fed07d.js",
@@ -216,7 +216,7 @@
     "src": "resources/js/tiers/website/startup/form.ts"
   },
   "resources/js/tiers/website/startup/latestNews.ts": {
-    "file": "apps/latestnews.25a00aad.js",
+    "file": "apps/latestnews.6b4094f0.js",
     "imports": [
       "_app.8c629938.js",
       "_api.476b0cf7.js",
@@ -403,7 +403,7 @@
     "src": "resources/js/tiers/website/startup/resources.ts"
   },
   "resources/js/tiers/website/startup/searchList.ts": {
-    "file": "apps/searchlist.05554822.js",
+    "file": "apps/searchlist.70d097a2.js",
     "imports": [
       "_app.8c629938.js",
       "_Icon.33e3e275.js",

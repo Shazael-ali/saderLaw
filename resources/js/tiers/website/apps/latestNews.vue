@@ -8,11 +8,11 @@ import { api } from '../../../lib/api';
 
 
 const news = ref<any[]>([]);
-
+console.log('test')
 onMounted(() => {
     api().get('/lastNews').then((res: any) => {
-        news.value = res.data;
 
+        news.value = res.data;
         console.log('data', res)
     });
 });
@@ -31,8 +31,6 @@ onMounted(() => {
             <a :href="item.url">
 
                 <div class="news-background insight">
-
-
                     <img
                         class="hidden"
                         v-if="item.attrs.image"
@@ -57,7 +55,14 @@ onMounted(() => {
 
                     <div class="details-news">
                         <div>
-                            <div class="title"> {{ title }}</div>
+                            <div
+                                class="title"
+                                v-if="item.attrs.type == '1'"
+                            > Insights</div>
+                            <div
+                                class="title"
+                                v-else
+                            > News</div>
 
                             <div class="description"> {{ item.attrs.news.substring(0, 200) }}</div>
 

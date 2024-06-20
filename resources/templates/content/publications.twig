@@ -21,67 +21,69 @@
 
 	<div class="row">
 		<div class="col-md-9">
+			<div style="width: 80%;
+					    margin: auto;">
+				<div class="row my-3">
+					<div class="col-md-12">
+						<div class="publication-content">
+							{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image': model.attrs.image_publication.url, 'video': model.attrs.video , 'height' : '330px'  })  | raw }}
 
-			<div class="row my-3">
-				<div class="col-md-12">
-					<div class="publication-content">
-						{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image': model.attrs.image_publication.url, 'video': model.attrs.video , 'height' : '330px'  })  | raw }}
+
+						</div>
+
+					</div>
+				</div>
+				<div class="row  my-3">
+
+					<div class="mark-details">
+
+						<div class=' icon-container me-3'>
+
+
+							<div class="pen"></div>
+
+
+							{{ model.attrs.writer }}
+
+						</div>
+						<div class='me-3 icon-container'>
+
+
+							<div class="calender"></div>
+
+
+							{{ model.attrs.date | date("d. m .Y") }}
+
+
+						</div>
+
+
+						<div class='me-3 icon-container'>
+
+
+							<div class="marker"></div>
+
+							{{ model.attrs.tag }}
+
+						</div>
 
 
 					</div>
+
 
 				</div>
-			</div>
-			<div class="row  my-3">
-
-				<div class="mark-details">
-
-					<div class=' icon-container me-3'>
-
-
-						<div class="pen"></div>
-
-
-						{{ model.attrs.writer }}
-
+				<div class="row my-3">
+					<div class="tags-list">
+						{% for markers in model.attrs['Tags'] %}
+							<span class="marks" data-name="{{ markers.tag }}">{{ markers.tag}}</span>
+						{% endfor %}
 					</div>
-					<div class='me-3 icon-container'>
-
-
-						<div class="calender"></div>
-
-
-						{{ model.attrs.date | date("d. m .Y") }}
-
-
-					</div>
-
-
-					<div class='me-3 icon-container'>
-
-
-						<div class="marker"></div>
-
-						{{ model.attrs.tag }}
-
-					</div>
-
-
 				</div>
 
+				<div class="row">
+					<web-view blocks="{{ model.local.blocks | json }}" class="content-view"></web-view>
 
-			</div>
-			<div class="row my-3">
-				<div class="tags-list">
-					{% for markers in model.attrs['Tags'] %}
-						<span class="marks" data-name="{{ markers.tag }}">{{ markers.tag}}</span>
-					{% endfor %}
 				</div>
-			</div>
-
-			<div class="row">
-				<web-view blocks="{{ model.local.blocks | json }}" class="content-view"></web-view>
-
 			</div>
 
 		</div>

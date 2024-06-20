@@ -15,24 +15,11 @@ class NewsController extends Controller
     {
 
 
-
-        $find = function($categoryId){
-            $query = content::find()->alias('content')
-            ->where(['content.type' => 'news-Insights', 'content.status' => ContentStatus::ACTIVE->value, 'categories.id' => $categoryId])
-            ->innerJoinWith(['categories categories'])
-            ->orderBy(['id' => SORT_DESC])->groupBy(['content.id']);
-            return $query->one();
-        };
-
-        $news = $find(env('CATEGORY_NEWS_ID'));
-        $insight = $find(env('CATEGORY_INSIGHT_ID'));
-
-        return [
-            'News' => $news->toArray([],['local']),
-            'Insight' => $insight->toArray([],['local']),
-        ];
-
+        $query = Content::find()->where(['type' => 'news-Insights', 'status' =>  ContentStatus::ACTIVE->value])->orderBy(['id' => SORT_DESC]);
+        $query->limit(2);
+        return $query->all();
 
 
     }
+
 }
