@@ -54,7 +54,7 @@ const slideRight = () => {
 
 
             <SplideSlide
-                v-for="item  in filteredContent"
+                v-for="item  in content"
                 :key="item.id"
             >
 
@@ -95,8 +95,6 @@ const slideRight = () => {
                         <div class="project-title">{{ item.attrs.text }}</div>
                         <div class="project-details">{{ item.attrs.paragrah }}</div>
                         <div class="meduim-button ">
-
-
                             <a :href="item.url">LERAN MORE</a>
                         </div>
                     </div>

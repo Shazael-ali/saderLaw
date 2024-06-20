@@ -21,8 +21,6 @@
 	<div class="row mb-5">
 		<div class="col-md-4">
 			{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image': model.attrs.image.url, 'video': model.attrs.video , 'height' : '330px'  })  | raw }}
-
-
 		</div>
 		<div class="col-md-8">
 			<div class="row mt-1">
@@ -35,17 +33,10 @@
 
 
 						{{ model.attrs.writer }}
-
 					</div>
 					<div class='me-3 icon-container'>
-
-
 						<div class="calender"></div>
-
-
 						{{ model.attrs.date | date("d. m .Y") }}
-
-
 					</div>
 
 
@@ -53,8 +44,6 @@
 
 
 						<div class="marker"></div>
-
-
 						{{ model.attrs.location }}
 
 					</div>

@@ -49,6 +49,10 @@ const link4 = document.getElementById("link4")
 link4.addEventListener("mouseover", hidePopups)
 link4.addEventListener("mouseleave", hidePopups)
 
+const link5 = document.getElementById("link5")
+link5.addEventListener("mouseover", hidePopups)
+link5.addEventListener("mouseleave", hidePopups)
+
 //side bar
 const toogleBtn = document.getElementById("toggle")
 

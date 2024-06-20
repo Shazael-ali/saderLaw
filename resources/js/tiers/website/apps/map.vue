@@ -71,7 +71,7 @@ onMounted(() => {
     position: relative;
     overflow: hidden;
 
-    @include max-screen(1200px) {
+    @include max-screen(1200) {
         height: 400px;
 
     }

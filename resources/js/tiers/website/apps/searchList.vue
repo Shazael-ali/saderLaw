@@ -80,7 +80,7 @@ const hideDiv = () => {
                                     class="name"
                                     v-for=" title  in  item.local "
                                 >
-                                    {{ title }}
+                                    {{ title.substring(0, 20) }}
                                 </div>
                             </a>
                         </template>
@@ -165,6 +165,7 @@ const hideDiv = () => {
         transform: translateX(-50%);
         background: $white;
         border-radius: 10px;
+        z-index: 5;
         box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16);
 
         .items {

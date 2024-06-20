@@ -50,29 +50,16 @@ const slideRight = () => {
         "pauseOnHover": false,  "disableOnInteraction": false ,"pagination": false,"gap":8}'
             class="width-splide"
         >
-
-
-
             <SplideSlide
                 v-for="item  in filteredContent"
                 :key="item.id"
             >
-
-
-
-
                 <div class="project-container">
                     <div
                         class="Project-image"
                         data-aos="zoom-in"
                         data-aos-duration="3000"
                     >
-
-
-
-
-
-
                         <div v-if="item.attrs.image.url">
                             <img
                                 :src="item.attrs.image.url"
@@ -102,8 +89,9 @@ const slideRight = () => {
                     >
                         <div class="project-title">{{ item.attrs.text }}</div>
                         <div class="project-details text-justify">{{ item.attrs.paragrah.substring(0, 400) + "..." }}</div>
-
-
+                        <div class="meduim-button ">
+                            <a :href="item.url">LERAN MORE</a>
+                        </div>
 
                     </div>
                 </div>

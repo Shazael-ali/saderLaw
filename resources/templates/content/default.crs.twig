@@ -10,43 +10,30 @@
 
 <div>
 	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.main_image, 'text': model.attrs.crs_textimage })  | raw }}
-
-
 	<div class="container">
-
 		<div class="row my-5">
 			<div class="col-md-6" data-aos="fade-right" data-aos-duration="2000">
-
 				<div class="crs-paragrah text-justify">
 					{{ model.attrs.crs_parag }}
-
 				</div>
 			</div>
 
 
 			<div class="col-md-6">
 				<img src="{{ model.attrs.crs_image.url }}" data-aos="zoom-in" data-aos-duration="3000" class="img-fluid" alt="..."></div>
-
-
 		</div>
 		<div class="row">
 			<div class="col-md-12">
 				<div class="titleborder-black">
-
-
 					{{ model.attrs.project_title }}
-
 				</div>
 
 			</div>
 		</div>
+
 		<div class="row my-5">
 			{% contents type="project"%}
-
-
-			{{ 'projectSlider' | vue({content: contents}) }}
-
-
+			{{ 'projects' | vue({content: contents}) }}
 			{% endcontents %}
 
 

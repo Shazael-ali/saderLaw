@@ -1,12 +1,10 @@
 {{ 'header-top'| bodyClass }}
 
 <div class="location-slider">
-
 	{% contents type="locations" %}
 	{{ 'locationBanner' | vue({content: contents}) }}
 	{% endcontents %}
 </div>
-
 <div class="container">
 	<div class="row">
 		<nav aria-label="breadcrumb">

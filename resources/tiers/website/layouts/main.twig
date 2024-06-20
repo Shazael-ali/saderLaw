@@ -16,15 +16,11 @@
 
 {% block content %}
 	{% set viewContent = content %}
-
 	<header class="header-wrapper">
-
 		<div class="container-fluid header-border">
-
 			<div class="row header-container">
 				<div class="col-md-12">
 					<div class="nav-container">
-
 						<div class="col-md-3 section-logo">
 
 
@@ -54,7 +50,7 @@
 										<li id='link1'>{{ "Who We are" | link("/default/content", { id: 'cms.contents.default.about'})}}</li>
 
 
-										<li id='link2'>{{ "People" | link("/default/contents", { type: 'people'  })}}</li>
+										<li id='link2'>{{ "People" | link("/default/contents", { type: 'people' })}}</li>
 
 
 										<li id="btn-show">
@@ -75,7 +71,7 @@
 
 
 										</li>
-										<li>
+										<li id='link5'>
 											{{ "Contact Us" |link("/default/content" , {id:'cms.contents.default.contact'}) }}
 
 
@@ -87,34 +83,8 @@
 
 
 						</div>
-						<div
-							class="col-md-2 section-search-contact" style="width:13%; margin-left:10px">
-
-
-							{# <div style="padding-top: 4px;">
-																																																																<div class="search">
-																																																																	<div class="section-search">
-							
-							
-																																																																		<input type="text" class="input" placeholder="Search">
-							
-							
-																																																																		<div class="icon-search">
-																																																																			<web-icon path="mdiMagnify"></web-icon>
-							
-							
-																																																																		</div>
-							
-																																																																	</div>
-							
-							
-																																																																</div>
-							
-							
-																																																															</div> #}
+						<div class="col-md-2 section-search-contact" style="width:13%; margin-left:10px">
 							{{ 'searchList' | vue() }}
-
-
 						</div>
 
 
@@ -169,6 +139,8 @@
 			<ul>
 				<li>{{ "Who We are" | link("/default/content", { id: 'cms.contents.default.about'}) }}</li>
 				<li>{{ "People" | link("/default/contents", { type: 'people' }) }}</li>
+
+
 				<li class="x">
 					Practice Areas
 					<span>
@@ -190,7 +162,8 @@
 					</ul>
 				</li>
 				<li>
-					<a href="#">Resources</a>
+					{{ 'Resources' |link("/default/content",{id:'cms.contents.default.resources'}) }}
+
 				</li>
 				<li>
 
