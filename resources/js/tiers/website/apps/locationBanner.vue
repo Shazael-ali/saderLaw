@@ -2,7 +2,7 @@
     setup
     lang="ts"
 >
-import { onMounted } from "vue"
+import { computed, onMounted } from "vue"
 import { Splide, SplideSlide } from "@splidejs/vue-splide"
 import "@splidejs/vue-splide/css"
 import "@splidejs/vue-splide/css/core"
@@ -13,7 +13,10 @@ type Props = {
     insight: any
 }
 
-const { content, news, insight } = defineProps<Props>()
+const { content } = defineProps<Props>()
+const filteredContent = computed(() => {
+    return content.filter(item => item.attrs.check === '1');
+});
 import AOS from "aos";
 
 onMounted(() => {
@@ -184,7 +187,7 @@ onMounted(() => {
         ,"interval":
         7000  , "arrows": false ,
         "pauseOnHover": false,  "disableOnInteraction": false}'>
-        <SplideSlide v-for="item in content">
+        <SplideSlide v-for="item in filteredContent">
 
             <img
                 :src="item.attrs.first_image.url"
@@ -194,8 +197,6 @@ onMounted(() => {
 
             <div class="container">
                 <div class="banner-section">
-
-
                     <div class="splide-location">{{ item.attrs.locations }}</div>
 
                 </div>

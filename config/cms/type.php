@@ -16,16 +16,6 @@ return [
         'name' => 'locations',
         'label' => 'Locations'
     ],
-
-
-    [
-        'name' => 'news',
-        'label' => 'News',
-    ],
-    [
-        'name' => 'insights',
-        'label' => 'Insights',
-    ],
     [
         'name' => 'testimonials',
         'label' => 'Testimonials',
@@ -38,11 +28,6 @@ return [
     [
         'name' => 'home_slider',
         'label' => 'Home Slider',
-    ],
-    [
-        'name'=> 'loaction-slider',
-        'label' => 'Location Slider'
-
     ],
     [
         'name' => 'articles',

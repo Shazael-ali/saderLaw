@@ -222,7 +222,7 @@
     "src": "resources/js/tiers/website/startup/latestNews.ts"
   },
   "resources/js/tiers/website/startup/locationBanner.ts": {
-    "file": "apps/locationbanner.13599dc2.js",
+    "file": "apps/locationbanner.a72e6d64.js",
     "imports": [
       "_app.c73c3baa.js",
       "_m23e235cfe56c2f41.c7adf704.js",
@@ -315,7 +315,7 @@
     "src": "resources/js/tiers/website/startup/projectSlider.ts"
   },
   "resources/js/tiers/website/startup/projects.ts": {
-    "file": "apps/projects.31311a99.js",
+    "file": "apps/projects.153ac46e.js",
     "imports": [
       "_app.c73c3baa.js",
       "_m23e235cfe56c2f41.c7adf704.js",
