@@ -11,7 +11,7 @@ $setting->col1()->field("longitude")->label("Longitude")->type("string");
 
 $setting->col2()->field("office")->label("Name office")->type("string");
 $setting->col2()->field("address")->label("Address")->type("string");
-$setting->col2()->field("phone")->label("Phone")->type("string");
+
 $setting->col2()->field("phone")->label("Phone Number")->type("phone")->defaultValue(null)->prop("defaultCountry", "LB")->prop("defaultCallingCode", "961");
 $setting->col2()->field("email")->label("email")->type("string");
 

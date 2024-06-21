@@ -3,28 +3,123 @@
     lang="ts"
 >
 import { onMounted, ref } from 'vue';
-const status = ref<Boolean>(true)
-type Props = {
-    content: any;
-};
-const { content } = defineProps<Props>();
+import { api } from '../../../lib/api';
 
-const toggle = () => {
-    status.value = !(status.value);
+const active = ref<string>();
+const news = ref<any[]>([]);
+
+const toggle = (title: string) => {
+    //title is the title of category
+    //  @click="toggle(`${title}`)"
+    active.value = title;
+
+};
+const onMouseOver = (title: string) => {
+    //  @mouseover="onMouseOver(`${title}`)"
+    active.value = title;
 }
 
 onMounted(() => {
-})
+    api().get('/News').then((res: any) => {
+        news.value = res.data;
+        console.log(news.value)
+    });
+
+});
 </script>
-<style language="scss"></style>
+
 <template>
-    <button @click="toggle()">vlivkkkk</button>
-    <template v-if="status">
-        <h1>{{ content }}</h1>
-    </template>
-    <template v-else>
-        ma fi chi
-    </template>
-    <h1>{{ status }}</h1>
+    <div class="container">
+        <div class="row  mt-4 mb-5">
+            <div
+                class="col-md-3"
+                v-for="(item, title, index) in    news   "
+                :key="index"
+            >
+
+
+                <div class="card">
+                    <div class="image-container">
+                        <div
+                            class="video-news"
+                            v-if="item.attrs.isvideo == '1'"
+                        >
+                            <iframe
+                                :src="'https://www.youtube.com/embed/' + item.attrs.video"
+                                title="YouTube video"
+                                allowfullscreen
+                                style="width: 100%; height: 100%;"
+                            ></iframe>
+
+                        </div>
+                        <div v-else>
+
+                            <img
+                                :src="item.attrs.image.url"
+                                class="news-image"
+                                alt=" responsive image"
+                            >
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-date mb-4">
+                            {{ item.attrs.date }}
+                        </div>
+
+                        <p class="card-text">{{ item.attrs.news.substring(0, 400) + '...' }}</p>
+                        <a
+                            :href="item.url"
+                            class="btn btn-primary mt-5"
+                        >READ MORE</a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
 </template>
+<style lang="scss">
+@import "@scss/bootstrap";
+
+
+
+
+.card {
+    width: 100%;
+    border: 0 !important;
+
+    .image-container {
+        height: 330px;
+    }
+
+    .card-body {
+        padding: 20px 3px;
+
+        .card-date {
+            background-color: #2A2A2A;
+            width: fit-content;
+            color: $white;
+            padding: 4px 5px;
+            font-weight: 300;
+        }
+
+        .card-text {
+            height: 150px;
+            text-align: justify;
+        }
+    }
+}
+
+.news-image {
+    height: 330px;
+    width: 100%;
+    border-radius: 23px;
+}
+
+.video-news {
+    height: 330px;
+    overflow: hidden;
+    border-radius: 29px;
+}
+</style>

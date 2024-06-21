@@ -13,7 +13,7 @@ type Props = {
     insight: any
 }
 
-const { content, news, insight } = defineProps<Props>()
+const { content } = defineProps<Props>()
 import AOS from "aos";
 
 onMounted(() => {
@@ -21,257 +21,6 @@ onMounted(() => {
 })
 
 </script>
-<style lang="scss">
-@import "@scss/bootstrap";
-
-.splide__slide {
-    overflow: hidden;
-    position: relative;
-
-    img {
-        width: 100%;
-        background-size: cover;
-    }
-
-
-
-    @include max-screen(1400px) {
-        .home-banner {
-            height: 764px;
-            object-fit: cover;
-
-        }
-
-
-
-    }
-
-    @include max-screen(975px) {
-        .home-banner {
-            height: 789px;
-            object-fit: cover;
-
-        }
-
-    }
-
-    @include xs {
-        .home-banner {
-            height: 950px;
-            object-fit: cover;
-
-        }
-
-    }
-
-    &.is-active {
-        .home-banner {
-            //animation: zoomin 10s linear;
-
-            @include inline-animation(10s, infinite, ease-out, alternate, both) {
-                0% {
-                    transform: scale(1) translateY(0);
-                    transform-origin: 50% 16%;
-                }
-
-                100% {
-                    transform: scale(1.1) translateY(-15px);
-
-                    transform-origin: top;
-                }
-            }
-        }
-
-    }
-}
-
-
-
-.splide__pagination {
-    bottom: 9%;
-    z-index: 20; // @include max-screen(975px) {
-    //     top: 60%;
-    // }
-
-    // @include xs {
-
-    //     top: 45%;
-
-    // }
-}
-
-.splide__pagination__page {
-    background: $info;
-
-
-    border: 0;
-    border-radius: 50%;
-    display: inline-block;
-    height: 8px;
-    margin: 2px;
-
-    padding: 0;
-    position: relative;
-    transition: transform .2s linear;
-    width: 8px;
-}
-
-.splide__pagination__page.is-active {
-    background: $primary;
-}
-
-//text image
-.banner-section {
-    // position: absolute;
-    // top: 50%;
-    // left: 50%;
-    // display: flex;
-    // text-align: center;
-    // transform: translate(-50%, -50%);
-    // flex-direction: column;
-    // align-items: center;
-
-    position: absolute;
-    width: 100%;
-    padding: 103px;
-    top: 78%;
-    left: 50%;
-    display: flex;
-    text-align: center;
-    transform: translate(-50%, -50%);
-    /* flex-direction: column; */
-    align-items: flex-start;
-
-
-    // @include xs {
-    //     top: 30%;
-    //     width: 100%;
-    // }
-    @include max-screen(740px) {
-        width: 90%;
-    }
-
-    .banner-title {
-        color: $primary;
-        font-weight: 600;
-        font-size: 37px;
-
-        @include xs {
-
-            font-size: 22px !important;
-        }
-    }
-
-    .banner-title,
-    .banner-sub-title {
-        background-color: #fbfbfb;
-        ;
-        padding: 0 10px;
-        border-radius: 10px;
-        font-size: 32px;
-        margin-bottom: 5px;
-
-        @include max-screen(975px) {
-
-            // background-color: transparent;
-            font-size: 28px;
-        }
-
-        @include xs {
-            font-size: 18px;
-        }
-    }
-
-}
-
-.text-vue {
-    background-color: $white;
-    padding: 0 10px;
-    border-radius: 10px;
-    font-size: 35px;
-    margin-bottom: 5px;
-    width: fit-content;
-
-
-}
-
-.title-vue {
-    color: #8b2233;
-    font-weight: 600;
-}
-
-// bottom
-.bottom {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    transition: all .2s ease-in-out;
-    padding: 20px 0;
-
-
-    @include xs {
-        margin-bottom: 25px;
-    }
-
-    //inside bottom in scss
-    .news-section {
-        // position: absolute;
-        // bottom: 25%;
-        display: flex;
-
-
-
-        a {
-            text-decoration: none !important;
-            color: $black;
-        }
-
-
-        @include xs {
-
-            flex-direction: column;
-        }
-
-        @include max-screen(948px) {
-            // flex-direction: column;
-        }
-    }
-
-
-
-
-
-
-
-
-}
-
-
-
-.insight {
-    transition: all .2s ease-in-out;
-    cursor: pointer;
-
-}
-
-.insight:hover {
-    transform: scale(1.02);
-
-}
-
-.news {
-    transition: all .2s ease-in-out;
-    cursor: pointer;
-}
-
-.news:hover {
-    transform: scale(1.02);
-}
-
-// Mobile version
-@media only screen and (max-width: 725px) {}
-</style>
-
 <template>
 
     <Splide data-splide='{"type":"loop","perPage":1
@@ -303,3 +52,136 @@ onMounted(() => {
     </Splide>
 
 </template>
+<style lang="scss">
+@import "@scss/bootstrap";
+
+.splide__slide {
+    overflow: hidden;
+    position: relative;
+
+    img {
+        width: 100%;
+        background-size: cover;
+    }
+
+    @include max-screen(1400px) {
+        .home-banner {
+            height: 764px;
+            object-fit: cover;
+        }
+    }
+
+    @include max-screen(975px) {
+        .home-banner {
+            height: 789px;
+            object-fit: cover;
+        }
+
+    }
+
+    @include xs {
+        .home-banner {
+            height: 950px;
+            object-fit: cover;
+        }
+    }
+
+    &.is-active {
+        .home-banner {
+            @include inline-animation(10s, infinite, ease-out, alternate, both) {
+                0% {
+                    transform: scale(1) translateY(0);
+                    transform-origin: 50% 16%;
+                }
+
+                100% {
+                    transform: scale(1.1) translateY(-15px);
+                    transform-origin: top;
+                }
+            }
+        }
+
+    }
+}
+
+.splide__pagination {
+    bottom: 9%;
+    z-index: 20;
+}
+
+.splide__pagination__page {
+    background: $info;
+    border: 0;
+    border-radius: 50%;
+    display: inline-block;
+    height: 8px;
+    margin: 2px;
+    padding: 0;
+    position: relative;
+    transition: transform .2s linear;
+    width: 8px;
+}
+
+.splide__pagination__page.is-active {
+    background: $primary;
+}
+
+.banner-section {
+    position: absolute;
+    width: 100%;
+    padding: 103px;
+    top: 78%;
+    left: 50%;
+    display: flex;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    align-items: flex-start;
+
+    @include max-screen(740px) {
+        padding: 22px;
+        display: flex;
+        align-items: center;
+    }
+
+    .banner-title {
+        color: $primary;
+        font-weight: 600;
+        font-size: 37px;
+
+        @include xs {
+            font-size: 22px !important;
+        }
+    }
+
+    .banner-title,
+    .banner-sub-title {
+        background-color: $light-gray;
+        padding: 0 10px;
+        border-radius: 10px;
+        font-size: 32px;
+        margin-bottom: 5px;
+
+        @include max-screen(975px) {
+            font-size: 28px;
+        }
+
+        @include xs {
+            font-size: 18px;
+        }
+    }
+}
+
+.text-vue {
+    background-color: $white;
+    padding: 0 10px;
+    border-radius: 10px;
+    font-size: 35px;
+    margin-bottom: 5px;
+    width: fit-content;
+}
+
+.title-vue {
+    color: $primary;
+    font-weight: 600;
+}
+</style>

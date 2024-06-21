@@ -3,11 +3,12 @@
 use app\lib\cms\ContentType;
 
 $setting = new ContentType();
-$setting->col1()->field('type')->label("Check People")->type("select")->prop('options', array(
+$setting->col1()->field('type')->label("Please Check Type")->type("select")->prop('options', array(
     ['value' => '0', 'label' => 'News'],
     ['value' => '1', 'label' => 'Insights']
 ));
 $setting->col1()->field("image")->label("Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 400 / 400)->prop("crop", true);
+$setting->col1()->field("isvideo")->label('Add Your Video ID')->type("toggle")->prop("trueValue", "1")->prop("falseValue", "0");
 $setting->col1()->field('video')->label('Video ID')->type("string");
 $setting->col1()->field("title")->label("Title")->type("string");
 $setting->col1()->field("news")->label("news")->type("text");
@@ -26,7 +27,6 @@ $setting->col2()->field("Tags")->label("Tags")->type("repeater")->defaultValue([
 
 ]);
 
-$setting->col1()->field("news_inner")->label("")->type("text");
 
 
 

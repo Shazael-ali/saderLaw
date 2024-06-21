@@ -64,7 +64,7 @@ const slideRight = () => {
                             <img
                                 :src="item.attrs.image.url"
                                 class="img-fluid mb-2"
-                                alt="Responsive image"
+                                alt="project image"
                             >
                         </div>
                         <div

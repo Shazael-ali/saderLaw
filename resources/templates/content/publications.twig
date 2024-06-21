@@ -1,4 +1,3 @@
-{# {{ model.attrs |json }} #}
 <div class="container">
 	<nav aria-label="breadcrumb">
 		<ol class="breadcrumb">
@@ -9,8 +8,7 @@
 
 			<li class="breadcrumb-item">
 
-				{{ "Publications" 	| link("/default/content", { id: 'cms.contents.default.publications'  })}}
-
+				{{ "Publications" 	| link("/default/contents", { type: 'publications'  })}}
 
 			</li>
 			<li class="breadcrumb-item active" aria-current="page">{{model.attrs.publications_title}}</li>
@@ -18,16 +16,13 @@
 
 		</ol>
 	</nav>
-
 	<div class="row">
 		<div class="col-md-9">
-			<div style="width: 80%;
-					    margin: auto;">
+			<div style="width: 80%;margin: auto;">
 				<div class="row my-3">
 					<div class="col-md-12">
 						<div class="publication-content">
-							{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image': model.attrs.image_publication.url, 'video': model.attrs.video , 'height' : '330px'  })  | raw }}
-
+							{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'isvideo': model.attrs.isvideo,'image': model.attrs.image_publication.url, 'video': model.attrs.video , 'height' : '330px'  })  | raw }}
 
 						</div>
 
@@ -36,36 +31,29 @@
 				<div class="row  my-3">
 
 					<div class="mark-details">
-
-						<div class=' icon-container me-3'>
-
-
-							<div class="pen"></div>
-
-
-							{{ model.attrs.writer }}
-
-						</div>
-						<div class='me-3 icon-container'>
+						{% if model.attrs.writer %}
+							<div class=' icon-container me-3'>
+								<div class="pen"></div>
+								{{ model.attrs.writer }}
+							</div>
+						{% endif %}
+						{% if  model.attrs.date %}
 
 
-							<div class="calender"></div>
+							<div class='me-3 icon-container'>
+								<div class="calender"></div>
+								{{ model.attrs.date | date("d. m .Y") }}
 
+							</div>
+						{% endif %}
+						{% if  model.attrs.tag %}
 
-							{{ model.attrs.date | date("d. m .Y") }}
+							<div class='me-3 icon-container'>
+								<div class="marker"></div>
+								{{ model.attrs.tag }}
+							</div>
 
-
-						</div>
-
-
-						<div class='me-3 icon-container'>
-
-
-							<div class="marker"></div>
-
-							{{ model.attrs.tag }}
-
-						</div>
+						{% endif %}
 
 
 					</div>
@@ -75,7 +63,11 @@
 				<div class="row my-3">
 					<div class="tags-list">
 						{% for markers in model.attrs['Tags'] %}
-							<span class="marks" data-name="{{ markers.tag }}">{{ markers.tag}}</span>
+							{% if  markers == ""  %}
+
+
+								<span class="marks" data-name="{{ markers.tag }}">{{ markers.tag}}</span>
+							{% endif %}
 						{% endfor %}
 					</div>
 				</div>
@@ -89,11 +81,16 @@
 		</div>
 		<div class="col-md-3">
 			<div class="row my-3">
+				{% contents type="publications"  limit="3"  %}
 				<div>
-					<div class="titleborder-black">
-						MORE Publications
+					{% if contents is not empty %}
+						<div class="titleborder-black">
+							MORE Publications
 
-					</div>
+						</div>
+
+					{% endif %}
+
 
 				</div>
 
@@ -101,7 +98,6 @@
 			</div>
 			<div class="row  mt-4 mb-5 more">
 
-				{% contents type="publications"  limit="3"  %}
 
 				{% for item in contents %}
 

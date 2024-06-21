@@ -83,6 +83,10 @@ onMounted(() => {
 .news-container {
     display: flex;
 
+    a {
+        text-decoration: none;
+    }
+
     @include max-screen(1000px) {
         flex-direction: column;
     }
@@ -96,20 +100,18 @@ onMounted(() => {
 
         .news-background {
             height: 261px;
-            background-color: #f5f5f5;
+            background-color: $light-gray;
             border-radius: 15px;
             margin: 10px;
             display: flex;
             margin-right: 10px;
-            box-shadow: 5px 5px #88888830;
+            box-shadow: 5px 5px $shadow;
             display: flex;
-
 
             @include max-screen(1450px) {
                 height: 260px;
 
             }
-
 
             .hidden {
                 @include max-screen(1450px) {
@@ -154,6 +156,7 @@ onMounted(() => {
                 .description {
                     margin: 5px 0;
                     text-align: justify;
+                    color: $black;
                 }
 
                 .date {
@@ -168,12 +171,19 @@ onMounted(() => {
                     width: 0%;
                 }
 
-                .details-news {
-                    // height: 200px;
-                }
+                .details-news {}
             }
 
 
+        }
+
+        .insight {
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+        }
+
+        .insight:hover {
+            transform: scale(1.02);
         }
     }
 }

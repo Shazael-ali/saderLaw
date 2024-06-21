@@ -18,31 +18,38 @@
 				</div>
 			</div>
 		</div>
-		<div class="row mt-4">
-			<div class="col-md-12">
-				<div class="titleborder-black">
-					{{ model.attrs.sectionone_title }}
+		{% if model.attrs.sectionone_title  %}
+
+			<div class="row mt-4">
+				<div class="col-md-12">
+					<div class="titleborder-black">
+						{{ model.attrs.sectionone_title }}
+					</div>
 				</div>
 			</div>
-		</div>
+		{% endif %}
 		<div class="row  mt-4">
 			<div class="col-md-6">
 				<p class="text-justify" data-aos="fade-right" data-aos-duration="1500">{{ model.attrs.sectionone_paragrah_first | nl2br }}</p>
 			</div>
 			<div class="col-md-6  ">
-				{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image':  model.attrs.sectionone_image.url, 'video': model.attrs.sectionone_video , 'type' : content.section })  | raw }}
+				{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'isvideo': model.attrs.isvideo_1,'image':  model.attrs.sectionone_image.url, 'video': model.attrs.sectionone_video , 'type' : content.section })  | raw }}
+
 			</div>
 		</div>
-		<div class="row mt-4">
-			<div class="col-md-12">
-				<div class="titleborder-black">
-					{{ model.attrs.sectiontwo_title }}
+		{% if model.attrs.sectiontwo_title %}
+			<div class="row mt-4">
+				<div class="col-md-12">
+					<div class="titleborder-black">
+						{{ model.attrs.sectiontwo_title }}
+					</div>
 				</div>
 			</div>
-		</div>
+		{% endif %}
 		<div class="row  mt-4">
 			<div class="col-md-6">
-				{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image':  model.attrs.sectiontwo_image.url, 'video': model.attrs.sectiontwo_video , 'type' : content.section })  | raw }}
+				{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'isvideo': model.attrs.isvideo_2,'image':  model.attrs.sectiontwo_image.url, 'video': model.attrs.sectiontwo_video , 'type' : content.section })  | raw }}
+
 			</div>
 			<div class="col-md-6">
 				<div class="text-justify" data-aos="fade-right" data-aos-duration="1500">
@@ -53,13 +60,15 @@
 				</div>
 			</div>
 		</div>
-		<div class="row mt-4">
-			<div class="col-md-12">
-				<div class="titleborder-black">
-					{{ model.attrs.sectionthree_title }}
+		{% if model.attrs.sectionthree_title %}
+			<div class="row mt-4">
+				<div class="col-md-12">
+					<div class="titleborder-black">
+						{{ model.attrs.sectionthree_title }}
+					</div>
 				</div>
 			</div>
-		</div>
+		{% endif %}
 		<div class="row  mt-4">
 			<div class="col-md-6">
 				<div class="patent-text text-justify">
@@ -69,23 +78,27 @@
 				</div>
 			</div>
 			<div class="col-md-6">
-				{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image':  model.attrs.sectionthree_image.url, 'video': model.attrs.sectionthree_video , 'type' : content.section })  | raw }}
+				{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'isvideo': model.attrs.isvideo_3,'image':  model.attrs.sectionthree_image.url, 'video': model.attrs.sectionthree_video , 'type' : content.section })  | raw }}
 
 
 			</div>
 		</div>
-		<div class="row mt-4">
-			<div class="col-md-12">
-				<div class="titleborder-black">
-					{{ model.attrs.sectionfour_title }}
+		{% if model.attrs.sectionfour_title %}
+
+			<div class="row mt-4">
+				<div class="col-md-12">
+					<div class="titleborder-black">
+						{{ model.attrs.sectionfour_title }}
+
+					</div>
 
 				</div>
-
 			</div>
-		</div>
+		{% endif %}
 		<div class="row position">
 			<div class="col-md-6">
-				{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image':  model.attrs.sectionfour_image.url, 'video': model.attrs.sectionfour_paragrah , 'type' : content.section , 'height': '252px'})  | raw }}
+				{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'isvideo': model.attrs.isvideo_4,'image':  model.attrs.sectionfour_image.url, 'video': model.attrs. , 'type' : content.section , 'height': '252px'})  | raw }}
+
 			</div>
 			<div class="col-md-6">
 				<div class="patent-text">

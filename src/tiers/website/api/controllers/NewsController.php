@@ -21,5 +21,9 @@ class NewsController extends Controller
 
 
     }
+    public function actionGetAllNews(){
+        $query = Content::find()->where(['type' => 'news-Insights', 'status' =>  ContentStatus::ACTIVE->value])->orderBy(['id' => SORT_DESC]);
+        return $query->all();
+    }
 
 }

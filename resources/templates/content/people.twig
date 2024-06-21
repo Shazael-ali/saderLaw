@@ -94,23 +94,30 @@
 
 			<div class="row">
 				<div class="col-md-12">
-					{% if model.attrs.pratice_areas != '' %}
 
+
+					{% if  model.attrs.pratice_areas is not empty %}
 
 						<div class="titlecolor-red">
 							PRACTICE AREAS
 						</div>
-						<div class="people-sections mt-2 mb-5">
 
-							{% for pratice in model.attrs.pratice_areas %}
-
-								<div>
-									{{ pratice.text }}
-
-								</div>
-							{% endfor %}
-						</div>
 					{% endif %}
+
+
+					<div class="people-sections mt-2 mb-5">
+
+
+						{% for pratice in model.attrs.pratice_areas %}
+
+
+							<div>
+								{{ pratice.text }}
+
+							</div>
+						{% endfor %}
+					</div>
+
 				</div>
 			</div>
 
@@ -168,21 +175,28 @@
 			<div class="row">
 				<div class="col-md-12">
 
-					{% if model.attrs.affiliations != '' %}
+
+					{% if  model.attrs.affiliations  is not empty  %}
+
 
 						<div class="titlecolor-red">
 							AFFILIATIONS
 						</div>
-						<div class="people-sections mt-2 mb-5">
+					{% endif %}
 
-							{% for item in model.attrs.affiliations %}
+					<div class="people-sections mt-2 mb-5">
+
+						{% for item in model.attrs.affiliations %}
+							{% if item != "" %}
+
 								<div>
 									<span style="font-size:10px">&#9679;</span>
 									{{ item.text }}
 								</div>
-							{% endfor %}
-						</div>
-					{% endif %}
+							{% endif %}
+						{% endfor %}
+					</div>
+
 				</div>
 			</div>
 

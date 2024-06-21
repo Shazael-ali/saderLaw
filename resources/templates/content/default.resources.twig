@@ -3,28 +3,6 @@
 {{ this.render('@resources/templates/common/_resources-top.twig',{ 'image': model.attrs.first_image, 'text': model.attrs.text , 'type' : model.attrs.string })  | raw }}
 
 <div class="container">
-	<div class="row  mt-4 mb-5">
 
-		{% contents type="news-Insights"   %}
-		{% for item in contents %}
-
-
-			<div class="col-md-3">
-				<div class="card" style="width:100%;border: 0;">
-					{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image': item.attrs.image.url , 'video': item.attrs.video , 'height' : '330px'  })  | raw }}
-					<div class="card-body" style="padding: 20px 3px;">
-
-						<div class="card-title mb-4" style="background-color: #2A2A2A;width: fit-content;color: white;padding: 4px 5px;font-weight: 300;">{{item.attrs.date}}</div>
-
-						<p class="card-text" style="height:150px;text-align: justify">{{item.attrs.news[:300] ~ '..'}}</p>
-						<a href="{{ item.url }}" class="btn btn-primary mt-5">READ MORE</a>
-
-					</div>
-				</div>
-			</div>
-
-		{% endfor %}
-		{% endcontents %}
-
-	</div>
+	{{ 'news' | vue() }}
 </div>
