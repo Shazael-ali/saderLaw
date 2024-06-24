@@ -188,7 +188,7 @@
     "src": "resources/js/tiers/website/startup/Test.ts"
   },
   "resources/js/tiers/website/startup/articles.ts": {
-    "file": "apps/articles.3791dc8c.js",
+    "file": "apps/articles.020303f0.js",
     "imports": [
       "_app.d6d98e61.js",
       "_api.f436a0eb.js",
@@ -299,7 +299,7 @@
     "src": "resources/js/tiers/website/startup/map.ts"
   },
   "resources/js/tiers/website/startup/news.ts": {
-    "file": "apps/news.3203bf70.js",
+    "file": "apps/news.e448c8ae.js",
     "imports": [
       "_app.d6d98e61.js",
       "_api.f436a0eb.js",

@@ -66,7 +66,7 @@ onMounted(() => {
                             {{ item.attrs.date }}
                         </div>
 
-                        <p class="card-text">{{ item.attrs.news.substring(0, 400) + '...' }}</p>
+                        <p class="card-text">{{ item.attrs.news.substring(0, 300) + '...' }}</p>
                         <a
                             :href="item.url"
                             class="btn btn-primary mt-5"

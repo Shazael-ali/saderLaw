@@ -1,7 +1,7 @@
 {{ 'header-top'| bodyClass }}
 <div>
 	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.about_image, 'text': model.attrs.about_textimage })  | raw }}
-	<div class="container">
+	<div class="container mb-5">
 		<div class="row mt-5 g-3">
 			<div class="col-md-6" data-aos="fade-right" data-aos-duration="1500">
 				<div class="pratice-font text-justify">
@@ -70,7 +70,7 @@
 				<div class="titleborder-black">{{model.attrs.bottom_title}}</div>
 			</div>
 		</div>
-		<div class="row g-3  mt-5 mb-5">
+		<div class="row g-3  my-5">
 			<div class="col-md-6">
 				<div class="contact-text" data-aos="fade-right" data-aos-duration="2000">
 					<div class="contact-title">
@@ -82,7 +82,7 @@
 				</div>
 			</div>
 			<div class="col-md-6">
-				<div class="image-contract">
+				<div class="image-contract  mb-3">
 					{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'isvideo': model.attrs.isvideo_3,'image':model.attrs.bottom_image.url, 'video': model.attrs.video_3 , 'height' : '280px'  })  | raw }}
 				</div>
 			</div>
