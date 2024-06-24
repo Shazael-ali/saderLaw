@@ -95,13 +95,17 @@ const slideRight = () => {
             </div>
 
 
-            <div class="small-button custom_button">
 
 
-                <a :href="url">SEE ALL</a>
+            <div class="container-buttons custom_button">
 
 
+                <a
+                    class="small-button "
+                    :href="url"
+                >SEE ALL</a>
             </div>
+
         </div>
 
 
@@ -122,7 +126,7 @@ const slideRight = () => {
 .splide-conatiner {
     display: flex;
 
-    @include xs {
+    @include max-screen(750px) {
         flex-direction: column;
     }
 
@@ -137,7 +141,7 @@ const slideRight = () => {
 
             padding: 10px 5px;
 
-            @include xs {
+            @include max-screen(750px) {
                 width: 80% !important;
             }
 
@@ -183,7 +187,7 @@ const slideRight = () => {
             display: flex;
             flex-direction: column;
 
-            @include xs {
+            @include max-screen(750px) {
                 display: none;
             }
 
@@ -216,9 +220,9 @@ const slideRight = () => {
         .custom_button {
             padding: 10px;
             margin: 0 auto;
-            width: 70%;
 
-            @include xs {
+
+            @include max-screen(750px) {
                 margin: 10px;
                 width: 100%;
             }
@@ -226,7 +230,7 @@ const slideRight = () => {
         }
 
 
-        @include xs {
+        @include max-screen(750px) {
             width: 50%;
             margin-top: 0;
 

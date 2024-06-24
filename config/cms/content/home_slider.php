@@ -12,6 +12,4 @@ $setting->col1()->field("text")->label("Paragrah")->type("string");
 $setting->col1()->field("sub_text")->label("")->type("string");
 
 
-
-
 return $setting();

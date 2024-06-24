@@ -1,5 +1,5 @@
 @import "@scss/mixins/font-size";
-
+@import "layout/center-content.scss";
 .image-about-src {
 	// background: var(--url) no-repeat left center;
 	background: linear-gradient(
@@ -52,15 +52,14 @@
 }
 
 .image-law {
-	background: var(--image) no-repeat;
-	background-size: contain;
 	height: 100%;
-	width: 100%;
-	margin: 0px 50px;
+	border-radius: 10px;
+	background: var(--image);
+	padding-left: 10px;
+	@include center-content;
 }
 .image-meeting {
 	background: var(--image);
-
 	background-size: cover;
 	height: 100%;
 	border-radius: 10px;
@@ -71,6 +70,7 @@
 	border-radius: 10px;
 }
 .text-meeting {
+	@include center-content;
 	padding: 20px;
 	@include font-size(1.0625);
 }

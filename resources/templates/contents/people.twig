@@ -10,107 +10,48 @@
 <div class="container">
 
 	{% categories type="people"  %}
-
-
 	{% for category in categories %}
-
-
 		<div class="row ">
-
 			<div class="col-md-12">
 				<div class="titleborder-black">
-
 					{{ category.local.title }}
-
 				</div>
-
 			</div>
-
-
 		</div>
 		<div class="row my-5">
 			{% for item in category.contents %}
-
-
-				{% if item.attrs.name =='KHALIL AB. SFEIR' %}
-					<div class="col-md-6 client">
-
-						<div class="row" data-aos="fade-right" data-aos-duration="1500">
-
-							<div class="col-md-6">
+				<div class="col-md-6 mb-3 client">
+					<div class="row" data-aos="fade-right" data-aos-duration="1500">
+						<div class="col-md-6">
+							<a href="{{ item.url }}">
 								<div class="client-image">
-
 									<div class="outer-circle ">
 										<div class="avatar" style='--url:url({{ item.attrs.image.url }})'></div>
 
 
 									</div>
 								</div>
-							</div>
-							<div class="col-md-6">
-								<div class="section-legancy">
+							</a>
 
+						</div>
+						<div class="col-md-6">
+							<div class="section-legancy">
+								<div class="infos">
+									<div class="people-name">{{item.attrs.name}}</div>
 
-									<div class="infos">
-										<div class="people-name">{{item.attrs.name}}</div>
-
+									{% if item.attrs.is_legancy %}
 										<div class="people-age">{{item.attrs.legancy_age}}</div>
-
 										<div class="people-job">{{item.attrs.jobposition}}</div>
-
 
 										<div class="info">
 											<p>{{item.attrs.legancy_details}}</p>
-
 										</div>
 
-
-									</div>
-								</div>
-
-							</div>
-
-						</div>
-
-					</div>
-
-				{% else %}
-
-
-					<div class="col-md-6 client" data-aos="fade-right" data-aos-duration="1500">
-
-
-						<div class="row my-3">
-
-
-							<div class="col-md-6">
-								<a href="{{ item.url }}">
-									<div class="client-image">
-
-										<div class="outer-circle ">
-											<div class="avatar" style='--url:url({{ item.attrs.image.url }})'></div>
-
-
-										</div>
-									</div>
-								</a>
-
-							</div>
-							<div class="col-md-6">
-								<div class="section-legancy">
-
-									<div class="infos live-info">
-										<div class="people-name">{{item.attrs.name}}</div>
-
-
+									{% else %}
 										<div class="people-job">{{item.attrs.jobposition}}</div>
-
 
 										<div class="people-profile">
 											<a href="{{ item.url }}">READ PROFILE</a>
-											{# {{ "READ PROFILE" | link("/default/content/default.people",{ id: ' item.url' })}} #}
-
-
 											<div class="vector"></div>
 										</div>
 										<div class="linked-in ">
@@ -122,23 +63,19 @@
 										</div>
 
 
-									</div>
+									{% endif %}
+
 
 								</div>
-
 							</div>
 
 						</div>
 
 					</div>
 
-				{% endif %}
-
+				</div>
 			{% endfor %}
-
 		</div>
-
-
 	{% endfor %}
 
 	{% endcategories %}</div>

@@ -22,36 +22,20 @@
 				<div class="col-md-12">
 					<div class="nav-container">
 						<div class="col-md-3 section-logo">
-
-
 							<a href="{{ "/default/index" | url }}" class="logo"></a>
-
-
 							<div class="toggle" id='toggle'>
-
-
 								<a>
 									<web-icon path="mdiMenu"></web-icon>
-
-
 								</a>
-
-
 							</div>
 
 						</div>
 						<div class="col-md-8 menu-section">
-
-
 							<div class="">
 								<div class="menu">
 									<ul>
-
 										<li id='link1'>{{ "Who We are" | link("/default/content", { id: 'cms.contents.default.about'})}}</li>
-
-
 										<li id='link2'>{{ "People" | link("/default/contents", { type: 'people' })}}</li>
-
 
 										<li id="btn-show">
 											<a>Practice Areas</a>
@@ -100,7 +84,9 @@
 	</header>
 
 
-	{% contents type="praticeareas"  %}
+	{% contents type="praticeareas" sort="position" %}
+
+
 	<div class="popup hide" id='show'>
 		<div class="col-md-12">
 			<div class="container">
@@ -240,9 +226,14 @@
 				<div class="col ">
 					<div class="section-terms">
 						<ul>
-							<li>Terms & Conditions</li>
-							<li>Privacy Policies</li>
-							<li>Cookies Policies</li>
+
+							<li>
+								{{ 'Terms & Conditions' |link("/default/content",{id:'cms.contents.default.terms&conditions'}) }}</li>
+
+							<li>{{ 'Privacy Policies' |link("/default/content",{id:'cms.contents.default.privacyPolicies'}) }}</li>
+
+							<li>{{ 'Cookies Policies' |link("/default/content",{id:'cms.contents.default.cookiesPolicies '}) }}</li>
+
 						</ul>
 					</div>
 				</div>

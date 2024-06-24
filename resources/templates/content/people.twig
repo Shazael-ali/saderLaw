@@ -7,7 +7,7 @@
 
 
 			<li class="breadcrumb-item">
-				{{ "People" 	| link("/default/content", { id: 'cms.contents.default.people'  })}}
+				{{ "People" 	| link("/default/contents", { type: 'people'  })}}
 
 			</li>
 			<li class="breadcrumb-item active" aria-current="page">{{model.attrs.name}}</li>
@@ -22,29 +22,42 @@
 			<div class="row">
 				<div class="col-md-12">
 					<div class="details-section">
-						<div class="image">
-							<div class="outer-circle">
-								<div class="avatar" style="--url:url({{model.attrs.image.url}})"></div>
+						{% if model.attrs.image.url %}
+							<div class="image">
+								<div class="outer-circle">
+									<div class="avatar" style="--url:url({{model.attrs.image.url}})"></div>
+								</div>
 							</div>
-						</div>
-						<div class="name">
+
+						{% endif %}
+						<div class="name w-100  ">
 							{{model.attrs.name}}
-							<div class="job-position">{{model.attrs.jobposition}}</div>
-						</div>
-						<div class="linkedin-media">
-							<div class="linked-in ">
-								<a href="{{ model.attrs.linked_in }}">
-									<div>
-										<web-icon path="mdiLinkedin"></web-icon>
+							{% if model.attrs.jobposition %}
+								<div class="job-position">{{model.attrs.jobposition}}</div>
+							{% endif %}
+							<div class="linkedin-media w-100 d-flex mt-2">
+								{% if  model.attrs.linked_in  %}
+									<div class="linked-in ">
+										<a href="{{ model.attrs.linked_in }}">
+											<div class="mt-1">
+												<web-icon path="mdiLinkedin"></web-icon>
+											</div>
+											<div class="profile">
+												Linkedin Profile
+											</div>
+											<div class="vector"></div>
+										</a>
 									</div>
-									<div class="profile">
-										Linkedin Profile
+								{% endif %}
+								{% if  model.attrs.email  %}
+									<div class="email">
+										<a href="https://mail.google.com/mail/?view=cm&fs=1&to={{model.attrs.email}}">{{model.attrs.email}}</a>
 									</div>
-									<div class="vector"></div>
-								</a>
+								{% endif %}
+
 							</div>
-							<div class="email">{{model.attrs.email}}</div>
 						</div>
+
 					</div>
 				</div>
 			</div>
@@ -95,9 +108,7 @@
 			<div class="row">
 				<div class="col-md-12">
 
-
-					{% if  model.attrs.pratice_areas is not empty %}
-
+					{% if model.attrs.pratice_areas|length > 0 and model.attrs.pratice_areas |first.text!= "" %}
 						<div class="titlecolor-red">
 							PRACTICE AREAS
 						</div>
@@ -109,8 +120,6 @@
 
 
 						{% for pratice in model.attrs.pratice_areas %}
-
-
 							<div>
 								{{ pratice.text }}
 
@@ -175,26 +184,24 @@
 			<div class="row">
 				<div class="col-md-12">
 
-
-					{% if  model.attrs.affiliations  is not empty  %}
-
-
+					{% if model.attrs.affiliations|length > 0 and model.attrs.affiliations |first.text!= "" %}
 						<div class="titlecolor-red">
 							AFFILIATIONS
 						</div>
 					{% endif %}
-
 					<div class="people-sections mt-2 mb-5">
+						{% if model.attrs.affiliations|length > 0 and model.attrs.affiliations |first.text!= "" %}
 
-						{% for item in model.attrs.affiliations %}
-							{% if item != "" %}
+							{% for item in model.attrs.affiliations %}
+								{% if item != "" %}
 
-								<div>
-									<span style="font-size:10px">&#9679;</span>
-									{{ item.text }}
-								</div>
-							{% endif %}
-						{% endfor %}
+									<div>
+										<span style="font-size:10px">&#9679;</span>
+										{{ item.text }}
+									</div>
+								{% endif %}
+							{% endfor %}
+						{% endif  %}
 					</div>
 
 				</div>

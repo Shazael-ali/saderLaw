@@ -1,56 +1,73 @@
 .body-wrapper {
-	.small-button {
-		cursor: pointer;
-		background: #{$c-red};
-		color: #{$white};
-		text-align: center;
-		padding: 12px;
-		@include font-size(1);
-		width: 20%;
-		font-weight: 600;
-		border-radius: 8px;
-		transition: transform 0.2s;
-		border: 1px solid transparent;
-
-		a {
-			text-decoration: none;
+	.container-buttons {
+		margin: 20px 0;
+		@include max-screen(750px) {
+			margin: 10px auto;
+		}
+		.small-button {
+			cursor: pointer;
+			background: #{$c-red};
 			color: #{$white};
-		}
-	}
-	.small-button:hover {
-		transform: scale(1.02);
-		border: 1px solid $primary;
-		background: $white;
-		color: $primary;
-		a {
-			color: $primary;
-		}
-	}
-	.meduim-button {
-		cursor: pointer;
-		text-align: center;
-		padding: 10px;
-		width: 39%;
-		@include font-size(1);
-		font-weight: 700;
-		background: #{$c-red};
-		border-radius: 8px;
-		color: #{$white};
-		transition: transform 0.2s;
-		border: 1px solid transparent;
+			text-align: center;
+			padding: 12px;
+			@include font-size(1);
+			width: 20%;
+			font-weight: 600;
+			border-radius: 8px;
+			transition: transform 0.2s;
+			border: 1px solid transparent;
+			text-decoration: none;
 
-		a {
+			a {
+				text-decoration: none;
+				color: #{$white};
+			}
+			@include max-screen(750px) {
+				padding: 12px 50px;
+			}
+		}
+		.small-button:hover {
+			transform: scale(1.02);
+			border: 1px solid $primary;
+			background: $white;
+			color: $primary;
+			a {
+				color: $primary;
+			}
+		}
+	}
+	.container-meduimButton {
+		margin: 20px 0;
+		.meduim-button {
+			cursor: pointer;
+			text-align: center;
+			padding: 10px 30px;
+			width: 39%;
+			@include font-size(1);
+			font-weight: 700;
+			background: #{$primary};
+			border-radius: 8px;
+			color: #{$white};
+			transition: transform 0.2s;
+			border: 1px solid transparent;
 			color: #{$white};
 			text-decoration: none;
+			a {
+				color: #{$white};
+				text-decoration: none;
+			}
+			@include max-screen(750px) {
+				padding: 10px 157px;
+			}
 		}
-	}
-	.meduim-button:hover {
-		border: 1px solid $primary;
-		background: $white;
-		color: $primary;
-		transform: scale(1.02);
-		a {
+		.meduim-button:hover {
+			border: 1px solid $primary;
+			background: $white;
 			color: $primary;
+			transform: scale(1.02);
+			a {
+				color: $primary;
+			}
 		}
 	}
 }

@@ -1,66 +1,14 @@
+@import "layout/center-content.scss";
 .body-wrapper {
 	.crs-image-left {
 		height: 100%;
 		border-radius: 10px;
 		background: url("#{$imagesPath}/crs.svg");
 		background-size: cover;
+        @include center-content;
 	}
+    .crs-paragrah{
+           @include center-content;
+    }
 
-	.project-section {
-		margin: 6%;
-		.project-title {
-			font-weight: bold;
-
-			font-size: 30px;
-		}
-		.project-paragrph {
-			margin-top: 10px;
-			font-size: 17px;
-			margin-bottom: 20px;
-		}
-		.project-button {
-			text-align: center;
-			padding: 12px;
-			width: 39%;
-			font-size: 12px;
-			font-weight: 700;
-			background: #{$c-red};
-			border-radius: 8px;
-			color: #{$white};
-		}
-		.project-button a {
-			text-decoration: none;
-			color: #{$white};
-		}
-	}
-
-	.arrow-section {
-		display: flex;
-		align-content: center;
-		align-items: center;
-		flex-direction: column;
-		justify-content: center;
-		.slide-left {
-			background: url("#{$imagesPath}/slider-left.svg") no-repeat left center;
-			width: 50px;
-			margin-bottom: 15px;
-			height: 50px;
-			background-size: cover;
-		}
-		.slide-right {
-			background: url("#{$imagesPath}/slider-right.svg") no-repeat left center;
-			width: 50px;
-
-			height: 50px;
-			background-size: cover;
-		}
-	}
-
-	.crs-paragrah {
-		padding: 33px 20px;
-		@include font-size(1.0625);
-	}
-	.project-section {
-		padding: 28px 0px;
-	}
 }

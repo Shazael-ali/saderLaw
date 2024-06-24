@@ -1,3 +1,8 @@
+@import "layout/center-content.scss";
+.pratices-text {
+	@include center-content;
+}
+
 .innovation-image {
 	position: relative;
 	border-radius: 15px;
@@ -11,6 +16,9 @@
 	}
 	@include max-screen(767px) {
 		height: 94vh;
+	}
+	@include max-screen(550px) {
+		height: 145vh;
 	}
 	.inside-innovation-image {
 		position: absolute;
@@ -26,6 +34,10 @@
 		flex-direction: column;
 		justify-content: center;
 		align-items: center;
+
+		@include max-screen(886px) {
+			width: 100%;
+		}
 	}
 	.inside-title {
 		font-weight: 700;

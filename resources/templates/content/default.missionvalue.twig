@@ -6,31 +6,21 @@
 
 
 	<div class="container">
-
-
 		<div class="row mt-3 g-3">
 			<div class="col-md-6 text-font text-justify" data-aos="fade-right" data-aos-duration="2000">
-
-
 				<p>
-					{{model.attrs.info_1}}
+					{{model.attrs.info_1 | nl2br}}
 
 				</p>
-				<p>
-					{{model.attrs.info_2}}
-
-				</p>
-				<p>
-					{{model.attrs.info_3}}
-
-				</p>
-
-
 			</div>
 			<div class="col-md-6">
 
 
-				<div class=" image-mission" data-aos="zoom-in" data-aos-duration="3000" style=" --image:url({{ model.attrs.mission_image.url }})"></div>
+				<div class="image-mission" data-aos="zoom-in" data-aos-duration="3000">
+					{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'isvideo': model.attrs.isvideo,'image': model.attrs.mission_image.url , 'video': model.attrs.isvideo , 'height' : '300px'  })  | raw }}
+
+
+				</div>
 
 
 			</div>

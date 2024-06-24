@@ -1,7 +1,8 @@
-{% if isvideo =='0' %}
+{% if isvideo == '0' or isvideo == ''%}
+
 	<img src="{{ image }}" style="height: {{ height }}; width:100%; border-radius: 23px;" alt=" image" data-aos="zoom-in" data-aos-duration="3000">
 {% elseif isvideo =='1' %}
-	<div class="video" style="height:{{ height }};overflow: hidden;border-radius: 29px;" data-aos="zoom-in" data-aos-duration="3000">
+	<div class="video" style="height:{{ height }};overflow: hidden;border-radius: 29px;width:100%" data-aos="zoom-in" data-aos-duration="3000">
 		<iframe src="{{ 'https://www.youtube.com/embed/' ~ video }}" title="YouTube video" allowfullscreen style="width: 100%; height: 100%;"></iframe>
 	</div>
 {% endif %}

@@ -222,7 +222,7 @@
     "src": "resources/js/tiers/website/startup/form.ts"
   },
   "resources/js/tiers/website/startup/latestNews.ts": {
-    "file": "apps/latestnews.97ddad17.js",
+    "file": "apps/latestnews.2d890ebc.js",
     "imports": [
       "_app.4cf00875.js",
       "_api.111c7711.js",
@@ -297,7 +297,7 @@
     "src": "resources/js/tiers/website/startup/news.ts"
   },
   "resources/js/tiers/website/startup/people.ts": {
-    "file": "apps/people.44d16fe1.js",
+    "file": "apps/people.c109e6c6.js",
     "imports": [
       "_app.4cf00875.js",
       "_m23e235cfe56c2f41.4de13834.js",
@@ -327,7 +327,7 @@
     "src": "resources/js/tiers/website/startup/popup.ts"
   },
   "resources/js/tiers/website/startup/projectSlider.ts": {
-    "file": "apps/projectslider.265f498c.js",
+    "file": "apps/projectslider.fdb39b6e.js",
     "imports": [
       "_app.4cf00875.js",
       "_m23e235cfe56c2f41.4de13834.js",
@@ -343,7 +343,7 @@
     "src": "resources/js/tiers/website/startup/projectSlider.ts"
   },
   "resources/js/tiers/website/startup/projects.ts": {
-    "file": "apps/projects.76239fef.js",
+    "file": "apps/projects.6a26d827.js",
     "imports": [
       "_app.4cf00875.js",
       "_m23e235cfe56c2f41.4de13834.js",
@@ -380,7 +380,7 @@
     "src": "resources/js/tiers/website/startup/publicationShow.ts"
   },
   "resources/js/tiers/website/startup/resources.ts": {
-    "file": "apps/resources.f69d438e.js",
+    "file": "apps/resources.a476ee95.js",
     "imports": [
       "_app.4cf00875.js",
       "_m23e235cfe56c2f41.4de13834.js",

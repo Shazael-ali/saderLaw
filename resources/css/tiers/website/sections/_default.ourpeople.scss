@@ -17,7 +17,7 @@
 	padding: 20px;
 	height: 250px;
 	display: flex;
-	background-color: #f5f5f5;
+	background-color: $light-gray;
 	border-radius: 15px;
 	align-items: center;
 
@@ -49,19 +49,28 @@
 		font-size: 23px;
 		font-weight: 700;
 		margin-right: 1rem;
+		@include xs {
+			text-align: center;
+		}
 	}
 	.job-position {
 		font-size: 12px;
 		font-weight: 500;
 	}
 	.linkedin-media {
-		width: 188px;
-		margin-left: 63px;
+		@include xs {
+			flex-direction: column;
+		}
 		.linked-in {
-			background-color: #{$c-red};
-			padding: 10px;
+			background-color: #{$primary};
+			padding: 2px;
 			border-radius: 20px;
-
+			height: fit-content;
+			margin-top: 11px;
+			width: 50%;
+			@include xs {
+				width: 100%;
+			}
 			a {
 				display: flex;
 				align-items: center;
@@ -84,15 +93,24 @@
 	}
 
 	.email {
-		padding: 15px 20px;
+		height: fit-content;
+		margin-left: 11px;
+		padding: 12px 20px;
 		font-size: 13px;
 		margin-top: 10px;
 		text-align: center;
 		text-decoration: underline;
 		color: #{$white};
-
 		border-radius: 20px;
-		background-color: #{$c-red};
+		background-color: #{$primary};
+		width: 50%;
+		a {
+			color: $white;
+		}
+		@include xs {
+			width: 100%;
+			margin-left: 0px;
+		}
 	}
 }
 .paragrah {
@@ -112,6 +130,11 @@
 	.details-section .linkedin-media {
 		width: 188px;
 		margin-left: 0px;
+	}
+}
+@media only screen and (min-width: 766px) and (max-width: 992px) {
+	.details-section .name {
+		flex-direction: column;
 	}
 }
 @media only screen and (max-width: 1200px) {

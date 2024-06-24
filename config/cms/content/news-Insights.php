@@ -15,9 +15,7 @@ $setting->col1()->field("news")->label("news")->type("text");
 $setting->col1()->field('date')->type('date')->label('Date');
 
 $setting->col2()->field('writer')->type('string')->label('Writer');
-
 $setting->col2()->field('location')->type('string')->label('Location');
-
 $tags = $setting->repeater("Tags");
 $setting->col2()->field("Tags")->label("Tags")->type("repeater")->defaultValue([])->prop("layout", [
 
@@ -26,8 +24,5 @@ $setting->col2()->field("Tags")->label("Tags")->type("repeater")->defaultValue([
     ]
 
 ]);
-
-
-
 
 return $setting();

@@ -57,58 +57,10 @@ const slideRight = () => {
                 :key="item.id"
             >
 
-
-
-
                 <div class="resoures-container">
                     <div>
-                        <div v-if="item.attrs.article_Image.url">
-                            <div class=resourses-content>
-
-                                <div class="resources-text-section">
-
-
-
-
-                                    <div class="title-section ">
-
-                                        <p class="text-justify">
-                                            {{ item.attrs.title }}
-                                        </p>
-
-
-                                    </div>
-                                    <div class="pargraph-section mb-4">
-
-
-                                        <p class="text-justify">{{ item.attrs.article_details.substring(0, 400) + "..." }}</p>
-
-
-                                    </div>
-
-                                    <a
-                                        :href="item.url"
-                                        class=""
-                                    >CHECK ALL</a>
-
-
-                                </div>
-                                <div class="iframe-section">
-                                    <img
-                                        :src="item.attrs.article_Image.url"
-                                        class="img-fluid mb-2 "
-                                        alt="Responsive image"
-                                        style="height: 300px;"
-                                    >
-                                </div>
-
-
-                            </div>
-                        </div>
-
-
                         <div
-                            v-else-if="item.attrs.video"
+                            v-if="item.attrs.isvideo == '1'"
                             class="video"
                         >
 
@@ -119,11 +71,7 @@ const slideRight = () => {
 
 
                                     <div class="type-section">
-
-
                                         Featured Video
-
-
                                     </div>
 
                                     <div class="title-section">
@@ -131,8 +79,6 @@ const slideRight = () => {
                                         <p class="text-justify">
                                             {{ item.attrs.title }}
                                         </p>
-
-
                                     </div>
                                     <div class="pargraph-section mb-4">
 
@@ -161,9 +107,44 @@ const slideRight = () => {
                             </div>
 
                         </div>
+                        <div v-else>
+                            <div class=resourses-content>
+
+                                <div class="resources-text-section">
+
+                                    <div class="title-section ">
+
+                                        <p class="text-justify">
+                                            {{ item.attrs.title }}
+                                        </p>
 
 
+                                    </div>
+                                    <div class="pargraph-section mb-4">
 
+
+                                        <p class="text-justify">{{ item.attrs.article_details.substring(0, 400) + "..." }}</p>
+
+
+                                    </div>
+
+                                    <a
+                                        :href="item.url"
+                                        class=""
+                                    >CHECK ALL</a>
+
+
+                                </div>
+                                <div class="iframe-section">
+                                    <img
+                                        :src="item.attrs.article_Image.url"
+                                        class="img-fluid mb-2 "
+                                        alt="Article image"
+                                        style="height: 300px;"
+                                    >
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                 </div>

@@ -1,7 +1,9 @@
+@import "layout/center-content.scss";
 .about-image {
 	height: 100%;
 	border-radius: 10px;
 	background: var(--image);
+	@include center-content;
 	img {
 		max-width: 100%;
 		border-radius: 15px;
@@ -14,8 +16,7 @@
 	}
 }
 .p-section {
-	margin: 4% 6%;
-
+	@include center-content;
 	.p-title {
 		@include font-size(1.375);
 		font-weight: 700;

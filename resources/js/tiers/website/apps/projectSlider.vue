@@ -60,24 +60,28 @@ const slideRight = () => {
                         data-aos="zoom-in"
                         data-aos-duration="3000"
                     >
-                        <div v-if="item.attrs.image.url">
-                            <img
-                                :src="item.attrs.image.url"
-                                class="img-fluid mb-2"
-                                alt="project image"
-                            >
-                        </div>
+
                         <div
-                            v-else-if="item.attrs.video"
-                            class="video"
+                            class="video-news"
+                            v-if="item.attrs.isvideo == '1'"
                         >
                             <iframe
                                 :src="'https://www.youtube.com/embed/' + item.attrs.video"
                                 title="YouTube video"
                                 allowfullscreen
-                                style="width: 100%; height: 400px;"
+                                style="width: 100%; height: 100%;"
                             ></iframe>
+
                         </div>
+                        <div v-else>
+
+                            <img
+                                :src="item.attrs.image.url"
+                                class="news-image"
+                                alt=" responsive image"
+                            >
+                        </div>
+
 
 
 
@@ -89,9 +93,14 @@ const slideRight = () => {
                     >
                         <div class="project-title">{{ item.attrs.text }}</div>
                         <div class="project-details text-justify">{{ item.attrs.paragrah.substring(0, 400) + "..." }}</div>
-                        <div class="meduim-button ">
-                            <a :href="item.url">LERAN MORE</a>
+                        <div class="container-meduimButton">
+                            <a
+                                class="meduim-button"
+                                :href="item.url"
+                            >LERAN MORE</a>
                         </div>
+
+
 
                     </div>
                 </div>

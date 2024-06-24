@@ -31,26 +31,30 @@ onMounted(() => {
             <a :href="item.url">
 
                 <div class="news-background insight">
-                    <img
-                        class="hidden"
-                        v-if="item.attrs.image"
-                        :src="item.attrs.image.url"
-                        alt="News Image"
-                        style="border-radius: 10px;"
-                    >
+
+
                     <div
                         class="hidden"
-                        v-else-if="item.attrs.video"
+                        v-if="item.attrs.isvideo == '1'"
                         style="border-radius: 15px;
 		                 overflow: hidden;"
                     >
+
                         <iframe
                             :src="'https://www.youtube.com/embed/' + item.attrs.video"
                             title="YouTube video"
                             allowfullscreen
                             style="width: 100%; height:  100%;"
                         ></iframe>
+
                     </div>
+                    <img
+                        class="hidden"
+                        v-else
+                        :src="item.attrs.image.url"
+                        alt="News Image"
+                        style="border-radius: 10px;"
+                    >
 
 
                     <div class="details-news">

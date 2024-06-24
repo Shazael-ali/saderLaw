@@ -19,25 +19,25 @@
 			</div>
 
 
-			<div class="col-md-6">
-				<img src="{{ model.attrs.crs_image.url }}" data-aos="zoom-in" data-aos-duration="3000" class="img-fluid" alt="..."></div>
-		</div>
-		<div class="row">
-			<div class="col-md-12">
-				<div class="titleborder-black">
-					{{ model.attrs.project_title }}
+			<div class="col-md-6 mb-3">
+				{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'isvideo': model.attrs.isvideo,'image': model.attrs.crs_image.url , 'video': model.attrs.isvideo , 'height' : '300px'  })  | raw }}
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<div class="titleborder-black">
+						{{ model.attrs.project_title }}
+					</div>
+
 				</div>
+			</div>
+
+			<div class="row my-5">
+				{% contents type="project"%}
+				{{ 'projects' | vue({content: contents}) }}
+				{% endcontents %}
+
 
 			</div>
-		</div>
-
-		<div class="row my-5">
-			{% contents type="project"%}
-			{{ 'projects' | vue({content: contents}) }}
-			{% endcontents %}
 
 
 		</div>
-
-
-	</div>

@@ -1,32 +1,15 @@
 {{ 'header-top'| bodyClass }}
-{# {% set content = include('common/defaultpages.twig') %} #}
-{# {% include '@templates/common/defaultpages.twig' %} #}
-
-
-	<div>
+<div>
 	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.about_image, 'text': model.attrs.about_textimage })  | raw }}
-
-
-		<div class="container"> <div class="row mt-5 g-3">
-
+	<div class="container">
+		<div class="row mt-5 g-3">
 			<div class="col-md-6" data-aos="fade-right" data-aos-duration="1500">
-
 				<div class="pratice-font text-justify">
 					<p>
-						{{model.attrs.info_1}}
-
+						{{model.attrs.info | nl2br}}
 					</p>
-					<p>
-						{{model.attrs.info_2}}
-
-					</p>
-					<p class="fw-bold">{{model.attrs.title_info}}</p>
-
 				</div>
-
 				<div class="row  row-cols-lg-4 g-2">
-
-
 					{% contents type="praticeareas"  %}
 					{% for pratice in contents %}
 						<div class="col" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2500">
@@ -45,24 +28,16 @@
 
 
 				</div>
-
-
 			</div>
 			<div class="col-md-6">
-
-
-				<div class=" image-law" data-aos="zoom-in" data-aos-duration="3000" style=" --image:url({{ model.attrs.top_image.url }})"></div>
-
-
+				<div class=" image-law" data-aos="zoom-in" data-aos-duration="3000">
+					{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'isvideo': model.attrs.isvideo_1,'image': model.attrs.top_image.url, 'video': model.attrs.video_1 , 'height' : '330px'  })  | raw }}
+				</div>
 			</div>
-
-
 		</div>
 		<div class="row  g-3">
 			<div class="title-sections">
-
 				<div class="text-center">
-
 					<span data-aos="zoom-in" data-aos-duration="2000">
 
 						{{model.attrs.bold_title}}
@@ -77,74 +52,39 @@
 		</div>
 		<div class="row g-3 mt-5">
 			<div class="col-md-6">
-
-
 				<div class="image-meeting">
-
-
-					<img src="{{ model.attrs.center_image.url }}" data-aos="zoom-in" data-aos-duration="3000" class="img-fluid" alt="Responsive image" style="width:100%;height: 258px;">
-
-
+					{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'isvideo': model.attrs.isvideo_2,'image':model.attrs.center_image.url, 'video': model.attrs.video_2 , 'height' : '250px'  })  | raw }}
 				</div>
-
-
 			</div>
 			<div class="col-md-6 ">
 				<div class="text-meeting text-justify" data-aos="fade-right" data-aos-duration="2000">
+					<div>
+						{{model.attrs.center_text_1 | text2html}}
 
-
-					{{model.attrs.center_text_1}}
-					<span>
-						{{model.attrs.center_text_span}}
-					</span>
-
-
-					{{model.attrs.center_text_2}}
-
+					</div>
 				</div>
-
 			</div>
 		</div>
 		<div class="row mt-5">
 			<div>
 				<div class="titleborder-black">{{model.attrs.bottom_title}}</div>
-
 			</div>
-
-
 		</div>
 		<div class="row g-3  mt-5 mb-5">
-
 			<div class="col-md-6">
 				<div class="contact-text" data-aos="fade-right" data-aos-duration="2000">
-
 					<div class="contact-title">
-
 						{{model.attrs.bottom_paragrah}}
-
-
 					</div>
 					<div class="contact-paragrah text-justify">
-
 						{{model.attrs.bottom_subparagrah}}
-
-
 					</div>
-
-
 				</div>
-
 			</div>
 			<div class="col-md-6">
 				<div class="image-contract">
-					<img src="{{model.attrs.bottom_image.url}} " data-aos="zoom-in" data-aos-duration="3000" class="img-fluid" alt="contract image">
-
-
+					{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'isvideo': model.attrs.isvideo_3,'image':model.attrs.bottom_image.url, 'video': model.attrs.video_3 , 'height' : '280px'  })  | raw }}
 				</div>
-
-
 			</div>
 		</div>
-
-
 	</div>
