@@ -1,12 +1,13 @@
 {{ 'header-top'| bodyClass }}
 <div>
-	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.about_image, 'text': model.attrs.about_textimage })  | raw }}
+	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.about_image, 'text': model.local.about_textimage })  | raw }}
 	<div class="container mb-5">
 		<div class="row mt-5 g-3">
 			<div class="col-md-6" data-aos="fade-right" data-aos-duration="1500">
 				<div class="pratice-font text-justify">
 					<p>
-						{{model.attrs.info | nl2br}}
+						{{model.local.info | nl2br | text2html}}
+
 					</p>
 				</div>
 				<div class="row  row-cols-lg-4 g-2">
@@ -16,7 +17,7 @@
 							<a href="{{ pratice.url }} " style="text-decoration:none">
 
 								<div class="practice-background">
-									{{ pratice.title }}
+									{{ pratice.local.title }}
 								</div>
 							</a>
 
@@ -40,7 +41,7 @@
 				<div class="text-center">
 					<span data-aos="zoom-in" data-aos-duration="2000">
 
-						{{model.attrs.bold_title}}
+						{{model.local.bold_title}}
 					</span>
 
 
@@ -59,25 +60,27 @@
 			<div class="col-md-6 ">
 				<div class="text-meeting text-justify" data-aos="fade-right" data-aos-duration="2000">
 					<div>
-						{{model.attrs.center_text_1 | text2html}}
+						{{model.local.center_text_1 | text2html}}
 
 					</div>
 				</div>
 			</div>
 		</div>
 		<div class="row mt-5">
-			<div>
-				<div class="titleborder-black">{{model.attrs.bottom_title}}</div>
-			</div>
+			{% if model.local.bottom_title %}
+
+				<div>
+					<div class="titleborder-black">{{model.local.bottom_title}}</div>
+				</div>
+			{% endif %}
 		</div>
 		<div class="row g-3  my-5">
 			<div class="col-md-6">
 				<div class="contact-text" data-aos="fade-right" data-aos-duration="2000">
-					<div class="contact-title">
-						{{model.attrs.bottom_paragrah}}
-					</div>
+
 					<div class="contact-paragrah text-justify">
-						{{model.attrs.bottom_subparagrah}}
+						{{model.local.bottom_subparagrah | nl2br  | text2html}}
+
 					</div>
 				</div>
 			</div>

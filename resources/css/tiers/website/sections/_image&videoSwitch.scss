@@ -1,0 +1,15 @@
+@import "layout/center-content.scss";
+
+.switch-container {
+	@include center-content;
+	width: 100%;
+	.image {
+		width: 100%;
+		border-radius: 23px;
+	}
+	.video {
+		overflow: hidden;
+		border-radius: 29px;
+		width: 100%;
+	}
+}

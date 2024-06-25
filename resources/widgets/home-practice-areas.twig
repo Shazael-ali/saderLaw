@@ -2,10 +2,11 @@
 	<div class="container">
 		<div class="row ">
 			<div>
-				<div class="titleborder-black" data-aos="fade-right" data-aos-duration="1500">
-					{{ content.attrs.title}}
-
-				</div>
+				{% if  content.attrs.title %}
+					<div class="titleborder-black" data-aos="fade-right" data-aos-duration="1500">
+						{{ content.attrs.title}}
+					</div>
+				{% endif %}
 			</div>
 		</div>
 		<div class="row">
@@ -20,20 +21,19 @@
 
 				{% contents type="praticeareas"  %}
 				{% for pratice in contents %}
+
 					<div class="col" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2000">
 						<a href="{{ pratice.url }}" style="text-decoration:none;">
-
-
 							<div class="paracties-section">
-
-
-								<div class="pratice-title" style="color:black">{{ pratice.title }}</div>
+								<div class="pratice-title" style="color:black">{{ pratice.local.title }}</div>
 
 								<div class="image-container">
 
 									<img src="{{ pratice.outer_image.url }}" class="img-fluid" style="border-radius: 10px 10px 41px 10px">
 								</div>
-								<div class="pratice-paragrah mt-2 text-justify" style="color:black;height: 71px;">{{ pratice.description[:200] ~ '..' }}</div>
+								<div class="pratice-paragrah mt-2 text-justify" style="color:black;height: 71px;">{{ pratice.local.description[:300] ~ '..' }}</div>
+
+
 								<div class="link">
 
 									<a href="{{ pratice.url }}">READ MORE</a>

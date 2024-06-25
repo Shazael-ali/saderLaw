@@ -22,12 +22,14 @@
 
 		</div>
 		<div class="col-md-8">
-			<div class="row mt-1">
+			<div class="row mt-1" data-aos="fade-right" data-aos-duration="1500">
+
 				<div class="mark-details">
-					{% if model.attrs.writer %}
+					{% if model.local.writer %}
 						<div class=' icon-container me-3'>
 							<div class="pen"></div>
-							{{ model.attrs.writer }}
+							{{ model.local.writer }}
+
 						</div>
 
 					{% endif %}
@@ -40,10 +42,12 @@
 						</div>
 
 					{% endif %}
-					{% if model.attrs.location %}
+					{% if model.local.location %}
+
 						<div class='me-3 icon-container'>
 							<div class="marker"></div>
-							{{ model.attrs.location }}
+							{{ model.local.location }}
+
 						</div>
 					{% endif %}
 
@@ -51,26 +55,21 @@
 
 
 			</div>
-			<div class="row my-3">
-				<div class="tags-list">
-					{% for markers in model.attrs['Tags'] %}
-						{% if markers =="" %}
-							<span class="marks" data-name="{{ markers.tag }}">{{ markers.tag}}</span>
-						{% endif %}
-
-					{% endfor %}
+			<div class="row my-3" data-aos="fade-right" data-aos-duration="1500">
+				<div class="tags-list" data-aos="fade-right" data-aos-duration="1500">
+					{% for markers in model.local.attrs.Tags %}
+						<span class="marks" data-name="{{ markers.tag }}">{{ markers.tag}}</span>
+					{% endfor  %}
 
 
 				</div>
-
-
 			</div>
-
 			<div class="row">
-				<div class="col-md-12 text-justify">
+				<div class="col-md-12 text-justify" data-aos="fade-right" data-aos-duration="1500">
+
 
 					<p class="content" style="font-size:17px">
-						{{ model.attrs.news | nl2br }}
+						{{ model.local.excerpt | nl2br }}
 
 
 					</p>
@@ -99,17 +98,16 @@
 
 		{% for item in  contents %}
 			{%  if model.id != item.id %}
-				<div class="col-md-4 mb-3 more">
+				<div class="col-md-4 mb-3 more" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2500">
+
 					<a href="{{ item.url }}" class="link-more">
-						<div class="background">
-							<div>{{item.attrs.news[:200] ~ '...'}}</div>
+						<div class="background text-justify">
+							<div>{{model.local.excerpt[:200] ~ '...'}}</div>
 						</div>
 					</a>
 				</div>
 			{% endif %}
 		{% endfor %}
 		{% endcontents %}
-
-
 	</div>
 </div>

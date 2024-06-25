@@ -1,5 +1,4 @@
 {{ 'header-top'| bodyClass }}
-
 <div class="location-slider">
 	{% contents type="locations" %}
 	{{ 'locationBanner' | vue({content: contents}) }}
@@ -12,13 +11,16 @@
 				<li class="breadcrumb-item">
 					<a href="{{ '/default/index' | url }}">{{ 'Home' | t }}</a>
 				</li>
-				<li class="breadcrumb-item active" aria-current="page">{{ model.attrs.string}}</li>
+				<li class="breadcrumb-item active" aria-current="page">{{ model.local.location_title }}</li>
+
 			</ol>
 		</nav>
 	</div>
 </div>
 <div class="container ">
-	<div class="titleborder-black">{{model.attrs.title}}</div>
+	{% if model.local.location_title %}
+		<div class="titleborder-black">{{ model.local.location_title }}</div>
+	{% endif %}
 </div>
 <div class="container my-5  position-relative">
 	{% contents type="locations"%}
@@ -28,10 +30,10 @@
 			{% if location.attrs.check == "" %}
 
 				<div class="mb-3">
-					<div class="location-title mb-3">{{location.attrs.locations}}</div>
-					<div class="fw-bold">{{location.attrs.office}}</div>
+					<div class="location-title mb-3">{{location.local.locations}}</div>
+					<div class="fw-bold">{{location.local.office}}</div>
 
-					<div>{{location.attrs.address}}</div>
+					<div>{{location.local.address}}</div>
 					<div class="d-flex">
 						<div class="me-3 color-map-icon">
 							<web-icon path="mdiPhone"></web-icon>
@@ -39,21 +41,12 @@
 						{{location.attrs.phone}}
 					</div>
 					<div class="d-flex">
-
 						<div class="me-3 color-map-icon">
-
-
 							<web-icon path="mdiEmail"></web-icon>
-
 						</div>
-
 						{{location.attrs.email}}</div>
-
-
 				</div>
-
 			{% endif %}
-
 		{% endfor %}
 	</div>
 	{% endcontents %}

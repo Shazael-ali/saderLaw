@@ -10,43 +10,33 @@ import { api } from '../../../lib/api';
 const news = ref<any[]>([]);
 console.log('test')
 onMounted(() => {
-    api().get('/lastNews').then((res: any) => {
+    api().get('/lastNews?expand=local').then((res: any) => {
 
         news.value = res.data;
         console.log('data', res)
     });
 });
 </script>
-
-
 <template>
-
     <div class="news-container">
-
         <div
-            v-for="(item, title, index) in  news "
+            v-for="(item, title, index) in news"
             :key="index"
         >
-
             <a :href="item.url">
-
                 <div class="news-background insight">
-
-
                     <div
                         class="hidden"
                         v-if="item.attrs.isvideo == '1'"
                         style="border-radius: 15px;
 		                 overflow: hidden;"
                     >
-
                         <iframe
                             :src="'https://www.youtube.com/embed/' + item.attrs.video"
                             title="YouTube video"
                             allowfullscreen
                             style="width: 100%; height:  100%;"
                         ></iframe>
-
                     </div>
                     <img
                         class="hidden"
@@ -55,8 +45,6 @@ onMounted(() => {
                         alt="News Image"
                         style="border-radius: 10px;"
                     >
-
-
                     <div class="details-news">
                         <div>
                             <div
@@ -68,11 +56,10 @@ onMounted(() => {
                                 v-else
                             > News</div>
 
-                            <div class="description"> {{ item.attrs.news.substring(0, 200) }}</div>
+                            <div class="description"> {{ item.local.excerpt.substring(0, 200) }}</div>
 
                         </div>
                         <div class="date"> {{ item.attrs.date }}</div>
-
                     </div>
                 </div>
             </a>
@@ -80,7 +67,6 @@ onMounted(() => {
         </div>
     </div>
 </template>
-
 <style lang="scss">
 @import "@scss/bootstrap";
 

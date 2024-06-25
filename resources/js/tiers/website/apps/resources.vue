@@ -6,6 +6,10 @@ import { onMounted, computed, ref } from 'vue';
 import { Splide, SplideSlide } from "@splidejs/vue-splide"
 import "@splidejs/vue-splide/css"
 import "@splidejs/vue-splide/css/core"
+import { api } from '../../../lib/api';
+
+
+const articles = ref<any[]>([]);
 
 import AOS from "aos";
 
@@ -20,26 +24,20 @@ type Props = {
 }
 
 const { content, url } = defineProps<Props>()
-
 console.log('Content:', content);
-
-
 
 const filteredContent = computed(() => {
     return content.filter(item => item.attrs.check === '1');
 });
 
-console.log('Filtered Content:', filteredContent.value);
-const splide = ref();
-const slideLeft = () => {
-    splide.value.go('-1');
-};
-const slideRight = () => {
-    splide.value.go('+1');
+onMounted(() => {
+    api().get('/articles?expand=local').then((res: any) => {
+        articles.value = res.data;
+        console.log(articles.value)
+    });
 
-};
+});
 </script>
-
 
 <template>
     <div class="splide-project">
@@ -50,21 +48,16 @@ const slideRight = () => {
         "pauseOnHover": false,  "disableOnInteraction": false ,"pagination": false,"gap":8}'
         >
 
-
-
             <SplideSlide
-                v-for="item  in filteredContent"
-                :key="item.id"
+                v-for="(article, title, index) in articles "
+                :key="index"
             >
-
                 <div class="resoures-container">
                     <div>
                         <div
-                            v-if="item.attrs.isvideo == '1'"
+                            v-if="article.attrs.isvideo == '1'"
                             class="video"
                         >
-
-
                             <div class=resourses-content>
 
                                 <div class="resources-text-section">
@@ -77,19 +70,19 @@ const slideRight = () => {
                                     <div class="title-section">
 
                                         <p class="text-justify">
-                                            {{ item.attrs.title }}
+                                            {{ article.local.title }}
                                         </p>
                                     </div>
                                     <div class="pargraph-section mb-4">
 
 
-                                        <p class="text-justify">{{ item.attrs.article_details.substring(0, 250) + "..." }}</p>
+                                        <p class="text-justify">{{ article.local.excerpt.substring(0, 200) + "..." }}</p>
 
 
                                     </div>
 
                                     <a
-                                        :href="item.url"
+                                        :href="article.url"
                                         class=""
                                     >CHECK ALL</a>
 
@@ -97,7 +90,7 @@ const slideRight = () => {
                                 </div>
                                 <div class="iframe-section video">
                                     <iframe
-                                        :src="'https://www.youtube.com/embed/' + item.attrs.video"
+                                        :src="'https://www.youtube.com/embed/' + article.attrs.video"
                                         title="YouTube video"
                                         allowfullscreen
                                         style="width: 100%; height: 100%;"
@@ -115,7 +108,7 @@ const slideRight = () => {
                                     <div class="title-section ">
 
                                         <p class="text-justify">
-                                            {{ item.attrs.title }}
+                                            {{ article.local.title }}
                                         </p>
 
 
@@ -123,13 +116,13 @@ const slideRight = () => {
                                     <div class="pargraph-section mb-4">
 
 
-                                        <p class="text-justify">{{ item.attrs.article_details.substring(0, 400) + "..." }}</p>
+                                        <p class="text-justify"> {{ article.local.excerpt.substring(0, 200) + "..." }}</p>
 
 
                                     </div>
 
                                     <a
-                                        :href="item.url"
+                                        :href="article.url"
                                         class=""
                                     >CHECK ALL</a>
 
@@ -137,9 +130,9 @@ const slideRight = () => {
                                 </div>
                                 <div class="iframe-section">
                                     <img
-                                        :src="item.attrs.article_Image.url"
+                                        :src="article.attrs.article_Image.url"
                                         class="img-fluid mb-2 "
-                                        alt="Article image"
+                                        alt="article image"
                                         style="height: 300px;"
                                     >
                                 </div>
@@ -148,25 +141,8 @@ const slideRight = () => {
                     </div>
 
                 </div>
-
-
-
-
-
-
-
             </SplideSlide>
-
-
-
         </Splide>
-
-
-
-
-
-
-
     </div>
 
 

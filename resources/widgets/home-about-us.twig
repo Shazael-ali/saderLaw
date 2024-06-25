@@ -3,10 +3,11 @@
 
 	<div class="row ">
 		<div>
-			<div class="titleborder-black" data-aos="fade-right" data-aos-duration="1500">
-				{{ content.attrs.section_title }}
-			</div>
-
+			{% if content.local.section_title  %}
+				<div class="titleborder-black" data-aos="fade-right" data-aos-duration="1500">
+					{{ content.local.section_title }}
+				</div>
+			{% endif %}
 		</div>
 
 	</div>
@@ -18,12 +19,13 @@
 		</div>
 		<div class="col-md-7">
 			<div class="p-section text-justify" data-aos="fade-right" data-aos-duration="1500">
-				<div class="p-title">
-					<p>{{ content.attrs.image_title }}</p>
-				</div>
+
 				<div class="p-subtitle">
+
 					<p>
-						{{ content.attrs.image_text }}
+						{{  content.local.excerpt | nl2br | text2html}}
+
+
 					</p>
 				</div>
 				<div class="container-buttons">

@@ -20,7 +20,7 @@ const onMouseOver = (title: string) => {
 }
 
 onMounted(() => {
-    api().get('/articles').then((res: any) => {
+    api().get('/articles?expand=local').then((res: any) => {
         articles.value = res.data;
         console.log(articles.value)
     });
@@ -77,7 +77,7 @@ onMounted(() => {
                             {{ item.attrs.date }}
                         </div>
 
-                        <p class="card-text">{{ item.attrs.article_details.substring(0, 300) + '...' }}</p>
+                        <p class="card-text">{{ item.local.excerpt.substring(0, 300) + '...' }}</p>
                         <a
                             :href="item.url"
                             class="btn btn-primary mt-5"

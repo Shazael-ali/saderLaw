@@ -1,17 +1,15 @@
 <div class="background-golbal-section">
-
 	<div class="global-section ">
 		<div class="container">
 			<div class="row">
 				<div>
-					<div class="titleborder-black mt-5 mb-3">
+					{% if content.local.home_title %}
 
-						{{ content.attrs.section }}
-
-					</div>
-
+						<div class="titleborder-black mt-5 mb-3">
+							{{ content.local.home_title }}
+						</div>
+					{% endif %}
 				</div>
-
 			</div>
 			<div class="row mt-4">
 				{% contents type="locations"  %}
@@ -20,26 +18,20 @@
 						<div class="col-md-3 global-width">
 							<div class="map">
 								<div class="icon-location"></div>
-								<div class="location">{{ item.attrs.locations  }}</div>
+								<div class="location">{{ item.local.locations  }}</div>
 							</div>
 						</div>
 					{% else %}
 						<div class="col-md-3 global-width">
 							<div class="map">
 								<div class="icon-remote"></div>
-								<div class="location">{{ item.attrs.locations  }}</div>
+								<div class="location">{{ item.local.locations  }}</div>
 							</div>
 						</div>
 					{% endif %}
 				{% endfor %}
 				{% endcontents %}
-
-
 			</div>
-
-
 		</div>
-
-
 	</div>
 </div>

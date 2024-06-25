@@ -24,7 +24,7 @@ class TextToHtml extends TwigFilter
         $html = $this->content;
         preg_match_all($re, $this->content, $matches, PREG_SET_ORDER, 0);
         foreach ($matches as [$phrase, $inside]) {
-            $html = str_replace($phrase, '<span class="bold">' . $inside . '</span>', $html);
+            $html = str_replace($phrase, '<span class="fw-bold">' . $inside . '</span>', $html);
         }
         return new Markup($html, 'UTF-8');
     }

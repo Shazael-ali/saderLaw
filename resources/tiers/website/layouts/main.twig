@@ -84,7 +84,7 @@
 	</header>
 
 
-	{% contents type="praticeareas" sort="position" %}
+	{% contents type="praticeareas" sort="position" limit='12' %}
 
 
 	<div class="popup hide" id='show'>
@@ -97,8 +97,9 @@
 								<div style="width: 100%;">
 									<div class="pratice-section">
 
-										<div class="title">{{ pratice.title }}</div>
-										<div class="sub-title" style="width:80%">{{ pratice.sub_title }}</div>
+										<div class="title">{{ pratice.local.title }}</div>
+										<div class="sub-title" style="width:80%">{{ pratice.local.excerpt }}</div>
+
 
 									</div>
 

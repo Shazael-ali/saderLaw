@@ -58,7 +58,7 @@ onMounted(() => {
                     :key="index"
                 >
                     <div class="py-2 mx-5">
-                        <a :href="array.url">{{ array.attrs.publications_title }}</a>
+                        <a :href="array.url">{{ array.local.title }}</a>
                     </div>
 
                 </div>

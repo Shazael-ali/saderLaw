@@ -1,7 +1,7 @@
 {{ 'header-top'| bodyClass }}
 <div>
 	{% content "cms.contents.default.praticeareas" %}
-	{{ this.render('@resources/templates/common/_image.twig',{ 'image': model.attrs.main_image, 'text': content.attrs.title , 'type' : model.attrs.title })  | raw }}
+	{{ this.render('@resources/templates/common/_image.twig',{ 'image': model.attrs.main_image, 'text': content.attrs.title , 'type' : model.local.title })  | raw }}
 	<div class="container">
 		<div class="row mt-4">
 			<div class="col-md-12">
@@ -9,20 +9,24 @@
 					<div class="inside-innovation-image">
 						<div class="inside-innovation-text  py-4 ">
 							<div class="inside-title text-justify" data-aos="fade-right" data-aos-duration="1500">
-								{{model.attrs.title_innerimage}}
+								{{model.local.title_innerimage}}
+
 							</div>
-							<p class="text-justify mt-3" data-aos="fade-right" data-aos-duration="1500">{{model.attrs.paragrah_inner_first | nl2br}}</p>
+							<p class="text-justify mt-3" data-aos="fade-right" data-aos-duration="1500">{{model.local.paragrah_inner_first | nl2br}}</p>
+
 						</div>
 					</div>
 
 				</div>
 			</div>
 		</div>
-		{% if model.attrs.sectionone_title  %}
+		{% if model.local.sectionone_title  %}
+
 			<div class="row mt-4">
 				<div class="col-md-12">
 					<div class="titleborder-black">
-						{{ model.attrs.sectionone_title }}
+						{{ model.local.sectionone_title }}
+
 					</div>
 				</div>
 			</div>
@@ -30,7 +34,8 @@
 		<div class="row  mt-4">
 			<div class="col-md-6">
 				<div class="pratices-text">
-					<p class="text-justify" data-aos="fade-right" data-aos-duration="1500">{{ model.attrs.sectionone_paragrah_first | nl2br }}</p>
+					<p class="text-justify" data-aos="fade-right" data-aos-duration="1500">{{ model.local.sectionone_paragrah_first | nl2br }}</p>
+
 				</div>
 			</div>
 			<div class="col-md-6  ">
@@ -40,11 +45,12 @@
 
 			</div>
 		</div>
-		{% if model.attrs.sectiontwo_title %}
+		{% if model.local.sectiontwo_title %}
 			<div class="row mt-4">
 				<div class="col-md-12">
 					<div class="titleborder-black">
-						{{ model.attrs.sectiontwo_title }}
+						{{ model.local.sectiontwo_title }}
+
 					</div>
 				</div>
 			</div>
@@ -58,19 +64,18 @@
 			</div>
 			<div class="col-md-6">
 				<div class="text-justify pratices-text" data-aos="fade-right" data-aos-duration="1500">
-
 					<p>
-						{{ model.attrs.sectiontwo_paragrah_first | nl2br }}
-
+						{{ model.local.sectiontwo_paragrah_first | nl2br }}
 					</p>
 				</div>
 			</div>
 		</div>
-		{% if model.attrs.sectionthree_title %}
+		{% if model.local.sectionthree_title %}
 			<div class="row mt-4">
 				<div class="col-md-12">
 					<div class="titleborder-black">
-						{{ model.attrs.sectionthree_title }}
+						{{ model.local.sectionthree_title }}
+
 					</div>
 				</div>
 			</div>
@@ -80,7 +85,8 @@
 				<div class="patent-text text-justify pratices-text">
 
 					<p data-aos="fade-right" data-aos-duration=" 1500">
-						{{ model.attrs.sectionthree_paragrah_first | nl2br }}
+						{{ model.local.sectionthree_paragrah_first | nl2br }}
+
 					</p>
 				</div>
 			</div>
@@ -90,12 +96,14 @@
 
 			</div>
 		</div>
-		{% if model.attrs.sectionfour_title %}
+		{% if model.local.sectionfour_title %}
+
 
 			<div class="row mt-4">
 				<div class="col-md-12">
 					<div class="titleborder-black">
-						{{ model.attrs.sectionfour_title }}
+						{{ model.local.sectionfour_title }}
+
 
 					</div>
 
@@ -111,7 +119,7 @@
 				<div class="patent-text pratices-text">
 
 					<p class="text-justify" data-aos="fade-right" data-aos-duration="1500">
-						{{model.attrs.sectionfour_paragrah}}
+						{{model.local.sectionfour_paragrah}}
 					</p>
 				</div>
 			</div>

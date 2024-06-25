@@ -11,9 +11,7 @@
 				{{ "Publications" 	| link("/default/contents", { type: 'publications'  })}}
 
 			</li>
-			<li class="breadcrumb-item active" aria-current="page">{{model.attrs.publications_title}}</li>
-
-
+			<li class="breadcrumb-item active" aria-current="page">{{model.local.title}}</li>
 		</ol>
 	</nav>
 	<div class="row">
@@ -23,18 +21,17 @@
 					<div class="col-md-12">
 						<div class="publication-content">
 							{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'isvideo': model.attrs.isvideo,'image': model.attrs.image_publication.url, 'video': model.attrs.video , 'height' : '330px'  })  | raw }}
-
 						</div>
-
 					</div>
 				</div>
 				<div class="row  my-3">
 
 					<div class="mark-details">
-						{% if model.attrs.writer %}
+						{% if model.local.writer %}
 							<div class=' icon-container me-3'>
 								<div class="pen"></div>
-								{{ model.attrs.writer }}
+								{{ model.local.writer }}
+
 							</div>
 						{% endif %}
 						{% if  model.attrs.date %}
@@ -46,28 +43,18 @@
 
 							</div>
 						{% endif %}
-						{% if  model.attrs.tag %}
-
+						{% if  model.local.tag %}
 							<div class='me-3 icon-container'>
 								<div class="marker"></div>
-								{{ model.attrs.tag }}
+								{{ model.local.tag }}
 							</div>
-
 						{% endif %}
-
-
 					</div>
-
-
 				</div>
 				<div class="row my-3">
 					<div class="tags-list">
-						{% for markers in model.attrs['Tags'] %}
-							{% if  markers == ""  %}
-
-
-								<span class="marks" data-name="{{ markers.tag }}">{{ markers.tag}}</span>
-							{% endif %}
+						{% for markers in model.local.attrs.Tags %}
+							<span class="marks" data-name="{{ markers.tag }}">{{ markers.tag}}</span>
 						{% endfor %}
 					</div>
 				</div>
@@ -86,48 +73,23 @@
 					{% if contents is not empty %}
 						<div class="titleborder-black">
 							MORE Publications
-
 						</div>
-
 					{% endif %}
-
-
 				</div>
-
-
 			</div>
 			<div class="row  mt-4 mb-5 more">
-
-
 				{% for item in contents %}
-
 					{% if model.id !=  item.id %}
-
-
 						<a href="{{ item.url }}" class="link-more">
 							<div class="background">
-
-
-								<h4>{{item.attrs.publications_title}}</h4>
-
-								<div class=" text-justify ">{{ item.attrs.except[:100] ~ '...'}}</div>
-
-
+								<h4>{{item.local.title}}</h4>
+								<div class=" text-justify ">{{ item.local.excerpt[:100] ~ '...'}}</div>
 							</div>
-
-
 						</a>
-
-
 					{% endif %}
-
-
 				{% endfor %}
 				{% endcontents %}
-
-
 			</div>
-
 		</div>
 	</div>
 </div>

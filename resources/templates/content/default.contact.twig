@@ -1,22 +1,16 @@
 {{ 'header-top'| bodyClass }}
-
 {% content "cms.contents.default.contact" %}
-
-
-{{ this.render('@resources/templates/common/_imageOneTap.twig',{ 'image': model.attrs.first_image, 'text': content.attrs.text , 'type' : model.attrs.string })  | raw }}
-
-
+{{ this.render('@resources/templates/common/_imageOneTap.twig',{ 'image': model.attrs.first_image, 'text': content.local.text , 'type' : model.local.string })  | raw }}
 {% endcontent %}
 
 <div class="container">
-	<div class="titleborder-black">{{model.attrs.title}}</div>
-
+	{% if model.local.title_section %}
+		<div class="titleborder-black">{{model.local.title_section}}</div>
+	{% endif %}
 	<div class="row mb-5">
 		<div class="col-md-6">
 			<div class="contactus-title" data-aos="fade-right" data-aos-duration="1500">
-
-
-				{{ model.attrs.message }}
+				{{ model.local.message }}
 			</div>
 
 		</div>
