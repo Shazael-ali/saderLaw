@@ -81,7 +81,7 @@ onMounted(() => {
 
     @include xs {
         .home-banner {
-            height: 950px;
+            height: 550px;
             object-fit: cover;
         }
     }
@@ -138,6 +138,7 @@ onMounted(() => {
     align-items: flex-start;
 
     @include max-screen(740px) {
+        top: 62%;
         padding: 22px;
         display: flex;
         align-items: center;

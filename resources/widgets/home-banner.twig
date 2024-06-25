@@ -3,15 +3,14 @@
 
 
 {% contents type="home_slider" sort="position"%}
-<div class="home-slider" style="min-height:692px; position: relative;">{{ 'splider' |vue({content: contents ,news:latestNews ,insight:latestInsights})}}
+<div class="home-slider">
+	{{ 'splider' |vue({content: contents ,news:latestNews ,insight:latestInsights})}}
 	{% endcontents %}
 
 </div>
 
 
 <div class="container mt-5">
-
-
 	<div class="row ">
 
 		<div class="col-md-12">
@@ -19,10 +18,7 @@
 
 				LATEST NEWS & INSIGHTS
 			</div>
-
 		</div>
-
-
 	</div>
 
 	<div class="bottom">

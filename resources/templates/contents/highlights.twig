@@ -11,7 +11,8 @@
 <div class="container">
 	<div class="row my-5">
 		{% contents type="highlights" %}
-		{% for highlight in contents %}
+		{% for highlight in contents | reverse  %}
+
 			<div class="col-md-3 mb-3">
 				<a href="{{ highlight.attrs.pdf.url}}" target="_blank">
 					<div class="highlight-image position-relative">

@@ -330,6 +330,9 @@
 			width: 261px;
 			background: url("#{$imagesPath}/SA-Logo-Grey.svg") no-repeat left center;
 			background-size: auto 90%;
+			@include max-screen(750px) {
+				visibility: hidden;
+			}
 		}
 
 		ul li {

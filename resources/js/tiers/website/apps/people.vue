@@ -223,6 +223,7 @@ const slideRight = () => {
 
 
             @include max-screen(750px) {
+                padding: 0px;
                 margin: 10px;
                 width: 100%;
             }
