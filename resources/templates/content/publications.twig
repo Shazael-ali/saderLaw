@@ -4,8 +4,6 @@
 			<li class="breadcrumb-item">
 				<a href="{{ '/default/index' | url }}">{{ 'Home' | t }}</a>
 			</li>
-
-
 			<li class="breadcrumb-item">
 
 				{{ "Publications" 	| link("/default/contents", { type: 'publications'  })}}
@@ -58,8 +56,12 @@
 					<div class="tags-list" data-aos="fade-right" data-aos-duration="1500">
 
 						{% for markers in model.local.attrs.Tags %}
+
 							<span class="marks" data-name="{{ markers.tag }}">{{ markers.tag}}</span>
+
+
 						{% endfor %}
+
 					</div>
 				</div>
 
@@ -89,8 +91,9 @@
 					{% if model.id !=  item.id %}
 						<a href="{{ item.url }}" class="link-more">
 							<div class="background">
-								<h4>{{item.local.title}}</h4>
-								<div class=" text-justify ">{{ item.local.excerpt[:100] ~ '...'}}</div>
+								<h4>{{item.local.title[:50] ~ '...'}}</h4>
+
+								<div class=" text-justify ">{{ item.local.excerpt[:90] ~ '...'}}</div>
 							</div>
 						</a>
 					{% endif %}

@@ -57,9 +57,15 @@
 			</div>
 			<div class="row my-3" data-aos="fade-right" data-aos-duration="1500">
 				<div class="tags-list" data-aos="fade-right" data-aos-duration="1500">
+
+
 					{% for markers in model.local.attrs.Tags %}
+
 						<span class="marks" data-name="{{ markers.tag }}">{{ markers.tag}}</span>
-					{% endfor  %}
+
+
+					{% endfor %}
+
 				</div>
 			</div>
 			<div class="row">
@@ -101,7 +107,7 @@
 
 					<a href="{{ item.url }}" class="link-more">
 						<div class="background text-justify">
-							<div>{{item.local.excerpt[:200] ~ '...'}}</div>
+							<div>{{item.local.excerpt[:100] ~ '...'}}</div>
 
 						</div>
 					</a>
