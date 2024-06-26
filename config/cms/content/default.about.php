@@ -20,9 +20,6 @@ $setting->col1()->field("isvideo")->label('Add Your Video ID')->type("toggle")->
 
 
 
-$setting->local()->field("image_text")->label("Inner Paragrah")->type("text");
-
-
 $setting->col2()->field("top_image")->label("About Image Section(1)")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 820 / 646)->prop("crop", true);
 
 $setting->col2()->field("isvideo_1")->label('Add Your Video ID')->type("toggle")->prop("trueValue", "1")->prop("falseValue", "0");
