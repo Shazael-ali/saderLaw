@@ -1,5 +1,5 @@
 /**
- * video.vue Startup File
+ * awards.vue Startup File
  *
  * @project SADER & ASSOCIATES
  * @company Codendot <https://codendot.com>
@@ -9,9 +9,9 @@
  */
 
 import { createApp } from "@/lib/app"
-import AppComponent from "../apps/video.vue"
-import bootstrap from "../bootstrap/video"
+import AppComponent from "../apps/awards.vue"
+import bootstrap from "../bootstrap/awards"
 
-const app = createApp("video", AppComponent)
+const app = createApp("awards", AppComponent)
 bootstrap(app)
 app.mount()

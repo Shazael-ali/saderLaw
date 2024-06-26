@@ -1,5 +1,4 @@
 {{ 'header-top'| bodyClass }}
-
 <div>
 	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.main_image, 'text': model.local.testimonials_textimage })  | raw }}
 	<div class="container">
@@ -27,18 +26,9 @@
 		<div class="row my-5">
 			<div class="container">
 				{% contents type="awards"  %}
-
-
-				{{ 'video' | vue({ content:contents}) }}
-
+				{{ 'awards' | vue({ content:contents}) }}
 				{% endcontents %}
-
-
 			</div>
-
-
 		</div>
-
-
 	</div>
 </div>

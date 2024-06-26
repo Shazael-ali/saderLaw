@@ -160,20 +160,6 @@
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/Content.ts"
   },
-  "resources/js/tiers/website/startup/Test.ts": {
-    "file": "apps/test.b680c5a9.js",
-    "imports": [
-      "_app.4cf00875.js",
-      "_m65f5fa544a1740a1.1081ec95.js",
-      "_m6da39757f54588d4.ace4ae98.js",
-      "_m894487a3c8d2fafa.ba09805d.js",
-      "_m3de319be7aade402.79387321.js",
-      "_m70dbbcb1127c88ad.71ba0ef2.js",
-      "_mf9abf691f893f8d3.d362125d.js"
-    ],
-    "isEntry": true,
-    "src": "resources/js/tiers/website/startup/Test.ts"
-  },
   "resources/js/tiers/website/startup/articles.ts": {
     "file": "apps/articles.db4d74f2.js",
     "imports": [
@@ -194,6 +180,21 @@
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/articles.ts"
+  },
+  "resources/js/tiers/website/startup/awards.ts": {
+    "file": "apps/awards.97a5703f.js",
+    "imports": [
+      "_app.4cf00875.js",
+      "_m23e235cfe56c2f41.4de13834.js",
+      "_m65f5fa544a1740a1.1081ec95.js",
+      "_m6da39757f54588d4.ace4ae98.js",
+      "_m894487a3c8d2fafa.ba09805d.js",
+      "_m3de319be7aade402.79387321.js",
+      "_m70dbbcb1127c88ad.71ba0ef2.js",
+      "_mf9abf691f893f8d3.d362125d.js"
+    ],
+    "isEntry": true,
+    "src": "resources/js/tiers/website/startup/awards.ts"
   },
   "resources/js/tiers/website/startup/form.ts": {
     "file": "apps/form.69e70f1e.js",
@@ -456,37 +457,6 @@
     ],
     "isEntry": true,
     "src": "resources/js/tiers/website/startup/testimonials.ts"
-  },
-  "resources/js/tiers/website/startup/testing.ts": {
-    "file": "apps/testing.5eb298ab.js",
-    "imports": [
-      "_app.4cf00875.js",
-      "_m23e235cfe56c2f41.4de13834.js",
-      "_m3f4393ee064415a4.0e32d821.js",
-      "_m65f5fa544a1740a1.1081ec95.js",
-      "_m3de319be7aade402.79387321.js",
-      "_m70dbbcb1127c88ad.71ba0ef2.js",
-      "_m6da39757f54588d4.ace4ae98.js",
-      "_m894487a3c8d2fafa.ba09805d.js",
-      "_mf9abf691f893f8d3.d362125d.js"
-    ],
-    "isEntry": true,
-    "src": "resources/js/tiers/website/startup/testing.ts"
-  },
-  "resources/js/tiers/website/startup/video.ts": {
-    "file": "apps/video.7fec3dc1.js",
-    "imports": [
-      "_app.4cf00875.js",
-      "_m23e235cfe56c2f41.4de13834.js",
-      "_m65f5fa544a1740a1.1081ec95.js",
-      "_m6da39757f54588d4.ace4ae98.js",
-      "_m894487a3c8d2fafa.ba09805d.js",
-      "_m3de319be7aade402.79387321.js",
-      "_m70dbbcb1127c88ad.71ba0ef2.js",
-      "_mf9abf691f893f8d3.d362125d.js"
-    ],
-    "isEntry": true,
-    "src": "resources/js/tiers/website/startup/video.ts"
   },
   "resources/js/tiers/website/website.ts": {
     "file": "website.a046cb4e.js",
