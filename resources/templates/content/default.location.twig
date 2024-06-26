@@ -51,3 +51,45 @@
 	</div>
 	{% endcontents %}
 </div>
+
+<div class="background-golbal-section">
+	<div class="global-section ">
+		<div class="container">
+			<div class="row">
+				<div>
+					{% if model.local.home_title %}
+
+
+						<div class="titleborder-black mt-5 mb-3">
+							{{ model.local.home_title }}
+
+						</div>
+					{% endif %}
+				</div>
+			</div>
+			<div class="row mt-4">
+				{% contents type="locations"  %}
+				{% for item in contents %}
+					{% if item.attrs.check == '' or item.attrs.check == '0' %}
+
+						<div class="col-md-3 global-width">
+							<div class="map">
+								<div class="icon-location"></div>
+								<div class="location">{{ item.local.locations  }}</div>
+							</div>
+						</div>
+					{% elseif item.attrs.check == '1' %}
+
+						<div class="col-md-3 global-width">
+							<div class="map">
+								<div class="icon-remote"></div>
+								<div class="location">{{ item.local.locations  }}</div>
+							</div>
+						</div>
+					{% endif %}
+				{% endfor %}
+				{% endcontents %}
+			</div>
+		</div>
+	</div>
+</div>

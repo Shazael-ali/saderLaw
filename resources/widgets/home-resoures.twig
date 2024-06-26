@@ -18,7 +18,6 @@
 
 		{% contents type="articles"  %}
 		{{ 'resources' |vue({content: contents | map((content) => content.toArray([],['local']))}) }}
-
 		{% endcontents %}
 
 
