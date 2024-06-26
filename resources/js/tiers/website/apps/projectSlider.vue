@@ -25,7 +25,7 @@ console.log('Content:', content);
 
 
 const filteredContent = computed(() => {
-    return content.filter(item => item.attrs.check === '1');
+    return content.filter(item => item.attrs.check === '1' || item.attrs.check === '0');
 });
 
 console.log('Filtered Content:', filteredContent.value);

@@ -26,7 +26,7 @@ console.log('Content:', content);
 const splide = ref();
 
 const filteredContent = computed(() => {
-    return content.filter(item => item.attrs.check === '0');
+    return content.filter(item => item.attrs.check === '0' || item.attrs.check === '0');
 });
 
 console.log('Filtered Content:', filteredContent.value);

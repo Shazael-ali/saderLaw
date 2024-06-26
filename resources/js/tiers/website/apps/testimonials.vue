@@ -55,10 +55,6 @@ const slideRight = () => {
                 v-for="item  in content"
                 :key="item.id"
             >
-
-
-
-
                 <div class="col-md-12">
                     <div class="testimonials-section">
                         <div class="double-quots"></div>
@@ -86,19 +82,7 @@ const slideRight = () => {
 
                 </div>
 
-
-
-
-
-
-
-
-
-
             </SplideSlide>
-
-
-
         </Splide>
 
         <div class="container-arrow">

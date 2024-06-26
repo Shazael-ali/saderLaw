@@ -14,7 +14,8 @@
 			<div class="row mt-4">
 				{% contents type="locations"  %}
 				{% for item in contents %}
-					{% if item.attrs.check == '' %}
+					{% if item.attrs.check == '' or item.attrs.check == '0' %}
+
 						<div class="col-md-3 global-width">
 							<div class="map">
 								<div class="icon-location"></div>
