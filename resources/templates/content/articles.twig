@@ -19,7 +19,8 @@
 			{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'isvideo': model.attrs.isvideo,'image': model.attrs.article_Image.url, 'video': model.attrs.video , 'height' : '330px'  })  | raw }}
 		</div>
 		<div class="col-md-8">
-			<div class="row mt-1">
+			<div class="row mt-1 " data-aos="fade-right" data-aos-duration="1500">
+
 				<div class="mark-details">
 					{% if  model.local.writer %}
 
@@ -31,14 +32,16 @@
 						</div>
 					{% endif %}
 					{% if model.attrs.date %}
-						<div class='me-3 icon-container'>
+						<div class='me-3 icon-container' data-aos="fade-right" data-aos-duration="1500">
+
 							<div class="calender"></div>
 							{{ model.attrs.date | date("d. m .Y") }}
 						</div>
 					{% endif %}
 					{% if model.local.location %}
 
-						<div class='me-3 icon-container'>
+						<div class='me-3 icon-container' data-aos="fade-right" data-aos-duration="1500">
+
 							<div class="marker"></div>
 							{{ model.local.location }}
 
@@ -50,14 +53,16 @@
 
 			</div>
 			<div class="row my-3">
-				<div class="tags-list">
+				<div class="tags-list" data-aos="fade-right" data-aos-duration="1500">
+
 					{% for markers in model.local.attrs.Tags %}
 						<span class="marks" data-name="{{ markers.tag }}">{{ markers.tag}}</span>
 					{% endfor %}
 				</div>
 			</div>
 			<div class="row">
-				<div class="col-md-12 text-justify">
+				<div class="col-md-12 text-justify" data-aos="fade-right" data-aos-duration="1500">
+
 
 					<p class="content" style="font-size:17px">
 						{{ model.local.excerpt | nl2br  }}
@@ -70,7 +75,8 @@
 		<div>
 			{% contents type="articles"  limit="3"  %}
 			{% if   contents is not empty %}
-				<div class="titleborder-black">
+				<div class="titleborder-black" data-aos="fade-right" data-aos-duration="1500">
+
 					MORE Articles
 				</div>
 			{% endif %}
@@ -80,7 +86,8 @@
 
 		{% for articles in contents %}
 			{% if model.id !=  articles.id %}
-				<div class="col-md-4 more">
+				<div class="col-md-4 more" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2500">
+
 					<a href="{{ articles.url }}" class="link-more">
 						<div class=" text-justify background">{{articles.local.excerpt[:200] ~ '...'}}</div>
 					</a>

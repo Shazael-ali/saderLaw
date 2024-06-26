@@ -26,7 +26,8 @@
 				</div>
 				<div class="row  my-3">
 
-					<div class="mark-details">
+					<div class="mark-details" data-aos="fade-right" data-aos-duration="1500">
+
 						{% if model.local.writer %}
 							<div class=' icon-container me-3'>
 								<div class="pen"></div>
@@ -37,14 +38,16 @@
 						{% if  model.attrs.date %}
 
 
-							<div class='me-3 icon-container'>
+							<div class='me-3 icon-container' data-aos="fade-right" data-aos-duration="1500">
+
 								<div class="calender"></div>
 								{{ model.attrs.date | date("d. m .Y") }}
 
 							</div>
 						{% endif %}
 						{% if  model.local.tag %}
-							<div class='me-3 icon-container'>
+							<div class='me-3 icon-container' data-aos="fade-right" data-aos-duration="1500">
+
 								<div class="marker"></div>
 								{{ model.local.tag }}
 							</div>
@@ -52,14 +55,16 @@
 					</div>
 				</div>
 				<div class="row my-3">
-					<div class="tags-list">
+					<div class="tags-list" data-aos="fade-right" data-aos-duration="1500">
+
 						{% for markers in model.local.attrs.Tags %}
 							<span class="marks" data-name="{{ markers.tag }}">{{ markers.tag}}</span>
 						{% endfor %}
 					</div>
 				</div>
 
-				<div class="row">
+				<div class="row" data-aos="fade-right" data-aos-duration="1500">
+
 					<web-view blocks="{{ model.local.blocks | json }}" class="content-view"></web-view>
 
 				</div>
@@ -71,13 +76,15 @@
 				{% contents type="publications"  limit="3"  %}
 				<div>
 					{% if contents is not empty %}
-						<div class="titleborder-black">
+						<div class="titleborder-black" data-aos="fade-right" data-aos-duration="1500">
+
 							MORE Publications
 						</div>
 					{% endif %}
 				</div>
 			</div>
-			<div class="row  mt-4 mb-5 more">
+			<div class="row  mt-4 mb-5 more" data-aos="flip-left" data-aos-easing="ease-out-cubic" data-aos-duration="2500">
+
 				{% for item in contents %}
 					{% if model.id !=  item.id %}
 						<a href="{{ item.url }}" class="link-more">
