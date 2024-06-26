@@ -20,7 +20,8 @@
 	<div class="row">
 		<div class="col-md-6">
 			<div class="row">
-				<div class="col-md-12">
+				<div class="col-md-12" data-aos="fade-right" data-aos-duration="1500">
+
 					<div class="details-section">
 						{% if model.attrs.image.url %}
 							<div class="image">
@@ -63,6 +64,7 @@
 			</div>
 			<div class="row">
 				<div class="col-md-12">
+
 					<div class="border-top my-3"></div>
 				</div>
 			</div>
@@ -75,28 +77,30 @@
 		</div>
 		<div class="col-md-6">
 			<div class="row">
-				<div class="col-md-12">
+				<div class="col-md-12" data-aos="fade-right" data-aos-duration="1500">
+
 					{% if model.attrs.education != '' %}
 
 						<div class="titlecolor-red">
 							EDUCATION
 						</div>
-						<div class="people-sections mt-2 mb-5">
-
+						<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
 							{{ model.attrs.education }}
 						</div>
 					{% endif %}
 				</div>
 			</div>
 			<div class="row">
-				<div class="col-md-12">
+				<div class="col-md-12" data-aos="fade-right" data-aos-duration="1500">
+
 					{% if model.attrs.Certifications != '' %}
 
 
 						<div class="titlecolor-red">
 							CERTIFICATIONS
 						</div>
-						<div class="people-sections mt-2 mb-5">
+						<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
+
 
 							<p>{{model.attrs.Certifications | nl2br }}</p>
 						</div>
@@ -106,7 +110,8 @@
 
 
 			<div class="row">
-				<div class="col-md-12">
+				<div class="col-md-12" data-aos="fade-right" data-aos-duration="1500">
+
 
 					{% if model.attrs.pratice_areas|length > 0 and model.attrs.pratice_areas |first.text!= "" %}
 						<div class="titlecolor-red">
@@ -116,7 +121,7 @@
 					{% endif %}
 
 
-					<div class="people-sections mt-2 mb-5">
+					<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
 
 
 						{% for pratice in model.attrs.pratice_areas %}
@@ -131,7 +136,8 @@
 			</div>
 
 			<div class="row">
-				<div class="col-md-12">
+				<div class="col-md-12" data-aos="fade-right" data-aos-duration="1500">
+
 					{% if model.attrs.publications != '' %}
 
 						<div class="titlecolor-red">
@@ -148,7 +154,8 @@
 
 			</div>
 			<div class="row">
-				<div class="col-md-12">
+				<div class="col-md-12" data-aos="fade-right" data-aos-duration="1500">
+
 
 					{% if model.attrs.special_project != '' %}
 
@@ -156,7 +163,8 @@
 						<div class="titlecolor-red">
 							SPECIAl PROJECTS
 						</div>
-						<div class="people-sections mt-2 mb-5">
+						<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
+
 
 							{{ model.attrs.special_project }}
 						</div>
@@ -165,14 +173,16 @@
 			</div>
 
 			<div class="row">
-				<div class="col-md-12">
+				<div class="col-md-12" data-aos="fade-right" data-aos-duration="1500">
+
 					{% if model.attrs.Bar_admissons != '' %}
 
 
 						<div class="titlecolor-red">
 							BAR ADMISSIONS
 						</div>
-						<div class="people-sections mt-2 mb-5">
+						<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
+
 
 							<p>{{model.attrs.Bar_admissons}}</p>
 						</div>
@@ -182,14 +192,16 @@
 
 
 			<div class="row">
-				<div class="col-md-12">
+				<div class="col-md-12" data-aos="fade-right" data-aos-duration="1500">
+
 
 					{% if model.attrs.affiliations|length > 0 and model.attrs.affiliations |first.text!= "" %}
 						<div class="titlecolor-red">
 							AFFILIATIONS
 						</div>
 					{% endif %}
-					<div class="people-sections mt-2 mb-5">
+					<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
+
 						{% if model.attrs.affiliations|length > 0 and model.attrs.affiliations |first.text!= "" %}
 
 							{% for item in model.attrs.affiliations %}
@@ -208,15 +220,15 @@
 			</div>
 
 			<div class="row">
-				<div class="col-md-12">
+				<div class="col-md-12" data-aos="fade-right" data-aos-duration="1500">
+
 					{% if model.attrs.languages != '' %}
 
 
 						<div class="titlecolor-red">
 							LANGUAGES
 						</div>
-						<div class="people-sections mt-2 mb-5">
-
+						<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
 							{{ model.attrs.languages }}
 						</div>
 					{% endif %}
