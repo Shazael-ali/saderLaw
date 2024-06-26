@@ -3,7 +3,7 @@
 
 {% content  "cms.contents.default.people" %}
 
-{{ this.render('@resources/templates/common/_imageWithtext.twig',{ 'image': content.main_image, 'text': content.main_text , 'type' : content.section })  | raw }}
+{{ this.render('@resources/templates/common/_imageWithtext.twig',{ 'image': content.main_image, 'text': content.local.main_text , 'type' : content.local.section })  | raw }}
 
 {% endcontent %}
 

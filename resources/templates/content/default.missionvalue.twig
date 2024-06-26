@@ -2,14 +2,24 @@
 
 <div>
 
-	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.main_image, 'text': model.attrs.mission_textimage })  | raw }}
+	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.main_image, 'text': model.local.mission_textimage })  | raw }}
 
 
 	<div class="container">
+		<div class="row">
+			<div class="col-md-12">
+				{% if model.local.mission_title %}
+					<div class="title-border-bottom">
+						{{ model.local.mission_title }}
+					{% endif %}
+				</div>
+			</div>
+		</div>
+
 		<div class="row mt-3 g-3">
 			<div class="col-md-6 text-font text-justify" data-aos="fade-right" data-aos-duration="2000">
 				<p>
-					{{model.attrs.info_1 | nl2br}}
+					{{model.local.info_1 | nl2br}}
 
 				</p>
 			</div>
@@ -34,7 +44,7 @@
 
 				<div class="text-center">
 					<span data-aos="zoom-in" data-aos-duration="3000">
-						{{model.attrs.vision_title}}
+						{{model.local.vision_title}}
 
 					</span>
 
@@ -50,7 +60,7 @@
 				<div class="title-border-bottom">
 
 
-					{{ model.attrs.value_title }}
+					{{ model.local.value_title }}
 
 				</div>
 			</div>
@@ -61,7 +71,7 @@
 				<div class="row">
 					<div class="col-md-12 ">
 						<div class="value-title pt-4">
-							{{model.attrs.value_subtitle}}</div>
+							{{model.local.value_subtitle}}</div>
 
 
 					</div>

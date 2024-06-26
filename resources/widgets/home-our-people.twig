@@ -1,15 +1,18 @@
 <div class="container">
 	<div class="row ">
 		<div>
-			<div class="titleborder-black" data-aos="fade-right" data-aos-duration="1500">
-				{{ defaultContent.attrs.section }}
-			</div>
+			{% if  defaultContent.local.section %}
+
+				<div class="titleborder-black" data-aos="fade-right" data-aos-duration="1500">
+					{{ defaultContent.local.section }}
+				</div>
+			{% endif %}
 		</div>
 	</div>
 	<div class="row mt-4">
 		<div class="col-12">
 			<div class="our-people-section text-justify" data-aos="fade-right" data-aos-duration="1500">
-				<p>{{defaultContent.attrs.home_text}}</p>
+				<p>{{defaultContent.local.excerpt}}</p>
 			</div>
 		</div>
 

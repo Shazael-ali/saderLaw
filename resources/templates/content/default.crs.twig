@@ -1,33 +1,23 @@
-{# <div class="content-about">
-	<div class="title">
-		<h1>{{ model.local.title }}</h1>
-		<h1>{{ model.attrs.image.url }}</h1>
-
-	</div>
-	{{ "content" | vue({content: model.toArray([],['local', 'categories'])}) }}
-</div> #}
 {{ 'header-top'| bodyClass }}
-
 <div>
-	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.main_image, 'text': model.attrs.crs_textimage })  | raw }}
+	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.main_image, 'text': model.local.crs_textimage })  | raw }}
 	<div class="container">
 		<div class="row my-5">
 			<div class="col-md-6" data-aos="fade-right" data-aos-duration="2000">
 				<div class="crs-paragrah text-justify">
-					{{ model.attrs.crs_parag }}
+					{{ model.local.crs_parag }}
 				</div>
 			</div>
-
-
 			<div class="col-md-6 mb-3">
 				{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'isvideo': model.attrs.isvideo,'image': model.attrs.crs_image.url , 'video': model.attrs.isvideo , 'height' : '300px'  })  | raw }}
 			</div>
 			<div class="row">
 				<div class="col-md-12">
-					<div class="titleborder-black">
-						{{ model.attrs.project_title }}
-					</div>
-
+					{% if model.local.project_title %}
+						<div class="titleborder-black">
+							{{ model.local.project_title }}
+						</div>
+					{% endif %}
 				</div>
 			</div>
 

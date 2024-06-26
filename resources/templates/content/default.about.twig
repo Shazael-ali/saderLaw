@@ -1,12 +1,14 @@
 {{ 'header-top'| bodyClass }}
 <div>
 	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.about_image, 'text': model.local.about_textimage })  | raw }}
-	<div class="container mb-5">
+	<div class="container">
 		<div class="row mt-5 g-3">
 			<div class="col-md-6" data-aos="fade-right" data-aos-duration="1500">
 				<div class="pratice-font text-justify">
 					<p>
-						{{model.local.info | nl2br | text2html}}
+
+						{{ model.local.info | nl2br | text2html }}
+
 
 					</p>
 				</div>
@@ -60,9 +62,10 @@
 			<div class="col-md-6 ">
 				<div class="text-meeting text-justify" data-aos="fade-right" data-aos-duration="2000">
 					<div>
-						{{model.local.center_text_1 | text2html}}
+						{{ model.local.center_text_1 | nl2br | text2html }}
 
 					</div>
+
 				</div>
 			</div>
 		</div>
@@ -74,18 +77,19 @@
 				</div>
 			{% endif %}
 		</div>
-		<div class="row g-3  my-5">
+		<div class="row g-3  mt-5 mb-5">
 			<div class="col-md-6">
 				<div class="contact-text" data-aos="fade-right" data-aos-duration="2000">
-
+					<div class="contact-title">
+						{{model.local.bottom_paragrah}}
+					</div>
 					<div class="contact-paragrah text-justify">
-						{{model.local.bottom_subparagrah | nl2br  | text2html}}
-
+						{{model.local.bottom_subparagrah}}
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6">
-				<div class="image-contract  mb-3">
+				<div class="image-contract">
 					{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'isvideo': model.attrs.isvideo_3,'image':model.attrs.bottom_image.url, 'video': model.attrs.video_3 , 'height' : '280px'  })  | raw }}
 				</div>
 			</div>

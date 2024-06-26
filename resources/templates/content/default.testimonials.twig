@@ -1,16 +1,11 @@
 {{ 'header-top'| bodyClass }}
 
 <div>
-	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.main_image, 'text': model.attrs.testimonials_textimage })  | raw }}
-
-
+	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.main_image, 'text': model.local.testimonials_textimage })  | raw }}
 	<div class="container">
-
-
 		<div class="row  my-5">
 
 			{% contents type="testimonials"  %}
-
 
 			{{ 'testimonials' | vue({content :contents}) }}
 
@@ -22,12 +17,11 @@
 		<div class="row my-5">
 
 			<div class="col-md-12">
-				<div class="titleborder-black">
-
-					{{ model.attrs.awards_title }}
-
-				</div>
-
+				{% if model.local.awards_title %}
+					<div class="titleborder-black">
+						{{ model.local.awards_title }}
+					</div>
+				{% endif %}
 			</div>
 		</div>
 		<div class="row my-5">

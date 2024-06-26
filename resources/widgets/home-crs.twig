@@ -1,31 +1,18 @@
 <div class="container">
-
-
 	<div class="row ">
 		<div>
-			<div class="titleborder-black mt-5" data-aos="fade-right" data-aos-duration="1500">
+			{% if content.local.project_title %}
 
+				<div class="titleborder-black mt-5" data-aos="fade-right" data-aos-duration="1500">
+					CSR
 
-				{{ content.attrs.section }}
-
-
-			</div>
-
+				</div>
+			{% endif %}
 		</div>
-
 	</div>
-
-
 	<div class="row my-5">
-
 		{% contents type="project"%}
-
 		{{ 'projectSlider' | vue({content: contents}) }}
-
-
 		{% endcontents %}
-
-
 	</div>
-
 </div>
