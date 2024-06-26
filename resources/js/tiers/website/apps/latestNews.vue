@@ -5,7 +5,11 @@
 import { onMounted, ref } from 'vue';
 import { api } from '../../../lib/api';
 
+import AOS from "aos";
 
+onMounted(() => {
+    AOS.init();
+})
 
 const news = ref<any[]>([]);
 console.log('test')
@@ -18,10 +22,28 @@ onMounted(() => {
 });
 </script>
 <template>
-    <div class="news-container">
+    <div class="row">
+        <div
+            class="col-md-12"
+            v-if="news"
+        >
+            <div
+                class="titleborder-black"
+                data-aos="fade-right"
+                data-aos-duration="2000"
+            >
+                LATEST NEWS & INSIGHTS
+            </div>
+        </div>
+    </div>
+    <div class="news-container ">
+
         <div
             v-for="(item, title, index) in news"
             :key="index"
+            class="my-5"
+            data-aos="fade-right"
+            data-aos-duration="2000"
         >
             <a :href="item.url">
                 <div class="news-background insight">

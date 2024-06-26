@@ -4,28 +4,9 @@
 
 {% contents type="home_slider" sort="position"%}
 <div class="home-slider">
-	{{ 'splider' |vue({content: contents ,news:latestNews ,insight:latestInsights})}}
+	{{ 'splider' |vue({content: contents})}}
 	{% endcontents %}
-
 </div>
-
-
 <div class="container mt-5">
-	<div class="row ">
 
-		<div class="col-md-12">
-			<div class="titleborder-black" data-aos="fade-right" data-aos-duration="1500">
-
-				LATEST NEWS & INSIGHTS
-			</div>
-		</div>
-	</div>
-
-	<div class="bottom">
-		<div class="news-section" data-aos="fade-right" data-aos-easing="linear" data-aos-duration="1500">
-			{{ 'latestNews' |vue() }}
-		</div>
-	</div>
-
-
-</div>
+	{{ 'latestNews' |vue() }}</div>

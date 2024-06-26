@@ -49,7 +49,7 @@ onMounted(() => {
         >
 
             <SplideSlide
-                v-for="(article, title, index) in articles "
+                v-for="(article, title, index) in filteredContent "
                 :key="index"
             >
                 <div class="resoures-container">

@@ -8,6 +8,7 @@ return [
     'GET search/<keyword:\d+>' => '/search/index',
     'GET News'  =>  '/news/get-all-news',
     'GET articles' => '/articles/get-all-articles',
-    'GET highlights'        => '/highlights/get-all-highlights'
+    'GET highlights'        => '/highlights/get-all-highlights',
+    'GET locations' => '/locations/get-locations'
 
 ];

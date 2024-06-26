@@ -11,7 +11,7 @@ $setting->col1()->field("main_image")->label("Main Image")->type("image")->prop(
     1920 / 271)->prop("crop", true);
 $setting->local()->field("crs_textimage")->label("Top Text Image")->type("text");
 
-$setting->Local()->field("crs_parag")->label("CRS Paragrah section (1)")->type("text");
+$setting->Local()->field("crs_parag")->label("CSR Paragrah section (1)")->type("text");
 
 $setting->col2()->field("crs_image")->label("CSR image section (1)")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 820 /
 331)->prop("crop", true);

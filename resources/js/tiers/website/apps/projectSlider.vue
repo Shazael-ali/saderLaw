@@ -97,7 +97,8 @@ const slideRight = () => {
                             <a
                                 class="meduim-button"
                                 :href="item.url"
-                            >LERAN MORE</a>
+                            > READ MORE
+                            </a>
                         </div>
 
 

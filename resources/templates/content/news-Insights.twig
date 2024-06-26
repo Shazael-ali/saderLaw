@@ -60,8 +60,6 @@
 					{% for markers in model.local.attrs.Tags %}
 						<span class="marks" data-name="{{ markers.tag }}">{{ markers.tag}}</span>
 					{% endfor  %}
-
-
 				</div>
 			</div>
 			<div class="row">
@@ -102,7 +100,8 @@
 
 					<a href="{{ item.url }}" class="link-more">
 						<div class="background text-justify">
-							<div>{{model.local.excerpt[:200] ~ '...'}}</div>
+							<div>{{item.local.excerpt[:200] ~ '...'}}</div>
+
 						</div>
 					</a>
 				</div>

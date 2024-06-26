@@ -57,16 +57,12 @@ const slideRight = () => {
                 v-for="item  in content"
                 :key="item.id"
             >
-
-
-
-
                 <div class="project-container">
-                    <div class="Project-image">
-
-
-
-
+                    <div
+                        class="Project-image"
+                        data-aos="zoom-in"
+                        data-aos-duration="3000"
+                    >
                         <div
                             class="video-news"
                             v-if="item.attrs.isvideo == '1'"
@@ -89,14 +85,19 @@ const slideRight = () => {
                         </div>
 
                     </div>
-                    <div class="details">
+                    <div
+                        class="details"
+                        data-aos="fade-right"
+                        data-aos-duration="2000"
+                    >
                         <div class="project-title">{{ item.attrs.text }}</div>
                         <div class="project-details">{{ item.attrs.paragrah }}</div>
                         <div class="container-meduimButton">
                             <a
                                 class="meduim-button"
                                 :href="item.url"
-                            >LERAN MORE</a>
+                            > READ MORE
+                            </a>
                         </div>
                     </div>
                 </div>

@@ -11,8 +11,10 @@
 				{% if model.local.mission_title %}
 					<div class="title-border-bottom">
 						{{ model.local.mission_title }}
-					{% endif %}
-				</div>
+					</div>
+
+				{% endif %}
+
 			</div>
 		</div>
 
@@ -57,12 +59,11 @@
 		</div>
 		<div class="row">
 			<div class="col-md-12">
-				<div class="title-border-bottom">
-
-
-					{{ model.local.value_title }}
-
-				</div>
+				{% if model.local.value_title  %}
+					<div class="title-border-bottom">
+						{{ model.local.value_title }}
+					</div>
+				{% endif %}
 			</div>
 		</div>
 		<div class="row mb-5">

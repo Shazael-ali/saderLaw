@@ -1,7 +1,7 @@
 {{ 'header-top'| bodyClass }}
 <div class="location-slider">
 	{% contents type="locations" %}
-	{{ 'locationBanner' | vue({content: contents}) }}
+	{{ 'locationBanner' | vue({content: contents | map((content) => content.toArray([],['local']))}) }}
 	{% endcontents %}
 </div>
 <div class="container">

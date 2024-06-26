@@ -9,8 +9,7 @@ import "@splidejs/vue-splide/css/core"
 
 type Props = {
     content: any[]
-    news: any
-    insight: any
+
 }
 
 const { content } = defineProps<Props>()
@@ -197,7 +196,7 @@ onMounted(() => {
 
             <div class="container">
                 <div class="banner-section">
-                    <div class="splide-location">{{ item.attrs.locations }}</div>
+                    <div class="splide-location">{{ item.local.attrs.locations }}</div>
 
                 </div>
             </div>

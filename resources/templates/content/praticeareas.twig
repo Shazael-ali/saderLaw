@@ -1,7 +1,8 @@
 {{ 'header-top'| bodyClass }}
 <div>
 	{% content "cms.contents.default.praticeareas" %}
-	{{ this.render('@resources/templates/common/_image.twig',{ 'image': model.attrs.main_image, 'text': content.attrs.title , 'type' : model.local.title })  | raw }}
+	{{ this.render('@resources/templates/common/_image.twig',{ 'image': model.attrs.main_image, 'text': content.local.section , 'type' : model.local.title })  | raw }}
+
 	<div class="container">
 		<div class="row mt-4">
 			<div class="col-md-12">
