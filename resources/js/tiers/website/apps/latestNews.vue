@@ -36,12 +36,12 @@ onMounted(() => {
             </div>
         </div>
     </div>
-    <div class="news-container ">
+    <div class="news-container my-5">
 
         <div
             v-for="(item, title, index) in news"
             :key="index"
-            class="my-5"
+            class="my-2"
             data-aos="fade-right"
             data-aos-duration="2000"
         >

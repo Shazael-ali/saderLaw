@@ -11,8 +11,7 @@
 			margin-right: 3rem;
 			margin-left: 3rem;
 			@include xs {
-				margin-right: 1rem;
-				margin-left: 1rem;
+				margin: 0;
 			}
 			.nav-container {
 				display: flex;

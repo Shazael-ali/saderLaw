@@ -10,8 +10,11 @@
 		var(--url) no-repeat left center;
 	background-size: cover;
 	background-size: cover;
-	height: 74vh;
+	height: 500px;
 	position: relative;
+	@include xs {
+		height: 800px;
+	}
 }
 
 .image-title {
@@ -24,13 +27,19 @@
 	align-items: flex-end;
 	padding-right: 20px;
 	padding-top: 20px;
-	@include xs {
+	@include max-screen(769px) {
 		align-items: flex-start !important;
 	}
+
 	.title-position {
 		margin-right: 18rem;
 		font-weight: 700;
 		font-size: 30px;
+		@include max-screen(964px) {
+			margin-right: 0rem;
+			margin-left: 10%;
+			font-size: 22px;
+		}
 	}
 }
 .pratice-font {

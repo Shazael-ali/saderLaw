@@ -32,8 +32,8 @@ onMounted(() => {
     <div class="container">
         <div class="row  mt-4 mb-5">
             <div
-                class="col-md-3"
-                v-for="(item, title, index) in articles   "
+                class="col-md-3 article-with"
+                v-for="(item, title, index) in articles  "
                 :key="index"
             >
 

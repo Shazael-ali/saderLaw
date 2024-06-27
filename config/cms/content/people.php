@@ -26,7 +26,7 @@ $setting->col3()->field('details')->label("Details")->type("text");
 $setting->col3()->field("publications")->label("Publications")->type("text");
 $setting->col3()->field("education")->label("Education")->type("text");
 $setting->col3()->field("Certifications")->label("Certfication")->type("text");
-$setting->col3()->field("Bar_admissons")->label("Bar Admissions")->type("string");
+$setting->col3()->field("Bar_admissons")->label("Bar Admissions")->type("text");
 
 $setting->col3()->field("special_project")->label("Special Projects")->type("text");
 $setting->col3()->field("languages")->label("Languages")->type("string");

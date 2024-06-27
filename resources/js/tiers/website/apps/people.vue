@@ -145,6 +145,10 @@ const slideRight = () => {
                 width: 80% !important;
             }
 
+            @include max-screen(900px) {
+                width: 50% !important;
+            }
+
             .people {
 
                 transition: transform .3s ease-in-out, filter .3s ease-in-out;

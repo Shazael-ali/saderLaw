@@ -14,7 +14,8 @@
 	</div>
 
 
-	<div class="row my-5">
+	<div class="row my-5" data-aos="fade-right" data-aos-duration="1500">
+
 
 		{% contents type="articles"  %}
 		{{ 'resources' |vue({content: contents | map((content) => content.toArray([],['local']))}) }}

@@ -41,6 +41,9 @@
 					height: 71px;
 					margin: 17px;
 				}
+				@include max-screen(1944px) {
+					height: 105px;
+				}
 				@include font-size(0.9375);
 			}
 			.link {

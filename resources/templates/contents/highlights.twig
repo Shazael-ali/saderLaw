@@ -13,7 +13,7 @@
 		{% contents type="highlights" %}
 		{% for highlight in contents | reverse  %}
 
-			<div class="col-md-3 mb-3">
+			<div class="col-md-3 container-width mb-3">
 				<a href="{{ highlight.attrs.pdf.url}}" target="_blank">
 					<div class="highlight-image position-relative">
 						<img src="{{ highlight.attrs.image.url }}" class="img-fluid" alt="highlight-image">

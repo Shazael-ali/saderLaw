@@ -4,8 +4,6 @@
 			<li class="breadcrumb-item">
 				<a href="{{ '/default/index' | url }}">{{ 'Home' | t }}</a>
 			</li>
-
-
 			<li class="breadcrumb-item">
 				{{ "People" 	| link("/default/contents", { type: 'people'  })}}
 
@@ -85,7 +83,8 @@
 							EDUCATION
 						</div>
 						<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
-							{{ model.attrs.education }}
+							{{ model.attrs.education | nl2br }}
+
 						</div>
 					{% endif %}
 				</div>
@@ -146,7 +145,8 @@
 						<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
 
 
-							{{ model.attrs.publications }}
+							{{ model.attrs.publications  | nl2br}}
+
 						</div>
 					{% endif %}
 
@@ -166,7 +166,8 @@
 						<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
 
 
-							{{ model.attrs.special_project }}
+							{{ model.attrs.special_project | nl2br }}
+
 						</div>
 					{% endif %}
 				</div>
@@ -184,7 +185,7 @@
 						<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
 
 
-							<p>{{model.attrs.Bar_admissons}}</p>
+							<p>{{model.attrs.Bar_admissons  | nl2br}}</p>
 						</div>
 					{% endif %}
 				</div>

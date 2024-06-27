@@ -22,7 +22,14 @@
 					{{ text }}</li>
 
 
-				<li class="breadcrumb-item active" aria-current="page">{{type}}</li>
+				{% if isMobile() %}
+					<li class="breadcrumb-item active" aria-current="page">{{type[:20] ~ '...'}}</li>
+
+
+				{% else %}
+					<li class="breadcrumb-item active" aria-current="page">{{type}}</li>
+
+				{% endif %}
 
 
 			</ol>
