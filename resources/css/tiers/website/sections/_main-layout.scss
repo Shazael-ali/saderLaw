@@ -387,6 +387,9 @@
 			font-weight: 700;
 			ul li {
 				margin: 0 10px;
+				@include xs {
+					margin: 0;
+				}
 			}
 		}
 
