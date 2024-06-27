@@ -1,6 +1,6 @@
 .map-locations {
 	position: absolute;
-	background: white;
+	background: $white;
 	width: 20%;
 	top: 2%;
 	bottom: 0;
@@ -15,15 +15,15 @@
 	}
 	.button-direction {
 		padding: 10px 0;
-		background-color: #8b2233;
-		color: white;
+		background-color: $primary;
+		color: $white;
 		margin: 2rem 0;
 		border-radius: 10px;
 		width: 70%;
 		text-align: center;
 
 		a {
-			color: white;
+			color: $white;
 			text-decoration: none;
 			padding: 0 10px;
 		}
@@ -33,6 +33,9 @@
 .location-slider {
 	min-height: 692px;
 	position: relative;
+	@include max-screen(750px) {
+		min-height: 579px;
+	}
 }
 
 .location-slider:after {
