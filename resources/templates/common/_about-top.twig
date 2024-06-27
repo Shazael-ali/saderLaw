@@ -1,13 +1,28 @@
 <div class="about-top">
-	<div class="top-image image-about-src " style="--url:url({{ image.url }})">
-		<div class="image-title">
-			<div class="title-position" data-aos="fade-zoom-in" data-aos-easing="ease-in-back" data-aos-duration="2000">
-
-
-				{{ text   | nl2br   }}
+	<div class="container-image">
+		{% if isMobile() %}
+			<div class="top-image image-about-src " style="--url:url({{ Mobileimage.url }})">
+				<div class="image-title">
+					<div class="title-position" data-aos="fade-zoom-in" data-aos-easing="ease-in-back" data-aos-duration="2000">
+						{{ text   | nl2br   }}
+					</div>
+				</div>
 			</div>
-		</div>
+		{% else %}
+			<div class="top-image image-about-src " style="--url:url({{ image.url }})">
+				<div class="image-title">
+					<div class="title-position" data-aos="fade-zoom-in" data-aos-easing="ease-in-back" data-aos-duration="2000">
+
+
+						{{ text   | nl2br   }}
+					</div>
+				</div>
+			</div>
+
+		{% endif %}
 	</div>
+
+
 	<div class="container">
 		<div class="row">
 			<nav aria-label="breadcrumb">

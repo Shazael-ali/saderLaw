@@ -4,9 +4,10 @@
 }
 .mark-details {
 	display: flex;
-	@include xs {
-		flex-direction: column;
-	}
+	flex-wrap: wrap;
+	// @include xs {
+	// 	flex-direction: column;
+	// }
 	.icon-container {
 		display: flex;
 		@include xs {
@@ -37,6 +38,10 @@
 			margin-right: 10px;
 		}
 	}
+}
+.tags-list {
+	display: flex;
+	flex-wrap: wrap;
 }
 .location-news {
 	display: flex;

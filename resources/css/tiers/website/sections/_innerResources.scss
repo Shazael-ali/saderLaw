@@ -3,11 +3,17 @@
 		text-decoration: none;
 		color: $black;
 		.background {
-			background-color: #f5f5f5;
+			background-color: $light-gray;
 			padding: 30px;
+			box-shadow: 5px 5px #88888830;
 			border-radius: 15px;
 			height: 200px;
 			margin-bottom: 15px;
+			transition: all 0.2s ease-in-out;
+			cursor: pointer;
+		}
+		.background:hover {
+			transform: scale(1.02);
 		}
 	}
 }

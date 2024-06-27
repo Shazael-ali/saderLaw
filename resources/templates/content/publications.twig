@@ -62,8 +62,6 @@
 				</div>
 				<div class="row my-3">
 					<div class="tags-list" data-aos="fade-right" data-aos-duration="1500">
-
-
 						{% for markers in model.local.attrs.Tags %}
 							{% if markers.tag  %}
 								<span class="marks" data-name="{{ markers.tag }}">{{ markers.tag}}</span>
