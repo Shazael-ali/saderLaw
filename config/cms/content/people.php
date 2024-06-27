@@ -10,7 +10,7 @@ $setting = new ContentType();
 $setting->col1()->field("image")->type("image")->label("Persone Image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 258 / 258)->prop("crop", true);
 $setting->col1()->field("profile_image")->type("image")->label("Image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 323
  / 447)->prop("crop", true);
-$setting->col1()->field("check")->label('active')->type("toggle")->prop("trueValue", "1")->prop("falseValue", "0");
+$setting->col1()->field("check")->label('Home')->type("toggle")->prop("trueValue", "1")->prop("falseValue", "0");
 $setting->col2()->field("name")->label("Full Name")->type("string");
 $setting->col2()->field("jobposition")->label("Job Position")->type("string");
 

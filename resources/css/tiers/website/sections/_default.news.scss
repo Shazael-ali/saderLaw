@@ -55,12 +55,13 @@
 	}
 }
 .marks {
-	background-color: #8b2233;
-	color: white;
+	background-color: $primary;
+	color: $white;
 	padding: 6px;
 	margin: 5px 10px;
 	width: fit-content;
 	font-weight: 400;
+	cursor: pointer;
 }
 .more-news {
 	display: flex;

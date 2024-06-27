@@ -9,7 +9,15 @@
 				{{ "Publications" 	| link("/default/contents", { type: 'publications'  })}}
 
 			</li>
-			<li class="breadcrumb-item active" aria-current="page">{{model.local.title}}</li>
+
+			{% if isMobile() %}
+				<li class="breadcrumb-item active" aria-current="page">{{model.local.title[:20] ~ '...'}}</li>
+
+			{% else %}
+				<li class="breadcrumb-item active" aria-current="page">{{model.local.title}}</li>
+			{% endif %}
+
+
 		</ol>
 	</nav>
 	<div class="row">
@@ -55,10 +63,11 @@
 				<div class="row my-3">
 					<div class="tags-list" data-aos="fade-right" data-aos-duration="1500">
 
+
 						{% for markers in model.local.attrs.Tags %}
-
-							<span class="marks" data-name="{{ markers.tag }}">{{ markers.tag}}</span>
-
+							{% if markers.tag  %}
+								<span class="marks" data-name="{{ markers.tag }}">{{ markers.tag}}</span>
+							{% endif %}
 
 						{% endfor %}
 
