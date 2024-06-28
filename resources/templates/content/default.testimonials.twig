@@ -7,7 +7,8 @@
 
 			{% contents type="testimonials"  %}
 
-			{{ 'testimonials' | vue({content :contents}) }}
+			{{ 'testimonials' | vue({content :contents  | map((content) => content.toArray([],['local']))}) }}
+
 
 			{% endcontents %}
 
@@ -27,7 +28,8 @@
 		<div class="row my-5">
 			<div class="container">
 				{% contents type="awards"  %}
-				{{ 'awards' | vue({ content:contents}) }}
+				{{ 'awards' | vue({ content:contents  | map((content) => content.toArray([],['local']))}) }}
+
 				{% endcontents %}
 			</div>
 		</div>

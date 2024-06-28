@@ -330,7 +330,7 @@
 			background: url("#{$imagesPath}/SA-Logo-Grey.svg") no-repeat left center;
 			background-size: auto 90%;
 			@include max-screen(750px) {
-				visibility: hidden;
+				display: none;
 			}
 		}
 		ul li {
@@ -384,6 +384,11 @@
 			margin-top: 10px;
 			font-size: 13px;
 			font-weight: 700;
+			ul {
+				@include max-screen(750px) {
+					padding: 0;
+				}
+			}
 			ul li {
 				margin: 0 10px;
 				@include xs {
@@ -398,6 +403,11 @@
 			position: relative;
 			display: flex;
 			justify-content: end;
+			ul {
+				@include max-screen(750px) {
+					padding: 0;
+				}
+			}
 			ul li {
 				font-size: 12px;
 				font-weight: 500;

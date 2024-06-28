@@ -1,6 +1,4 @@
 <div class="container">
-
-
 	<div class="row ">
 		<div>
 			{% if content.local.section_title  %}
@@ -13,7 +11,7 @@
 	</div>
 	<div class="row my-5">
 		<div class="col-md-5" data-aos="zoom-in" data-aos-duration="3000">
-			<div class="about-image">
+			<div class="about-image mb-4">
 				{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'isvideo': content.attrs.isvideo,'image': content.attrs.home_image.url, 'video': content.attrs.video , 'height' : '330px'  })  | raw }}
 			</div>
 		</div>

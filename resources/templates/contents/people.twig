@@ -39,18 +39,19 @@
 						<div class="col-md-6">
 							<div class="section-legancy">
 								<div class="infos">
-									<div class="people-name">{{item.attrs.name}}</div>
+									<div class="people-name">{{item.local.title}}</div>
 
-									{% if item.attrs.is_legancy %}
-										<div class="people-age">{{item.attrs.legancy_age}}</div>
-										<div class="people-job">{{item.attrs.jobposition}}</div>
+									{% if item.local.attrs.is_legancy %}
+										<div class="people-age">{{item.local.attrs.legancy_age}}</div>
+										<div class="people-job">{{item.local.attrs.jobposition}}</div>
+
 
 										<div class="info">
-											<p>{{item.attrs.legancy_details}}</p>
+											<p>{{item.local.attrs.legancy_details}}</p>
 										</div>
 
 									{% else %}
-										<div class="people-job">{{item.attrs.jobposition}}</div>
+										<div class="people-job">{{item.local.jobposition}}</div>
 
 										<div class="people-profile">
 											<a href="{{ item.url }}">READ PROFILE</a>

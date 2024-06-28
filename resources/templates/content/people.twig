@@ -8,7 +8,7 @@
 				{{ "People" 	| link("/default/contents", { type: 'people'  })}}
 
 			</li>
-			<li class="breadcrumb-item active" aria-current="page">{{model.attrs.name}}</li>
+			<li class="breadcrumb-item active" aria-current="page">{{model.local.title}}</li>
 		</ol>
 	</nav>
 </div>
@@ -30,9 +30,10 @@
 
 						{% endif %}
 						<div class="name w-100  ">
-							{{model.attrs.name}}
-							{% if model.attrs.jobposition %}
-								<div class="job-position">{{model.attrs.jobposition}}</div>
+							{{model.local.title}}
+							{% if model.local.jobposition %}
+								<div class="job-position">{{model.local.jobposition}}</div>
+
 							{% endif %}
 							<div class="linkedin-media w-100 d-flex mt-2">
 								{% if  model.attrs.linked_in  %}
@@ -69,7 +70,7 @@
 			<div class="row">
 				<div class="paragrah" data-aos="fade-right" data-aos-duration="1500">
 
-					<p>{{model.attrs.details |nl2br }}</p>
+					<p>{{model.local.details |nl2br }}</p>
 				</div>
 			</div>
 		</div>
@@ -77,13 +78,15 @@
 			<div class="row">
 				<div class="col-md-12" data-aos="fade-right" data-aos-duration="1500">
 
-					{% if model.attrs.education != '' %}
+					{% if model.local.education != '' %}
+
 
 						<div class="titlecolor-red">
 							EDUCATION
 						</div>
 						<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
-							{{ model.attrs.education | nl2br }}
+							{{ model.local.education | nl2br }}
+
 
 						</div>
 					{% endif %}
@@ -92,7 +95,7 @@
 			<div class="row">
 				<div class="col-md-12" data-aos="fade-right" data-aos-duration="1500">
 
-					{% if model.attrs.Certifications != '' %}
+					{% if model.local.Certifications != '' %}
 
 
 						<div class="titlecolor-red">
@@ -101,7 +104,8 @@
 						<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
 
 
-							<p>{{model.attrs.Certifications | nl2br }}</p>
+							<p>{{model.local.Certifications | nl2br }}</p>
+
 						</div>
 					{% endif %}
 				</div>
@@ -137,19 +141,14 @@
 			<div class="row">
 				<div class="col-md-12" data-aos="fade-right" data-aos-duration="1500">
 
-					{% if model.attrs.publications != '' %}
-
+					{% if model.local.publications != '' %}
 						<div class="titlecolor-red">
 							PUBLICATIONS
 						</div>
 						<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
-
-
-							{{ model.attrs.publications  | nl2br}}
-
+							{{ model.local.publications  | nl2br}}
 						</div>
 					{% endif %}
-
 				</div>
 
 			</div>
@@ -157,16 +156,12 @@
 				<div class="col-md-12" data-aos="fade-right" data-aos-duration="1500">
 
 
-					{% if model.attrs.special_project != '' %}
-
-
+					{% if model.local.special_project != '' %}
 						<div class="titlecolor-red">
 							SPECIAl PROJECTS
 						</div>
 						<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
-
-
-							{{ model.attrs.special_project | nl2br }}
+							{{ model.local.special_project | nl2br }}
 
 						</div>
 					{% endif %}
@@ -176,7 +171,7 @@
 			<div class="row">
 				<div class="col-md-12" data-aos="fade-right" data-aos-duration="1500">
 
-					{% if model.attrs.Bar_admissons != '' %}
+					{% if model.local.Bar_admissons != '' %}
 
 
 						<div class="titlecolor-red">
@@ -185,7 +180,8 @@
 						<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
 
 
-							<p>{{model.attrs.Bar_admissons  | nl2br}}</p>
+							<p>{{model.local.Bar_admissons  | nl2br}}</p>
+
 						</div>
 					{% endif %}
 				</div>
@@ -223,14 +219,15 @@
 			<div class="row">
 				<div class="col-md-12" data-aos="fade-right" data-aos-duration="1500">
 
-					{% if model.attrs.languages != '' %}
+					{% if model.local.languages != '' %}
 
 
 						<div class="titlecolor-red">
 							LANGUAGES
 						</div>
 						<div class="people-sections mt-2 mb-5" data-aos="fade-right" data-aos-duration="1500">
-							{{ model.attrs.languages }}
+							{{ model.local.languages }}
+
 						</div>
 					{% endif %}
 				</div>

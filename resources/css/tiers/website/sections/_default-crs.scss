@@ -5,10 +5,11 @@
 		border-radius: 10px;
 		background: url("#{$imagesPath}/crs.svg");
 		background-size: cover;
-        @include center-content;
+		@include center-content;
+		margin-bottom: 30px;
 	}
-    .crs-paragrah{
-           @include center-content;
-    }
-
+	.crs-paragrah {
+		margin-bottom: 30px;
+		@include center-content;
+	}
 }

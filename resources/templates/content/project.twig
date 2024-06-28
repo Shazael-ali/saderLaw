@@ -11,8 +11,12 @@
 
 				</li>
 
+				{% if isMobile() %}
+					<li class="breadcrumb-item active" aria-current="page">{{model.local.title[:20] ~ '...'}}</li>
+				{% else %}
+					<li class="breadcrumb-item active" aria-current="page">{{model.local.title}}</li>
+				{% endif %}
 
-				<li class="breadcrumb-item active" aria-current="page">{{ model.attrs.text}}</li>
 
 			</ol>
 		</nav>
@@ -24,9 +28,13 @@
 		<div class="col-md-4">
 			{{ this.render('@resources/templates/common/_imageSwitchVideo.twig',{ 'image': model.attrs.image.url, 'video': model.attrs.video , 'height' : '330px'  })  | raw }}
 		</div>
-		<div class="col-md-8">
-			<h4 class="fw-bold my-3">{{model.attrs.text}}</h4>
-			<div class="text-justify">{{model.attrs.paragrah}}</div>
+		<div class="col-md-8 text-justify">
+
+
+			<h4 class="fw-bold my-3" data-aos="fade-right" data-aos-duration="1500">{{model.local.title}}</h4>
+
+			<div class="text-justify" data-aos="fade-right" data-aos-duration="1500">{{model.local.excerpt}}</div>
+
 
 		</div>
 

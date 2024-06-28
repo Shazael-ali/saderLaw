@@ -12,7 +12,8 @@
 	</div>
 	<div class="row my-5">
 		{% contents type="project"%}
-		{{ 'projectSlider' | vue({content: contents}) }}
+		{{ 'projectSlider' | vue({content: contents | map((content) => content.toArray([],['local']))}) }}
+
 		{% endcontents %}
 	</div>
 </div>

@@ -1,68 +1,3 @@
-<template>
-    <div>
-        <div class="main-container">
-            <Splide
-                :options="mainOptions"
-                ref="mainSplide"
-            >
-                <SplideSlide
-                    v-for="(slide, index) in content"
-                    :key="index"
-                    class=""
-                >
-                    <div class="center-image">
-                        <img
-                            :src="slide.attrs.main_image.url"
-                            :alt="slide.alt"
-                            class="award-image"
-                        />
-                        <div class="award-title">{{ slide.attrs.awards_title }}</div>
-                        <div class="text-center">{{ slide.attrs.awards_details }}</div>
-                        <div class="text-center">{{ slide.attrs.awards_second_details }}</div>
-                    </div>
-                </SplideSlide>
-            </Splide>
-            <div class="container-arrow">
-                <div class="arrow">
-                    <div class="pagination">
-                        <div
-                            class="arrow-left"
-                            @click="slideLeft()"
-                        ></div>
-                        <div
-                            class="arrow-right"
-                            @click="slideRight()"
-                        ></div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <Splide
-            :options="thumbnailOptions"
-            ref="thumbnailSplide"
-            @mounted="syncSlides"
-        >
-            <SplideSlide
-                v-for="(slide, index) in content"
-                :key="index"
-            >
-                <div class="awards-item">
-                    <img
-                        :src="slide.attrs.thumbnail_image.url"
-                        :alt="slide.alt"
-                    />
-                </div>
-            </SplideSlide>
-        </Splide>
-    </div>
-</template>
-
 <script
     setup
     lang="ts"
@@ -128,7 +63,69 @@ onMounted(() => {
     syncSlides();
 });
 </script>
+<template>
+    <div>
+        <div class="main-container">
+            <Splide
+                :options="mainOptions"
+                ref="mainSplide"
+            >
+                <SplideSlide
+                    v-for="(slide, index) in content"
+                    :key="index"
+                    class=""
+                >
+                    <div class="center-image">
+                        <img
+                            :src="slide.attrs.main_image.url"
+                            :alt="slide.alt"
+                            class="award-image"
+                        />
+                        <div class="award-title">{{ slide.local.title }}</div>
+                        <div class="text-center details">{{ slide.local.excerpt }}</div>
+                    </div>
+                </SplideSlide>
+            </Splide>
+            <div class="container-arrow">
+                <div class="arrow">
+                    <div class="pagination">
+                        <div
+                            class="arrow-left"
+                            @click="slideLeft()"
+                        ></div>
+                        <div
+                            class="arrow-right"
+                            @click="slideRight()"
+                        ></div>
 
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <Splide
+            :options="thumbnailOptions"
+            ref="thumbnailSplide"
+            @mounted="syncSlides"
+        >
+            <SplideSlide
+                v-for="(slide, index) in content"
+                :key="index"
+            >
+                <div class="awards-item">
+                    <img
+                        :src="slide.attrs.thumbnail_image.url"
+                        :alt="slide.alt"
+                    />
+                </div>
+            </SplideSlide>
+        </Splide>
+    </div>
+</template>
 <style lang="scss">
 @import "@scss/bootstrap";
 
@@ -215,6 +212,16 @@ onMounted(() => {
         .award-title {
             font-size: 22px;
             font-weight: 600;
+
+
+        }
+
+        .details {
+            width: 50%;
+
+            @include max-screen(750px) {
+                width: 100%
+            }
         }
     }
 

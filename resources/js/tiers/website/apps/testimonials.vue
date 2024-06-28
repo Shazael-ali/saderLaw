@@ -25,9 +25,6 @@ console.log('Content:', content);
 
 const splide = ref();
 
-
-
-
 const slideLeft = () => {
     splide.value.go('-1');
 };
@@ -36,21 +33,13 @@ const slideRight = () => {
 
 };
 </script>
-
-
 <template>
     <div class="splide-project">
         <Splide
             ref="splide"
-            data-splide='{"type":"loop","perPage":1
-
-  , "arrows": false ,
-        "pauseOnHover": false,  "disableOnInteraction": false ,"pagination": false,"gap":8}'
+            data-splide='{"type":"loop","perPage":1, "arrows": false ,"pauseOnHover": false,  "disableOnInteraction": false ,"pagination": false,"gap":8}'
             class="width-splide"
         >
-
-
-
             <SplideSlide
                 v-for="item  in content"
                 :key="item.id"
@@ -66,25 +55,13 @@ const slideRight = () => {
                                 class="paragrah"
                                 data-aos="fade-right"
                                 data-aos-duration="1500"
-                            >{{ item.attrs.testimonial }}</p>
-
-                            <p class="author">{{ item.attrs.author }}</p>
-
-
+                            >{{ item.local.excerpt }}</p>
+                            <p class="author">{{ item.local.attrs.author }}</p>
                         </div>
-
-
-
-
-
                     </div>
-
-
                 </div>
-
             </SplideSlide>
         </Splide>
-
         <div class="container-arrow">
             <div class="arrow">
                 <div class="pagination">
@@ -98,25 +75,20 @@ const slideRight = () => {
                     ></div>
 
                 </div>
-
             </div>
-
-
-
         </div>
-
-
-
-
-
     </div>
-
-
 </template>
 <style lang="scss">
 @import "@scss/bootstrap";
 
-
+.testimonials-section {
+    .section {
+        .paragrah {
+            max-height: 300px;
+        }
+    }
+}
 
 .splide-project {
 

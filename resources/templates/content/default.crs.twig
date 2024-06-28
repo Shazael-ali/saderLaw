@@ -3,7 +3,7 @@
 	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.main_image, 'text': model.local.crs_textimage ,'Mobileimage':model.attrs.mobile })  | raw }}
 
 	<div class="container">
-		<div class="row my-5">
+		<div class="row mt-5">
 			<div class="col-md-6" data-aos="fade-right" data-aos-duration="2000">
 				<div class="crs-paragrah text-justify">
 					{{ model.local.crs_parag }}
@@ -24,7 +24,8 @@
 
 			<div class="row my-5">
 				{% contents type="project"%}
-				{{ 'projects' | vue({content: contents}) }}
+				{{ 'projects' | vue({content: contents | map((content) => content.toArray([],['local']))}) }}
+
 				{% endcontents %}
 
 

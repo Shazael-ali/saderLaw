@@ -68,8 +68,8 @@ const slideRight = () => {
                         class="people"
                     >
 
-                    <div class="mt-2 fw-bold">{{ item.attrs.name }}</div>
-                    <div class="jobposition">{{ item.attrs.jobposition }}</div>
+                    <div class="mt-2 fw-bold">{{ item.local.title }}</div>
+                    <div class="jobposition">{{ item.local.attrs.jobposition }}</div>
                 </a>
 
             </SplideSlide>

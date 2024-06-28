@@ -195,7 +195,7 @@
     "src": "resources/js/tiers/website/startup/articles.ts"
   },
   "resources/js/tiers/website/startup/awards.ts": {
-    "file": "apps/awards.428e01fb.js",
+    "file": "apps/awards.c4a14cf8.js",
     "imports": [
       "_app.d6d98e61.js",
       "_m23e235cfe56c2f41.60533759.js",
@@ -323,7 +323,7 @@
     "src": "resources/js/tiers/website/startup/news.ts"
   },
   "resources/js/tiers/website/startup/people.ts": {
-    "file": "apps/people.0aa8751e.js",
+    "file": "apps/people.f9ae84ac.js",
     "imports": [
       "_app.d6d98e61.js",
       "_m23e235cfe56c2f41.60533759.js",
@@ -357,7 +357,7 @@
     "src": "resources/js/tiers/website/startup/popup.ts"
   },
   "resources/js/tiers/website/startup/projectSlider.ts": {
-    "file": "apps/projectslider.2a82eaf9.js",
+    "file": "apps/projectslider.fec7580c.js",
     "imports": [
       "_app.d6d98e61.js",
       "_m23e235cfe56c2f41.60533759.js",
@@ -375,7 +375,7 @@
     "src": "resources/js/tiers/website/startup/projectSlider.ts"
   },
   "resources/js/tiers/website/startup/projects.ts": {
-    "file": "apps/projects.20b78e2e.js",
+    "file": "apps/projects.e98e670a.js",
     "imports": [
       "_app.d6d98e61.js",
       "_m23e235cfe56c2f41.60533759.js",
@@ -484,7 +484,7 @@
     "src": "resources/js/tiers/website/startup/splider.ts"
   },
   "resources/js/tiers/website/startup/testimonials.ts": {
-    "file": "apps/testimonials.60ccffc4.js",
+    "file": "apps/testimonials.7acf96f6.js",
     "imports": [
       "_app.d6d98e61.js",
       "_m23e235cfe56c2f41.60533759.js",

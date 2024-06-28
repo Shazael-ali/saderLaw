@@ -62,7 +62,7 @@ const slideRight = () => {
                     >
 
                         <div
-                            class="video-news"
+                            class="video-news  mb-2"
                             v-if="item.attrs.isvideo == '1'"
                         >
                             <iframe
@@ -77,7 +77,7 @@ const slideRight = () => {
 
                             <img
                                 :src="item.attrs.image.url"
-                                class="news-image"
+                                class="news-image  mb-2"
                                 alt=" responsive image"
                             >
                         </div>
@@ -91,8 +91,8 @@ const slideRight = () => {
                         data-aos="fade-right"
                         data-aos-duration="2000"
                     >
-                        <div class="project-title">{{ item.attrs.text }}</div>
-                        <div class="project-details text-justify">{{ item.attrs.paragrah.substring(0, 400) + "..." }}</div>
+                        <div class="project-title">{{ item.local.title }}</div>
+                        <div class="project-details text-justify">{{ item.local.excerpt.substring(0, 300) + "..." }}</div>
                         <div class="container-meduimButton">
                             <a
                                 class="meduim-button"
