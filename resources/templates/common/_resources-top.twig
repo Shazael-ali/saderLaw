@@ -1,51 +1,72 @@
-<div class="resources-top">
-	<div class="top-image image-about-src " style="--url:url({{ image.url }})">
-		<div class="image-title">
+<div class="container-image">
+	{% if isMobile() %}
+		<div class="resources-top">
+			<div class="top-image image-about-src " style="--url:url({{ Mobileimage.url }})">
 
-			<div class="title-position">
-				<div>{{type}}</div>
+				<div class="image-title">
 
-				{{ text   | nl2br   }}
-			</div>
-		</div>
-	</div>
-	<div class="container">
-		<div class="row">
-			<nav aria-label="breadcrumb">
-				<ol class="breadcrumb">
-					<li class="breadcrumb-item">
-						<a href="{{ '/default/index' | url }}">{{ 'Home' | t }}</a>
-					</li>
-					<li class="breadcrumb-item active" aria-current="page">
-						{{type}}</li>
+					<div class="title-position">
+						<div>{{type}}</div>
 
-
-				</ol>
-			</nav>
-
-		</div>
-		<div class="row">
-			<div class="col-md-12">
-				<div class="titles-nav ">
-					<div class="">
-
-						{{ "News/Insights" | link("/default/content", { id: 'cms.contents.default.resources' })}}
-					</div>
-					<div class="">
-						{{ "Articles" | link("/default/contents", { type: 'articles' })}}
-					</div>
-					<div class="">
-						{{ "Publications" | link("/default/contents", { type: 'publications' })}}
-
-
-					</div>
-					<div class="">
-						{{ "Highlights" | link("/default/contents", { type: 'highlights' })}}
-
-
+						{{ text   | nl2br   }}
 					</div>
 				</div>
 			</div>
 		</div>
-	</div>
+	{% else %}
+		<div class="resources-top">
+			<div class="top-image image-about-src " style="--url:url({{ image.url }})">
+
+				<div class="image-title">
+
+					<div class="title-position">
+						<div>{{type}}</div>
+
+						{{ text   | nl2br   }}
+					</div>
+				</div>
+			</div>
+		</div>
+	{% endif %}
 </div>
+
+
+<div class="container">
+	<div class="row">
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item">
+					<a href="{{ '/default/index' | url }}">{{ 'Home' | t }}</a>
+				</li>
+				<li class="breadcrumb-item active" aria-current="page">
+					{{type}}</li>
+
+
+			</ol>
+		</nav>
+
+	</div>
+	<div class="row">
+		<div class="col-md-12">
+			<div class="titles-nav ">
+				<div class="">
+
+					{{ "News/Insights" | link("/default/content", { id: 'cms.contents.default.resources' })}}
+				</div>
+				<div class="">
+					{{ "Articles" | link("/default/contents", { type: 'articles' })}}
+				</div>
+				<div class="">
+					{{ "Publications" | link("/default/contents", { type: 'publications' })}}
+
+
+				</div>
+				<div class="">
+					{{ "Highlights" | link("/default/contents", { type: 'highlights' })}}
+
+
+				</div>
+			</div>
+		</div>
+	</div>
+</div></div>

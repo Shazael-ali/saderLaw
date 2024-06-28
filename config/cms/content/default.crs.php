@@ -9,6 +9,7 @@ $setting->max(1);
 
 $setting->col1()->field("main_image")->label("Main Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio",
     1920 / 271)->prop("crop", true);
+$setting->col1()->field("mobile")->label("Image Mobile ")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 576 / 800)->prop("crop", true);
 $setting->local()->field("crs_textimage")->label("Top Text Image")->type("text");
 
 $setting->Local()->field("crs_parag")->label("CSR Paragrah section (1)")->type("text");

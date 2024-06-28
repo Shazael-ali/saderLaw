@@ -1,7 +1,8 @@
 {{ 'header-top'| bodyClass }}
 {% content "cms.contents.default.resources" %}
 
-{{ this.render('@resources/templates/common/_resources-top.twig',{ 'image': content.attrs.first_image, 'text': content.attrs.text , 'type' : content.attrs.string })  | raw }}
+{{ this.render('@resources/templates/common/_resources-top.twig',{ 'image': content.attrs.first_image, 'text': content.attrs.text , 'type' : content.attrs.string ,'Mobileimage':model.attrs.mobile})  | raw }}
+
 
 {% endcontent %}
 

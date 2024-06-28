@@ -15,7 +15,7 @@ $setting->local()->field("about_textimage")->label("Top Text Image ")->type("tex
 $setting->local()->field("section_title")->label("Section Title")->type("string");
 
 $setting->col1()->field("home_image")->label("home About image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 8 / 4)->prop("crop", true);
-$setting->col1()->field("mobile")->label("Image Mobile ")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 939 / 625)->prop("crop", true);
+$setting->col1()->field("mobile")->label("Image Mobile ")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 576 / 800)->prop("crop", true);
 
 $setting->col1()->field("video")->label("Video ID")->type("string");
 $setting->col1()->field("isvideo")->label('Add Your Video ID')->type("toggle")->prop("trueValue", "1")->prop("falseValue", "0");

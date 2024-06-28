@@ -1,6 +1,7 @@
 {{ 'header-top'| bodyClass }}
 
-{{ this.render('@resources/templates/common/_resources-top.twig',{ 'image': model.attrs.first_image, 'text': model.attrs.text , 'type' : model.attrs.string })  | raw }}
+{{ this.render('@resources/templates/common/_resources-top.twig',{ 'image': model.attrs.first_image, 'text': model.attrs.text , 'type' : model.attrs.string ,'Mobileimage':model.attrs.mobile })  | raw }}
+
 
 <div class="container">
 

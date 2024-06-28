@@ -1,6 +1,7 @@
 {{ 'header-top'| bodyClass }}
 {% content "cms.contents.default.contact" %}
-{{ this.render('@resources/templates/common/_imageOneTap.twig',{ 'image': model.attrs.first_image, 'text': content.local.text , 'type' : model.local.string })  | raw }}
+{{ this.render('@resources/templates/common/_imageOneTap.twig',{ 'image': model.attrs.first_image, 'text': content.local.text , 'type' : model.local.string ,'Mobileimage':model.attrs.mobile })  | raw }}
+
 {% endcontent %}
 
 <div class="container">

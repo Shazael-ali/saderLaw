@@ -1,6 +1,7 @@
 {{ 'header-top'| bodyClass }}
 <div>
-	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.main_image, 'text': model.local.testimonials_textimage })  | raw }}
+	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.main_image, 'text': model.local.testimonials_textimage ,'Mobileimage':model.attrs.mobile })  | raw }}
+
 	<div class="container">
 		<div class="row  my-5">
 

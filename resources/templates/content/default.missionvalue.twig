@@ -2,7 +2,7 @@
 
 <div>
 
-	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.main_image, 'text': model.local.mission_textimage })  | raw }}
+	{{ this.render('@resources/templates/common/_about-top.twig',{ 'image': model.attrs.main_image, 'text': model.local.mission_textimage ,'Mobileimage':model.attrs.mobile})  | raw }}
 
 
 	<div class="container">
