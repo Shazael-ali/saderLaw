@@ -3,10 +3,10 @@
 use app\lib\cms\ContentType;
 
 $setting = new ContentType();
-// $setting->col1()->field('title')->label("Title")->type('string');
-// $setting->col1()->field('sub_title')->label('sub title')->type('string');
+
 $setting->col1()->field("outer_image")->label("Outer Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 400/ 154)->prop("crop", true);
 $setting->col1()->field("main_image")->label("Inner Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio",  1990 / 625)->prop("crop", true);
+$setting->col1()->field("mobile")->label("Image Mobile ")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 576 / 800)->prop("crop", true);
 $setting->local()->field('description')->label('Description')->type('text');
 
 
