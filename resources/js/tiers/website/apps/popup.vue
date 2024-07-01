@@ -37,7 +37,7 @@ console.log(content)
             <div class="sidebar-content">
 
                 <div>
-                    <a href="/default/content?id=cms.contents.default.about">Who we are</a>
+                    <a href="/default/content?id=cms.contents.default.about">Who We are</a>
                 </div>
                 <div>
                     <a href="default/contents?type=people">People</a>
