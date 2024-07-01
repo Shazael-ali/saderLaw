@@ -172,6 +172,7 @@ console.log(content)
                     border-bottom: $dropdown-item-border;
                     font-size: 18px;
                     font-weight: 400;
+                    text-transform: uppercase;
 
                     &:hover {
                         background-color: $dropdown-item-hover-bg;
