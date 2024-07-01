@@ -36,6 +36,7 @@
 					}
 					.toggle {
 						display: none;
+						color: $primary;
 						a {
 							color: $primary;
 						}
@@ -47,10 +48,7 @@
 						.toggle {
 							display: block;
 							margin: auto;
-							a {
-								color: $primary;
-								margin: auto;
-							}
+							color: $primary;
 						}
 					}
 				}

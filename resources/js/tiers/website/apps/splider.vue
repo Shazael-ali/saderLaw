@@ -106,7 +106,7 @@ onMounted(() => {
 
 .splide__pagination {
     bottom: 9%;
-    z-index: 20;
+    z-index: 10;
 }
 
 .splide__pagination__page {
