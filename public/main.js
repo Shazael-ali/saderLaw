@@ -1,5 +1,3 @@
-console.log('shaza');
-
 
 
 const buttonEl = document.getElementById("btn-show")
@@ -52,22 +50,3 @@ link4.addEventListener("mouseleave", hidePopups)
 const link5 = document.getElementById("link5")
 link5.addEventListener("mouseover", hidePopups)
 link5.addEventListener("mouseleave", hidePopups)
-
-//side bar
-const toogleBtn = document.getElementById("toggle")
-
-const closeEl=document.getElementById("close")
-var menu = document.querySelector(".sidebar")
-closeEl.addEventListener("click", () => {
-    menu.style.width = "0%";
-
-
-
- });
-toogleBtn.addEventListener("click", () => {
-
-    menu.style.width = "100%";
-
-
-
-});

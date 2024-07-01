@@ -13,7 +13,6 @@
 	{{ parent() }}
 
 {% endblock %}
-
 {% block content %}
 	{% set viewContent = content %}
 	<header class="header-wrapper">
@@ -122,54 +121,7 @@
 
 	</div>
 	{% endcontents %}
-	<div
-		class='sidebar'>{# <div id='close'>&#10006;</div>
-																																			<div class="menu">
-																																				<ul>
-																																					<li>{{ "Who We are" | link("/default/content", { id: 'cms.contents.default.about'}) }}</li>
-																																					<li>{{ "People" | link("/default/contents", { type: 'people' }) }}</li>
-			
-			
-																																					<li class="x">
-																																						Practice Areas
-																																						<span>
-																																							<web-icon path="mdiMenuDown"></web-icon>
-																																						</span>
-			
-																																						<ul class="sub-el">
-																																							{% contents type="praticeareas" %}
-			
-			
-																																							{% for practice in contents %}
-																																								<li>
-																																									<a href="{{ practice.url }}">{{ practice.local.title }}</a>
-																																								</li>
-																																							{% endfor %}
-																																							{% endcontents %}
-			
-																																						</ul>
-																																					</li>
-																																					<li>
-																																						{{ 'Resources' |link("/default/content",{id:'cms.contents.default.resources'}) }}
-			
-																																					</li>
-																																					<li>
-			
-			
-																																						{{ "Locations" |link("/default/content" , {id:'cms.contents.default.location'}) }}
-			
-			
-																																					</li>
-																																					<li>
-																																						{{ "Contact Us" |link("/default/content" , {id:'cms.contents.default.contact'}) }}
-			
-			
-																																					</li>
-																																				</ul>
-			
-			
-																																			</div> #}
-	</div>
+
 </div>
 
 <main class="body-wrapper">{{ viewContent | raw }}</main>
