@@ -7,7 +7,7 @@ $setting = new ContentType();
 $setting->col1()->field("outer_image")->label("Outer Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 400/ 154)->prop("crop", true);
 $setting->col1()->field("main_image")->label("Inner Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio",  1990 / 625)->prop("crop", true);
 $setting->col1()->field("mobile")->label("Image Mobile ")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 576 / 800)->prop("crop", true);
-$setting->local()->field('description')->label('Description')->type('text');
+$setting->local()->field('description')->label('Home Description')->type('text');
 
 
 $setting->col2()->field("inner_image")->label("Image (1)")->type("image")->prop("accept", ["image/jpg","image/jpeg"])->prop("aspect-ratio", 1880 / 909)->prop("crop", true);

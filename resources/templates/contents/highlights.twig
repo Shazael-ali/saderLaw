@@ -2,17 +2,13 @@
 
 
 {% content "cms.contents.default.resources" %}
-
-{{ this.render('@resources/templates/common/_resources-top.twig',{ 'image': content.attrs.first_image, 'text': content.attrs.text , 'type' : content.attrs.string ,'Mobileimage':model.attrs.mobile})  | raw }}
-
-
+{{ this.render('@resources/templates/common/_resources-top.twig',{ 'image': content.attrs.first_image, 'text': content.attrs.text , 'type' : content.attrs.string ,'Mobileimage':content.attrs.mobile})  | raw }}
 {% endcontent %}
 
 <div class="container">
 	<div class="row my-5">
 		{% contents type="highlights" %}
 		{% for highlight in contents | reverse  %}
-
 			<div class="col-md-3 container-width mb-3">
 				<a href="{{ highlight.attrs.pdf.url}}" target="_blank">
 					<div class="highlight-image position-relative">
