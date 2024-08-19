@@ -2,6 +2,11 @@
     setup
     lang="ts"
 >
+const props = defineProps<Props>();
+type Props = {
+    url: any
+
+}
 import { api } from "@/lib/api";
 import { translate } from "@/lib/metadata";
 import { successToast } from "@/modules/bootstrap/lib/toast";
@@ -19,10 +24,10 @@ import FileInput from "@/modules/upload/components/form/FileInput.vue";
 import { nextTick, onMounted, onUnmounted } from "vue";
 class email extends Model {
     get name (): Field {
-        return this.field('name', translate('Name'), this.initData?.name ?? "");
+        return this.field('name', translate('First Name'), this.initData?.name ?? "");
     }
     get surname (): Field {
-        return this.field('surname', translate('Surname'), this.initData?.name ?? "");
+        return this.field('surname', translate('Last Name'), this.initData?.name ?? "");
     }
 
     get email (): Field {
@@ -35,7 +40,7 @@ class email extends Model {
         return this.field('message', translate('How Can We Help You ?'), this.initData?.msg ?? "");
     }
     get file (): Field {
-        return this.field('file', translate('Appload your file'), this.initData?.file ?? "");
+        return this.field('file', translate('Upload CV'), this.initData?.file ?? "");
     }
     get rules (): any[] {
         return [
@@ -136,7 +141,11 @@ onUnmounted(() => {
                 <div class="col-md-9">
                     <div class="container-confirmation">
                         <span class="confirm">By submitting this form, i confirm that i have read the Sader & Associates</span>
-                        <span class="privacy">Privacy Statement</span>
+
+                        <a
+                            :href="url"
+                            class="privacy"
+                        ><span>Privacy Statement</span> </a>
                     </div>
                 </div>
                 <div class="col-md-3 ">
@@ -194,6 +203,7 @@ onUnmounted(() => {
             color: $primary;
             font-size: 14px;
             font-weight: 600;
+            text-decoration: none;
 
         }
 
@@ -216,7 +226,7 @@ onUnmounted(() => {
             font-size: 14px;
             color: #fff;
             font-weight: 500;
-            background-color: #8b2233;
+            background-color: $primary;
 
             @include max-screen(767px) {
                 margin: 10px auto;
@@ -227,81 +237,4 @@ onUnmounted(() => {
     }
 
 }
-
-
-
-
-
-
-// .maps-section {
-//     overflow-y: hidden !important;
-//     overflow-x: hidden !important;
-//     position: relative;
-//     height: 600px;
-
-//     .maps-col {
-//         padding-top: 20px !important;
-//         position: absolute !important;
-//         right: -5%;
-//         top: 5%;
-
-//         @media (max-width: 767px) {
-//             width: 440px !important;
-//             display: none !important;
-//             right: -15% !important;
-//         }
-//     }
-
-//     .form-col {
-//         padding-top: 30px;
-//         margin-left: 50px;
-//         position: relative;
-//         width: 600px;
-//         height: fit-content;
-
-//         .input-n-area {
-//             width: 600px;
-//             height: 50px;
-//             border-radius: 0px 0px 30px 0px;
-//             margin-bottom: 20px !important;
-//             border: solid 1px #DEDEDE;
-//         }
-
-//         .input-m-area {
-//             width: 600px;
-//             height: 210px;
-//             border-radius: 0px 0px 30px 0px;
-//             margin-bottom: 0px !important;
-//             border: solid 1px #DEDEDE;
-//             resize: none !important;
-//         }
-
-//         .sub-contact {
-//             border-radius: 0px 0px 30px 0px !important;
-//             background: #E43D30;
-//             color: #fff;
-//             font-family: "Hanken Grotesk";
-//             font-size: 15px;
-//             font-style: normal;
-//             font-weight: 400;
-//             line-height: normal;
-//             letter-spacing: 1.5px;
-//             border: 0;
-//             width: 190px;
-//             height: 50px;
-//             position: absolute;
-//             bottom: 5px;
-//             right: 0;
-//         }
-//     }
-
-//     .formh1 {
-//         margin-left: 50px;
-//         font-size: 32px !important;
-//         margin-bottom: 60px !important;
-//         letter-spacing: 2px;
-//         font-weight: 400 !important;
-//         margin-bottom: 30px !important;
-//     }
-// }
 </style>

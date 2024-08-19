@@ -32,13 +32,12 @@ let marker: any = null;
 
 const loader = new Loader({
     apiKey: apiKey,
-    //'AIzaSyDjlyrBrUG5-MztXRK0WwL44HGBcBH4QA8',
     version: 'weekly',
 });
 
 const mountMap = async () => {
     const id = createIds("google-map-input");
-    // biome-ignore lint/suspicious/noShadowRestrictedNames: <explanation>
+
     const { Map } = await loader.importLibrary("maps");
     const { AdvancedMarkerElement } = await loader.importLibrary('marker');
     map = new Map(mapWrapper.value as HTMLElement, {
