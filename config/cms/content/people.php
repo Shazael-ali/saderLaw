@@ -16,7 +16,7 @@ $setting->col2()->field("email")->label("Email")->type("string");
 
 $setting->local()->field("legancy_age")->label("legancy Age")->type('string');
 $setting->local()->field("legancy_details")->label("legancy Details")->type('text');
-$setting->local()->field("is_legancy")->label('Check this Toggle if is legancy !')->type("toggle")->prop("trueValue", "1")->prop("falseValue", "0");
+$setting->local()->field("is_legancy")->label('Check this Toggle if is legacy !')->type("toggle")->prop("trueValue", "1")->prop("falseValue", "0");
 $setting->local()->field("jobposition")->label("Job Position")->type("string");
 $setting->local()->field('details')->label("Details")->type("text");
 $setting->local()->field("publications")->label("Publications")->type("text");
