@@ -36,6 +36,13 @@
 			.pratice-paragrah {
 				color: $black;
 				height: 49px;
+				max-height: 4.5em;
+				overflow: hidden;
+				line-height: 1.5;
+				display: -webkit-box;
+				-webkit-box-orient: vertical;
+				-webkit-line-clamp: 3;
+				text-overflow: ellipsis;
 
 				@include max-screen(750px) {
 					height: 71px;

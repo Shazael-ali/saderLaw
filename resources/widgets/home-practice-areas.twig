@@ -18,7 +18,8 @@
 			</div>
 		</div>
 		<div class="row">
-			<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-2 ">
+			<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-2 ">
+
 
 				{% contents type="praticeareas"  %}
 				{% for pratice in contents %}
@@ -32,7 +33,11 @@
 
 									<img src="{{ pratice.outer_image.url }}" class="img-fluid" style="border-radius: 10px 10px 41px 10px">
 								</div>
-								<div class="pratice-paragrah mt-2 text-justify">{{ pratice.local.description[:150] ~ '..' }}</div>
+								<div class="pratice-paragrah mt-2 text-justify">
+
+
+									{{ pratice.local.description }}
+								</div>
 								<div class="link">
 									<a href="{{ pratice.url }}">READ MORE</a>
 

@@ -1,7 +1,4 @@
-<script
-    setup
-    lang="ts"
->
+<script setup lang="ts">
 import Icon from "@/components/Icon.vue";
 import { vClickOutside } from "@/directives/click-outside";
 import { vDebounce } from "@/directives/debounce";
@@ -69,7 +66,7 @@ const hideDiv = () => {
                 <template v-if="list.length > 0">
                     <div class="items">
                         <template
-                            v-for=" item  in  list "
+                            v-for=" item in list "
                             :key="item.id"
                         >
                             <a
@@ -78,7 +75,7 @@ const hideDiv = () => {
                             >
                                 <div
                                     class="name"
-                                    v-for=" title  in  item.local "
+                                    v-for=" title in item.local "
                                 >
                                     {{ title.substring(0, 20) }}
                                 </div>
@@ -93,10 +90,7 @@ const hideDiv = () => {
         </template>
     </div>
 </template>
-<style
-    scoped
-    lang="scss"
->
+<style scoped lang="scss">
 @import "@scss/bootstrap";
 @import "@scss/mixins/placeholder";
 
@@ -205,41 +199,3 @@ const hideDiv = () => {
     }
 }
 </style>
-
-
-<!-- <script
-    setup
-    lang="ts"
->
-import { ref, computed } from 'vue';
-
-const searchQuery = ref('');
-const items = [
-    { id: 1, name: 'Item 1' },
-    { id: 2, name: 'Item 2' },
-    { id: 3, name: 'Another Item' },
-    { id: 4, name: 'Something Else' }
-];
-
-const filteredItems = computed(() => {
-    return items.filter(item => {
-        return item.name.toLowerCase().includes(searchQuery.value.toLowerCase());
-    });
-});
-</script>
-
-<template>
-    <div>
-        <input
-            type="text"
-            v-model="searchQuery"
-            placeholder="Search..."
-        >
-        <ul>
-            <li
-                v-for="item in filteredItems"
-                :key="item.id"
-            >{{ item.name }}</li>
-        </ul>
-    </div>
-</template> -->
