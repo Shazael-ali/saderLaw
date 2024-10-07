@@ -33,7 +33,6 @@ onMounted(() => {
                 v-for="(item, title, index) in news"
                 :key="index"
             >
-
                 <a
                     :href="item.url"
                     class="text-decoration-none"
