@@ -300,7 +300,7 @@
     "src": "resources/js/tiers/website/startup/map.ts"
   },
   "resources/js/tiers/website/startup/news.ts": {
-    "file": "apps/news.ea8a3c19.js",
+    "file": "apps/news.6f731826.js",
     "imports": [
       "_app.6079e579.js",
       "_api.4b71c385.js",

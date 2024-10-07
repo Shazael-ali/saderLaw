@@ -1,7 +1,4 @@
-<script
-    setup
-    lang="ts"
->
+<script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import { api } from '../../../lib/api';
 
@@ -33,47 +30,51 @@ onMounted(() => {
         <div class="row  mt-4 mb-5">
             <div
                 class="col-md-3 article-with"
-                v-for="(item, title, index) in    news   "
+                v-for="(item, title, index) in news"
                 :key="index"
             >
 
-
-                <div class="card">
-                    <div class="image-container">
-                        <div
-                            class="video-news"
-                            v-if="item.attrs.isvideo == '1'"
-                        >
-                            <iframe
-                                :src="'https://www.youtube.com/embed/' + item.attrs.video"
-                                title="YouTube video"
-                                allowfullscreen
-                                style="width: 100%; height: 100%;"
-                            ></iframe>
-
-                        </div>
-                        <div v-else>
-
-                            <img
-                                :src="item.attrs.image.url"
-                                class="news-image"
-                                alt=" responsive image"
+                <a
+                    :href="item.url"
+                    class="text-decoration-none"
+                >
+                    <div class="card">
+                        <div class="image-container">
+                            <div
+                                class="video-news"
+                                v-if="item.attrs.isvideo == '1'"
                             >
+                                <iframe
+                                    :src="'https://www.youtube.com/embed/' + item.attrs.video"
+                                    title="YouTube video"
+                                    allowfullscreen
+                                    style="width: 100%; height: 100%;"
+                                ></iframe>
+
+                            </div>
+                            <div v-else>
+
+                                <img
+                                    :src="item.attrs.image.url"
+                                    class="news-image"
+                                    alt=" responsive image"
+                                >
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-date mb-4">
+                                {{ item.attrs.date }}
+                            </div>
+
+                            <p class="card-text">{{ item.local.excerpt.substring(0, 300) + '...' }}</p>
+                            <a
+                                :href="item.url"
+                                class="btn btn-primary mt-5"
+                            >READ MORE</a>
+
                         </div>
                     </div>
-                    <div class="card-body">
-                        <div class="card-date mb-4">
-                            {{ item.attrs.date }}
-                        </div>
-
-                        <p class="card-text">{{ item.local.excerpt.substring(0, 300) + '...' }}</p>
-                        <a
-                            :href="item.url"
-                            class="btn btn-primary mt-5"
-                        >READ MORE</a>
-
-                    </div>
-                </div>
+                </a>
             </div>
         </div>
     </div>

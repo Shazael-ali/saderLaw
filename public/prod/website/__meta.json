@@ -277,7 +277,7 @@
     "src": "resources/js/tiers/website/startup/map.ts"
   },
   "resources/js/tiers/website/startup/news.ts": {
-    "file": "apps/news.82e5443f.js",
+    "file": "apps/news.b18bd1f8.js",
     "imports": [
       "_app.00f60c1a.js",
       "_api.ce9db074.js",
