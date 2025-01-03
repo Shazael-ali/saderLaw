@@ -1,7 +1,4 @@
-<script
-    setup
-    lang="ts"
->
+<script setup lang="ts">
 import { computed, ref, onMounted } from 'vue';
 import { Splide, SplideSlide } from "@splidejs/vue-splide"
 import "@splidejs/vue-splide/css"
@@ -55,7 +52,7 @@ const slideRight = () => {
 
 
             <SplideSlide
-                v-for="item  in filteredContent"
+                v-for="item in filteredContent"
                 :key="item.id"
                 class="imageSlide"
             >

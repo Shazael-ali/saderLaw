@@ -38,7 +38,7 @@
 							<div class="linkedin-media w-100 d-flex mt-2">
 								{% if  model.attrs.linked_in  %}
 									<div class="linked-in ">
-										<a href="{{ model.attrs.linked_in }}">
+										<a href="{{ model.attrs.linked_in }}" target='_blank'>
 											<div class="mt-1">
 												<web-icon path="mdiLinkedin"></web-icon>
 											</div>
@@ -51,7 +51,8 @@
 								{% endif %}
 								{% if  model.attrs.email  %}
 									<div class="email">
-										<a href="https://mail.google.com/mail/?view=cm&fs=1&to={{model.attrs.email}}">{{model.attrs.email}}</a>
+										<a href="https://mail.google.com/mail/?view=cm&fs=1&to={{model.attrs.email}}" target='_blank'>{{model.attrs.email}}</a>
+
 									</div>
 								{% endif %}
 

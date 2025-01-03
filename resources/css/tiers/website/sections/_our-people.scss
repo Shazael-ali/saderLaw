@@ -53,10 +53,11 @@
 	}
 	.people-profile {
 		margin: 10px 0;
-		display: flex;
+
 		font-weight: 700;
 		color: #{$c-red};
 		a {
+			display: flex;
 			color: #{$c-red};
 			text-decoration: none;
 		}
@@ -70,9 +71,9 @@
 	}
 
 	.linked-in {
-		display: flex;
 		margin-top: 10px;
 		a {
+			display: flex;
 			text-decoration: none;
 
 			color: #{$c-red};

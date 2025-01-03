@@ -53,14 +53,18 @@
 										<div class="people-job">{{item.local.jobposition}}</div>
 
 										<div class="people-profile">
-											<a href="{{ item.url }}">READ PROFILE</a>
-											<div class="vector"></div>
-										</div>
-										<div class="linked-in ">
-											<a href="{{ 'social.linkedin' |setting('#')}}">
-												<web-icon path="mdiLinkedin"></web-icon>
+											<a href="{{ item.url }}">READ PROFILE
+												<div class="vector"></div>
 											</a>
-											<div class="people-linkedin">Linkedin</div>
+
+
+										</div>
+										<div class="linked-in">
+											<a href="{{ 'social.linkedin' |setting('#')}}" target='_blank'>
+												<web-icon path="mdiLinkedin"></web-icon>
+												<div class="people-linkedin">Linkedin</div>
+											</a>
+
 
 										</div>
 

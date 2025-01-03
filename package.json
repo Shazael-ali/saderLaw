@@ -33,6 +33,7 @@
 		"@fancyapps/ui": "^5.0.20",
 		"@fawmi/vue-google-maps": "^0.9.79",
 		"@googlemaps/js-api-loader": "^1.16.6",
+		"@googlemaps/url-signature": "^1.0.38",
 		"@mdi/js": "^7.2.96",
 		"@popperjs/core": "^2.11.8",
 		"@splidejs/splide": "^4.1.4",

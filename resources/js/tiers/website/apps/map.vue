@@ -5,10 +5,7 @@
     ></div>
 </template>
 
-<script
-    setup
-    lang="ts"
->
+<script setup lang="ts">
 import { Loader } from '@googlemaps/js-api-loader';
 import { onMounted, ref, shallowRef } from 'vue';
 import { createIds } from '@/lib/helper/strings';
