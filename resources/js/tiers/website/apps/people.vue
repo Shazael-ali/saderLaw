@@ -69,6 +69,7 @@ const slideRight = () => {
                     <div class="jobposition">{{ item.local.attrs.jobposition }}</div>
                 </a>
 
+
             </SplideSlide>
 
 
@@ -166,6 +167,7 @@ const slideRight = () => {
         a {
             text-decoration: none !important;
             transition: 1s;
+
 
             .jobposition {
 
