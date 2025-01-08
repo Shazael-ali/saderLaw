@@ -151,6 +151,8 @@ const slideRight = () => {
 
                 transition: transform .3s ease-in-out, filter .3s ease-in-out;
                 filter: brightness(70%);
+                min-height: 355px;
+                height: 355px;
 
             }
 
@@ -167,6 +169,7 @@ const slideRight = () => {
         a {
             text-decoration: none !important;
             transition: 1s;
+
 
 
             .jobposition {

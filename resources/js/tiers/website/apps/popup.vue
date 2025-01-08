@@ -1,7 +1,4 @@
-<script
-    setup
-    lang="ts"
->
+<script setup lang="ts">
 import { ref } from 'vue'
 const sidebarOpen = ref(false)
 const dropdownOpen = ref(false)
@@ -18,7 +15,6 @@ type Props = {
     content: any
 }
 const { content } = defineProps<Props>()
-console.log(content)
 </script>
 
 <template>

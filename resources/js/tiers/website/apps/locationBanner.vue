@@ -1,7 +1,4 @@
-<script
-    setup
-    lang="ts"
->
+<script setup lang="ts">
 import { computed, onMounted } from "vue"
 import { Splide, SplideSlide } from "@splidejs/vue-splide"
 import "@splidejs/vue-splide/css"
@@ -13,11 +10,11 @@ type Props = {
 }
 
 const { content } = defineProps<Props>()
-console.log(content);
+
 const filteredContent = computed(() => {
     return content.filter(item => item.attrs.check === '' || item.attrs.check === '0');
 });
-console.log(filteredContent);
+
 import AOS from "aos";
 
 onMounted(() => {

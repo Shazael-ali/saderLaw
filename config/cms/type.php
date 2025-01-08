@@ -2,17 +2,30 @@
 
 return [
     [
-        'name' => 'praticeareas2',
-        'label' => 'Pratices Areas',
+        'name' => 'home_slider',
+        'label' => 'Home Slider',
+    ],
+    [
+        'name' => 'news-Insights',
+        'label' => 'News/Insights'
     ],
     [
         'name' => 'people',
         'label' => 'People',
     ],
-       [
-        'name' => 'news-Insights',
-        'label' => 'News/Insights'
-    ],[
+    [
+        'name' => 'praticeareas',
+        'label' => 'Pratices Areas',
+    ],
+    [
+        'name' => 'project',
+        'label' => 'Project',
+    ],
+    [
+        'name' => 'articles',
+        'label' => 'Articles',
+    ],
+    [
         'name' => 'locations',
         'label' => 'Locations'
     ],
@@ -23,15 +36,6 @@ return [
     [
         'name' => 'awards',
         'label' => 'Awards',
-    ],
-
-    [
-        'name' => 'home_slider',
-        'label' => 'Home Slider',
-    ],
-    [
-        'name' => 'articles',
-        'label' => 'Articles',
     ],[
         'name'=> 'publications',
         'label'=> 'Publications',
@@ -39,11 +43,6 @@ return [
     [
         'name'=> 'highlights',
         'label'=> 'Highlights',
-    ],
-
-    [
-        'name' => 'project',
-        'label' => 'Project',
     ],
     [
         'name' => 'default',

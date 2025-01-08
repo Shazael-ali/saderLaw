@@ -23,5 +23,6 @@ $setting->local()->field("Tags")->label("Tags")->type("repeater")->defaultValue(
     ]
 
 ]);
+$setting->col1()->field('book')->label('Book Link')->type('string');
 
 return $setting();

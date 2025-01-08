@@ -17,7 +17,6 @@ const popupEls = document.querySelectorAll(".popup")
   function hidePopups() {
     popupEls.forEach((popupEl) => {
         popupEl.classList.remove("show");
-        console.log("it work")
         popupEl.style.padding = "0"
         popupEl.style.maxHeight = "0"
 

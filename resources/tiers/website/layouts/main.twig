@@ -147,23 +147,33 @@
 				</ul>
 			</div>
 			<div class="col-md-1 social-media">
-				<a href="{{ 'social.facebook'|setting('#') }}">
-					<web-icon path="mdiFacebook"></web-icon>
-				</a>
-				<a href="{{ 'social.linkedin' |setting('#')}}">
-					<web-icon path="mdiLinkedin"></web-icon>
-				</a>
-				<a href="{{ 'social.youtube' |setting('#')}}">
-					<web-icon path="mdiYoutube"></web-icon>
-				</a>
-				<a href="{{ 'social.twitter' |setting('#')}}">
-					<web-icon path="mdiTwitterX"></web-icon>
+				{% if  ('social.facebook' | setting) != "#"  and ('social.facebook' | setting) is not empty  %}
+					<a href="{{ 'social.facebook'|setting('#') }}">
+						<web-icon path="mdiFacebook"></web-icon>
+					</a>
+				{% endif %}
+				{% if ('social.linkedin'| setting) != '#' and ('social.linkedin' | setting) is not empty %}
+					<a href="{{ 'social.linkedin' |setting('#')}}">
+						<web-icon path="mdiLinkedin"></web-icon>
+					</a>
+				{% endif %}
+				{% if ('social.youtube'| setting) != '#' and ('social.youtube'| setting) is not empty %}
+					<a href="{{ 'social.youtube' |setting('#')}}">
+						<web-icon path="mdiYoutube"></web-icon>
+					</a>
+				{% endif %}
+				{%  if ('social.twitter'| setting) != '#' and ('social.twitter' | setting) is not empty %}
 
 
-				</a>
-				<a href="{{ 'social.instagram' |setting('#')}}">
-					<web-icon path="mdiInstagram"></web-icon>
-				</a>
+					<a href="{{ 'social.twitter' |setting('#')}}">
+						<web-icon path="mdiTwitterX"></web-icon>
+					</a>
+				{% endif %}
+				{% if ('social.instagram' | setting) != '#' and ('social.instagram'| setting) is not empty %}
+					<a href="{{ 'social.instagram' |setting('#')}}">
+						<web-icon path="mdiInstagram"></web-icon>
+					</a>
+				{% endif %}
 			</div>
 		</div>
 		<div class="row">

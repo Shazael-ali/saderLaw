@@ -24,7 +24,13 @@
 </div>
 <div class="container my-5  position-relative">
 	{% contents type="locations"%}
-	<div>{{ 'map' |vue({positions: contents | map(c => {lat: c.latitude | float, lng: c.longitude | float})}) }}</div>
+	<div>
+		{# {{ 'map' | vue ({positions: contents | map((positions)=> positions.toArray([],['local']))}) }} #}
+
+		{{ 'map' |vue({positions: contents | map(c => {lat: c.latitude | float, lng: c.longitude | float})}) }}
+	</div>
+
+
 	<div class="map-locations ">
 		{% for location in contents %}
 
