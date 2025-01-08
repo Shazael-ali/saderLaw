@@ -7,7 +7,7 @@ $setting->col1()->field('type')->label("Please Check Type")->type("select")->pro
     ['value' => '0', 'label' => 'News'],
     ['value' => '1', 'label' => 'Insights']
 ));
-$setting->col1()->field("image")->label("Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 400 / 400)->prop("crop", true);
+$setting->col1()->field("image")->label("Image")->type("image")->prop("accept", ["image/jpg", "image/jpeg,image/png"])->prop("aspect-ratio", 400 / 400)->prop("crop", true);
 $setting->col1()->field("isvideo")->label('Add Your Video ID')->type("toggle")->prop("trueValue", "1")->prop("falseValue", "0");
 $setting->col1()->field('video')->label('Video ID')->type("string");
 

@@ -2,7 +2,7 @@
 
 return [
     [
-        'name' => 'praticeareas',
+        'name' => 'praticeareas2',
         'label' => 'Pratices Areas',
     ],
     [

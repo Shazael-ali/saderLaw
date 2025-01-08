@@ -7,8 +7,8 @@ $setting = new ContentType();
 
 
 
-$setting->col1()->field("image")->type("image")->label("Person Image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 258 / 258)->prop("crop", true);
-$setting->col1()->field("profile_image")->type("image")->label("Image")->prop("accept", ["image/jpg", "image/jpeg"])->prop("aspect-ratio", 323
+$setting->col1()->field("image")->type("image")->label("Person Image")->prop("accept", ["image/jpg", "image/jpeg,image/png"])->prop("aspect-ratio", 258 / 258)->prop("crop", true);
+$setting->col1()->field("profile_image")->type("image")->label("Image")->prop("accept", ["image/jpg", "image/jpeg,image/png"])->prop("aspect-ratio", 323
  / 447)->prop("crop", true);
 $setting->col1()->field("check")->label('Home')->type("toggle")->prop("trueValue", "1")->prop("falseValue", "0");
 $setting->col2()->field("linked_in")->label("linked-in")->type("string");
