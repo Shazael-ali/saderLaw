@@ -72,11 +72,17 @@
 					</div>
 				</div>
 				<div class="row mb-3 text-end" data-aos="fade-right" data-aos-duration="1500">
-					<a href="{{ model.attrs.book }}">Get your Book</a>
+					<a href="{{ model.attrs.book }}" class='book'>
+
+						<div>{{model.local.attrs.bookTitle}}</div>
+						<div class="icon-download"></div>
+
+
+					</a>
 
 				</div>
 
-				<div class="row" data-aos="fade-right" data-aos-duration="1500">
+				<div class="row mb-5" data-aos="fade-right" data-aos-duration="1500">
 
 					<web-view blocks="{{ model.local.blocks | json }}" class="content-view"></web-view>
 
@@ -102,9 +108,9 @@
 					{% if model.id !=  item.id %}
 						<a href="{{ item.url }}" class="link-more">
 							<div class="background">
-								<h4>{{item.local.title[:50] ~ '...'}}</h4>
+								<h5>{{item.local.title[:21] }}</h5>
 
-								<div class=" text-justify ">{{ item.local.excerpt[:90] ~ '...'}}</div>
+								<div class=" text-justify ">{{ item.local.excerpt[:40] }}</div>
 							</div>
 						</a>
 					{% endif %}

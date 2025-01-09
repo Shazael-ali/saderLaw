@@ -11,23 +11,25 @@
 				<li class="breadcrumb-item">
 					<a href="{{ '/default/index' | url }}">{{ 'Home' | t }}</a>
 				</li>
-				<li class="breadcrumb-item active" aria-current="page">{{ model.local.location_title }}</li>
+				<li class="breadcrumb-item active" aria-current="page">{{ model.local.title }}</li>
 
 			</ol>
 		</nav>
 	</div>
 </div>
 <div class="container ">
-	{% if model.local.location_title %}
-		<div class="titleborder-black">{{ model.local.location_title }}</div>
-	{% endif %}
+
+	<div class="titleborder-black">{{ model.local.title }}</div>
+
 </div>
 <div class="container my-5  position-relative">
 	{% contents type="locations"%}
 	<div>
-		{# {{ 'map' | vue ({positions: contents | map((positions)=> positions.toArray([],['local']))}) }} #}
 
-		{{ 'map' |vue({positions: contents | map(c => {lat: c.latitude | float, lng: c.longitude | float})}) }}
+		{{ 'map' | vue ({positions: contents | map((positions)=> positions.toArray([],['local']))}) }}
+
+		{# {{ 'map' |vue({positions: contents | map(content => {lat: content.latitude | float, lng: content.longitude | float , title:content.title  })}) }} #}
+
 	</div>
 
 

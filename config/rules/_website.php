@@ -30,12 +30,26 @@ return [
             "id" => "cms.contents.default.testimonials",
         ],
     ],
-    // [
-    //     "route" => "/default/content",
-    //     "pattern" => "resources",
-    //     "defaults" => [
-    //         "id" => "cms.contents.default.resources",
-    //     ],
-    // ],
+    [
+        "route" => "/default/content",
+        "pattern" => "ResourcesPage",
+        "defaults" => [
+            "id" => "cms.contents.default.resources",
+        ],
+    ],[
+        "route" => "/default/content",
+        "pattern" => "Locations",
+        "defaults" => [
+            "id" => "cms.contents.default.location",
+        ],
+    ],
+    [
+        "route" => "/default/content",
+        "pattern" => "Contact",
+        "defaults" => [
+            "id" => "cms.contents.default.contact",
+        ],
+    ]
+
     // 'Contents/<id:.+>' => '/default/content',
 ];

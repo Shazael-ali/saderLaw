@@ -1,3 +1,27 @@
+//inner publication
+
+.publication {
+	.book {
+		margin: 0 20px;
+		padding: 10px 15px;
+		display: flex;
+		align-items: center;
+		background-color: $primary;
+		width: fit-content;
+		color: $white;
+		text-decoration: none;
+		border-radius: 8px;
+		gap: 5px;
+		.icon-download {
+			background: url("#{$imagesPath}/icon/download.svg") center center
+				no-repeat;
+			width: 30px;
+			height: 30px;
+		}
+	}
+}
+
+// outer publication
 .container-width {
 	@include max-screen(1024px) {
 		width: 50%;
